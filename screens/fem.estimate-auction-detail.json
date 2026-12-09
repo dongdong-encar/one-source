@@ -1,0 +1,598 @@
+{
+  "service": "fem",
+  "route": "/estimate/auction-detail",
+  "source": "services/fem/src/pages/estimate/AuctionDetailPage/index.js",
+  "title": "비교견적 셀프 · 신청 상세",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "id": "U1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /estimate/read/seller/bids/*/detail": {
+      "body": {
+        "isDisplayed": true,
+        "estimateId": 1,
+        "temporaryId": "T1",
+        "sellerId": null,
+        "sellerName": "홍길동",
+        "carNumber": "12가3456",
+        "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+        "carFrontImagePath": null,
+        "inquiryStatus": "BIDDING",
+        "screenState": "BIDDING",
+        "isRemakeInquiry": false,
+        "isRemakeInquirySource": false,
+        "displayAuctionId": 501,
+        "auctions": [
+          {
+            "auctionId": 501,
+            "isPossibleChoiceBid": true,
+            "dealerBids": [
+              {
+                "dealerId": "dealer01",
+                "dealerName": "김엔카",
+                "bidPrice": 1850,
+                "bidRank": 1,
+                "profileImagePath": null,
+                "dealCount": 124,
+                "isFalseBidding": false,
+                "isChoiceDealer": false
+              },
+              {
+                "dealerId": "dealer02",
+                "dealerName": "이엔카",
+                "bidPrice": 1820,
+                "bidRank": 2,
+                "profileImagePath": null,
+                "dealCount": 87,
+                "isFalseBidding": false,
+                "isChoiceDealer": false
+              },
+              {
+                "dealerId": "dealer03",
+                "dealerName": "박엔카",
+                "bidPrice": 1790,
+                "bidRank": 3,
+                "profileImagePath": null,
+                "dealCount": 35,
+                "isFalseBidding": false,
+                "isChoiceDealer": false
+              }
+            ],
+            "startDtm": "2026-12-04T09:00:00",
+            "endDtm": "2026-12-05T09:00:00",
+            "bidChoiceEndDtm": "2026-12-09T09:00:00",
+            "periodExtendCount": 0,
+            "deal": null
+          }
+        ]
+      }
+    },
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "AUTHENTICATED",
+        "remainingSeconds": 0
+      }
+    },
+    "GET /estimate/auction/*/extend-end-time": {
+      "body": {}
+    },
+    "GET /estimate/read/front/seller/*/re-inquiry-possible": {
+      "body": {
+        "result": "OK"
+      }
+    },
+    "GET /m.encar.com/biddingDetail@x86": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "견적 입찰 중 · 받은 견적 3건",
+      "when": "경매가 진행 중이고 딜러 견적이 3건 들어왔을 때 (거래 모니터링 안내를 이미 확인한 뒤)",
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "first-visit-monitor",
+      "title": "바텀시트 · 거래 모니터링 안내",
+      "when": "받은 견적이 있는 신청 상세에 처음 들어왔을 때 자동으로 뜨는 안내"
+    },
+    {
+      "id": "waiting",
+      "title": "견적 대기 · 신청정보 확정 전",
+      "when": "신청정보가 아직 확정되지 않아 경매가 시작되기 전일 때 (받은 견적 없음)",
+      "mocks": {
+        "GET /estimate/read/seller/bids/*/detail": {
+          "body": {
+            "isDisplayed": true,
+            "estimateId": 1,
+            "temporaryId": "T1",
+            "sellerId": null,
+            "sellerName": "홍길동",
+            "carNumber": "12가3456",
+            "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+            "carFrontImagePath": null,
+            "inquiryStatus": "WAITING",
+            "screenState": "WAITING",
+            "isRemakeInquiry": false,
+            "isRemakeInquirySource": false,
+            "displayAuctionId": 501,
+            "auctions": [
+              {
+                "auctionId": 501,
+                "isPossibleChoiceBid": false,
+                "dealerBids": [],
+                "startDtm": "2026-12-04T12:00:00",
+                "endDtm": "2026-12-05T09:00:00",
+                "bidChoiceEndDtm": "2026-12-09T09:00:00",
+                "periodExtendCount": 0,
+                "deal": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "bid-choice",
+      "title": "견적 선택 중 · 마감 2일 전",
+      "when": "경매가 끝나 견적을 골라야 하고, 선택 마감이 2일 남았을 때 (재견적 받기 버튼 노출)",
+      "mocks": {
+        "GET /estimate/read/seller/bids/*/detail": {
+          "body": {
+            "isDisplayed": true,
+            "estimateId": 1,
+            "temporaryId": "T1",
+            "sellerId": null,
+            "sellerName": "홍길동",
+            "carNumber": "12가3456",
+            "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+            "carFrontImagePath": null,
+            "inquiryStatus": "BID_CHOICE",
+            "screenState": "BID_CHOICE",
+            "isRemakeInquiry": false,
+            "isRemakeInquirySource": false,
+            "displayAuctionId": 501,
+            "auctions": [
+              {
+                "auctionId": 501,
+                "isPossibleChoiceBid": true,
+                "dealerBids": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerName": "김엔카",
+                    "bidPrice": 1850,
+                    "bidRank": 1,
+                    "profileImagePath": null,
+                    "dealCount": 124,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerName": "이엔카",
+                    "bidPrice": 1820,
+                    "bidRank": 2,
+                    "profileImagePath": null,
+                    "dealCount": 87,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  },
+                  {
+                    "dealerId": "dealer03",
+                    "dealerName": "박엔카",
+                    "bidPrice": 1790,
+                    "bidRank": 3,
+                    "profileImagePath": null,
+                    "dealCount": 35,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  }
+                ],
+                "startDtm": "2026-12-04T09:00:00",
+                "endDtm": "2026-12-03T09:00:00",
+                "bidChoiceEndDtm": "2026-12-06T09:00:00",
+                "periodExtendCount": 0,
+                "deal": null
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "deal-review",
+      "title": "거래 검토 중 · 견적 선택 직후",
+      "when": "견적을 선택했고 엔카가 최종 검토 중일 때 (딜러 연락처 미공개)",
+      "mocks": {
+        "GET /estimate/read/seller/bids/*/detail": {
+          "body": {
+            "isDisplayed": true,
+            "estimateId": 1,
+            "temporaryId": "T1",
+            "sellerId": null,
+            "sellerName": "홍길동",
+            "carNumber": "12가3456",
+            "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+            "carFrontImagePath": null,
+            "inquiryStatus": "DEAL_REVIEW",
+            "screenState": "DEAL_REVIEW",
+            "isRemakeInquiry": false,
+            "isRemakeInquirySource": false,
+            "displayAuctionId": 501,
+            "auctions": [
+              {
+                "auctionId": 501,
+                "isPossibleChoiceBid": false,
+                "dealerBids": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerName": "김엔카",
+                    "bidPrice": 1850,
+                    "bidRank": 1,
+                    "profileImagePath": null,
+                    "dealCount": 124,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": true
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerName": "이엔카",
+                    "bidPrice": 1820,
+                    "bidRank": 2,
+                    "profileImagePath": null,
+                    "dealCount": 87,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  },
+                  {
+                    "dealerId": "dealer03",
+                    "dealerName": "박엔카",
+                    "bidPrice": 1790,
+                    "bidRank": 3,
+                    "profileImagePath": null,
+                    "dealCount": 35,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  }
+                ],
+                "startDtm": "2026-12-04T09:00:00",
+                "endDtm": "2026-12-05T09:00:00",
+                "bidChoiceEndDtm": "2026-12-09T09:00:00",
+                "periodExtendCount": 0,
+                "deal": {
+                  "dealerSafeNumber": "05000000000",
+                  "reductionPrice": 0,
+                  "dealReductions": [],
+                  "isDealFinish": false,
+                  "isDealCancel": false,
+                  "isWriteReview": false,
+                  "isResponsiblePurchaseAgree": false,
+                  "coordination": {
+                    "dealCoordinationStateType": null,
+                    "meetingDate": null,
+                    "dealId": 9001
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "deal-progress",
+      "title": "거래 중 · 방문 일정 조율 중",
+      "when": "검토가 끝나 딜러와 거래를 진행 중이고 방문 일정이 아직 정해지지 않았을 때",
+      "mocks": {
+        "GET /estimate/read/seller/bids/*/detail": {
+          "body": {
+            "isDisplayed": true,
+            "estimateId": 1,
+            "temporaryId": "T1",
+            "sellerId": null,
+            "sellerName": "홍길동",
+            "carNumber": "12가3456",
+            "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+            "carFrontImagePath": null,
+            "inquiryStatus": "DEAL_PROGRESS",
+            "screenState": "DEAL_PROGRESS",
+            "isRemakeInquiry": false,
+            "isRemakeInquirySource": false,
+            "displayAuctionId": 501,
+            "auctions": [
+              {
+                "auctionId": 501,
+                "isPossibleChoiceBid": false,
+                "dealerBids": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerName": "김엔카",
+                    "bidPrice": 1850,
+                    "bidRank": 1,
+                    "profileImagePath": null,
+                    "dealCount": 124,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": true
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerName": "이엔카",
+                    "bidPrice": 1820,
+                    "bidRank": 2,
+                    "profileImagePath": null,
+                    "dealCount": 87,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  },
+                  {
+                    "dealerId": "dealer03",
+                    "dealerName": "박엔카",
+                    "bidPrice": 1790,
+                    "bidRank": 3,
+                    "profileImagePath": null,
+                    "dealCount": 35,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  }
+                ],
+                "startDtm": "2026-12-04T09:00:00",
+                "endDtm": "2026-12-05T09:00:00",
+                "bidChoiceEndDtm": "2026-12-09T09:00:00",
+                "periodExtendCount": 0,
+                "deal": {
+                  "dealerSafeNumber": "05000000000",
+                  "reductionPrice": 0,
+                  "dealReductions": [],
+                  "isDealFinish": false,
+                  "isDealCancel": false,
+                  "isWriteReview": false,
+                  "isResponsiblePurchaseAgree": true,
+                  "coordination": {
+                    "dealCoordinationStateType": null,
+                    "meetingDate": null,
+                    "dealId": 9001
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "deal-done",
+      "title": "거래 완료 · 후기 작성 전",
+      "when": "거래가 끝났고 아직 후기를 쓰지 않았을 때 (가격 조정 내역, 명의 이전 결과 보기 노출)",
+      "mocks": {
+        "GET /estimate/read/seller/bids/*/detail": {
+          "body": {
+            "isDisplayed": true,
+            "estimateId": 1,
+            "temporaryId": "T1",
+            "sellerId": null,
+            "sellerName": "홍길동",
+            "carNumber": "12가3456",
+            "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+            "carFrontImagePath": null,
+            "inquiryStatus": "DEAL_DONE",
+            "screenState": "DEAL_DONE",
+            "isRemakeInquiry": false,
+            "isRemakeInquirySource": false,
+            "displayAuctionId": 501,
+            "auctions": [
+              {
+                "auctionId": 501,
+                "isPossibleChoiceBid": false,
+                "dealerBids": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerName": "김엔카",
+                    "bidPrice": 1850,
+                    "bidRank": 1,
+                    "profileImagePath": null,
+                    "dealCount": 124,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": true
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerName": "이엔카",
+                    "bidPrice": 1820,
+                    "bidRank": 2,
+                    "profileImagePath": null,
+                    "dealCount": 87,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  },
+                  {
+                    "dealerId": "dealer03",
+                    "dealerName": "박엔카",
+                    "bidPrice": 1790,
+                    "bidRank": 3,
+                    "profileImagePath": null,
+                    "dealCount": 35,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  }
+                ],
+                "startDtm": "2026-12-04T09:00:00",
+                "endDtm": "2026-12-05T09:00:00",
+                "bidChoiceEndDtm": "2026-12-09T09:00:00",
+                "periodExtendCount": 0,
+                "deal": {
+                  "dealerSafeNumber": "05000000000",
+                  "reductionPrice": 30,
+                  "dealReductions": [
+                    {
+                      "dealReductionType": "PLATING_STAMPING",
+                      "content": "운전석 뒷문 판금 필요"
+                    },
+                    {
+                      "dealReductionType": "CHANGE_TIRE",
+                      "content": null
+                    }
+                  ],
+                  "isDealFinish": true,
+                  "isDealCancel": false,
+                  "isWriteReview": false,
+                  "isResponsiblePurchaseAgree": true,
+                  "coordination": {
+                    "dealCoordinationStateType": null,
+                    "meetingDate": null,
+                    "dealId": 9001
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "closed",
+      "title": "신청 종료",
+      "when": "견적을 선택하지 않고 기간이 끝났거나 신청이 취소되어 종료됐을 때 (재견적 받기 버튼 노출)",
+      "mocks": {
+        "GET /estimate/read/seller/bids/*/detail": {
+          "body": {
+            "isDisplayed": true,
+            "estimateId": 1,
+            "temporaryId": "T1",
+            "sellerId": null,
+            "sellerName": "홍길동",
+            "carNumber": "12가3456",
+            "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+            "carFrontImagePath": null,
+            "inquiryStatus": "CLOSED",
+            "screenState": "CLOSED",
+            "isRemakeInquiry": false,
+            "isRemakeInquirySource": false,
+            "displayAuctionId": 501,
+            "auctions": [
+              {
+                "auctionId": 501,
+                "isPossibleChoiceBid": false,
+                "dealerBids": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerName": "김엔카",
+                    "bidPrice": 1850,
+                    "bidRank": 1,
+                    "profileImagePath": null,
+                    "dealCount": 124,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerName": "이엔카",
+                    "bidPrice": 1820,
+                    "bidRank": 2,
+                    "profileImagePath": null,
+                    "dealCount": 87,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  },
+                  {
+                    "dealerId": "dealer03",
+                    "dealerName": "박엔카",
+                    "bidPrice": 1790,
+                    "bidRank": 3,
+                    "profileImagePath": null,
+                    "dealCount": 35,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  }
+                ],
+                "startDtm": "2026-12-04T09:00:00",
+                "endDtm": "2026-12-05T09:00:00",
+                "bidChoiceEndDtm": "2026-12-09T09:00:00",
+                "periodExtendCount": 0,
+                "deal": null
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "cancel-confirm",
+      "title": "확인창 · 비교견적 신청 취소",
+      "when": "견적 입찰 중에 '비교견적 신청 취소'를 눌렀을 때",
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "click": "button:text-is(\"비교견적 신청 취소\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "owner-auth-pending",
+      "title": "얼럿 · 차량 실소유주 인증 대기",
+      "when": "차량 실소유주 인증이 아직 끝나지 않은 신청 건에 들어왔을 때",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "PENDING",
+            "remainingSeconds": 600
+          }
+        }
+      }
+    }
+  ]
+}

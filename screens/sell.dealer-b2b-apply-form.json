@@ -1,0 +1,129 @@
+{
+  "service": "sell",
+  "route": "/dealer/b2b/apply/form",
+  "source": "services/sell/src/pages/dealer/b2b/apply/form/index.tsx",
+  "title": "상사간 거래 신청 · 매매유형 등록",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        },
+        "session": {
+          "siteUser": {
+            "id": "tester01"
+          }
+        }
+      }
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/read/dealer/trade/*": {
+      "body": {}
+    },
+    "PUT /estimate/dealer/trade/*": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입력 전",
+      "when": "매매유형 등록 화면에 처음 들어왔을 때 (매매유형 미선택, 성능점검 기록부 0/4, 신청하기 비활성)",
+      "note": "저장된 값 조회(GET /estimate/read/dealer/trade/{seqnum})가 빈 값일 때. 페이지 코드가 읽는 필드는 tradeType, tradeBrokerageType, firmName, seizureCount, mortgageCount, inspectionReportImages[{key,picturePath}] (packages/api api-estimate.ts GetDealerTradeResponse). 사진 추가는 파일 선택이라 캡처하지 않았습니다."
+    },
+    {
+      "id": "saved",
+      "title": "입력 완료 · 매매알선(매매상사)",
+      "when": "매매알선 · 매매상사를 고르고 상호명, 압류·저당, 성능점검 기록부 사진 2장까지 저장된 상태로 다시 들어왔을 때 (신청하기 활성)",
+      "mocks": {
+        "GET /estimate/read/dealer/trade/*": {
+          "body": {
+            "tradeType": "TRADE_BROKERAGE",
+            "tradeBrokerageType": "DEALER_FIRM",
+            "firmName": "가나다모터스",
+            "seizureCount": 1,
+            "mortgageCount": 0,
+            "inspectionReportImages": [
+              {
+                "key": "mock-1",
+                "picturePath": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2236%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EA%B8%B0%EB%A1%9D%EB%B6%80%201%3C%2Ftext%3E%3C%2Fsvg%3E"
+              },
+              {
+                "key": "mock-2",
+                "picturePath": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2236%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EA%B8%B0%EB%A1%9D%EB%B6%80%202%3C%2Ftext%3E%3C%2Fsvg%3E"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "trade-type-guide",
+      "title": "바텀시트 · 매매유형 안내",
+      "when": "\"매매유형이란?\"을 눌렀을 때",
+      "steps": [
+        {
+          "click": "button:has-text(\"매매유형이란?\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "submit-fail",
+      "title": "얼럿 · 신청 실패",
+      "when": "신청하기를 눌렀는데 저장 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/read/dealer/trade/*": {
+          "body": {
+            "tradeType": "DIRECT_SALE",
+            "seizureCount": 0,
+            "mortgageCount": 0,
+            "inspectionReportImages": [
+              {
+                "key": "mock-1",
+                "picturePath": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2236%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EA%B8%B0%EB%A1%9D%EB%B6%80%201%3C%2Ftext%3E%3C%2Fsvg%3E"
+              }
+            ]
+          }
+        },
+        "PUT /estimate/dealer/trade/*": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"신청하기\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

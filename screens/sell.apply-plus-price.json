@@ -1,0 +1,106 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/price",
+  "source": "services/sell/src/pages/apply/plus/price/index.tsx",
+  "title": "믿고+ 신청 · 타사 견적가 입력",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "status": 401
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/*/previous-estimate/price": {
+      "body": {
+        "previousEstimatePrice": ""
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "empty",
+      "title": "직접 입력 · 빈 값",
+      "when": "AI가 견적가를 읽지 못했고 저장된 값도 없을 때"
+    },
+    {
+      "id": "saved",
+      "title": "직접 입력 · 저장된 값 있음",
+      "when": "이전에 입력한 타사 견적가가 서버에 있을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/price": {
+          "body": {
+            "previousEstimatePrice": "2350"
+          }
+        }
+      }
+    },
+    {
+      "id": "ai-price",
+      "title": "AI 인식 견적가 확인",
+      "when": "AI 심사가 견적서에서 금액을 읽어낸 경우 (입력란 대신 확인 화면)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "plusEstimateAiAnalyze": {
+              "price": 2350,
+              "resultType": "VALID"
+            }
+          }
+        }
+      },
+      "note": "캡처 한계: 이 화면에 주소로 바로 들어오면 금액이 비어 보입니다. 실제 흐름에서는 앞 화면에서 받은 값이 표시됩니다."
+    },
+    {
+      "id": "over-limit",
+      "title": "얼럿 · 최대금액 초과",
+      "when": "99,998만원을 넘는 금액으로 다음을 눌렀을 때",
+      "steps": [
+        {
+          "fill": [
+            "#estimatePrice",
+            "99999"
+          ]
+        },
+        {
+          "click": "text=다음"
+        }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "얼럿 · 견적 금액 조회 실패",
+      "when": "타사 견적가 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/price": {
+          "status": 500
+        }
+      }
+    },
+    {
+      "id": "already-applied",
+      "title": "얼럿 · 이미 신청 완료",
+      "when": "신청이 끝난 건으로 재진입했을 때 (신청 퍼널 공통)",
+      "mocks": {
+        "GET /estimate/*/registration-possibility": {
+          "body": false
+        }
+      }
+    }
+  ]
+}

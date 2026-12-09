@@ -1,0 +1,41 @@
+{
+	"service": "fem",
+	"route": "/callback/apple",
+	"source": "services/fem/src/pages/callback/SnsCallbackPage/index.js",
+	"title": "애플 로그인 복귀 (경유 화면)",
+	"alert": "show",
+	"query": {
+		"id_token": "mock-apple-id-token",
+		"state": "1700000000000"
+	},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "잘못된 접근 얼럿",
+			"when": "애플 인증을 마치고 돌아왔는데 로그인 시작 때 저장한 값(state)이 없거나 다를 때 (예: 다른 탭·브라우저에서 열림, 주소를 직접 엶)",
+			"group": "오류·얼럿",
+			"note": "애플은 결과를 쿼리(id_token, state)로 돌려준다. 앱이 아니고 state가 sessionStorage sns_auth_data.state와 다르면 '잘못된 접근입니다.' (hook/sns/useSnsCallback.js initApple). 경유 화면이라 정상 흐름은 로딩만 보이고 곧바로 다음 화면으로 넘어간다. 머무는 상태는 브라우저 기본 얼럿뿐이며, 확인을 누르면 로그인 화면(/login)으로 간다."
+		},
+		{
+			"id": "auth-fail",
+			"title": "인증 실패 얼럿",
+			"when": "애플 인증은 정상인데 엔카 로그인 처리(서버)가 실패했을 때",
+			"group": "오류·얼럿",
+			"session": {
+				"sns_auth_data": {
+					"type": "LOGIN",
+					"state": "1700000000000",
+					"options": {}
+				}
+			},
+			"mocks": {
+				"POST /user/sign-in/APPLE": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"note": "POST /user/sign-in/APPLE(api/api-gateway/api-user.js:21)이 404·탈퇴·블랙리스트가 아닌 실패면 '인증이 실패했습니다.' (hook/sns/useSnsCallback.js handleVerifyToken의 catch, hook/login/useLogin.js handleErrorRedirect). 경유 화면이라 정상 흐름은 로딩만 보이고 곧바로 다음 화면으로 넘어간다. 머무는 상태는 브라우저 기본 얼럿뿐이며, 확인을 누르면 로그인 화면(/login)으로 간다."
+		}
+	]
+}

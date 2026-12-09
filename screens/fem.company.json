@@ -1,0 +1,92 @@
+{
+  "service": "fem",
+  "route": "/company",
+  "source": "services/fem/src/pages/company/TopPage.js",
+  "title": "회사소개 홈",
+  "mocks": {
+    "GET /legacy/user/company/news": {
+      "body": {
+        "list": [
+          {
+            "regid": 100,
+            "title": "엔카닷컴, 가짜 소식 제목 1",
+            "articleImg": "/mock/news-1.jpg",
+            "reportDate": "2026-11-30"
+          },
+          {
+            "regid": 99,
+            "title": "엔카닷컴, 가짜 소식 제목 2",
+            "articleImg": "/mock/news-2.jpg",
+            "reportDate": "2026-11-20"
+          },
+          {
+            "regid": 98,
+            "title": "엔카닷컴, 가짜 소식 제목 3",
+            "articleImg": "/mock/news-3.jpg",
+            "reportDate": "2026-11-10"
+          },
+          {
+            "regid": 97,
+            "title": "엔카닷컴, 가짜 소식 제목 4",
+            "articleImg": "/mock/news-4.jpg",
+            "reportDate": "2026-10-30"
+          },
+          {
+            "regid": 96,
+            "title": "엔카닷컴, 가짜 소식 제목 5",
+            "articleImg": "/mock/news-5.jpg",
+            "reportDate": "2026-10-20"
+          }
+        ],
+        "totalCount": 5
+      }
+    },
+    "IMAGE /mock/news-*.jpg": {
+      "label": "소식 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "회사소개 첫 화면. 상단 슬로건, 서비스 소개, 엔카소식 최근 5건, 채용 안내가 이어진다",
+      "note": "엔카소식은 GET /legacy/user/company/news?limit=5&offset=0 (api/api-gateway/legacy-user.js:30), 응답 { list, totalCount } (store/modules/company.js). 항목 필드 regid, title, articleImg, reportDate (components/company/TopNewsList/TopNewsList.js). 상단 슬로건은 5초마다 넘어가는 자동 넘김 영역(statics/company/TopVisualStatic.js)."
+    },
+    {
+      "id": "news-list",
+      "title": "엔카소식 영역",
+      "when": "화면을 내려 엔카소식 최근 글 목록이 보이는 상태",
+      "group": "상태",
+      "steps": [
+        {
+          "scroll": "text=가짜 소식 제목 1"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "news-empty",
+      "title": "엔카소식이 없을 때",
+      "when": "엔카소식 목록이 비어 '데이터가 없습니다'가 보이는 상태",
+      "group": "상태",
+      "mocks": {
+        "GET /legacy/user/company/news": {
+          "body": {
+            "list": [],
+            "totalCount": 0
+          }
+        }
+      },
+      "steps": [
+        {
+          "scroll": "text=데이터가 없습니다"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ]
+}

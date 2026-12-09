@@ -1,0 +1,16 @@
+{
+  "service": "sell",
+  "route": "/event/policy/security-review",
+  "source": "services/sell/src/pages/event/policy/security-review/index.tsx",
+  "title": "이벤트 참여용 개인정보 수집·이용 동의",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "약관 본문",
+      "when": "이벤트 참여 동의 항목의 '보기'로 들어와 개인정보 수집·이용 동의(필수) 내용을 볼 때",
+      "note": "API 호출 없는 정적 약관 화면(components/event/Policy/SecurityReviewPolicy)."
+    }
+  ]
+}

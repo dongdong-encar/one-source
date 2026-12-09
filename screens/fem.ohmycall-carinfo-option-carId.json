@@ -1,0 +1,432 @@
+{
+  "service": "fem",
+  "route": "/ohmycall/carinfo/option/[carId]",
+  "entry": "/ohmycall/carinfo/option/10000001?customerNumber=MDEwMDAwMDAwMDA=",
+  "source": "services/fem/src/pages/ohmycall/carinfo/CarInfoOptionPage.js",
+  "title": "오마이콜 차량정보 - 옵션 및 정보",
+  "now": "2026-12-04T10:00:00+09:00",
+  "mocks": {
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null,
+          "displacement": 2359,
+          "seatCount": 5
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [
+            "C01",
+            "C02"
+          ],
+          "tuning": [],
+          "etc": [
+            "블랙박스",
+            "하이패스"
+          ]
+        },
+        "photos": [],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    },
+    "GET /v1/readside/vehicles/car/options/standard": {
+      "body": {
+        "options": [
+          {
+            "optionCd": "010",
+            "optionName": "선루프",
+            "optionTitle": "선루프",
+            "optionTypeCd": "01",
+            "imagePath": "/mock/option.jpg",
+            "description": "차량 지붕에 설치된 개폐식 유리창으로 <b>환기와 채광</b>에 도움을 줍니다.",
+            "location": "차량 천장에서 확인할 수 있습니다."
+          },
+          {
+            "optionCd": "029",
+            "optionName": "헤드램프(HID)",
+            "optionTitle": "헤드램프(HID)",
+            "optionTypeCd": "01",
+            "imagePath": "/mock/option.jpg",
+            "description": "일반 할로겐 램프보다 밝고 수명이 긴 전조등입니다.",
+            "location": "차량 전면 전조등에서 확인할 수 있습니다."
+          },
+          {
+            "optionCd": "024",
+            "optionName": "전동접이 사이드 미러",
+            "optionTitle": "전동접이 사이드 미러",
+            "optionTypeCd": "01",
+            "imagePath": "/mock/option.jpg",
+            "description": "버튼을 누르거나 문을 잠그면 사이드 미러가 자동으로 접힙니다.",
+            "location": null
+          },
+          {
+            "optionCd": "014",
+            "optionName": "가죽시트",
+            "optionTitle": "가죽시트",
+            "optionTypeCd": "01",
+            "imagePath": "/mock/option.jpg",
+            "description": "시트 표면이 가죽 소재로 되어 있습니다.",
+            "location": null
+          },
+          {
+            "group": true,
+            "optionName": "주차감지센서",
+            "optionTitle": "주차감지센서(전방, 후방)",
+            "optionTypeCd": "02",
+            "imagePath": "/mock/option.jpg",
+            "description": "주차 시 장애물과의 거리를 경고음으로 알려줍니다.",
+            "subOptions": [
+              {
+                "optionCd": "085",
+                "optionName": "주차감지센서(전방)",
+                "location": "앞·뒤 범퍼의 동그란 센서로 확인할 수 있습니다."
+              },
+              {
+                "optionCd": "032",
+                "optionName": "주차감지센서(후방)",
+                "location": "앞·뒤 범퍼의 동그란 센서로 확인할 수 있습니다."
+              }
+            ]
+          },
+          {
+            "optionCd": "058",
+            "optionName": "후방 카메라",
+            "optionTitle": "후방 카메라",
+            "optionTypeCd": "02",
+            "imagePath": "/mock/option.jpg",
+            "description": "후진 시 차량 뒤쪽 영상을 화면으로 보여줍니다.",
+            "location": "트렁크 손잡이 부근에서 확인할 수 있습니다."
+          },
+          {
+            "optionCd": "057",
+            "optionName": "스마트키",
+            "optionTitle": "스마트키",
+            "optionTypeCd": "03",
+            "imagePath": "/mock/option.jpg",
+            "description": "키를 꺼내지 않고 문을 열고 시동을 걸 수 있습니다.",
+            "location": null
+          },
+          {
+            "optionCd": "005",
+            "optionName": "내비게이션",
+            "optionTitle": "내비게이션",
+            "optionTypeCd": "03",
+            "imagePath": "/mock/option.jpg",
+            "description": "목적지까지의 경로를 안내합니다.",
+            "location": "센터페시아 화면에서 확인할 수 있습니다."
+          },
+          {
+            "optionCd": "023",
+            "optionName": "자동 에어컨",
+            "optionTitle": "자동 에어컨",
+            "optionTypeCd": "03",
+            "imagePath": "/mock/option.jpg",
+            "description": "설정한 온도에 맞춰 풍량과 온도를 자동으로 조절합니다.",
+            "location": null
+          },
+          {
+            "group": true,
+            "optionName": "열선시트",
+            "optionTitle": "열선시트(앞좌석, 뒷좌석)",
+            "optionTypeCd": "04",
+            "imagePath": "/mock/option.jpg",
+            "description": "시트 내부의 열선으로 시트를 따뜻하게 합니다.",
+            "subOptions": [
+              {
+                "optionCd": "022",
+                "optionName": "열선시트(앞좌석)",
+                "location": "센터페시아 또는 도어의 열선 버튼으로 확인할 수 있습니다."
+              },
+              {
+                "optionCd": "063",
+                "optionName": "열선시트(뒷좌석)",
+                "location": "센터페시아 또는 도어의 열선 버튼으로 확인할 수 있습니다."
+              }
+            ]
+          },
+          {
+            "group": true,
+            "optionName": "통풍시트",
+            "optionTitle": "통풍시트(운전석, 동승석)",
+            "optionTypeCd": "04",
+            "imagePath": "/mock/option.jpg",
+            "description": "시트 표면으로 바람이 나와 쾌적하게 해줍니다.",
+            "subOptions": [
+              {
+                "optionCd": "034",
+                "optionName": "통풍시트(운전석)",
+                "location": "센터페시아의 통풍 버튼으로 확인할 수 있습니다."
+              },
+              {
+                "optionCd": "077",
+                "optionName": "통풍시트(동승석)",
+                "location": "센터페시아의 통풍 버튼으로 확인할 수 있습니다."
+              }
+            ]
+          },
+          {
+            "optionCd": "021",
+            "optionName": "전동시트(운전석)",
+            "optionTitle": "전동시트(운전석)",
+            "optionTypeCd": "04",
+            "imagePath": "/mock/option.jpg",
+            "description": "버튼으로 시트 위치와 각도를 조절합니다.",
+            "location": "운전석 시트 옆면에서 확인할 수 있습니다."
+          }
+        ]
+      }
+    },
+    "GET /v1/readside/vehicles/car/*/options/choice": {
+      "body": [
+        {
+          "optionCd": "C01",
+          "optionName": "파노라마 선루프",
+          "price": 110,
+          "description": "앞좌석과 뒷좌석 천장 전체가 유리로 된 선루프입니다."
+        },
+        {
+          "optionCd": "C02",
+          "optionName": "현대 스마트센스 II",
+          "price": 150,
+          "description": null
+        },
+        {
+          "optionCd": "C03",
+          "optionName": "헤드업 디스플레이",
+          "price": 100,
+          "description": null
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "옵션과 차량 정보",
+      "when": "딜러가 오마이콜(구매문의 전화 응대 화면)에서 차량정보 > 옵션 및 정보 탭을 눌러 옵션과 차량 제원을 볼 때",
+      "note": "containers/ohmycall/OhMyCallOptionContainer.js (DetailOption, DetailSpec 재사용). 응답은 차량상세 옵션(fem.cars-option-carId.json)과 같은 API라 그대로 가져옴. customerNumber는 탭 링크에만 쓰이는 가짜 값."
+    },
+    {
+      "id": "no-extra",
+      "title": "선택옵션·기타옵션 없음",
+      "when": "출고 시 선택옵션과 기타옵션이 등록되지 않은 매물일 때",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "vehicleType": "CAR",
+            "vehicleNo": "12가3456",
+            "category": {
+              "domestic": true,
+              "importType": null,
+              "originPrice": 3112,
+              "warranty": null,
+              "manufacturerCd": "001",
+              "manufacturerName": "현대",
+              "manufacturerEnglishName": "Hyundai",
+              "modelGroupCd": "004",
+              "modelGroupName": "그랜저",
+              "modelGroupEnglishName": "Grandeur",
+              "modelCd": "106",
+              "modelName": "그랜저 IG",
+              "gradeCd": "001",
+              "gradeName": "가솔린 2.4",
+              "gradeDetailCd": "001",
+              "gradeDetailName": "프리미엄",
+              "formYear": "2019",
+              "yearMonth": "201810"
+            },
+            "spec": {
+              "mileage": 68000,
+              "fuelCd": "001",
+              "fuelName": "가솔린",
+              "transmissionName": "오토",
+              "colorName": "흰색",
+              "bodyName": "대형차",
+              "tradeType": null,
+              "tradeOwnerType": null,
+              "tradeCompanyName": null,
+              "displacement": 2359,
+              "seatCount": 5
+            },
+            "advertisement": {
+              "status": "ADVERTISE",
+              "salesStatus": null,
+              "advertisementType": "NORMAL",
+              "price": 1850,
+              "oneLineText": null,
+              "trust": [],
+              "hotMark": [],
+              "encarCheck": false,
+              "directInspected": false,
+              "deemedExtendWarranty": false,
+              "verification": {
+                "reportExists": false,
+                "reportVersion": null
+              },
+              "innerPanorama": {
+                "available": false,
+                "thumbnail": null,
+                "photos": []
+              },
+              "underBodyPhotos": []
+            },
+            "contact": {
+              "userId": "dealer01",
+              "userType": "DEALER",
+              "contactType": null,
+              "no": "050-0000-0000",
+              "address": "경기 수원시 권선구 000",
+              "isVerifyOwner": false
+            },
+            "manage": {
+              "dummy": false,
+              "dummyVehicleId": null,
+              "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+            },
+            "condition": {
+              "accident": {
+                "recordView": false,
+                "resumeView": false
+              },
+              "inspection": {
+                "formats": []
+              }
+            },
+            "options": {
+              "standard": [
+                "010",
+                "032",
+                "058",
+                "022",
+                "034",
+                "085"
+              ],
+              "choice": [],
+              "tuning": [],
+              "etc": []
+            },
+            "photos": [],
+            "partnership": {
+              "brand": false,
+              "certifiedBrand": null,
+              "rent": null,
+              "lease": null,
+              "testdrive": null,
+              "dealer": {
+                "visitReservation": false,
+                "firm": {
+                  "diag2Partnered": false,
+                  "meetgoCenters": []
+                }
+              }
+            },
+            "view": {
+              "encarDiagnosis": null,
+              "encarMeetGo": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "service": "car",
+  "route": "/car-report/paid/[carId]",
+  "source": "services/car/src/pages/car-report/paid/[carId]/index.tsx",
+  "title": "차량리포트 유료(열람권 구매 고객)",
+  "note": "열람권을 구매한 고객이 결제 직후·마이페이지·알림톡에서 여는 유료 리포트입니다. 가려지는 내용이 없고 AI 차량분석(매물경쟁력·주행거리 게이지)이 보입니다. 주소의 inflow 가 진입 경로(PAID_CUSTOMER 구매 고객, PAID_ELAN 관리자)를 정합니다(libs/carReport/guards/paid/index.ts). 로그인은 쿠키 X-Auth-Token-Encar + ENID_ACCESS_TOKEN 과 서버 쪽 /site, /user/v2/me/details 로 판단합니다(guards/common/resolvers/loginUser.ts). 응답 모양 근거: api/types/carReport.ts 의 UnifiedReportDto·AiReport, 변환은 libs/carReport/converters/*. now 는 열람 지표(braze)에 현재 시각이 실려 고정했습니다. 진입 조건 불충족(잘못된 inflow, 1.0 차량 등)은 브라우저 기본 alert 후 닫히는 흐름이라 캡처하지 않았습니다(components/carReport/CarReportGuardFailure).",
+  "now": "2026-12-01T10:00:00+09:00",
+  "entry": "/car-report/paid/90000001",
+  "query": {
+    "inflow": "PAID_CUSTOMER"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-session",
+    "ENID_ACCESS_TOKEN": "mock-token"
+  },
+  "mocks": {
+    "GET /verification/*/report-version": {
+      "body": {
+        "reportVersion": "2.0"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 90000001,
+        "vehicleNo": "12가3456",
+        "category": {
+          "manufacturerName": "현대",
+          "modelName": "더 뉴 그랜저 IG",
+          "gradeName": "2.5 익스클루시브",
+          "yearMonth": "202203",
+          "formYear": "2022"
+        },
+        "spec": {
+          "mileage": 38200,
+          "fuelName": "가솔린"
+        },
+        "photos": [
+          {
+            "type": "OUTER",
+            "code": "001",
+            "path": "/mock/car-1.jpg"
+          },
+          {
+            "type": "OUTER",
+            "code": "002",
+            "path": "/mock/car-2.jpg"
+          },
+          {
+            "type": "INNER",
+            "code": "007",
+            "path": "/mock/car-3.jpg"
+          }
+        ],
+        "advertisement": {
+          "status": "ADVERTISE",
+          "trust": [
+            "Meetgo"
+          ]
+        }
+      }
+    },
+    "GET /v2/verification/*/unified-report/paid": {
+      "body": {
+        "reportVersion": "2.0",
+        "verificationReport": {
+          "verificationVersion": "V4",
+          "centerCode": "MOCK01",
+          "blurred": false,
+          "detailPhoto": [
+            {
+              "optionId": 360,
+              "subCategory": "FRONT",
+              "photoCount": 5,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-front-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-front-2.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-front-3.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-front-4.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-front-5.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 368,
+              "subCategory": "LEFT_SIDE",
+              "photoCount": 4,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-left-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-left-2.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-left-3.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-left-4.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 361,
+              "subCategory": "REAR",
+              "photoCount": 4,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-rear-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-rear-2.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-rear-3.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-rear-4.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 369,
+              "subCategory": "RIGHT_SIDE",
+              "photoCount": 4,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-right-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-right-2.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-right-3.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-right-4.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 362,
+              "subCategory": "INTERIOR_ALL",
+              "photoCount": 5,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-interior-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-interior-2.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-interior-3.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-interior-4.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-interior-5.jpg"
+                }
+              ]
+            }
+          ],
+          "managementState": {
+            "carKey": {
+              "optionId": 344,
+              "count": {
+                "optionId": 345,
+                "name": "CAR_KEY_COUNT",
+                "value": "2"
+              },
+              "photoCount": 1,
+              "photos": [
+                {
+                  "key": "/mock/report/key-1.jpg"
+                }
+              ]
+            },
+            "interiorSmell": {
+              "optionId": 347,
+              "state": "FAULT",
+              "faultOption": "SMOKE",
+              "note": {
+                "optionId": 348,
+                "name": "INTERIOR_SMELL_NOTE",
+                "value": "차량 실내에서 약한 담배 냄새가 확인됩니다."
+              }
+            },
+            "tires": [
+              {
+                "groupId": 1,
+                "subCategory": "LEFT_SIDE",
+                "position": "FRONT",
+                "state": "GOOD",
+                "attributes": [
+                  {
+                    "optionId": 371,
+                    "value": "금호타이어"
+                  },
+                  {
+                    "optionId": 372,
+                    "value": "3224"
+                  },
+                  {
+                    "optionId": 373,
+                    "value": "6"
+                  }
+                ]
+              },
+              {
+                "groupId": 2,
+                "subCategory": "LEFT_SIDE",
+                "position": "REAR",
+                "state": "NORMAL",
+                "attributes": [
+                  {
+                    "optionId": 375,
+                    "value": "금호타이어"
+                  },
+                  {
+                    "optionId": 376,
+                    "value": "3224"
+                  },
+                  {
+                    "optionId": 377,
+                    "value": "4"
+                  }
+                ]
+              },
+              {
+                "groupId": 3,
+                "subCategory": "RIGHT_SIDE",
+                "position": "FRONT",
+                "state": "GOOD",
+                "attributes": [
+                  {
+                    "optionId": 379,
+                    "value": "금호타이어"
+                  },
+                  {
+                    "optionId": 380,
+                    "value": "3224"
+                  },
+                  {
+                    "optionId": 381,
+                    "value": "6"
+                  }
+                ]
+              },
+              {
+                "groupId": 4,
+                "subCategory": "RIGHT_SIDE",
+                "position": "REAR",
+                "state": "NEEDS_CHECK",
+                "attributes": [
+                  {
+                    "optionId": 383,
+                    "value": "한국타이어"
+                  },
+                  {
+                    "optionId": 384,
+                    "value": "0000"
+                  },
+                  {
+                    "optionId": 385,
+                    "value": "1.5"
+                  }
+                ]
+              }
+            ]
+          },
+          "requiredDocuments": [
+            {
+              "optionId": 351,
+              "exists": true,
+              "photoCount": 3,
+              "photos": [
+                {
+                  "key": "/mock/report/doc-inspection-1.jpg"
+                },
+                {
+                  "key": "/mock/report/doc-inspection-2.jpg"
+                },
+                {
+                  "key": "/mock/report/doc-inspection-3.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 353,
+              "exists": true,
+              "photoCount": 1,
+              "photos": [
+                {
+                  "key": "/mock/report/doc-maintenance-1.jpg"
+                }
+              ]
+            }
+          ],
+          "checkPoint": [
+            {
+              "optionId": 363,
+              "subCategory": "FRONT",
+              "photoCount": 3,
+              "photos": [
+                {
+                  "key": "/mock/report/check-front-1.jpg",
+                  "available": true,
+                  "comment": "앞 범퍼 하단에 생활 스크래치가 확인됩니다."
+                },
+                {
+                  "key": "/mock/report/check-front-2.jpg",
+                  "available": true,
+                  "comment": "앞 범퍼 하단에 생활 스크래치가 확인됩니다."
+                },
+                {
+                  "key": "/mock/report/check-front-3.jpg",
+                  "available": true,
+                  "comment": "앞 범퍼 하단에 생활 스크래치가 확인됩니다."
+                }
+              ]
+            },
+            {
+              "optionId": 367,
+              "subCategory": "INTERIOR_ALL",
+              "photoCount": 1,
+              "photos": [
+                {
+                  "key": "/mock/report/check-interior-1.jpg",
+                  "available": true,
+                  "comment": "운전석 시트 측면에 주름과 눌림 자국이 확인됩니다."
+                }
+              ]
+            }
+          ],
+          "verificationAt": "2026-11-20T10:30:00",
+          "reportIssuedAt": "2026-11-25T14:05:00"
+        },
+        "aiReport": {
+          "summary": {
+            "performance": {
+              "available": true,
+              "accidentHistory": false,
+              "repairHistory": true,
+              "oilLeakCount": 0,
+              "minorOilLeakCount": 1
+            },
+            "insuranceHistory": {
+              "available": true,
+              "ownerChangedCount": 1,
+              "usageChanged": false,
+              "myAccidentCount": 1,
+              "myAccidentCost": 850000
+            },
+            "options": {
+              "hasChoiceOptions": true,
+              "choiceOptionTotalPrice": 3200000
+            }
+          },
+          "marketPrice": {
+            "carId": 90000001,
+            "available": true,
+            "blurred": false,
+            "competitiveness": "MIDDLE",
+            "price": 2850,
+            "lowScore": 2650,
+            "highScore": 3100
+          },
+          "mileageInfo": {
+            "carId": 90000001,
+            "available": true,
+            "blurred": false,
+            "mileageLevel": "NORMAL",
+            "mileageLevelMessage": "보통",
+            "annualMileage": 8500,
+            "totalMileage": 38200,
+            "year": "2022"
+          },
+          "carHistoryAvailable": true
+        }
+      }
+    },
+    "GET /legacy/user/branches/*": {
+      "body": {
+        "code": "MOCK01",
+        "centerName": "엔카 진단센터 테스트점",
+        "roadAddress": "서울특별시 가상구 테스트로 1"
+      }
+    },
+    "GET /reservation/vehicle/*/sales-agent/purchase-proceed": {
+      "body": {
+        "salesCompleteStatus": false
+      }
+    },
+    "IMAGE /carpicture/mock/car-*": {
+      "label": "차량 사진"
+    },
+    "IMAGE /mock/report/detail-*": {
+      "label": "상세사진"
+    },
+    "IMAGE /mock/report/check-*": {
+      "label": "체크포인트 사진"
+    },
+    "IMAGE /mock/report/doc-*": {
+      "label": "서류 사진"
+    },
+    "IMAGE /mock/report/key-*": {
+      "label": "차량 키 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본 (구매 고객)",
+      "when": "열람권을 구매한 고객이 로그인 상태로 유료 리포트를 열었을 때. 하단에 엔카믿고 신청하기 버튼",
+      "steps": [
+        {
+          "wait": 3000
+        }
+      ],
+      "note": "차량분석 요약은 화면에 들어온 뒤 2초간 뼈대가 보이므로 값이 나타난 뒤 찍도록 기다립니다."
+    },
+    {
+      "id": "ai-summary",
+      "title": "차량분석 (시세·주행거리 공개)",
+      "when": "아래로 내려 AI 차량분석 영역을 볼 때. 매물경쟁력·주행거리 게이지가 가려지지 않고 보이며 아래에 차량이력 보기 배너",
+      "note": "화면에 들어온 뒤 2초간 뼈대가 보이고 값이 나타납니다(ReportAiSummary SKELETON_MS). 연평균 주행거리 숫자는 0부터 올라가는 애니메이션(MileageGauge, react-countup)이라 끝 값이 1 작게 멈춰 찍히는 때가 있습니다(예: 8,500 → 8,499). 글자 변경 감지가 이 한 글자로 울릴 수 있습니다.",
+      "steps": [
+        {
+          "scroll": "text=매물경쟁력"
+        },
+        {
+          "wait": 4500
+        }
+      ]
+    },
+    {
+      "id": "no-permission",
+      "title": "열람 권한 없음 모달",
+      "when": "열람권이 없는 고객이 유료 리포트 주소로 바로 들어왔을 때. 닫기를 누르면 화면이 닫힘",
+      "note": "리포트 조회가 실패하면 구매 고객 진입은 이 모달을 띄웁니다(PaidContainer ERROR, PaidCustomerErrorModal). 오류 코드 이름은 guards/paid/index.ts 주석의 UNAVAILABLE_VERIFICATION_REPORT_ACCESS 를 썼고, 화면은 코드 값을 구분하지 않습니다.",
+      "mocks": {
+        "GET /v2/verification/*/unified-report/paid": {
+          "status": 403,
+          "body": {
+            "code": "UNAVAILABLE_VERIFICATION_REPORT_ACCESS"
+          }
+        }
+      }
+    },
+    {
+      "id": "elan-admin",
+      "title": "관리자(엘란) 진입",
+      "when": "엘란 관리자가 신청 상세에서 유료 리포트를 열었을 때. 닫기 버튼과 하단 엔카믿고 신청 버튼이 없음",
+      "note": "from=kona, admin=관리자, employeeId 가 모두 있어야 통과합니다(guards/common/rules.ts requireElanQuery). 로그인은 보지 않습니다.",
+      "query": {
+        "inflow": "PAID_ELAN",
+        "from": "kona",
+        "admin": "관리자",
+        "employeeId": "mock-employee"
+      },
+      "steps": [
+        {
+          "wait": 3000
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+	"service": "fem",
+	"route": "/image-uploader/pc/[carId]",
+	"entry": "/image-uploader/pc/10000001",
+	"source": "services/fem/src/pages/imageUploader/ImageUploaderPcPage.js",
+	"title": "사진등록 (PC 이미지 업로더)",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser",
+				"grade": "INDIVIDUAL",
+				"identified": true,
+				"name": "홍길동",
+				"email": "hong@example.com",
+				"birth": "1990-01-01",
+				"gender": "MALE",
+				"phone": "01000000000",
+				"contact": "",
+				"address": {},
+				"openSellerInformation": true,
+				"hasPassword": true,
+				"socials": [],
+				"hasMarketingV2": true,
+				"agreements": [
+					{
+						"agreementType": "MARKETING_COLLECTION_INFORMATION",
+						"agreed": true
+					}
+				],
+				"terms": [
+					{
+						"termsType": "SMS",
+						"agreed": true
+					},
+					{
+						"termsType": "EMAIL",
+						"agreed": false
+					},
+					{
+						"termsType": "APP-PUSH",
+						"agreed": false
+					}
+				],
+				"lastModifiedAt": "2026-12-01T10:00:00"
+			}
+		},
+		"GET /car/sale/photo/*": {
+			"body": {
+				"userId": "mockuser",
+				"photos": []
+			}
+		},
+		"GET /v1/readside/vehicle/*": {
+			"body": {
+				"vehicleId": 10000001,
+				"view": {
+					"encarDiagnosis": 0,
+					"photoPlus": 0
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "등록된 사진이 없을 때",
+			"when": "PC 판매 차량 사진 등록 화면에 들어왔을 때 (아직 등록된 사진 없음)",
+			"note": "PC 화면이라 360 폭에서는 오른쪽이 잘림. 로그인 필수(Layout checkAuth). 사진 목록 GET {nas}/car/sale/photo/{carId}(packages/api/src/common/server/nas.ts:16)의 userId·photos, 차량 GET /v1/readside/vehicle/{carId}의 view.encarDiagnosis·view.photoPlus만 읽음(containers/imageUploader/ImageUploaderPcContainer.js:23-52). 로그인 회원은 GET /site의 siteUser.id(store/modules/auth.js:40)로 판단하고 사진 소유자 userId와 다르면 '잘못된 접근' 얼럿. 사진이 있는 상태는 자리 그림(720x480)이 권장 비율(4:3, 16:9 — components/ImageUploader/ImageItem/ImageItem.js:80-83)과 달라 '권장 사이즈와 일치하지 않습니다' 경고가 실제와 다르게 떠서, 등록된 사진이 없는 상태로 찍음.",
+			"steps": [
+				{
+					"wait": 2000
+				}
+			]
+		},
+		{
+			"id": "load-fail",
+			"title": "사진 목록을 불러오지 못했을 때 (오류)",
+			"when": "사진 목록 조회가 실패해 '사진 목록을 불러오지 못했습니다' 안내가 나온 경우",
+			"note": "containers/imageUploader/ImageUploaderPcContainer.js catch → photo=null",
+			"mocks": {
+				"GET /car/sale/photo/*": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"steps": [
+				{
+					"wait": 1500
+				}
+			]
+		}
+	]
+}

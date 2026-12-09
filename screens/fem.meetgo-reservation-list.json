@@ -1,0 +1,135 @@
+{
+	"service": "fem",
+	"route": "/meetgo/reservation/list",
+	"entry": "/meetgo/reservation/list?status=NON_CANCEL_STATUS&userType=nonemember&page=1",
+	"source": "services/fem/src/pages/meetgo/reservation/MeetgoListPage.js",
+	"title": "믿고 방문예약 내역(비회원)",
+	"now": "2026-12-01T10:00:00+09:00",
+	"session": {
+		"meetgoUserInfo": {
+			"customerName": "홍길동",
+			"customerMobilePhoneNumber": "01000000000"
+		}
+	},
+	"mocks": {
+		"GET /reservation/privacy/sales-agent/reservation/list?salesAgentStatusIndexType=NON_CANCEL_STATUS": {
+			"body": {
+				"salesAgentList": [
+					{
+						"salesAgentReservationId": 2001,
+						"salesAgentStatusIndexType": "RESERVATION_CONFIRMED",
+						"vehicleId": 10000001,
+						"vehiclePhotoPath": "/mock/car-1.jpg",
+						"manufacturerName": "현대",
+						"modelName": "그랜저 IG",
+						"gradeDetailName": "프리미엄",
+						"modelYear": "2019",
+						"modelYearMonth": "2018-10",
+						"mileage": 68000,
+						"finalPrice": 1850,
+						"vehicleNo": "12가3456",
+						"useDate": "2026-12-05",
+						"useStartTime": "14:00",
+						"reservationRequestDatetime": "2026-12-01T09:30:00"
+					},
+					{
+						"salesAgentReservationId": 2002,
+						"salesAgentStatusIndexType": "VISIT_COMPLETE",
+						"vehicleId": 10000002,
+						"vehiclePhotoPath": "/mock/car-2.jpg",
+						"manufacturerName": "기아",
+						"modelName": "K5 3세대",
+						"gradeDetailName": "노블레스",
+						"modelYear": "2021",
+						"modelYearMonth": "2020-11",
+						"mileage": 42000,
+						"finalPrice": 2150,
+						"vehicleNo": "34나5678",
+						"useDate": "2026-11-20",
+						"useStartTime": "10:30",
+						"reservationRequestDatetime": "2026-11-18T13:00:00"
+					}
+				],
+				"totalCount": 2
+			}
+		},
+		"GET /reservation/privacy/sales-agent/reservation/list": {
+			"body": {
+				"salesAgentList": [
+					{
+						"salesAgentReservationId": 2003,
+						"salesAgentStatusIndexType": "CANCEL",
+						"vehicleId": 10000003,
+						"vehiclePhotoPath": "/mock/car-3.jpg",
+						"manufacturerName": "제네시스",
+						"modelName": "G80 (RG3)",
+						"gradeDetailName": "2.5 터보 AWD",
+						"modelYear": "2022",
+						"modelYearMonth": "2021-09",
+						"mileage": 31000,
+						"finalPrice": 4590,
+						"vehicleNo": "56다7890",
+						"useDate": "2026-11-10",
+						"useStartTime": "15:00",
+						"reservationRequestDatetime": "2026-11-08T11:00:00"
+					}
+				],
+				"totalCount": 1
+			}
+		},
+		"IMAGE /mock/car-1.jpg": {
+			"label": "차량 사진"
+		},
+		"IMAGE /mock/car-2.jpg": {
+			"label": "차량 사진"
+		},
+		"IMAGE /mock/car-3.jpg": {
+			"label": "차량 사진"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "예약/구매 내역",
+			"when": "비회원으로 믿고 방문예약을 신청한 사람이 휴대폰 인증을 마치고 예약 내역을 볼 때. 예약/구매 탭에 예약 건별 상태, 신청일, 차량, 방문일자, '자세히 보기' 버튼이 보인다",
+			"note": "비회원 신청 건을 연 비로그인 사용자를 useMeetgoAuth가 이 주소(?status=&userType=nonemember)로 보냄(hook/meetgo/useMeetgoAuth.js:36-46). status가 비면 NON_CANCEL_STATUS로 바꿈(pages/meetgo/reservation/MeetgoListPage.js:14-18). 비회원은 인증 화면에서 sessionStorage meetgoUserInfo(customerName·customerMobilePhoneNumber)를 남기고 들어오며, 없으면 인증 화면으로 보냄(containers/meetgo/reservation/MeetgoListContainer.js:13, 33-42). 인증은 외부 본인인증을 거쳐 재현할 수 없어 session으로 넣음. 목록 응답 salesAgentList·totalCount(store/modules/meetgo/reservation.js:161-170), 항목 필드는 components/meetgo/reservation/MeetgoList/MeetgoList.js:52-94 사용처 기준. salesAgentStatusIndexType은 constants/meetgo.js:764-800 LIST_TAB_STATUS_TITLE의 id 중 하나여야 함(없으면 화면 오류)."
+		},
+		{
+			"id": "cancel-tab",
+			"title": "취소/환불 내역 탭",
+			"when": "'취소/환불 내역' 탭을 눌렀을 때. 취소된 예약 건이 보인다",
+			"note": "탭은 status 쿼리를 CANCEL_STATUS로 바꿔 목록을 다시 부름(MeetgoList.js:35-38, MeetgoListContainer.js:43-67의 salesAgentStatusIndexType). 가짜 응답은 쿼리 포함 일치라 NON_CANCEL_STATUS 키를 따로 두고 나머지를 취소 목록으로 받음.",
+			"steps": [
+				{
+					"click": "button[name=CANCEL_STATUS]"
+				},
+				{
+					"scroll": "text=G80 (RG3)"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "empty",
+			"title": "믿고 이용 내역이 없습니다",
+			"when": "조회된 예약 건이 하나도 없을 때",
+			"note": "salesAgentList가 비면 안내 문구, 페이지 번호 숨김(MeetgoList.js:115-119, MeetgoListContainer.js:73-83).",
+			"mocks": {
+				"GET /reservation/privacy/sales-agent/reservation/list?salesAgentStatusIndexType=NON_CANCEL_STATUS": {
+					"body": {
+						"salesAgentList": [],
+						"totalCount": 0
+					}
+				},
+				"GET /reservation/privacy/sales-agent/reservation/list": {
+					"body": {
+						"salesAgentList": [],
+						"totalCount": 0
+					}
+				}
+			}
+		}
+	]
+}

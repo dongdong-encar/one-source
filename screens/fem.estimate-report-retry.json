@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/estimate/report/retry",
+	"source": "services/fem/src/pages/estimate/CanceledTradeSubmitRetryPage/index.js",
+	"title": "거래취소 불편신고 · 이미 신고됨",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "거래취소 불편신고 · 이미 신고됨",
+			"when": "이미 불편신고를 제출한 신청번호로 다시 들어왔을 때",
+			"note": "거래취소 불편신고 화면에서 조회 API 오류 코드 40033이면 이동하는 정적 화면(CanceledTradeManagementContainer.js:291). API 호출 없음."
+		}
+	]
+}

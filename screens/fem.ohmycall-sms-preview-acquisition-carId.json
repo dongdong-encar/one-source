@@ -1,0 +1,99 @@
+{
+  "service": "fem",
+  "route": "/ohmycall/sms/preview/acquisition/[carId]",
+  "entry": "/ohmycall/sms/preview/acquisition/10000001?userId=testdealer&relaxNumber=05000000000&customerNumber=01000000000",
+  "source": "services/fem/src/pages/ohmycall/sms/PreviewSmsAcquisitionPage.js",
+  "title": "오마이콜 문자 미리보기 - 맞춤 비용 보내기",
+  "now": "2026-12-04T10:00:00+09:00",
+  "mocks": {
+    "GET /user/mycall/lead/call/recent/*": {
+      "body": {
+        "callStartDtm": "2026-12-04T09:40:00"
+      }
+    },
+    "GET /user/mycall/message/acquisition": {
+      "body": {
+        "user": {
+          "userName": "홍길동"
+        },
+        "usedCar": {
+          "vehicleNo": "12가3456",
+          "category": {
+            "manufacturerName": "현대",
+            "modelName": "그랜저 IG",
+            "gradeName": "가솔린 2.4",
+            "gradeDetailName": "프리미엄",
+            "formYear": "2019",
+            "yearMonth": "201810"
+          },
+          "advertisement": {
+            "price": 1850
+          }
+        }
+      }
+    },
+    "GET /user/mycall/acquisition": {
+      "body": {
+        "totalPrice": 19781000,
+        "carPrice": 18500000,
+        "transferRegistrationPrice": 1281000,
+        "inspectionInsuranceCost": 0,
+        "regionSellingCost": 0,
+        "registrarCost": 0,
+        "etcCost": 0,
+        "purpose": "비영업용",
+        "welfare": ""
+      }
+    },
+    "POST /user/mycall/message/acquisition": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "보낼 문자 미리보기",
+      "when": "판매자가 방금 통화한 고객에게 보낼 '맞춤 비용(합계 금액·차량 가격·이전등록비)' 문자 내용을 확인하는 상태",
+      "note": "진입: 오마이콜(판매자 앱의 통화 후 문자 보내기)에서 웹뷰로 여는 미리보기. 쿼리 userId·relaxNumber(판매자 안심번호)·customerNumber(고객 번호)가 있어야 불러온다(containers/ohmycall/Preview*Container.js). 앱 특정 버전 이상이면 쿼리를 Base64로 받지만(libs/ohMyCallUtil.js) 브라우저 캡처는 원래 값 그대로 쓴다. 통화 정보 GET /user/mycall/lead/call/recent/{relaxNumber}(api-gateway/api-user.js:107)는 callStartDtm만 읽는다. 문자 본문: GET /user/mycall/message/acquisition(api-user.js:118)의 user.userName, usedCar.category/vehicleNo/advertisement.price, 금액: GET /user/mycall/acquisition(api-user.js:109)의 totalPrice/carPrice/transferRegistrationPrice 등(0이면 해당 줄 숨김), welfare ''면 '해당없음'(components/ohmycall/PreviewSmsAcquisition/PreviewSmsAcuisition.js). 금액 값은 가짜."
+    },
+    {
+      "id": "with-fees",
+      "title": "수수료 항목이 있는 맞춤 비용",
+      "when": "성능보증보험료·지역매도비·이전등록대행비·기타수수료와 복지 혜택을 넣은 맞춤 비용 문자 미리보기",
+      "note": "0이 아닌 수수료만 문자에 줄로 나온다(PreviewSmsAcuisition.js). welfare 값은 문자 그대로 표시되며 '장애인'은 가짜 예시 값.",
+      "mocks": {
+        "GET /user/mycall/acquisition": {
+          "body": {
+            "totalPrice": 20431000,
+            "carPrice": 18500000,
+            "transferRegistrationPrice": 1281000,
+            "inspectionInsuranceCost": 200000,
+            "regionSellingCost": 330000,
+            "registrarCost": 100000,
+            "etcCost": 20000,
+            "purpose": "비영업용",
+            "welfare": "장애인"
+          }
+        }
+      }
+    },
+    {
+      "id": "send-fail",
+      "title": "문자 보내기에 실패했을 때 (얼럿)",
+      "when": "'맞춤 비용 보내기' 버튼을 눌렀지만 발송 요청이 실패해 '문제가 생겨 전송에 실패하였습니다' 얼럿이 뜬 상태",
+      "note": "발송 POST /user/mycall/message/acquisition(api-user.js:124) 실패 시 얼럿(PreviewSmsAcuisition.js handleSend).",
+      "alert": "show",
+      "mocks": {
+        "POST /user/mycall/message/acquisition": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text('맞춤 비용 보내기')"
+        }
+      ]
+    }
+  ]
+}

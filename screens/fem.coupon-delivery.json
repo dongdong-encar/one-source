@@ -1,0 +1,173 @@
+{
+	"service": "fem",
+	"route": "/coupon/delivery",
+	"source": "services/fem/src/pages/coupon/CouponDeliveryPage.js",
+	"title": "엔카믿고 무료배송 쿠폰 받기",
+	"note": "알림톡·광고 링크로만 들어오는 화면. inflow가 PERFORMANCE_MARKETING·DEALER_CANCEL_COMPENSATION이 아니면 '잘못된 접근' 얼럿 후 닫힘(DeliveryCouponContainer.js:287-293, constants/coupon.js). 로그인은 쿠키 X-Auth-Token-Encar + GET /site·/user/v2/me/details(hook/common/useAuth.js, store/modules/auth.js:37-57, 응답은 fem.my-info-update.json에서 가져옴). AB(POST /ab/v2/tester/bucketing)는 A군으로 고정(abTestingV2Csr.ts). '쿠폰 받기' → GET /v2/coupons/my(usable)에서 기발급 배송 쿠폰이 없으면 PERFORMANCE_MARKETING은 약관 바텀시트, 그 외는 바로 POST /v2/coupons/my(DeliveryCouponContainer.js:186-222, packages/api api-payment-v2.ts:45-53). 400 응답 code로 만료/대상아님 모달(같은 파일 118-148). 응답 모양은 코드가 읽는 coupons[].issueType/userCouponId, error.code만 채움.",
+	"query": {
+		"inflow": "PERFORMANCE_MARKETING"
+	},
+	"mocks": {
+		"POST /ab/v2/tester/bucketing": {
+			"body": {
+				"type": "A",
+				"status": "ONGOING",
+				"allocated": true,
+				"properties": {}
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser",
+				"grade": "INDIVIDUAL",
+				"identified": true,
+				"name": "홍길동",
+				"email": "hong@example.com",
+				"birth": "1990-01-01",
+				"gender": "MALE",
+				"phone": "01000000000",
+				"contact": "",
+				"address": {},
+				"openSellerInformation": true,
+				"hasPassword": true,
+				"socials": [],
+				"hasMarketingV2": true,
+				"agreements": [
+					{
+						"agreementType": "MARKETING_COLLECTION_INFORMATION",
+						"agreed": true
+					}
+				],
+				"terms": [
+					{
+						"termsType": "SMS",
+						"agreed": true
+					},
+					{
+						"termsType": "EMAIL",
+						"agreed": false
+					},
+					{
+						"termsType": "APP-PUSH",
+						"agreed": false
+					}
+				],
+				"lastModifiedAt": "2026-12-01T10:00:00"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "로그인 전 쿠폰 안내",
+			"when": "알림톡·광고 링크로 처음 들어왔을 때(로그인 안 한 상태). '쿠폰 받기'를 누르면 로그인으로 이동"
+		},
+		{
+			"id": "terms-sheet",
+			"title": "약관동의 바텀시트",
+			"when": "로그인한 개인회원이 광고 유입 링크에서 '쿠폰 받기'를 누른 경우. 발급 전에 개인정보 제3자 제공 동의(필수) 바텀시트가 열린다",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-token",
+				"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+			},
+			"mocks": {
+				"GET /v2/coupons/my": {
+					"body": {
+						"coupons": []
+					}
+				}
+			},
+			"steps": [
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:has-text(\"쿠폰 받기\")"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "expired-modal",
+			"title": "발급 기간 종료 모달",
+			"when": "배송 거절 보상 링크로 들어온 로그인 회원이 '쿠폰 받기'를 눌렀는데 쿠폰 발급 기간이 지난 경우",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-token",
+				"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+			},
+			"query": {
+				"inflow": "DEALER_CANCEL_COMPENSATION"
+			},
+			"mocks": {
+				"GET /v2/coupons/my": {
+					"body": {
+						"coupons": []
+					}
+				},
+				"POST /v2/coupons/my": {
+					"status": 400,
+					"body": {
+						"code": "COUPON_ISSUE_DEADLINE_EXPIRED"
+					}
+				}
+			},
+			"steps": [
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:has-text(\"쿠폰 받기\")"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "ineligible-modal",
+			"title": "쿠폰 대상 계정 아님 모달",
+			"when": "배송 거절 보상 링크로 들어왔지만 안내를 받은 계정이 아닌 다른 계정으로 로그인해 '쿠폰 받기'를 누른 경우",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-token",
+				"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+			},
+			"query": {
+				"inflow": "DEALER_CANCEL_COMPENSATION"
+			},
+			"mocks": {
+				"GET /v2/coupons/my": {
+					"body": {
+						"coupons": []
+					}
+				},
+				"POST /v2/coupons/my": {
+					"status": 400,
+					"body": {
+						"code": "INELIGIBLE_USER_FOR_DEALER_CANCELLATION"
+					}
+				}
+			},
+			"steps": [
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:has-text(\"쿠폰 받기\")"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		}
+	]
+}

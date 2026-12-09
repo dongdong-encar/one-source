@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/join/type",
+	"source": "services/fem/src/pages/join/JoinMemberTypePage.js",
+	"title": "회원가입 · 회원유형선택",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "회원 유형을 고르는 첫 화면",
+			"when": "회원가입을 시작해 개인회원·반복회원·매매회원 중 하나를 고르는 1단계 화면",
+			"note": "API 호출 없음. 유형 카드 문구는 components/join/JoinAccountType/JoinAccountType.js:10-26에 고정. 같은 페이지 파일이 /join/simple/type(제목 \"간편가입\")에도 쓰이지만 pages/join/JoinPage.js:147에서 SNS 토큰 검사를 거치므로 여기서는 /join/type만 찍음. 뒤로 가기 때 뜨는 \"엔카 회원가입을 중단하시겠습니까?\"는 브라우저 기본 확인창이라 스크린샷에 찍히지 않음(JoinMemberTypePage.js:50-53)."
+		}
+	]
+}

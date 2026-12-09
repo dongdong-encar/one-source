@@ -1,0 +1,253 @@
+{
+  "service": "fem",
+  "route": "/estimate/review-detail",
+  "source": "services/fem/src/pages/estimate/EstimateReviewDetailPage/index.js",
+  "title": "내차팔기 비교견적 후기 상세",
+  "query": {
+    "id": "62"
+  },
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {
+    "GET /estimate/v2/review/*": {
+      "body": {
+        "reviewId": 62,
+        "estimateId": 8390,
+        "dealerId": "dealer01",
+        "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+        "sellerName": "홍*동",
+        "sellerId": "seller01",
+        "auctionType": "NORMAL",
+        "dealDtm": 1764547200000,
+        "dealExposure": "EXPOSED",
+        "isPlus": false,
+        "bidPrice": 1850,
+        "dealPrice": 1820,
+        "dealReductionList": [
+          {
+            "dealReductionId": 1,
+            "part": {
+              "name": "PLATING_STAMPING",
+              "description": "외판 수리 필요"
+            },
+            "content": null,
+            "reductionPrice": 20,
+            "partCount": 2,
+            "reductionImages": []
+          },
+          {
+            "dealReductionId": 2,
+            "part": {
+              "name": "RESTORE_WHEEL",
+              "description": "휠 스크래치"
+            },
+            "content": null,
+            "reductionPrice": 10,
+            "partCount": 1,
+            "reductionImages": []
+          }
+        ],
+        "review": {
+          "sellerReview": {
+            "description": "약속 시간에 맞춰 오시고 설명도 친절했습니다.",
+            "evaluation": {
+              "name": "BEST"
+            },
+            "evaluationDetailList": [
+              {
+                "order": 1,
+                "emoji": "합리적인 가격이었어요 💰"
+              },
+              {
+                "order": 2,
+                "emoji": "시간약속을 잘 지켜요 ⏰"
+              }
+            ]
+          },
+          "dealerReview": {
+            "id": 1,
+            "fullUrl": null
+          }
+        }
+      }
+    },
+    "GET /estimate/car/*": {
+      "body": {
+        "manufacturer": "현대",
+        "model": "그랜저 IG",
+        "badge": "2.4",
+        "badgeDetail": "프리미엄",
+        "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+        "year": "201810",
+        "mileage": 68000,
+        "fuel": "가솔린",
+        "color": "흰색",
+        "accident": "무사고",
+        "addOption": null,
+        "options": [
+          {
+            "optionCode": "057",
+            "optionName": "스마트키"
+          },
+          {
+            "optionCode": "005",
+            "optionName": "내비게이션"
+          },
+          {
+            "optionCode": "058",
+            "optionName": "후방 카메라"
+          },
+          {
+            "optionCode": "022",
+            "optionName": "열선시트(앞좌석)"
+          }
+        ],
+        "sellerType": {
+          "code": "1",
+          "name": "PERSONAL",
+          "description": "개인"
+        }
+      }
+    },
+    "GET /estimate/bids": {
+      "body": [
+        {
+          "price": 1850,
+          "isSuccess": true
+        },
+        {
+          "price": 1820,
+          "isSuccess": false
+        },
+        {
+          "price": 1800,
+          "isSuccess": false
+        },
+        {
+          "price": 1790,
+          "isSuccess": false
+        },
+        {
+          "price": 1760,
+          "isSuccess": false
+        },
+        {
+          "price": 1750,
+          "isSuccess": false
+        },
+        {
+          "price": 1720,
+          "isSuccess": false
+        },
+        {
+          "price": 1700,
+          "isSuccess": false
+        }
+      ]
+    },
+    "GET /estimate/bid/success/*": {
+      "body": {
+        "estimateId": 8390,
+        "bidPrice": 1850,
+        "estimateAddInfo": {
+          "estimateImages": [
+            {
+              "id": 1,
+              "imagePath": "/mock/estimate-front-1.jpg",
+              "imageType": "VEHICLE_FRONT"
+            },
+            {
+              "id": 2,
+              "imagePath": "/mock/estimate-rear-1.jpg",
+              "imageType": "VEHICLE_REAR"
+            },
+            {
+              "id": 3,
+              "imagePath": "/mock/estimate-dash-1.jpg",
+              "imageType": "VEHICLE_DASHBOARD"
+            }
+          ]
+        }
+      }
+    },
+    "GET /estimate/user/dealer": {
+      "body": {
+        "dealerId": "dealer01",
+        "dealerName": "김엔카",
+        "profileImgDir": null,
+        "city": "서울",
+        "borough": "강서구",
+        "firmName": "가나모터스",
+        "totalBidSuccess": 124
+      }
+    },
+    "IMAGE /mock/estimate-front-1.jpg": {
+      "label": "앞면 사진"
+    },
+    "IMAGE /mock/estimate-rear-1.jpg": {
+      "label": "뒷면 사진"
+    },
+    "IMAGE /mock/estimate-dash-1.jpg": {
+      "label": "계기판 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "판매자 후기가 있는 거래 후기",
+      "when": "비교견적 후기 목록에서 후기 하나를 눌러 들어왔을 때. 거래·감가 내역, 판매자 후기, 차량 정보, 입찰가 분포, 딜러 정보가 보인다",
+      "note": "진입: components/estimate/EstimateReviewList/EstimateReviewList.js:26, EstimateReviewWriteContainer.js:145(?id=reviewId). 로그인 없이 열림(Layout isPassAuth). 후기 상세 API는 packages/api/src/common/api-gateway/api-estimate.ts:61의 /estimate/v2/review/{id}; 응답 모양은 코드에 타입이 없어 fem.estimate-dealer-profile.json의 거래 내역 항목(같은 ReviewDetail 컴포넌트가 읽음)에 estimateId·dealerId·reviewId를 더함. 차량·입찰·딜러 응답은 components/estimate/CarInfo/CarInfo.js, CarResult.js, DealerInfo.js가 읽는 필드와 mockData/estimate.js:323(CAR)·395(BIDS)·418(BID)·363(DEALER1) 참고. 후기 문구·이모지는 임의 값"
+    },
+    {
+      "id": "no-review",
+      "title": "판매자 후기가 없는 거래",
+      "when": "판매자가 후기를 남기지 않아 거래·감가 내역만 있는 경우",
+      "mocks": {
+        "GET /estimate/v2/review/*": {
+          "body": {
+            "reviewId": 62,
+            "estimateId": 8390,
+            "dealerId": "dealer01",
+            "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+            "sellerName": "홍*동",
+            "sellerId": "seller01",
+            "auctionType": "NORMAL",
+            "dealDtm": 1764547200000,
+            "dealExposure": "EXPOSED",
+            "isPlus": false,
+            "bidPrice": 1850,
+            "dealPrice": 1820,
+            "dealReductionList": [
+              {
+                "dealReductionId": 1,
+                "part": {
+                  "name": "PLATING_STAMPING",
+                  "description": "외판 수리 필요"
+                },
+                "content": null,
+                "reductionPrice": 20,
+                "partCount": 2,
+                "reductionImages": []
+              },
+              {
+                "dealReductionId": 2,
+                "part": {
+                  "name": "RESTORE_WHEEL",
+                  "description": "휠 스크래치"
+                },
+                "content": null,
+                "reductionPrice": 10,
+                "partCount": 1,
+                "reductionImages": []
+              }
+            ],
+            "review": {
+              "sellerReview": null,
+              "dealerReview": null
+            }
+          }
+        }
+      },
+      "note": "ReviewDetail.js: sellerReview가 없으면 후기 문구·감정 카드가 비어 보임"
+    }
+  ]
+}

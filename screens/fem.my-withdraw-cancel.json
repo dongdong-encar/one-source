@@ -1,0 +1,137 @@
+{
+  "service": "fem",
+  "route": "/my/withdraw/cancel",
+  "source": "services/fem/src/pages/my/withdraw/MyWithdrawCancelPage.js",
+  "title": "회원탈퇴 · 탈퇴 신청 취소",
+  "query": {
+    "c": "mock-encoded-user"
+  },
+  "now": "2026-12-01T10:00:00+09:00",
+  "mocks": {
+    "GET /user/v4/withdrawal/*": {
+      "body": {
+        "id": "mockuser",
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "phone": "010-0000-0000",
+        "registeredAt": 1583107200000,
+        "requestedAt": 1796086800000,
+        "scheduledAt": 1796691600000,
+        "passwordAt": 1780272000000
+      }
+    },
+    "POST /user/common/certifications": {
+      "body": {
+        "key": "mock-certification-key"
+      }
+    },
+    "POST /user/common/certifications/*": {
+      "body": {}
+    },
+    "POST /user/v4/withdrawal/cancel/validate": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "탈퇴 신청 취소 링크로 들어왔을 때",
+      "when": "탈퇴 신청 후 7일 유예 기간 안에 안내 메일·문자 링크(?c=...)로 들어온 직후. 탈퇴 예정 일시와 이름·아이디가 채워져 있고, 휴대전화 인증과 비밀번호를 입력해야 '탈퇴 신청 취소'를 누를 수 있다",
+      "note": "로그인 없이 열리는 화면(pages/my/withdraw/MyWithdrawCancelPage.js에 checkAuth 없음). 주소의 c 값으로 GET /user/v4/withdrawal/{c}를 불러 회원 정보를 채운다(hook/my/withdraw/useWithdrawalUser.js). 응답 모양은 packages/api/src/common/api-gateway/api-user-v4.ts WithdrawalUser(id, name, email, phone, registeredAt, requestedAt, scheduledAt, passwordAt; 날짜는 epoch ms). 화면은 name, id, phone, scheduledAt만 읽는다. 탈퇴 예정일은 scheduledAt을 'YYYY년 M월 D일 H시'로 표시(constants/withdraw.js). 조회가 실패하면 토스트 후 /encar-login으로 이동하므로 화면에 머무는 실패 상태는 없다."
+    },
+    {
+      "id": "terms-bottom-sheet",
+      "title": "바텀시트 · 탈퇴 신청 취소 약관 동의",
+      "when": "휴대전화 인증을 마치고 비밀번호를 입력한 뒤 '탈퇴 신청 취소'를 누른 직후. 이용약관·클린엔카 규정(필수)과 마케팅 약관(선택) 동의를 받는다",
+      "note": "인증번호 요청(POST /user/common/certifications → key) → 인증번호 5자리 입력 시 자동 확인(POST /user/common/certifications/{key}) → 비밀번호 확인(POST /user/v4/withdrawal/cancel/validate, 성공이면 응답 본문을 읽지 않음) → 약관 바텀시트(containers/my/withdraw/MyWithdrawCancelContainer.js handleSubmit). 인증 완료 토스트가 함께 찍힐 수 있다.",
+      "steps": [
+        {
+          "scroll": "#phoneInput"
+        },
+        {
+          "fill": [
+            "#phoneInput",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"인증번호 요청\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#certificationCode",
+            "12345"
+          ]
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#password",
+            "mock-password"
+          ]
+        },
+        {
+          "click": "button:has-text(\"탈퇴 신청 취소\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "wrong-password",
+      "title": "오류 · 비밀번호가 틀렸을 때",
+      "when": "휴대전화 인증까지 마치고 틀린 비밀번호로 '탈퇴 신청 취소'를 누른 경우. 비밀번호 칸 아래에 '비밀번호를 확인해 주세요.'가 뜬다",
+      "note": "비밀번호 확인 API가 404면 '비밀번호를 확인해 주세요.', 그 외 오류면 '일시적인 오류가 발생했습니다...'(hook/my/withdraw/useWithdrawPasswordCheck.js).",
+      "mocks": {
+        "POST /user/v4/withdrawal/cancel/validate": {
+          "status": 404,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "scroll": "#phoneInput"
+        },
+        {
+          "fill": [
+            "#phoneInput",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"인증번호 요청\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#certificationCode",
+            "12345"
+          ]
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#password",
+            "mock-password"
+          ]
+        },
+        {
+          "click": "button:has-text(\"탈퇴 신청 취소\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

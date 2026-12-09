@@ -1,0 +1,172 @@
+{
+  "service": "fem",
+  "route": "/extended-warranty/domestic/payment/[carId]",
+  "entry": "/extended-warranty/domestic/payment/10000001",
+  "query": {
+    "channel": "CUSTOMER",
+    "site": "ENCAR_MOBILE",
+    "backPath": "join_guide"
+  },
+  "source": "services/fem/src/pages/ew/domestic/DomesticPayLinkPage.js",
+  "title": "엔카종합보증 결제링크 전송",
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [],
+          "tuning": []
+        },
+        "photos": [],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    },
+    "GET /legacy/usedcar/extend-warrant/*": {
+      "status": 404,
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "휴대전화번호 입력",
+      "when": "보증 가입방법 화면에서 '엔카종합보증 가입링크 받기'를 눌러 들어왔을 때. 결제링크를 받을 휴대전화번호를 입력한다",
+      "note": "진입 쿼리는 DomesticSimpleGuideStatic.js:104. 로그인 없이 열림(Layout isPassAuth). 차량 기본정보(getBaseInfo)가 성공해야 입력 영역이 그려짐(PaymentContainer.js:28-53) — 응답은 fem.cars-detail.json의 차량 응답 재사용. 보증 기결제 조회(GET /legacy/usedcar/extend-warrant/{carId})의 '미가입' 응답 모양은 코드에 없어 404로 둠(catch로 무시되어 화면 동일)"
+    },
+    {
+      "id": "invalid-phone",
+      "title": "잘못된 휴대폰번호 얼럿",
+      "when": "휴대폰번호 형식이 아닌 숫자를 입력하고 '확인'을 눌렀을 때",
+      "alert": "show",
+      "steps": [
+        {
+          "fill": [
+            "#phone",
+            "0101234"
+          ]
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        }
+      ],
+      "note": "DomesticPayment.js:67-70. 올바른 번호면 window.confirm 뒤 약관 바텀시트가 열리는데 confirm은 도구가 지원하지 않아 케이스로 만들지 않음"
+    },
+    {
+      "id": "already-paid",
+      "title": "이미 보증 결제된 차량 얼럿",
+      "when": "보증 만료일이 아직 지나지 않은(이미 결제된) 차량으로 들어왔을 때 '이미 보증 결제되었습니다.' 얼럿이 뜬다",
+      "alert": "show",
+      "mocks": {
+        "GET /legacy/usedcar/extend-warrant/*": {
+          "body": {
+            "lastdate": "2027-06-07"
+          }
+        }
+      },
+      "note": "PaymentContainer.js:38-48. 응답은 코드가 읽는 lastdate만 채움(날짜 형식은 추정)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/estimate/report/expire",
+	"source": "services/fem/src/pages/estimate/CanceledTradeSubmitExpirePage/index.js",
+	"title": "거래취소 불편신고 · 제출 기한 만료",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "거래취소 불편신고 · 제출 기한 만료",
+			"when": "불편신고를 제출할 수 있는 기한이 지난 뒤 신고 링크로 들어왔을 때",
+			"note": "거래취소 불편신고 화면에서 조회 API 오류 코드 40043이면 이동하는 정적 화면(CanceledTradeManagementContainer.js:295). API 호출 없음."
+		}
+	]
+}

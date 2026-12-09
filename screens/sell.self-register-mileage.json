@@ -1,0 +1,167 @@
+{
+	"service": "sell",
+	"route": "/self-register/mileage",
+	"source": "services/sell/src/pages/self-register/mileage/index.tsx",
+	"title": "셀프등록(단계별 입력) · 주행거리 입력",
+	"query": {
+		"carId": "40000001"
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car/simple": {
+			"body": []
+		},
+		"GET /usedcar/v1/users/possibility": {
+			"body": {
+				"possibility": true
+			}
+		},
+		"GET /usedcar/v1/vehicles/*": {
+			"body": {
+				"vehicleId": "40000001",
+				"vehicleType": "CAR",
+				"vehicleNo": "12가3456",
+				"vehicleNoType": "FULL_LICENSE",
+				"vehicleSpec": {
+					"manufacturer": {
+						"manufacturerCd": "001",
+						"manufacturerNm": "현대"
+					},
+					"modelGroup": {
+						"modelGroupCd": "101",
+						"modelGroupNm": "그랜저"
+					},
+					"model": {
+						"manufacturerCd": "001",
+						"modelCd": "1001",
+						"modelNm": "그랜저 IG"
+					},
+					"badge": {
+						"badgeCd": "1",
+						"badgeNm": "2.4 가솔린"
+					},
+					"badgeDetail": {
+						"badgeDetailCd": "1",
+						"badgeDetailNm": "모던"
+					},
+					"fuel": {
+						"fuelCd": "001",
+						"fuelNm": "가솔린"
+					},
+					"transmission": {
+						"transmissionCd": "001",
+						"transmissionNm": "오토"
+					},
+					"modelYear": "2019",
+					"modelYearMonth": "2019-05",
+					"displacement": "2359",
+					"color": {
+						"colorCd": "WHITE",
+						"colorNm": "흰색"
+					},
+					"seatColor": {
+						"colorCd": "SEAT_BLACK",
+						"colorNm": "검정색"
+					},
+					"mileage": ""
+				},
+				"vehicleTotalOption": {
+					"vehicleOptionCds": [
+						"010",
+						"001"
+					],
+					"vehicleChoiceOption": {
+						"jatoVehicleId": "J1",
+						"choiceOptionIds": []
+					}
+				},
+				"hopePrice": null
+			}
+		},
+		"GET /usedcar/v1/vehicles/*/specs/inspection-mileage": {
+			"body": {
+				"inspectionMileage": "45200",
+				"inspectionTo": "2026-09-14"
+			}
+		},
+		"PUT /usedcar/v1/vehicles/*/specs/mileage": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "입력 전",
+			"when": "시트 컬러 선택 다음 단계로 처음 들어왔을 때 (조회된 최근 주행거리 안내, 다음 버튼 비활성)",
+			"note": "최근 주행거리는 GET /usedcar/v1/vehicles/{carId}/specs/inspection-mileage 의 inspectionMileage(usedcar.ts GetUsedCarVehiclesMileageResponse). 값은 자리 값."
+		},
+		{
+			"id": "typed",
+			"title": "주행거리 입력",
+			"when": "주행거리 46,000km를 입력했을 때 (다음 버튼 활성)",
+			"steps": [
+				{
+					"fill": [
+						"[id=\"주행거리\"]",
+						"46000"
+					]
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "no-history",
+			"title": "최근 주행거리 조회 안 됨",
+			"when": "최근 주행거리 조회가 실패했거나 기록이 없을 때 (안내 문구 없이 입력창만)",
+			"mocks": {
+				"GET /usedcar/v1/vehicles/*/specs/inspection-mileage": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"note": "mileage/index.tsx:30-37 — 조회 실패는 화면에 알리지 않고 안내 문구만 빠진다."
+		},
+		{
+			"id": "save-fail",
+			"title": "얼럿 · 주행거리 저장 실패",
+			"when": "다음을 눌렀는데 주행거리 저장 API가 실패했을 때",
+			"mocks": {
+				"PUT /usedcar/v1/vehicles/*/specs/mileage": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"steps": [
+				{
+					"fill": [
+						"[id=\"주행거리\"]",
+						"46000"
+					]
+				},
+				{
+					"click": "button:text-is(\"다음\")"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"note": "mileage/index.tsx:44-57 → handleSaveError.ts"
+		}
+	]
+}

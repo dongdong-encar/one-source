@@ -1,0 +1,149 @@
+{
+	"service": "fem",
+	"route": "/join/simple/form-more/client",
+	"entry": "/join/simple/form/client",
+	"source": "services/fem/src/pages/join/JoinSimpleFormMoreClientPage.js",
+	"title": "간편가입 · 개인회원 맞춤정보 입력",
+	"session": {
+		"join_data": {
+			"social": {
+				"platform": "KAKAO",
+				"token": "mock-sns-token"
+			},
+			"form": {
+				"name": "홍길동",
+				"email": "hong@example.com",
+				"phone": "01000000000",
+				"certificationKey": "certified"
+			},
+			"terms": {
+				"allTerms": true,
+				"useInfo": true,
+				"adCollection": true,
+				"adReceive": true,
+				"adNoMember": true,
+				"cleanEncarInfo": true
+			},
+			"agreements": [
+				{
+					"agreementType": "USE",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_COLLECTION_INFORMATION",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_RECEIVE_INFORMATION",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_NONMEMBER",
+					"agreed": true
+				},
+				{
+					"agreementType": "CLEAN_ENCAR",
+					"agreed": true
+				}
+			]
+		}
+	},
+	"mocks": {
+		"GET /user/socials/*/me": {
+			"body": {
+				"site": "KAKAO",
+				"name": "홍길동",
+				"email": "hong@example.com"
+			}
+		},
+		"POST /user/sign-up/validations": {
+			"body": {}
+		},
+		"GET /location/code/sido": {
+			"body": [
+				{
+					"sidoCd": "SD001",
+					"sidoNm": "서울",
+					"abbreviationNm": "서울"
+				},
+				{
+					"sidoCd": "SD002",
+					"sidoNm": "경기",
+					"abbreviationNm": "경기"
+				}
+			]
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "맞춤정보를 입력하기 전",
+			"when": "SNS 계정으로 개인회원 간편가입 중 회원정보(아이디 등)를 입력하고 '다음'을 눌러 마지막 단계인 성별·생년월일·거주지역 입력 화면에 처음 들어왔을 때",
+			"note": "진입: 간편가입 회원정보 입력(/join/simple/form/client)에서 아이디 입력 후 '다음' → /join/simple/form-more/client(containers/join/JoinSimpleFormClientContainer.js:55-93). 그 앞 단계(SNS 로그인 콜백·약관 동의)가 남기는 sessionStorage join_data의 social·form·terms·agreements를 미리 넣음(hook/login/useLogin.js:113-122: SNS가 휴대폰번호를 주면 form.certificationKey='certified'로 인증 완료 처리). 간편가입 경로는 GET /user/socials/{platform}/me로 SNS 토큰 확인(hook/join/useJoin.js:39-62, 응답 필드는 읽지 않음), join_data.form이 없으면 /login(containers/join/JoinSimpleFormMoreClientContainer.js:38-40). 아이디 칸을 벗어날 때 POST /user/sign-up/validations로 중복 확인(성공=사용 가능). 거주지역 시도 목록 GET /location/code/sido는 components/join/JoinConciseAddress/JoinConciseAddress.js에서 sidoCd·sidoNm만 읽음(제출 시 abbreviationNm).",
+			"steps": [
+				{
+					"scroll": "#id"
+				},
+				{
+					"fill": [
+						"#id",
+						"honggildong"
+					]
+				},
+				{
+					"click": "#email"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "#birthday"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "empty-submit",
+			"title": "생년월일·거주지역을 비워 두고 완료를 눌렀을 때 (입력 오류 안내)",
+			"when": "맞춤정보를 하나도 입력하지 않고 '완료'를 눌러 생년월일·거주지역 입력 오류 문구가 뜬 상태",
+			"note": "containers/join/JoinSimpleFormMoreClientContainer.js:65-79에서 생년월일·지역 검사 문구를 세팅하고 생년월일에 포커스. 성별은 선택 항목.",
+			"steps": [
+				{
+					"scroll": "#id"
+				},
+				{
+					"fill": [
+						"#id",
+						"honggildong"
+					]
+				},
+				{
+					"click": "#email"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "#birthday"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"완료\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

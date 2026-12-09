@@ -1,0 +1,16 @@
+{
+  "service": "sell",
+  "route": "/self-register/terms/selling",
+  "source": "services/sell/src/pages/self-register/terms/selling/index.tsx",
+  "title": "엔카등록(셀프등록) · 판매 약관",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "약관 본문",
+      "when": "판매 약관을 단독 주소로 열었을 때 (등록 제한 사유와 조치 내용)",
+      "note": "TermsSellingLayer(components/self-register/layer/TermsSellingLayer)를 페이지로 그대로 보여 줌. 정적 화면."
+    }
+  ]
+}

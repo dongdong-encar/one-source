@@ -1,0 +1,50 @@
+{
+	"service": "fem",
+	"route": "/estimate/pro/required-documents",
+	"source": "services/fem/src/pages/estimate/ProRequiredDocumentsPage/index.js",
+	"title": "비교견적 믿고 · 필요 서류",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "개인 탭",
+			"when": "탁송 전 준비 서류를 확인하러 들어와 \"개인\" 탭이 열려 있을 때 (businessType 쿼리가 없으면 개인 탭)",
+			"note": "API 호출 없는 정적 화면. 탭 초기값은 쿼리 businessType, 없으면 individual(containers/estimate/ProRequiredDocumentsContainer.js:5)."
+		},
+		{
+			"id": "individual-business",
+			"title": "개인사업자 탭",
+			"when": "진행상황 화면의 \"개인 사업자의 경우 추가 서류 (자세히보기)\"를 눌러 들어왔을 때",
+			"query": {
+				"businessType": "individual_business"
+			},
+			"note": "진입 링크: ProProgressConsignment/ConsignmentBookedInfo/ConsignmentBookedInfo.js:73,107. 과세 유형별 \"사업용도/비사업용도\" 버튼은 기본값(사업용도)이 눌린 상태."
+		},
+		{
+			"id": "individual-business-non",
+			"title": "개인사업자 탭 · 간이 과세자 비사업용도 선택",
+			"when": "개인사업자 탭에서 간이 과세자의 \"비사업용도 사용\"을 눌러 서류 목록이 바뀐 상태",
+			"query": {
+				"businessType": "individual_business"
+			},
+			"note": "ProRequiredDocuments.js:47-90. 첫 번째 \"비사업용도 사용\" 버튼(간이 과세자)을 누른다.",
+			"steps": [
+				{
+					"click": "button:has-text(\"비사업용도 사용\") >> nth=0"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "corporate-business",
+			"title": "법인사업자 탭",
+			"when": "진행상황 화면의 \"법인 사업자의 경우 추가 서류 (자세히보기)\"를 눌러 들어왔을 때",
+			"query": {
+				"businessType": "corporate_business"
+			},
+			"note": "진입 링크: ConsignmentBookedInfo.js:80,114."
+		}
+	]
+}

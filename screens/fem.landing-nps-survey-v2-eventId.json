@@ -1,0 +1,439 @@
+{
+	"service": "fem",
+	"route": "/landing/nps-survey-v2/[eventId]",
+	"source": "services/fem/src/pages/landing/NpsSurveyV2Page/index.js",
+	"title": "구매 문의 롱텀 만족도 설문 (카드형 v2)",
+	"entry": "/landing/nps-survey-v2/28",
+	"query": {
+		"deliveryKey": "mock-delivery-key"
+	},
+	"mocks": {
+		"GET /report/satisfaction/survey/events/answers/valid": {
+			"body": {
+				"expired": false,
+				"alreadyAnswered": false
+			}
+		},
+		"GET /report/satisfaction/survey/events/*": {
+			"body": {
+				"id": 28,
+				"title": "서비스를 이용하시면서 판매자와 엔카닷컴을 주변에 추천할 의향이 얼마나 되시나요?",
+				"subject": "inquirySatisfaction-4",
+				"comment": "구매문의 완료 72시간/28일 뒤 발송되는 NPS",
+				"dataKey": "normal_buy_inquiry_call_lt_72h_28d",
+				"eventName": "enquiryReceivedCall-LongTerm",
+				"eventType": "ENQUIRY_RECEIVED_LONGTERM",
+				"createdAt": 1766023200054,
+				"meta": {
+					"pageExist": "TRUE",
+					"cooldownDay": "90",
+					"scaleMax": "5",
+					"scaleMin": "0"
+				},
+				"templateViewType": "CARD",
+				"questions": [
+					{
+						"id": 18,
+						"isEntry": true,
+						"question": "문의하신 차량을 구매하셨나요?",
+						"questionType": "OBJECTIVE",
+						"pageId": 1,
+						"conditions": [
+							{
+								"id": "489ab50a",
+								"answerType": "SINGLE_CHOICE",
+								"remarks": "DEALER_CARD",
+								"hasScale": false,
+								"hasOption": true,
+								"options": [
+									{
+										"id": 38,
+										"title": "네",
+										"sort": 0,
+										"noteActive": false,
+										"nextQuestionId": 19
+									},
+									{
+										"id": 39,
+										"title": "아니요",
+										"sort": 1,
+										"noteActive": false,
+										"nextQuestionId": 22
+									}
+								]
+							}
+						]
+					},
+					{
+						"id": 19,
+						"isEntry": true,
+						"question": "타시던 차도 판매하실 계획이신가요?",
+						"questionType": "OBJECTIVE",
+						"pageId": 2,
+						"conditions": [
+							{
+								"id": "afbd5f8c",
+								"answerType": "SINGLE_CHOICE",
+								"hasScale": false,
+								"hasOption": true,
+								"options": [
+									{
+										"id": 40,
+										"title": "네, 온라인에서 판매할 계획이에요",
+										"sort": 0,
+										"noteActive": false,
+										"nextQuestionId": 20
+									},
+									{
+										"id": 41,
+										"title": "네, 오프라인에서 판매할 계획이에요",
+										"sort": 1,
+										"noteActive": false,
+										"nextQuestionId": 20
+									},
+									{
+										"id": 42,
+										"title": "아니요, 안 팔고 계속 탈 거에요",
+										"sort": 2,
+										"noteActive": false,
+										"nextQuestionId": 20
+									},
+									{
+										"id": 43,
+										"title": "아니요, 보유 중인 차가 없어요",
+										"sort": 3,
+										"noteActive": false,
+										"nextQuestionId": 20
+									},
+									{
+										"id": 44,
+										"title": "아니요, 이미 판매했어요",
+										"sort": 4,
+										"noteActive": false,
+										"nextQuestionId": 23
+									},
+									{
+										"id": 45,
+										"title": "기타",
+										"sort": 5,
+										"noteActive": true,
+										"nextQuestionId": 20
+									}
+								]
+							}
+						]
+					},
+					{
+						"id": 20,
+						"isEntry": true,
+						"question": "딜러를 주변에 추천할 의향이 얼마나 되시나요?",
+						"questionType": "OBJECTIVE",
+						"pageId": 3,
+						"conditions": [
+							{
+								"id": "6bcdea69",
+								"answerType": "SHORT_TEXT",
+								"remarks": "DEALER_CARD",
+								"hasScale": true,
+								"score": [
+									0,
+									1,
+									2,
+									3,
+									4,
+									5,
+									6,
+									7,
+									8,
+									9,
+									10
+								],
+								"hasOption": false
+							}
+						]
+					},
+					{
+						"id": 21,
+						"isEntry": true,
+						"question": "엔카닷컴을 주변에 추천할 의향이 얼마나 되시나요?",
+						"questionType": "OBJECTIVE",
+						"pageId": 4,
+						"conditions": [
+							{
+								"id": "84e053e2",
+								"answerType": "SHORT_TEXT",
+								"hasScale": true,
+								"score": [
+									0,
+									1,
+									2,
+									3,
+									4,
+									5,
+									6,
+									7,
+									8,
+									9,
+									10
+								],
+								"hasOption": false
+							}
+						]
+					},
+					{
+						"id": 22,
+						"isEntry": false,
+						"question": "해당 차량을 구매하지 않으신 이유는 무엇인가요? ",
+						"questionType": "OBJECTIVE",
+						"pageId": 5,
+						"conditions": [
+							{
+								"id": "52ec433d",
+								"answerType": "SINGLE_CHOICE",
+								"remarks": "DEALER_CARD",
+								"hasScale": false,
+								"hasOption": true,
+								"options": [
+									{
+										"id": 46,
+										"title": "엔카에서 다른 차량을 구매해서",
+										"sort": 0,
+										"noteActive": false,
+										"nextQuestionId": 24
+									},
+									{
+										"id": 47,
+										"title": "아직 구매 계획이 없어서 (단순문의)",
+										"sort": 1,
+										"noteActive": false,
+										"nextQuestionId": 19
+									},
+									{
+										"id": 48,
+										"title": "문의한 차량이 이미 판매되어서",
+										"sort": 2,
+										"noteActive": false,
+										"nextQuestionId": 19
+									},
+									{
+										"id": 49,
+										"title": "차량 조건(가격,상태 등)이 마음에 들지 않아서",
+										"sort": 3,
+										"noteActive": false,
+										"nextQuestionId": 19
+									},
+									{
+										"id": 50,
+										"title": "해당 딜러에게 다른 차량을 구매해서",
+										"sort": 4,
+										"noteActive": false,
+										"nextQuestionId": 19
+									},
+									{
+										"id": 51,
+										"title": "타사/다른 경로를 통해 다른 차를 구매해서",
+										"sort": 5,
+										"noteActive": false,
+										"nextQuestionId": 19
+									}
+								]
+							}
+						]
+					},
+					{
+						"id": 23,
+						"isEntry": false,
+						"question": "차량을 어디에서 판매하셨나요? ",
+						"questionType": "OBJECTIVE",
+						"pageId": 6,
+						"conditions": [
+							{
+								"id": "f9394d28",
+								"answerType": "SINGLE_CHOICE",
+								"hasScale": false,
+								"hasOption": true,
+								"options": [
+									{
+										"id": 52,
+										"title": "엔카",
+										"sort": 0,
+										"noteActive": false,
+										"nextQuestionId": 20
+									},
+									{
+										"id": 53,
+										"title": "헤이딜러",
+										"sort": 1,
+										"noteActive": false,
+										"nextQuestionId": 20
+									},
+									{
+										"id": 54,
+										"title": "케이카",
+										"sort": 2,
+										"noteActive": false,
+										"nextQuestionId": 20
+									},
+									{
+										"id": 55,
+										"title": "다른딜러",
+										"sort": 3,
+										"noteActive": false,
+										"nextQuestionId": 20
+									},
+									{
+										"id": 56,
+										"title": "기타",
+										"sort": 4,
+										"noteActive": true,
+										"nextQuestionId": 20
+									}
+								]
+							}
+						]
+					},
+					{
+						"id": 24,
+						"isEntry": false,
+						"question": "구매한 차량을 알려주세요",
+						"questionType": "OBJECTIVE",
+						"pageId": 7,
+						"conditions": [
+							{
+								"id": "8623d3a7",
+								"answerType": "REFERENCE",
+								"remarks": "ENQUIRY_CAR_HISTORY",
+								"hasScale": false,
+								"hasOption": false
+							}
+						]
+					}
+				]
+			}
+		},
+		"GET /report/satisfaction/survey/reference/long-term/*": {
+			"body": {
+				"enquiryCar": {
+					"enquiryDate": 1796090400000,
+					"dealer": {
+						"id": "mockdealer",
+						"name": "홍길동",
+						"companyName": "엔카상사",
+						"userType": "DEALER"
+					},
+					"car": {
+						"carId": 10000001,
+						"price": 2950,
+						"manufacturerNm": "현대",
+						"modelGroupNm": "그랜저",
+						"modelNm": "디 올 뉴 그랜저",
+						"badgeNm": "가솔린 2.5 프리미엄",
+						"photo": "/carpicture/mock/car-1.jpg",
+						"plate": "12가3456"
+					}
+				},
+				"enquiryCarHistory": [
+					{
+						"dealer": {
+							"id": "mockdealer",
+							"name": "홍길동",
+							"companyName": "엔카상사",
+							"userType": "DEALER"
+						},
+						"car": {
+							"carId": 10000001,
+							"price": 2950,
+							"manufacturerNm": "현대",
+							"modelGroupNm": "그랜저",
+							"modelNm": "디 올 뉴 그랜저",
+							"badgeNm": "가솔린 2.5 프리미엄",
+							"photo": "/carpicture/mock/car-1.jpg",
+							"plate": "12가3456"
+						}
+					},
+					{
+						"dealer": {
+							"id": "mockdealer2",
+							"name": "김철수",
+							"companyName": "모의모터스",
+							"userType": "DEALER"
+						},
+						"car": {
+							"carId": 10000002,
+							"price": 1890,
+							"manufacturerNm": "기아",
+							"modelGroupNm": "K5",
+							"modelNm": "K5 3세대",
+							"badgeNm": "2.0 노블레스",
+							"photo": "/carpicture/mock/car-2.jpg",
+							"plate": "34나5678"
+						}
+					}
+				]
+			}
+		},
+		"IMAGE /carpicture/mock/car-1.jpg": {
+			"label": "차량 사진"
+		},
+		"IMAGE /carpicture/mock/car-2.jpg": {
+			"label": "차량 사진"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "설문 첫 질문 · 문의 차량 구매 여부",
+			"when": "구매 문의 며칠 뒤 알림톡으로 받은 설문을 열었을 때. '20초 이내의 짧은 설문' 안내와 문의한 딜러·차량 카드, '문의하신 차량을 구매하셨나요?' 질문이 보인다",
+			"note": "v2 = pages 없이 questions + templateViewType CARD 인 롱텀(Long-term) 설문(pages/qa/NpsTablePage/NpsGlossary.js:21-26). 설문 본문은 리포 mockData/npsSurvey.js NPS_CSAT_LONG_TERM_MOCK_DATA(id 28)의 pages를 questions로 펼친 것. API: 유효성(api-report.ts:56-61) → 설문(api-report.ts:199) → 조건에 remarks가 있으면 개인화 데이터 long-term(api-report.ts:201, NpsSurveyV2Page.js:77-93). 개인화 응답은 코드가 읽는 enquiryCar·enquiryCarHistory[{car,dealer}] 모양(NpsSurveyV2/NpsSurvey.js:55, hooks/useSurveyRefData.js:14-26). TS 타입(api-report.ts:165)과 모양이 다르다."
+		},
+		{
+			"id": "purchased-car-list",
+			"title": "구매한 차량 고르기 (개인화 목록)",
+			"when": "'아니요' → '엔카에서 다른 차량을 구매해서'를 고른 뒤, 그동안 문의했던 차량 목록에서 구매한 차를 고르는 질문이 보이는 상태",
+			"note": "카드 이동: 옵션 nextQuestionId(39→22, 46→24) (NpsSurveyV2/hooks/useSurveyTypeCard.js:63-66). 질문 24는 REFERENCE + remarks ENQUIRY_CAR_HISTORY → 개인화 차량 목록 + '다른 차를 구매했음'(useSurveyRefData.js:29-37, QuestionOption/OptionTypeReference.js).",
+			"group": "입력",
+			"steps": [
+				{
+					"click": "label:has-text(\"아니요\")"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label:has-text(\"엔카에서 다른 차량을 구매해서\")"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "expired",
+			"title": "만료된 설문 링크",
+			"when": "응답 기한이 지난 설문 링크를 열었을 때 '설문이 만료되었습니다.' 얼럿이 뜬다(확인 후 홈으로 이동)",
+			"note": "valid expired=true → alert 후 history.push('/') (NpsSurveyV2Page.js:21-27,49-52).",
+			"group": "오류·얼럿",
+			"alert": "show",
+			"mocks": {
+				"GET /report/satisfaction/survey/events/answers/valid": {
+					"body": {
+						"expired": true,
+						"alreadyAnswered": false
+					}
+				}
+			}
+		}
+	]
+}

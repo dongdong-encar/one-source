@@ -1,0 +1,69 @@
+{
+	"service": "fem",
+	"route": "/landing/app-sms",
+	"source": "services/fem/src/pages/landing/AppSmsPage/index.js",
+	"title": "앱 다운로드 문자 받기",
+	"mocks": {
+		"POST /report/app/download-link": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "앱 다운로드 안내 첫 화면",
+			"when": "찜한 차량 가격 변동 알림을 위해 앱 설치를 권하는 팝업 화면. QR코드와 휴대전화번호 입력란이 보이는 상태",
+			"note": "쿼리 type이 PAGE_INFO에 없으면 zzim 문구 사용(components/landing/AppSms/AppSms.js:15-41, cardetail은 코드 주석상 미사용). 진입 시 API 호출 없음."
+		},
+		{
+			"id": "sent",
+			"title": "문자 발송 완료",
+			"when": "휴대전화번호를 입력하고 개인정보 동의 후 '앱 다운 SMS 전송'을 눌러 문자가 발송된 상태",
+			"note": "POST /report/app/download-link {toPhoneNo, member}(packages/api/src/common/api-gateway/api-report.ts:214) 성공 시 완료 모달(AppSms.js:76-91, 210-226). 응답 본문은 읽지 않음. 하루 3회 제한은 localStorage appSmsSendHistory 기준.",
+			"steps": [
+				{
+					"fill": [
+						"#phone",
+						"01000000000"
+					]
+				},
+				{
+					"click": "#agreeTerm"
+				},
+				{
+					"click": "button:has-text(\"앱 다운 SMS 전송\")"
+				},
+				{
+					"scroll": "text=정상적으로 전송되었습니다"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "invalid-phone",
+			"title": "휴대전화번호 형식 오류 얼럿",
+			"when": "휴대전화 번호가 아닌 숫자를 입력하고 전송을 눌렀을 때",
+			"note": "testMobile 검사 실패 시 얼럿(AppSms.js:56-59).",
+			"alert": "show",
+			"steps": [
+				{
+					"fill": [
+						"#phone",
+						"1234"
+					]
+				},
+				{
+					"click": "#agreeTerm"
+				},
+				{
+					"click": "button:has-text(\"앱 다운 SMS 전송\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

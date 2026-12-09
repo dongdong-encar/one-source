@@ -1,0 +1,74 @@
+{
+	"service": "fem",
+	"route": "/landing/event2022",
+	"source": "services/fem/src/pages/landing/EncarPamPage/index.js",
+	"title": "엔카X전현무 홈서비스 이벤트 (2022, 종료)",
+	"mocks": {
+		"GET /legacy/user/admin/server/time": {
+			"body": "2026-12-04T10:00:00+09:00"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "이벤트 페이지 첫 화면",
+			"when": "2022년 홈서비스 이벤트 페이지에 들어왔을 때. \"7일 타고 구매함\" 소개와 영상, 공유하기 버튼이 보인다",
+			"note": "서버 시각(GET /legacy/user/admin/server/time, hook/common/useNow.js)이 2022-12-01 이후면 종료 상태(statics/landing/EncarPam/index.js:12-14). 가운데 유튜브 영상(iframe)은 외부라 빈 칸으로 찍힘. 종료 후 \"이벤트 응모하기\"는 얼럿(EncarPamMo.js:46)을 띄우지만, 캡처에서 버튼 클릭 후 얼럿이 그려지지 않아 케이스에서 뺌."
+		},
+		{
+			"id": "share",
+			"title": "공유하기 레이어",
+			"when": "\"공유하기\" 버튼을 눌러 SNS 공유 레이어가 열린 상태",
+			"note": "EncarPamMo.js:121-131, 205-237.",
+			"steps": [
+				{
+					"click": "img[alt=\"공유하기\"]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "event-section",
+			"title": "아래로 내렸을 때 · 영상공유 이벤트 경품과 유의사항",
+			"when": "페이지를 맨 아래 \"영상공유 EVENT\" 영역까지 내려 경품, \"이벤트 응모하기\" 버튼, 유의사항을 보는 상태. 위쪽 메뉴의 \"영상공유 EVENT\"가 강조된다",
+			"note": "스크롤 위치로 상단 메뉴 강조가 바뀜(EncarPamMo.js:27-44).",
+			"steps": [
+				{
+					"wait": 2000
+				},
+				{
+					"scroll": "img[alt=\"이벤트 응모하기\"]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "end-alert",
+			"title": "얼럿 · 이벤트 종료 안내",
+			"when": "이벤트가 끝난 뒤 맨 아래 \"이벤트 응모하기\" 버튼을 누른 경우. '이벤트가 종료되었습니다. 참여해주셔서 감사합니다.' 얼럿이 뜬다",
+			"note": "종료 후 버튼은 설문 링크 대신 얼럿만 띄움(EncarPamMo.js:46, 171-182). 캡처 요령: 버튼까지 먼저 scroll하고 1초 기다린 뒤 눌러야 한다. 화면 밖 버튼을 바로 click하면 Playwright가 스크롤 직후 누른 마우스 이벤트가 페이지에 닿지 않아 얼럿이 안 뜬다(앞 시도에서 얼럿이 안 그려진 원인).",
+			"alert": "show",
+			"steps": [
+				{
+					"wait": 2000
+				},
+				{
+					"scroll": "img[alt=\"이벤트 응모하기\"]"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"click": "button:has(img[alt=\"이벤트 응모하기\"])"
+				},
+				{
+					"wait": 500
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/my/withdraw/complete",
+  "source": "services/fem/src/pages/my/withdraw/MyWithdrawCompletePage.js",
+  "title": "회원탈퇴 완료",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "탈퇴 완료",
+      "when": "회원탈퇴 절차를 모두 마친 직후. 탈퇴와 함께 로그아웃되므로 로그인 없이 보이는 화면이다",
+      "note": "API 호출 없음. 로그인 확인 없이 노출(MyWithdrawCompletePage.js 주석)."
+    }
+  ]
+}

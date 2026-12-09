@@ -1,0 +1,33 @@
+{
+	"service": "fem",
+	"route": "/join/sns/terms",
+	"source": "services/fem/src/pages/join/SnsJoinTermsPage.js",
+	"title": "SNS 간편가입 · 약관동의",
+	"session": {
+		"join_data": {
+			"social": {
+				"platform": "KAKAO",
+				"token": "mock-sns-token"
+			}
+		}
+	},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "약관에 아직 동의하지 않은 첫 화면",
+			"when": "카카오 등 SNS 로그인 후 엔카 회원이 아니어서 간편가입으로 넘어온 약관동의 화면. 필수 약관 동의 전이라 '다음' 버튼이 비활성",
+			"note": "API 호출 없음(다음 버튼은 /join/sns/form 이동만, isIncomplete=Y일 때만 가입 API 호출: containers/join/SnsJoinTermsContainer.js:25-78). sessionStorage join_data.social이 없으면 /login으로 보냄(pages/join/JoinPage.js:63-65, hook/join/useJoin.js:64-70). SNS 로그인 콜백을 거쳐야만 생기는 값이라 session으로 넣음."
+		},
+		{
+			"id": "all-agreed",
+			"title": "약관 전체 동의 후",
+			"when": "'약관 전체 동의'를 눌러 모든 항목이 체크되고 '다음' 버튼이 활성화된 상태",
+			"note": "필수 3개(USE, CLEAN_ENCAR, PERSONAL_AGE_LIMITATION)가 모두 체크돼야 버튼 활성(components/join/SnsJoinTerms/SnsJoinTerms.js:24-29, 104).",
+			"steps": [
+				{ "click": "text=약관 전체 동의" },
+				{ "wait": 600 }
+			]
+		}
+	]
+}

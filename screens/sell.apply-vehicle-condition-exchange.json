@@ -1,0 +1,121 @@
+{
+  "service": "sell",
+  "route": "/apply/vehicle-condition/exchange",
+  "source": "services/sell/src/pages/apply/vehicle-condition/exchange/index.tsx",
+  "title": "비교견적 · 사고 부위(교환/판금) 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "차량 상태 입력 중 사고 부위 선택 화면에 처음 들어왔을 때 (외판·골격 그림, 저장 버튼 비활성)",
+      "note": "주소에 temporaryId가 있어야 열립니다(utils/serverSideProps.ts validateTempId). 임시저장 신청정보 GET /estimate/inquiry/temporary/{temporaryId}의 panel·frame을 부위별로 표시합니다(store/modules/apply/converter.tsx:90~). 모든 부위가 NO 또는 null이면 저장 버튼이 비활성입니다(exchange/index.tsx:31-39). 이 화면으로 이어지는 링크는 모노레포 안에서 찾지 못했습니다."
+    },
+    {
+      "id": "saved",
+      "title": "교환·판금 부위가 표시됨",
+      "when": "이전에 본넷 교환, 프론트패널 판금을 표시해 둔 상태로 다시 들어왔을 때 (저장 버튼 활성)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "exchangeType": "YES",
+            "panel": {
+              "bonnet": "EXCHANGE"
+            },
+            "frame": {
+              "frontPanel": "SHEETING"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "select-layer",
+      "title": "바텀시트 · 교환/판금 여부 선택",
+      "when": "부위(본넷)를 눌러 교환/판금 여부를 고르는 바텀시트가 열렸을 때",
+      "steps": [
+        {
+          "click": "button:text-is(\"본넷\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 저장 실패",
+      "when": "부위를 표시하고 저장을 눌렀는데 저장 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "exchangeType": "YES",
+            "panel": {
+              "bonnet": "EXCHANGE"
+            }
+          }
+        },
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"저장\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

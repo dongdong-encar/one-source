@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/pre-delivery/policy/terms",
+  "source": "services/fem/src/pages/preDelivery/policy/ContractTermsPage.js",
+  "title": "엔카부름 이용약관",
+  "note": "정적 약관(app/statics/preDelivery/preDeliveryTerms). API 호출 없음.",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "엔카부름 서비스 이용약관",
+      "when": "엔카부름 예약 신청 화면에서 서비스 이용약관 동의의 \"약관보기\"를 눌렀을 때"
+    }
+  ]
+}

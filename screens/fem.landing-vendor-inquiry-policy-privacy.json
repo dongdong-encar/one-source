@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/landing/vendor-inquiry/policy/privacy",
+  "source": "services/fem/src/pages/landing/VendorInquiryPage/VendorInquiryPrivacyPage.js",
+  "title": "입점문의 개인정보 수집·이용 동의",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "개인정보 수집·이용 동의 안내",
+      "when": "리스·렌트 제휴몰/브랜드인증몰 입점문의 양식에서 개인정보 동의 내용을 열어 본 화면",
+      "note": "정적 화면(statics/landing/VendorInquiry/VendorInquiryPrivacy), API 호출 없음."
+    }
+  ]
+}

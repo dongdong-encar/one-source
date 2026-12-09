@@ -1,0 +1,32 @@
+{
+  "service": "car",
+  "route": "/car-report/purchase-guide",
+  "source": "services/car/src/pages/car-report/purchase-guide/index.tsx",
+  "title": "차량리포트 확인 방법",
+  "note": "차량리포트를 구매해 열람하기까지의 4단계를 안내하는 공개 정적 화면입니다. 로그인·조회가 없습니다(containers/carReport/PurchaseGuideContainer).",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "차량리포트 확인 방법 화면을 열었을 때"
+    },
+    {
+      "id": "faq-open",
+      "title": "자주 묻는 질문 펼침",
+      "when": "아래 자주 묻는 질문의 첫 질문을 눌러 답변을 펼쳤을 때. 하단에 '차량리포트 제공 차량 보기' 버튼",
+      "steps": [
+        {
+          "scroll": "text=자주 묻는 질문"
+        },
+        {
+          "click": "button[aria-expanded] >> nth=0"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "service": "fem",
+  "route": "/cars/acquisition-cost/[carId]",
+  "entry": "/cars/acquisition-cost/10000001",
+  "source": "services/fem/src/pages/cars/AcquisitionCostPage.js",
+  "title": "총 구매비용 계산",
+  "now": "2026-12-04T10:00:00+09:00",
+  "mocks": {
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null,
+          "displacement": 2359
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [],
+          "tuning": []
+        },
+        "photos": [],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    },
+    "GET /legacy/usedcar/v4/acquisition": {
+      "body": {
+        "carPrice": 18500000,
+        "transferCost": 1419000,
+        "acquisitionRate": 7,
+        "acquisitionCost": 1295000,
+        "boundPurchaseCost": 120000,
+        "localGovernmentCost": 1000,
+        "governmentCost": 3000,
+        "sellingCost": 330000,
+        "totalPrice": 20249000,
+        "loan": {
+          "installmentMonth": 60,
+          "interestRate": 5.9,
+          "monthlyPayment": 356000
+        },
+        "carkind": "car",
+        "year": "201810"
+      }
+    },
+    "GET /adstream_sx.ads/m.encar.com/*": {
+      "body": {}
+    },
+    "GET /adstream_sx.ads/www.encar.com/*": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "승용차 · 총 예상 구매비용",
+      "when": "차량상세에서 총 구매비용 계산을 눌러 들어왔을 때 (일반 승용 매물, 비로그인, 엔카페이 한도조회 이력 없음)",
+      "steps": [
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "transfer-open",
+      "title": "이전비 항목 펼침",
+      "when": "이전비를 눌러 취득세·공채수수료·증지대·인지대 내역을 펼쳤을 때",
+      "steps": [
+        {
+          "click": "text=이전비"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "truck",
+      "title": "화물차 · 영업용/비영업용 선택",
+      "when": "화물·특장 매물의 총 구매비용을 보고 이전비를 펼쳤을 때 (영업용/비영업용 구분과 내차팔기 비교견적 안내가 나옴)",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "vehicleType": "TRUCK",
+            "vehicleNo": "12가3456",
+            "category": {
+              "domestic": true,
+              "importType": null,
+              "originPrice": 3112,
+              "warranty": null,
+              "manufacturerCd": "001",
+              "manufacturerName": "현대",
+              "manufacturerEnglishName": "Hyundai",
+              "modelGroupCd": "004",
+              "modelGroupName": "포터",
+              "modelGroupEnglishName": "Grandeur",
+              "modelCd": "106",
+              "modelName": "포터2",
+              "gradeCd": "001",
+              "gradeName": "카고 초장축",
+              "gradeDetailCd": "001",
+              "gradeDetailName": "슈퍼캡",
+              "formYear": "2020",
+              "yearMonth": "202003"
+            },
+            "spec": {
+              "mileage": 68000,
+              "fuelCd": "001",
+              "fuelName": "디젤",
+              "transmissionName": "오토",
+              "colorName": "흰색",
+              "bodyName": "화물",
+              "tradeType": null,
+              "tradeOwnerType": null,
+              "tradeCompanyName": null
+            },
+            "advertisement": {
+              "status": "ADVERTISE",
+              "salesStatus": null,
+              "advertisementType": "NORMAL",
+              "price": 2500,
+              "oneLineText": null,
+              "trust": [],
+              "hotMark": [],
+              "encarCheck": false,
+              "directInspected": false,
+              "deemedExtendWarranty": false,
+              "verification": {
+                "reportExists": false,
+                "reportVersion": null
+              },
+              "innerPanorama": {
+                "available": false,
+                "thumbnail": null,
+                "photos": []
+              },
+              "underBodyPhotos": []
+            },
+            "contact": {
+              "userId": "dealer01",
+              "userType": "DEALER",
+              "contactType": null,
+              "no": "050-0000-0000",
+              "address": "경기 수원시 권선구 000",
+              "isVerifyOwner": false
+            },
+            "manage": {
+              "dummy": false,
+              "dummyVehicleId": null,
+              "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+            },
+            "condition": {
+              "accident": {
+                "recordView": false,
+                "resumeView": false
+              },
+              "inspection": {
+                "formats": []
+              }
+            },
+            "options": {
+              "standard": [
+                "010",
+                "032",
+                "058",
+                "022",
+                "034",
+                "085"
+              ],
+              "choice": [],
+              "tuning": []
+            },
+            "photos": [],
+            "partnership": {
+              "brand": false,
+              "certifiedBrand": null,
+              "rent": null,
+              "lease": null,
+              "testdrive": null,
+              "dealer": {
+                "visitReservation": false,
+                "firm": {
+                  "diag2Partnered": false,
+                  "meetgoCenters": []
+                }
+              }
+            },
+            "view": {
+              "encarDiagnosis": null,
+              "encarMeetGo": null
+            }
+          }
+        },
+        "GET /legacy/usedcar/v4/acquisition": {
+          "body": {
+            "carPrice": 25000000,
+            "transferCost": 1004000,
+            "acquisitionRate": 4,
+            "acquisitionCost": 1000000,
+            "boundPurchaseCost": 0,
+            "localGovernmentCost": 1000,
+            "governmentCost": 3000,
+            "sellingCost": 330000,
+            "totalPrice": 26334000,
+            "loan": {
+              "installmentMonth": 60,
+              "interestRate": 5.9,
+              "monthlyPayment": 356000
+            },
+            "carkind": "truck",
+            "year": "202003"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=이전비"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ]
+}

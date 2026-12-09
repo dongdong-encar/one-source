@@ -1,0 +1,35 @@
+{
+  "service": "sell",
+  "route": "/da-routing",
+  "source": "services/sell/src/pages/da-routing/index.tsx",
+  "title": "신청 완료 직후 · 제휴 광고(DA) 안내",
+  "query": {
+    "ableNextPath": "%2Fapply%2Fcomplete%3FtemporaryId%3DT1%26seqnum%3D1",
+    "daTarget": "leadform@x90"
+  },
+  "mocks": {
+    "GET /estimate/da/*": { "body": {} },
+    "GET /RealMedia/ads/adstream_sx.ads/*/*": {
+      "body": {
+        "content": {
+          "x90": {
+            "title1": "시승 신청하고",
+            "title2": "혜택 받아보세요",
+            "imgurl": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400'%3E%3Crect width='100%25' height='100%25' fill='%23dfe5ec'/%3E%3C/svg%3E",
+            "main_copy": "광고 문구 예시",
+            "sub_copy1": "보조 문구 1 예시",
+            "sub_copy2": "보조 문구 2 예시",
+            "adtext": "자세히 보기",
+            "clickUrl": "https://example.com/",
+            "target": "0",
+            "openInExternalBrowser": "0"
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    { "id": "default", "title": "광고 안내", "when": "신청을 마친 직후 노출할 제휴 광고가 있을 때 (\"괜찮아요\"를 누르면 다음 화면으로 이동)", "note": "광고 조회는 서버 쪽(getServerSideProps)에서 합니다. 광고가 없으면 화면 없이 바로 다음 주소로 넘어갑니다. 필드는 components/DaContent/DaContent.tsx의 DaContentData." },
+    { "id": "no-path", "title": "오류 화면 · 잘못된 접근", "when": "주소에 다음 이동 경로(ableNextPath) 없이 들어왔을 때", "query": { "ableNextPath": "", "daTarget": "" } }
+  ]
+}

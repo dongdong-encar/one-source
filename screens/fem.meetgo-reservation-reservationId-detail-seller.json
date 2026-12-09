@@ -1,0 +1,202 @@
+{
+	"service": "fem",
+	"route": "/meetgo/reservation/[reservationId]/detail/seller",
+	"entry": "/meetgo/reservation/2001/detail/seller",
+	"source": "services/fem/src/pages/meetgo/reservation/DetailSellerPage.js",
+	"title": "믿고 진행 현황(판매 딜러)",
+	"now": "2026-12-01T10:00:00+09:00",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser"
+			}
+		},
+		"IMAGE /mock/car-1.jpg": {
+			"label": "차량 사진"
+		},
+		"GET /reservation/sales-agent/reservation/*": {
+			"body": {
+				"salesAgentReservationId": 2001,
+				"salesAgentStatusType": "RESERVATION_REQUEST",
+				"vehicleId": 10000001,
+				"serviceAdvertisementId": 10000002,
+				"vehiclePhotoPath": "/mock/car-1.jpg",
+				"manufacturerName": "현대",
+				"modelName": "그랜저 IG",
+				"gradeDetailName": "프리미엄",
+				"modelYear": "2019",
+				"modelYearMonth": "2018-10",
+				"mileage": 68000,
+				"finalPrice": 1850,
+				"advertisementPrice": 1850,
+				"vehicleNo": "12가3456",
+				"customerName": "홍길동",
+				"customerMobilePhoneNumber": "01000000000",
+				"customerUserId": "mockcustomer",
+				"useDate": "2026-12-05",
+				"useStartTime": "14:00",
+				"useEndTime": "15:00",
+				"centerCode": "7001",
+				"centerName": "가짜수원믿고센터",
+				"centerAddress": "경기 수원시 권선구 가짜로 11",
+				"centerPhoneNumber": "031-000-0011",
+				"reservationRequestDatetime": "2026-12-01T09:30:00",
+				"dealerId": "mockuser",
+				"dealerName": "김딜러",
+				"dealerMobilePhoneNumber": "01000000000"
+			}
+		},
+		"GET /reservation/vehicle/*": {
+			"body": {
+				"manager": null,
+				"center": {
+					"centerName": "가짜수원믿고센터",
+					"centerAddress": "경기 수원시 권선구 가짜로 11",
+					"centerPhoneNumber": "031-000-0011"
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "예약확정 · 차량을 믿고 센터에 입고해주세요",
+			"when": "고객이 믿고 방문예약을 신청해 판매 딜러가 알림을 받고 들어왔을 때. 입고 마감 시각(방문 15분 전), 신청 차량, 진행 정보, 입고 장소, '예약확정 취소'와 '확인' 버튼이 보인다",
+			"note": "판매 딜러 화면은 로그인 아이디가 예약의 dealerId와 같아야 열림(hook/meetgo/useMeetgoAuth.js:121-145). seller 주소는 상태별 이동 대상에서 빠짐(hook/meetgo/useReservationStatusCheck.js:13-16). 상태 이름은 containers/meetgo/reservation/Detail/DetailSellerContainer.js:27-77(checkStatusCode)에서 정하고 문구는 constants/meetgo.js:297-465(RESERVATION_TIT_SELLER). 상단 시각은 useDate·useStartTime의 15분 전(DetailSellerContainer.js:134-162). 센터 정보(GET /reservation/vehicle/*)는 MeetgoProvider가 부르지만 이 화면에서 쓰지 않음(context/meetgo/MeetgoProvider.js:68-76)."
+		},
+		{
+			"id": "cancel-layer",
+			"title": "레이어 · 예약확정 이후에는 전화문의로 취소",
+			"when": "예약확정 상태에서 '예약확정 취소'를 눌렀을 때. 믿고 센터 전화문의 안내 레이어가 뜬다",
+			"note": "components/meetgo/reservation/Detail/Seller/SellerDetail.js:198-232.",
+			"steps": [
+				{
+					"click": "text=예약확정 취소"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "price-offer-sheet",
+			"title": "바텀시트 · 고객이 할인을 요청했어요",
+			"when": "방문한 고객이 차량 가격 할인을 요청한 뒤 판매 딜러가 들어왔을 때. 할인 요청 가격·사유와 '고객 요청 금액에 판매 / 일부 조정 후 판매 / 할인 불가' 선택지가 담긴 바텀시트가 열려 있다",
+			"note": "예약 상태 VISIT_COMPLETE + priceOffer[0].offerType OFFER이면 바텀시트가 처음부터 열림(SellerDetail.js:42, 248-264, components/meetgo/reservation/Detail/AdjustPriceBottomSheet/AdjustPriceBottomSheet.js). priceOffer 필드(salesAgentPriceOfferId·offerType·offerPrice·offerReason·offerDatetime)는 사용처 기준. salesAgentOfferStatusType PRICE_OFFER는 화면 본문의 '고객 할인 요청' 상자 노출 조건(SellerDetail.js:135-143). statusHistoryList·vehicleStatusHistoryList의 시각 형식 'YYYY-MM-DD HH:mm'은 DetailSellerContainer.js:118-123의 파싱 형식에 맞춤.",
+			"mocks": {
+				"GET /reservation/sales-agent/reservation/*": {
+					"body": {
+						"salesAgentReservationId": 2001,
+						"salesAgentStatusType": "VISIT_COMPLETE",
+						"vehicleId": 10000001,
+						"serviceAdvertisementId": 10000002,
+						"vehiclePhotoPath": "/mock/car-1.jpg",
+						"manufacturerName": "현대",
+						"modelName": "그랜저 IG",
+						"gradeDetailName": "프리미엄",
+						"modelYear": "2019",
+						"modelYearMonth": "2018-10",
+						"mileage": 68000,
+						"finalPrice": 1850,
+						"advertisementPrice": 1850,
+						"vehicleNo": "12가3456",
+						"customerName": "홍길동",
+						"customerMobilePhoneNumber": "01000000000",
+						"customerUserId": "mockcustomer",
+						"useDate": "2026-11-30",
+						"useStartTime": "14:00",
+						"useEndTime": "15:00",
+						"centerCode": "7001",
+						"centerName": "가짜수원믿고센터",
+						"centerAddress": "경기 수원시 권선구 가짜로 11",
+						"centerPhoneNumber": "031-000-0011",
+						"reservationRequestDatetime": "2026-12-01T09:30:00",
+						"salesAgentOfferStatusType": "PRICE_OFFER",
+						"priceOffer": [
+							{
+								"salesAgentPriceOfferId": 3001,
+								"offerType": "OFFER",
+								"offerPrice": 1750,
+								"offerReason": "타이어 교체가 필요해 보여 할인을 요청드려요",
+								"offerDatetime": "2026-11-30T15:00:00"
+							}
+						],
+						"statusHistoryList": [
+							{
+								"salesAgentStatusType": "VISIT_COMPLETE",
+								"statusChangeDatetime": "2026-11-30 14:30"
+							}
+						],
+						"vehicleStatusHistoryList": [
+							{
+								"salesAgentVehicleStatusType": "RECEIVING_VEHICLE",
+								"statusChangeDatetime": "2026-11-30 13:30"
+							}
+						],
+						"dealerId": "mockuser",
+						"dealerName": "김딜러",
+						"dealerMobilePhoneNumber": "01000000000"
+					}
+				}
+			},
+			"steps": [
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "not-my-reservation",
+			"title": "얼럿 · 판매자 아이디로 로그인해주세요",
+			"when": "다른 딜러 아이디로 로그인한 상태에서 판매 딜러용 링크를 열었을 때",
+			"note": "useMeetgoAuth.js:131-140. 얼럿 뒤에는 엔카 마이페이지 믿고 목록으로 이동.",
+			"alert": "show",
+			"mocks": {
+				"GET /reservation/sales-agent/reservation/*": {
+					"body": {
+						"salesAgentReservationId": 2001,
+						"salesAgentStatusType": "RESERVATION_REQUEST",
+						"vehicleId": 10000001,
+						"serviceAdvertisementId": 10000002,
+						"vehiclePhotoPath": "/mock/car-1.jpg",
+						"manufacturerName": "현대",
+						"modelName": "그랜저 IG",
+						"gradeDetailName": "프리미엄",
+						"modelYear": "2019",
+						"modelYearMonth": "2018-10",
+						"mileage": 68000,
+						"finalPrice": 1850,
+						"advertisementPrice": 1850,
+						"vehicleNo": "12가3456",
+						"customerName": "홍길동",
+						"customerMobilePhoneNumber": "01000000000",
+						"customerUserId": "mockcustomer",
+						"useDate": "2026-12-05",
+						"useStartTime": "14:00",
+						"useEndTime": "15:00",
+						"centerCode": "7001",
+						"centerName": "가짜수원믿고센터",
+						"centerAddress": "경기 수원시 권선구 가짜로 11",
+						"centerPhoneNumber": "031-000-0011",
+						"reservationRequestDatetime": "2026-12-01T09:30:00",
+						"dealerId": "otherdealer",
+						"dealerName": "김딜러",
+						"dealerMobilePhoneNumber": "01000000000"
+					}
+				}
+			}
+		}
+	]
+}

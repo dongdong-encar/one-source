@@ -1,0 +1,371 @@
+{
+  "service": "fem",
+  "route": "/estimate/pro/delivery/visit-date",
+  "entry": "/estimate/pro/progress",
+  "source": "services/fem/src/pages/estimate/ProDeliveryVisitDatePage/index.js",
+  "title": "비교견적 믿고 · 탁송 방문 일시 선택",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "id": "U1",
+    "temporaryId": "T1"
+  },
+  "mocks": {
+    "GET /estimate/read/front/seller/progress/*/*": {
+      "body": {
+        "isDisplayed": true,
+        "isInstantOffer": false,
+        "isReInquiry": false,
+        "isReInquirySource": false,
+        "isReservationModifiable": false,
+        "salesMethod": null,
+        "instantPurchaseType": null,
+        "instantOfferEligibilityResponse": null,
+        "promotionResponse": null,
+        "buyNowMetadata": null,
+        "auctionExtend": {
+          "periodExtendCount": 0
+        },
+        "meta": {
+          "category": "SETTLEMENT",
+          "status": {
+            "name": "PRO_APPROVE_ESTIMATE",
+            "estimateProresultType": {
+              "value": "SUCCESS"
+            }
+          }
+        },
+        "estimateProDetail": {
+          "now": "2026-12-04T10:00:00",
+          "sellerId": null,
+          "sellerName": "홍길동",
+          "plusInquiry": false,
+          "inspectCompleteAt": "2026-12-02T15:00:00",
+          "car": {
+            "estimateId": 1001,
+            "carNumber": "12가3456",
+            "carFrontPicture": "",
+            "inspectId": null,
+            "manufacturer": "현대",
+            "model": "그랜저 IG",
+            "badge": "2.4",
+            "badgeDetail": "프리미엄"
+          },
+          "inspector": {
+            "inspectorName": "김평가",
+            "profileImageURL": null
+          },
+          "meeting": {
+            "date": "2026-12-07",
+            "time": "14:00",
+            "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+            "centerId": null,
+            "sidoCode": null,
+            "sigunguCode": null
+          },
+          "bidding": {
+            "auctionId": 501,
+            "biddingStartDateTime": "2026-12-03T10:00:00",
+            "biddingEndDateTime": "2026-12-05T10:00:00",
+            "biddingClosedDateTime": null,
+            "biddingList": [
+              {
+                "dealerId": "dealer01",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2150,
+                "bidDateTime": "2026-12-04T09:30:00"
+              },
+              {
+                "dealerId": "dealer02",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2100,
+                "bidDateTime": "2026-12-04T09:10:00"
+              },
+              {
+                "dealerId": "dealer03",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2050,
+                "bidDateTime": "2026-12-03T18:20:00"
+              }
+            ],
+            "choiceBidPrice": 2150
+          },
+          "delivery": {
+            "dueDateTime": "2026-12-07T10:00:00"
+          }
+        }
+      }
+    },
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "AUTHENTICATED",
+        "remainingSeconds": 0
+      }
+    },
+    "GET /estimate/auction/*/extend-end-time": {
+      "body": {}
+    },
+    "GET /m.encar.com/biddingDetail@x86": {
+      "body": {}
+    },
+    "GET /estimate-pro/by-seller/settlement/statement": {
+      "body": {
+        "status": "COMPLETE",
+        "details": [
+          {
+            "accountHolderType": "SELLER"
+          }
+        ]
+      }
+    },
+    "GET /estimate-pro/banks": {
+      "body": [
+        {
+          "bankCode": "001",
+          "bankFullName": "엔카은행"
+        },
+        {
+          "bankCode": "002",
+          "bankFullName": "가나은행"
+        }
+      ]
+    },
+    "GET /estimate/by-seller/vehicle/owner-names/*": {
+      "body": {
+        "ownerNames": [
+          "홍길동"
+        ]
+      }
+    },
+    "GET /estimate/by-seller/vehicle/is-corporate/*": {
+      "body": "FALSE"
+    },
+    "GET /estimate-pro/ownership/*/business-status/": {
+      "body": {
+        "ownershipBusinessType": {
+          "hometaxBusinessTypeList": []
+        }
+      }
+    },
+    "GET /location/search/*": {
+      "body": [
+        {
+          "buildingCd": "B0000000001",
+          "postCd": "06236",
+          "address": "서울 강남구 테헤란로 000 (역삼동, 가나빌딩)",
+          "landAddress": "서울 강남구 역삼동 000-0",
+          "roadPart": "서울 강남구 테헤란로 000",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        },
+        {
+          "buildingCd": "B0000000002",
+          "postCd": "06237",
+          "address": "서울 강남구 테헤란로 001 (역삼동, 다라타워)",
+          "landAddress": "서울 강남구 역삼동 000-1",
+          "roadPart": "서울 강남구 테헤란로 001",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        }
+      ]
+    },
+    "GET /estimate-pro/delivery/available-dates": {
+      "body": {
+        "availableDateList": [
+          {
+            "date": "2026-12-07",
+            "time": [
+              "10:00",
+              "11:00",
+              "14:00",
+              "15:00"
+            ]
+          },
+          {
+            "date": "2026-12-08",
+            "time": [
+              "09:00",
+              "13:00",
+              "16:00"
+            ]
+          },
+          {
+            "date": "2026-12-09",
+            "time": [
+              "10:00",
+              "17:00"
+            ]
+          }
+        ]
+      }
+    },
+    "GET /estimate/dayoff": {
+      "body": []
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "날짜 선택 전",
+      "when": "진행상황 화면의 탁송 예약에서 주소를 입력한 뒤 '날짜 입력'을 눌러 들어왔을 때",
+      "note": "앞 단계에서 고른 탁송 주소(시도 코드)가 저장 상태에 있어야 열리므로 /estimate/pro/progress(탁송 예약 입력 상태)에서 주소 입력까지 실제로 눌러 진입한다. 주소가 없으면 /estimate 로 이동(ProDeliveryVisitDateContainer.js:61-67), id·temporaryId 가 없으면 '잘못된 접근입니다.' 얼럿. 가능일: GET /estimate-pro/delivery/available-dates 의 availableDateList[{date,time[]}] (store/modules/estimate.js:315-324, ProVisitDateContainer.js:140-155). 시계 2026-12-04 고정.",
+      "steps": [
+        {
+          "click": "button:has-text(\"지번, 도로명, 건물명으로 검색\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "#addressList button >> nth=0"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#detailPart",
+            "101호"
+          ]
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"날짜 입력\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "selected",
+      "title": "날짜·시간 선택 (확인 버튼 활성)",
+      "when": "달력에서 12월 7일을 고르고 오후 2시를 눌렀을 때",
+      "note": "그 날짜의 time 목록에 없는 시간은 비활성(ProVisitDateContainer.js:163-183).",
+      "steps": [
+        {
+          "click": "button:has-text(\"지번, 도로명, 건물명으로 검색\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "#addressList button >> nth=0"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#detailPart",
+            "101호"
+          ]
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"날짜 입력\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has(span:text-is(\"7\"))"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "button:has-text(\"14:00\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "no-dates",
+      "title": "예약 가능한 날짜 없음",
+      "when": "탁송 가능 날짜가 하나도 없을 때 (달력의 모든 날짜가 비활성)",
+      "note": "availableDateList 가 빈 배열(store/modules/estimate.js:321).",
+      "mocks": {
+        "GET /estimate-pro/delivery/available-dates": {
+          "body": {
+            "availableDateList": []
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"지번, 도로명, 건물명으로 검색\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "#addressList button >> nth=0"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#detailPart",
+            "101호"
+          ]
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"날짜 입력\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ]
+}

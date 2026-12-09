@@ -1,0 +1,24 @@
+{
+	"service": "fem",
+	"route": "/home-service/contract",
+	"source": "services/fem/src/pages/hs/ContractPage.js",
+	"title": "내차사기 약관 안내 · 엔카믿고 매매약관",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "현행 매매약관",
+			"when": "내차사기 신청 과정이나 약관 링크에서 매매약관을 열었을 때 (가장 최근 버전이 보임)",
+			"note": "API 호출 없음. 약관 본문·버전 목록은 패키지에 들어 있다(packages/design/src/components/policy/hs/hsTermsInfo.ts:56-79, hook/hs/useTerms.js:57-76). 약관이 개정되면 이 캡처의 날짜·본문도 바뀐다. 없는 버전을 쿼리로 주면 얼럿 후 엔카 홈으로 나간다(useTerms.js:46-55)."
+		},
+		{
+			"id": "old-version",
+			"title": "이전 버전 매매약관 (2019/07/16)",
+			"when": "버전 선택 상자에서 가장 오래된 날짜를 골랐을 때",
+			"query": {
+				"version": "01"
+			},
+			"note": "버전을 고르면 ?version=NN 으로 이동한다(components/hs/FilterVersion/FilterVersion.js:28-35). 쿼리로 같은 상태를 연다."
+		}
+	]
+}

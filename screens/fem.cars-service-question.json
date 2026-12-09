@@ -1,0 +1,41 @@
+{
+  "service": "fem",
+  "route": "/cars/service/question",
+  "source": "services/fem/src/pages/cars/HomeServiceQuestionPage.js",
+  "title": "엔카믿고 자주 묻는 질문 (FAQ)",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "자주 묻는 질문 목록",
+      "when": "엔카믿고(홈서비스) 안내에서 자주 묻는 질문을 눌러 들어왔을 때",
+      "note": "라우트는 /cars/service/question/:carId? (pages/cars/CarsPage.js). carId 없이 들어오면 차량 조회를 하지 않아 '엔카믿고 배송 신청' 버튼이 없음. 질문 내용은 constants/homeServiceFAQ.js 고정 값."
+    },
+    {
+      "id": "answer-open",
+      "title": "질문을 눌러 답변을 펼쳤을 때",
+      "when": "목록의 첫 질문을 눌렀을 때",
+      "steps": [
+        {
+          "click": "button:has-text(\"주말 상담 가능한가요?\")"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "category",
+      "title": "분류 탭을 골랐을 때 (서비스)",
+      "when": "위쪽 분류에서 서비스를 눌러 하위 분류와 질문을 볼 때",
+      "steps": [
+        {
+          "click": "text=서비스 >> nth=0"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,712 @@
+{
+  "service": "sell",
+  "route": "/encar-check/evaluation-report",
+  "source": "services/sell/src/pages/encar-check/evaluation-report/index.tsx",
+  "title": "엔카체크 · 엔카 평가 내역서",
+  "query": {
+    "carId": "1001"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        }
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /estimate/read/third-party/inspect/*/detail": {
+      "body": {
+        "inspectId": 1,
+        "reserveId": 1,
+        "reserveDate": "2026-11-20",
+        "reserveTime": {
+          "hour": 10,
+          "minute": 0,
+          "second": 0,
+          "nano": 0
+        },
+        "beginDateTime": "2026-11-20T10:00:00",
+        "endDateTime": "2026-11-20T11:00:00",
+        "approvalType": "APPROVAL",
+        "progressType": "INSPECT_DONE",
+        "isJatoCorrect": true,
+        "hasEtcRepairItem": false,
+        "carInfo": {
+          "badge": {
+            "code": "B1",
+            "value": "가솔린 2.5 2WD"
+          },
+          "badgeDetail": {
+            "code": "BD1",
+            "value": "프리미엄"
+          },
+          "color": "",
+          "customColor": "흰색",
+          "displacement": 2497,
+          "firstRegistrationDate": "2022-03-15",
+          "formYear": "2022",
+          "fuel": {
+            "code": "GASOLINE",
+            "value": "가솔린"
+          },
+          "manufacturer": {
+            "code": "M1",
+            "value": "제네시스"
+          },
+          "mileage": 45000,
+          "mileageDate": "2026-11-20",
+          "model": {
+            "code": "MO1",
+            "value": "G80 (RG3)"
+          },
+          "modelGroup": {
+            "code": "MG1",
+            "value": "G80"
+          },
+          "plateNumber": "12가3456",
+          "seatColorCode": "",
+          "transmission": {
+            "code": "AUTO",
+            "value": "오토"
+          },
+          "tsInspectionFrom": "2026-03-15",
+          "year": "202203"
+        },
+        "basicInfo": {
+          "airConditioner": {
+            "name": "NORMAL",
+            "description": "정상",
+            "fillIn": true
+          },
+          "brokenHeadLightCover": 0,
+          "brokenRearLampCover": 0,
+          "coolantLeak": {
+            "name": "CLEAR",
+            "description": "없음",
+            "fillIn": true
+          },
+          "dashboardWarningLight": {
+            "name": "CLEAR",
+            "description": "없음",
+            "fillIn": true
+          },
+          "defectiveHeadLightBulb": 0,
+          "defectiveRearLampBulb": 0,
+          "drivingStatus": {
+            "name": "NORMAL",
+            "description": "정상",
+            "fillIn": true
+          },
+          "engineMissionLeak": {
+            "name": "CLEAR",
+            "description": "없음",
+            "fillIn": true
+          },
+          "frontTire": {
+            "name": "NORMAL",
+            "description": "정상",
+            "fillIn": true
+          },
+          "hasNeedRepair": false,
+          "key": 2,
+          "mileage": 45000,
+          "needExteriorPaintRepair": 1,
+          "poorQualityCeiling": 0,
+          "poorQualitySeat": 0,
+          "rearTire": {
+            "name": "A_LITTLE",
+            "description": "교체 필요(조금)",
+            "fillIn": true
+          },
+          "wheelScratch": 1,
+          "windshield": {
+            "count": 0,
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            }
+          }
+        },
+        "options": {
+          "hasNeedRepair": false,
+          "sunRoof": {
+            "option": "SUNROOF",
+            "code": "SUNROOF",
+            "value": "선루프",
+            "loaded": true,
+            "repairJudgement": false
+          },
+          "headLamp": {
+            "option": "HEAD_LAMP",
+            "code": "HEAD_LAMP",
+            "value": "헤드램프(HID, LED)",
+            "loaded": true,
+            "repairJudgement": false
+          },
+          "electricTrunk": {
+            "option": "ELECTRIC_TRUNK",
+            "code": "ELECTRIC_TRUNK",
+            "value": "전동트렁크",
+            "loaded": false,
+            "repairJudgement": false
+          },
+          "heatingSteeringWheel": {
+            "option": "HEATING_STEERING",
+            "code": "HEATING_STEERING",
+            "value": "열선 스티어링 휠",
+            "loaded": true,
+            "repairJudgement": false
+          },
+          "electricControlSteeringWheel": {
+            "option": "ELECTRIC_STEERING",
+            "code": "ELECTRIC_STEERING",
+            "value": "전동 조절 스티어링 휠",
+            "loaded": false,
+            "repairJudgement": false
+          },
+          "paddleShift": {
+            "option": "PADDLE_SHIFT",
+            "code": "PADDLE_SHIFT",
+            "value": "패들 시프트",
+            "loaded": false,
+            "repairJudgement": false
+          },
+          "parkingAidSystem": {
+            "front": {
+              "option": "PARKING_FRONT",
+              "code": "PARKING_FRONT",
+              "value": "주차감지센서(전방)",
+              "loaded": true,
+              "repairJudgement": false
+            },
+            "rear": {
+              "option": "PARKING_REAR",
+              "code": "PARKING_REAR",
+              "value": "주차감지센서(후방)",
+              "loaded": true,
+              "repairJudgement": false
+            },
+            "repairJudgement": false,
+            "fillIn": true
+          },
+          "rearViewCamera": {
+            "option": "REAR_CAMERA",
+            "code": "REAR_CAMERA",
+            "value": "후방 카메라",
+            "loaded": true,
+            "repairJudgement": false
+          },
+          "aroundView": {
+            "option": "AROUND_VIEW",
+            "code": "AROUND_VIEW",
+            "value": "360도 어라운드 뷰",
+            "loaded": false,
+            "repairJudgement": false
+          },
+          "headUpDisplay": {
+            "option": "HUD",
+            "code": "HUD",
+            "value": "헤드업 디스플레이(HUD)",
+            "loaded": false,
+            "repairJudgement": false
+          },
+          "fullAutoAirConditioner": {
+            "option": "AUTO_AIRCON",
+            "code": "AUTO_AIRCON",
+            "value": "자동 에어컨",
+            "loaded": true,
+            "repairJudgement": false
+          },
+          "smartKey": {
+            "option": "SMART_KEY",
+            "code": "SMART_KEY",
+            "value": "스마트키",
+            "loaded": true,
+            "repairJudgement": false
+          },
+          "navigation": {
+            "option": "NAVIGATION",
+            "code": "NAVIGATION",
+            "value": "내비게이션",
+            "loaded": true,
+            "repairJudgement": true
+          },
+          "leatherSeats": {
+            "option": "LEATHER_SEAT",
+            "code": "LEATHER_SEAT",
+            "value": "가죽시트",
+            "loaded": true,
+            "repairJudgement": false
+          },
+          "powerFrontSeats": {
+            "driverSeat": {
+              "option": "POWER_DRIVER",
+              "code": "POWER_DRIVER",
+              "value": "전동시트(운전석)",
+              "loaded": true,
+              "repairJudgement": false
+            },
+            "passengerSeat": {
+              "option": "POWER_PASSENGER",
+              "code": "POWER_PASSENGER",
+              "value": "전동시트(동승석)",
+              "loaded": true,
+              "repairJudgement": false
+            },
+            "repairJudgement": false,
+            "fillIn": true
+          },
+          "powerRearSeats": {
+            "option": "POWER_REAR",
+            "code": "POWER_REAR",
+            "value": "전동시트(뒷좌석)",
+            "loaded": false,
+            "repairJudgement": false
+          },
+          "heatingSeats": {
+            "front": {
+              "option": "HEAT_FRONT",
+              "code": "HEAT_FRONT",
+              "value": "열선시트(앞좌석)",
+              "loaded": true,
+              "repairJudgement": false
+            },
+            "rear": {
+              "option": "HEAT_REAR",
+              "code": "HEAT_REAR",
+              "value": "열선시트(뒷좌석)",
+              "loaded": false,
+              "repairJudgement": false
+            },
+            "repairJudgement": false,
+            "fillIn": true
+          },
+          "integratedMemorySystem": {
+            "driverSeat": {
+              "option": "MEMORY_DRIVER",
+              "code": "MEMORY_DRIVER",
+              "value": "메모리시트(운전석)",
+              "loaded": false,
+              "repairJudgement": false
+            },
+            "passengerSeat": {
+              "option": "MEMORY_PASSENGER",
+              "code": "MEMORY_PASSENGER",
+              "value": "메모리시트(동승석)",
+              "loaded": false,
+              "repairJudgement": false
+            },
+            "repairJudgement": false,
+            "fillIn": true
+          },
+          "ventilationFrontSeats": {
+            "driverSeat": {
+              "option": "VENT_DRIVER",
+              "code": "VENT_DRIVER",
+              "value": "통풍시트(운전석)",
+              "loaded": true,
+              "repairJudgement": false
+            },
+            "passengerSeat": {
+              "option": "VENT_PASSENGER",
+              "code": "VENT_PASSENGER",
+              "value": "통풍시트(동승석)",
+              "loaded": true,
+              "repairJudgement": false
+            },
+            "repairJudgement": false,
+            "fillIn": true
+          },
+          "ventilationRearSeats": {
+            "option": "VENT_REAR",
+            "code": "VENT_REAR",
+            "value": "통풍시트(뒷좌석)",
+            "loaded": false,
+            "repairJudgement": false
+          }
+        },
+        "panelAndFrame": {
+          "isFreeAccident": false,
+          "hood": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "roofPanel": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "trunkDoor": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "radiatorSupport": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "frontPanel": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rearPanel": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "crossMember": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "floorPanel": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "trunkFloor": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftAPillar": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftBPillar": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftCPillar": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftFrontDoor": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftFrontFender": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftRearDoor": {
+            "status": {
+              "name": "REPAIRED_PLATE",
+              "description": "판금",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftRearFender": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftFrontWheelHouse": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftRearWheelHouse": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftInsidePanel": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftSideMember": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "leftSideSealPanel": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightAPillar": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightBPillar": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightCPillar": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightFrontDoor": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightFrontFender": {
+            "status": {
+              "name": "EXCHANGED",
+              "description": "교환",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightRearDoor": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightRearFender": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightFrontWheelHouse": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightRearWheelHouse": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightInsidePanel": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightSideMember": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          },
+          "rightSideSealPanel": {
+            "status": {
+              "name": "NORMAL",
+              "description": "정상",
+              "fillIn": true
+            },
+            "fillIn": true
+          }
+        },
+        "inspectorOpinion": {
+          "strength": "",
+          "weakness": ""
+        },
+        "inspectDocuments": [
+          {
+            "id": 1,
+            "inspectId": 1,
+            "type": "VEHICLE_FRONT_PHOTO",
+            "path": "/mock/1.jpg",
+            "fullPath": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2232%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%A0%84%EB%A9%B4%3C/text%3E%3C/svg%3E",
+            "descText": "",
+            "createdAt": "2026-11-20T11:00:00"
+          },
+          {
+            "id": 2,
+            "inspectId": 1,
+            "type": "VEHICLE_REAR_PHOTO",
+            "path": "/mock/2.jpg",
+            "fullPath": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2232%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%ED%9B%84%EB%A9%B4%3C/text%3E%3C/svg%3E",
+            "descText": "",
+            "createdAt": "2026-11-20T11:00:00"
+          },
+          {
+            "id": 3,
+            "inspectId": 1,
+            "type": "VEHICLE_DASHBOARD_PHOTO",
+            "path": "/mock/3.jpg",
+            "fullPath": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2232%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EA%B3%84%EA%B8%B0%ED%8C%90%3C/text%3E%3C/svg%3E",
+            "descText": "",
+            "createdAt": "2026-11-20T11:00:00"
+          },
+          {
+            "id": 4,
+            "inspectId": 1,
+            "type": "EVALUATION_EXTERIOR_PHOTO",
+            "path": "/mock/4.jpg",
+            "fullPath": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2232%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%99%B8%EB%B6%80%3C/text%3E%3C/svg%3E",
+            "descText": "",
+            "createdAt": "2026-11-20T11:00:00"
+          },
+          {
+            "id": 5,
+            "inspectId": 1,
+            "type": "EVALUATION_INTERIOR_PHOTO",
+            "path": "/mock/5.jpg",
+            "fullPath": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2232%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%8B%A4%EB%82%B4%3C/text%3E%3C/svg%3E",
+            "descText": "",
+            "createdAt": "2026-11-20T11:00:00"
+          },
+          {
+            "id": 6,
+            "inspectId": 1,
+            "type": "EVALUATION_WHEEL_PHOTO",
+            "path": "/mock/6.jpg",
+            "fullPath": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2232%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%ED%9C%A0%3C/text%3E%3C/svg%3E",
+            "descText": "",
+            "createdAt": "2026-11-20T11:00:00"
+          }
+        ]
+      }
+    },
+    "GET /estimate/read/common/v2/code": {
+      "body": {
+        "colors": [],
+        "seatColors": []
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "모달 · 평가 내역 확인 전 안내사항",
+      "when": "로그인한 사용자가 엔카체크 차량의 평가 내역서를 처음 열었을 때 (안내 동의 전)",
+      "note": "서버에서 주소의 carId로 GET /estimate/read/third-party/inspect/{carId}/detail을 불러 넘깁니다(evaluation-report/index.tsx:1082-1113, 응답 타입 packages/api/src/common/api-gateway/api-estimate-read.ts:483-689 GetInspectDetailResponse). 로그인 확인은 GET /site의 siteUser(store/modules/auth/index.ts:43-47)이며 비로그인이면 로그인 화면으로 보냅니다(index.tsx:1130-1139). 외장 색상은 color가 비면 customColor를 쓰는 분기(EvaluationReport.tsx:113-115)를 써서 색상 코드 응답은 빈 목록으로 두었습니다. 차량·평가 값은 예시값입니다."
+    },
+    {
+      "id": "report",
+      "title": "평가 내역서",
+      "when": "안내 모달에서 '동의하고 확인하기'를 눌러 평가 내역서를 볼 때 (사진, 차량 상태)",
+      "steps": [
+        {
+          "click": "button:has-text(\"동의하고 확인하기\")"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "id": "report-history",
+      "title": "평가 내역서 · 교환·정비 이력",
+      "when": "평가 내역서를 아래로 내려 교환/판금·누유·부품 이상 항목을 볼 때 (예: 앞휀더 교환, 뒷도어 판금)",
+      "steps": [
+        {
+          "click": "button:has-text(\"동의하고 확인하기\")"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "scroll": "text=누유•누수"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ]
+}

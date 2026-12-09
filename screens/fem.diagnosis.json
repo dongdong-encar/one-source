@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/diagnosis",
+	"source": "services/fem/src/pages/diagnosis/DiagnosisIntroPage.js",
+	"title": "엔카진단 소개",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "엔카진단 소개",
+			"when": "엔카진단 안내 링크로 들어왔을 때. 진단 차량의 의미·보상 범위를 소개하고, 하단에 '진단차량 확인 방법'·'진단차량 보러가기' 버튼이 있다"
+		}
+	],
+	"note": "정적 소개 화면(statics/diagnosis/DiagnosisIntroStatic). API 호출 없음. 하단 '진단차량 확인 방법'은 /diagnosis/check-guide로 가지만 master 라우트에 그 경로가 없어 404 처리됨(pages/diagnosis/DiagnosisPage.js) — 확인만, 케이스로 만들지 않음."
+}

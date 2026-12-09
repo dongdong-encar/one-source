@@ -1,0 +1,111 @@
+{
+  "service": "fem",
+  "route": "/landing/re-regist",
+  "source": "services/fem/src/pages/landing/ReRegistPage/index.js",
+  "title": "엔카진단 제휴 재등록 안내",
+  "query": {
+    "userId": "mockuser",
+    "carId": "12345678"
+  },
+  "mocks": {
+    "GET /legacy/cooperation/re-registration/cars": {
+      "body": {
+        "result": [
+          {
+            "car": {
+              "carName": "현대 쏘나타 (DN8) 2.0 프리미엄",
+              "carNo": "12가3456",
+              "advertisementEndDateTime": "2026-12-31T23:59:59"
+            },
+            "order": {
+              "free": false,
+              "registrationCount": 2
+            },
+            "user": {
+              "cooperationCode": "MOCK01"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "유료 재등록 안내",
+      "when": "광고가 끝나가는 제휴 차량의 재등록 안내 링크를 연 판매자에게, 유료 재등록 대상 차량 정보와 비용 발생 동의 체크가 보이는 상태",
+      "note": "진입: 쿼리 userId·carId(containers/landing/ReRegistContainer.js). GET /legacy/cooperation/re-registration/cars?userId&carId(api/api-gateway/legacy-user.js:138) 응답의 result[0]을 store reregist에 넣음(store/modules/carInfo.js:122). 화면(components/landing/ReRegistWrap/ReRegistWrap.js)은 car.carName/carNo/advertisementEndDateTime, order.free/status/registrationCount를 읽고, 등록하기 시 user.cooperationCode를 보냄. order.status의 정상 값은 코드에 없어(IMPOSSIBLE·COMPLETE만 비교) 비워 둠. 차량명·회차는 지어낸 값."
+    },
+    {
+      "id": "free",
+      "title": "무료 재등록 안내",
+      "when": "무료 재등록 대상 차량이라 비용 동의 체크 없이 '고객님 차량이 재등록 됩니다'가 보이는 상태",
+      "mocks": {
+        "GET /legacy/cooperation/re-registration/cars": {
+          "body": {
+            "result": [
+              {
+                "car": {
+                  "carName": "현대 쏘나타 (DN8) 2.0 프리미엄",
+                  "carNo": "12가3456",
+                  "advertisementEndDateTime": "2026-12-31T23:59:59"
+                },
+                "order": {
+                  "free": true,
+                  "registrationCount": 1
+                },
+                "user": {
+                  "cooperationCode": "MOCK01"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "note": "order.free=true면 문구가 바뀌고 동의 체크박스가 빠짐(ReRegistWrap.js)."
+    },
+    {
+      "id": "agree-error",
+      "title": "비용 동의 안 하고 등록하기 누른 경우",
+      "when": "유료 재등록에서 '재등록 비용 발생 동의'를 체크하지 않고 '등록하기'를 누르면 아래에 빨간 안내 문구가 뜬다",
+      "steps": [
+        {
+          "click": "button:has-text(\"등록하기\")"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "ReRegistContainer.js handleSubmit: 유료이고 checkAgree=false면 viewAgree=true → txt_error 문구."
+    },
+    {
+      "id": "impossible",
+      "title": "재등록 불가 차량",
+      "when": "재등록할 수 없는 차량(상태 IMPOSSIBLE)이라 불가 안내와 문의 전화번호만 보이는 상태",
+      "mocks": {
+        "GET /legacy/cooperation/re-registration/cars": {
+          "body": {
+            "result": [
+              {
+                "car": {
+                  "carName": "현대 쏘나타 (DN8) 2.0 프리미엄",
+                  "carNo": "12가3456",
+                  "advertisementEndDateTime": "2026-12-31T23:59:59"
+                },
+                "order": {
+                  "free": false,
+                  "status": "IMPOSSIBLE",
+                  "registrationCount": 2
+                },
+                "user": {
+                  "cooperationCode": "MOCK01"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "note": "isImpossible = (car·order 둘 다 없음) || (order.status === 'IMPOSSIBLE' && skipPolicy가 아님) || order.status === 'COMPLETE'(ReRegistWrap.js:13). 조회 실패·빈 응답(result 없음)도 같은 화면."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "service": "sell",
+  "route": "/self-register/car-info",
+  "source": "services/sell/src/pages/self-register/car-info/index.tsx",
+  "title": "직거래 · 차량·소유자 정보 검증(경유)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        },
+        "session": {
+          "siteUser": {
+            "id": "tester01"
+          }
+        }
+      }
+    },
+    "GET /legacy/usedcar/sale/car/simple": {
+      "body": []
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "sellerInputOwnerName": "홍길동"
+      }
+    },
+    "GET /usedcar/v1/external-vehicles/simple": {
+      "body": {
+        "vehicleNo": "12가3456",
+        "modelYear": "2020",
+        "modelGroupName": "그랜저",
+        "vehicleInquiryId": "mock-inquiry-1"
+      }
+    },
+    "GET /usedcar/v1/external-vehicles/detail": {
+      "status": 400,
+      "body": {
+        "errorCode": "92001",
+        "failCount": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "owner-fail-1",
+      "title": "얼럿 · 소유자명 확인 실패 1회차",
+      "when": "신청정보의 소유자명이 등록 정보와 달라 처음 실패했을 때 (확인을 누르면 내차팔기 홈으로)",
+      "note": "이 화면은 \"정보를 불러오는 중\" 문구만 보여 주고 검증이 끝나면 바로 다음 화면으로 넘어가는 경유 화면입니다. 화면에 머무는 상태는 아래 얼럿·모달뿐입니다. 차량번호·소유자명은 임시저장 신청정보(plateNumber, sellerInputOwnerName)에서 읽습니다(store/modules/apply/converter.tsx).",
+      "unstable": "image"
+    },
+    {
+      "id": "owner-guide",
+      "title": "모달 · 소유자명 확인 안내",
+      "when": "소유자명 확인 실패가 2~3회째일 때",
+      "mocks": {
+        "GET /usedcar/v1/external-vehicles/detail": {
+          "status": 400,
+          "body": {
+            "errorCode": "92001",
+            "failCount": 2
+          }
+        }
+      },
+      "unstable": "image"
+    },
+    {
+      "id": "owner-missing",
+      "title": "모달 · 소유자명 없음",
+      "when": "신청정보에 소유자명이 없는 채로 들어왔을 때 (확인을 누르면 내차팔기 홈으로)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            }
+          }
+        }
+      },
+      "unstable": "image"
+    },
+    {
+      "id": "unidentified-car",
+      "title": "모달 · 미확인 차량",
+      "when": "차량번호 조회 결과가 미확인 차량일 때 (오류 코드 91011·93002·91018)",
+      "mocks": {
+        "GET /usedcar/v1/external-vehicles/simple": {
+          "status": 400,
+          "body": {
+            "errorCode": "91011",
+            "description": ""
+          }
+        }
+      },
+      "unstable": "image"
+    }
+  ]
+}

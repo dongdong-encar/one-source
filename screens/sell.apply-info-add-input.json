@@ -1,0 +1,1377 @@
+{
+  "service": "sell",
+  "route": "/apply/info-add-input",
+  "source": "services/sell/src/pages/apply/info-add-input/index.tsx",
+  "title": "셀프 신청 · 입력정보 확인(추가입력)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+      "body": {
+        "estimateProcessType": "MANUAL",
+        "autoBeginsSelectedOptions": {
+          "autoBeginsOptionDtoList": [
+            {
+              "optionName": "파노라마 선루프",
+              "optionMemo": "",
+              "optionPrice": "1100000"
+            },
+            {
+              "optionName": "헤드업 디스플레이",
+              "optionMemo": "",
+              "optionPrice": "980000"
+            }
+          ]
+        },
+        "estimateAddImages": [],
+        "estimateImages": [
+          {
+            "id": 1,
+            "estimateId": 1,
+            "imagePath": "/estimate/sample/required-1.jpg",
+            "key": "estimate/sample/required-1.jpg",
+            "imageType": "VEHICLE_FRONT",
+            "created": 1764730800000
+          },
+          {
+            "id": 2,
+            "estimateId": 1,
+            "imagePath": "/estimate/sample/required-2.jpg",
+            "key": "estimate/sample/required-2.jpg",
+            "imageType": "VEHICLE_REAR",
+            "created": 1764730800000
+          },
+          {
+            "id": 3,
+            "estimateId": 1,
+            "imagePath": "/estimate/sample/required-3.jpg",
+            "key": "estimate/sample/required-3.jpg",
+            "imageType": "VEHICLE_LEFT",
+            "created": 1764730800000
+          },
+          {
+            "id": 4,
+            "estimateId": 1,
+            "imagePath": "/estimate/sample/required-4.jpg",
+            "key": "estimate/sample/required-4.jpg",
+            "imageType": "VEHICLE_RIGHT",
+            "created": 1764730800000
+          },
+          {
+            "id": 5,
+            "estimateId": 1,
+            "imagePath": "/estimate/sample/required-5.jpg",
+            "key": "estimate/sample/required-5.jpg",
+            "imageType": "VEHICLE_DASHBOARD",
+            "created": 1764730800000
+          }
+        ],
+        "location": {
+          "active": true,
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        },
+        "temporaryContent": {
+          "temporaryId": "T1",
+          "estimateId": 1,
+          "estimateCarInfo": {
+            "carType": "car",
+            "plateNumber": "12가3456",
+            "manufacturer": {
+              "code": "001",
+              "value": "현대"
+            },
+            "model": {
+              "code": "001",
+              "value": "그랜저 IG"
+            },
+            "badge": {
+              "code": "001",
+              "value": "2.4 가솔린"
+            },
+            "badgeDetail": {
+              "code": "001",
+              "value": "프리미엄"
+            },
+            "fuel": {
+              "code": "001",
+              "value": "가솔린"
+            },
+            "transmission": {
+              "code": "001",
+              "value": "오토"
+            },
+            "displacement": 2359,
+            "year": "201905",
+            "formYear": "2019"
+          },
+          "exchangeType": "NO",
+          "exchangeComment": "",
+          "panel": null,
+          "frame": null,
+          "smartKeyCount": "TWO",
+          "panelScratchCount": "ONE_TO_TWO",
+          "wheelScratchCount": "NONE",
+          "badTireStatusType": "NONE",
+          "additionalRepairNeededPart": "",
+          "additionalRepairNeededPartFlag": "NO",
+          "vehicleOption": {
+            "list": [
+              {
+                "code": "010",
+                "value": "선루프"
+              },
+              {
+                "code": "005",
+                "value": "내비게이션"
+              },
+              {
+                "code": "021",
+                "value": "열선시트(앞좌석)"
+              },
+              {
+                "code": "022",
+                "value": "열선시트(뒷좌석)"
+              }
+            ],
+            "additionalAdvantage": "비흡연 차량, 실내 깨끗합니다.",
+            "additionalOption": "블랙박스, 하이패스",
+            "color": "흰색",
+            "customColor": "",
+            "leaseType": {
+              "name": "NONE",
+              "code": "NONE",
+              "description": "일반 차량"
+            },
+            "pureNavigation": true
+          },
+          "drivenDistance": 46000
+        },
+        "accessBasicOption": true,
+        "accessEtcOption": true,
+        "accessAdvantage": true,
+        "encarUser": true,
+        "pageAccessPossible": true,
+        "estimateProResultType": null,
+        "sellerUniqueId": "U1",
+        "encryptedEstimateId": "E1"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "모두 입력됨",
+      "when": "사진 5장과 차량 정보·옵션·사고 이력·차량 상태가 모두 저장돼 있을 때 (다음 버튼 활성)"
+    },
+    {
+      "id": "bottom",
+      "title": "모두 입력됨 · 화면 아래쪽",
+      "when": "모두 입력된 상태에서 화면을 아래로 내려 사고 이력·차량 상태·다음 버튼을 볼 때",
+      "steps": [
+        {
+          "scroll": "text=차량 상태"
+        }
+      ]
+    },
+    {
+      "id": "incomplete",
+      "title": "미입력 항목 있음",
+      "when": "사진·색상·주행거리·거래 지역·리스·옵션·사고 이력·차량 상태가 아직 저장되지 않았을 때 (안내 문구가 바뀌고 다음 버튼 비활성)",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+          "body": {
+            "estimateProcessType": "MANUAL",
+            "autoBeginsSelectedOptions": {
+              "autoBeginsOptionDtoList": []
+            },
+            "estimateAddImages": [],
+            "estimateImages": [],
+            "location": null,
+            "temporaryContent": {
+              "temporaryId": "T1",
+              "estimateId": 1,
+              "estimateCarInfo": {
+                "carType": "car",
+                "plateNumber": "12가3456",
+                "manufacturer": {
+                  "code": "001",
+                  "value": "현대"
+                },
+                "model": {
+                  "code": "001",
+                  "value": "그랜저 IG"
+                },
+                "badge": {
+                  "code": "001",
+                  "value": "2.4 가솔린"
+                },
+                "badgeDetail": {
+                  "code": "001",
+                  "value": "프리미엄"
+                },
+                "fuel": {
+                  "code": "001",
+                  "value": "가솔린"
+                },
+                "transmission": {
+                  "code": "001",
+                  "value": "오토"
+                },
+                "displacement": 2359,
+                "year": "201905",
+                "formYear": "2019"
+              },
+              "exchangeType": null,
+              "exchangeComment": "",
+              "panel": null,
+              "frame": null,
+              "smartKeyCount": null,
+              "panelScratchCount": null,
+              "wheelScratchCount": null,
+              "badTireStatusType": null,
+              "additionalRepairNeededPart": "",
+              "additionalRepairNeededPartFlag": null,
+              "vehicleOption": null,
+              "drivenDistance": null
+            },
+            "accessBasicOption": false,
+            "accessEtcOption": false,
+            "accessAdvantage": false,
+            "encarUser": true,
+            "pageAccessPossible": true,
+            "estimateProResultType": null,
+            "sellerUniqueId": "U1",
+            "encryptedEstimateId": "E1"
+          }
+        }
+      }
+    },
+    {
+      "id": "incomplete-bottom",
+      "title": "미입력 항목 있음 · 화면 아래쪽",
+      "when": "미입력 상태에서 화면을 아래로 내려 사고 이력·차량 상태의 입력 안내를 볼 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+          "body": {
+            "estimateProcessType": "MANUAL",
+            "autoBeginsSelectedOptions": {
+              "autoBeginsOptionDtoList": []
+            },
+            "estimateAddImages": [],
+            "estimateImages": [],
+            "location": null,
+            "temporaryContent": {
+              "temporaryId": "T1",
+              "estimateId": 1,
+              "estimateCarInfo": {
+                "carType": "car",
+                "plateNumber": "12가3456",
+                "manufacturer": {
+                  "code": "001",
+                  "value": "현대"
+                },
+                "model": {
+                  "code": "001",
+                  "value": "그랜저 IG"
+                },
+                "badge": {
+                  "code": "001",
+                  "value": "2.4 가솔린"
+                },
+                "badgeDetail": {
+                  "code": "001",
+                  "value": "프리미엄"
+                },
+                "fuel": {
+                  "code": "001",
+                  "value": "가솔린"
+                },
+                "transmission": {
+                  "code": "001",
+                  "value": "오토"
+                },
+                "displacement": 2359,
+                "year": "201905",
+                "formYear": "2019"
+              },
+              "exchangeType": null,
+              "exchangeComment": "",
+              "panel": null,
+              "frame": null,
+              "smartKeyCount": null,
+              "panelScratchCount": null,
+              "wheelScratchCount": null,
+              "badTireStatusType": null,
+              "additionalRepairNeededPart": "",
+              "additionalRepairNeededPartFlag": null,
+              "vehicleOption": null,
+              "drivenDistance": null
+            },
+            "accessBasicOption": false,
+            "accessEtcOption": false,
+            "accessAdvantage": false,
+            "encarUser": true,
+            "pageAccessPossible": true,
+            "estimateProResultType": null,
+            "sellerUniqueId": "U1",
+            "encryptedEstimateId": "E1"
+          }
+        }
+      },
+      "steps": [
+        {
+          "scroll": "text=차량 상태"
+        }
+      ]
+    },
+    {
+      "id": "accident",
+      "title": "사고 이력 있음 · 수리 필요사항 있음",
+      "when": "외판·골격의 교환/판금 부위와 정비·수리 필요사항이 저장돼 있을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+          "body": {
+            "estimateProcessType": "MANUAL",
+            "autoBeginsSelectedOptions": {
+              "autoBeginsOptionDtoList": [
+                {
+                  "optionName": "파노라마 선루프",
+                  "optionMemo": "",
+                  "optionPrice": "1100000"
+                },
+                {
+                  "optionName": "헤드업 디스플레이",
+                  "optionMemo": "",
+                  "optionPrice": "980000"
+                }
+              ]
+            },
+            "estimateAddImages": [],
+            "estimateImages": [
+              {
+                "id": 1,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-1.jpg",
+                "key": "estimate/sample/required-1.jpg",
+                "imageType": "VEHICLE_FRONT",
+                "created": 1764730800000
+              },
+              {
+                "id": 2,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-2.jpg",
+                "key": "estimate/sample/required-2.jpg",
+                "imageType": "VEHICLE_REAR",
+                "created": 1764730800000
+              },
+              {
+                "id": 3,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-3.jpg",
+                "key": "estimate/sample/required-3.jpg",
+                "imageType": "VEHICLE_LEFT",
+                "created": 1764730800000
+              },
+              {
+                "id": 4,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-4.jpg",
+                "key": "estimate/sample/required-4.jpg",
+                "imageType": "VEHICLE_RIGHT",
+                "created": 1764730800000
+              },
+              {
+                "id": 5,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-5.jpg",
+                "key": "estimate/sample/required-5.jpg",
+                "imageType": "VEHICLE_DASHBOARD",
+                "created": 1764730800000
+              }
+            ],
+            "location": {
+              "active": true,
+              "sidoCd": "SD001",
+              "sidoNm": "서울",
+              "sigunguCd": "SG001",
+              "sigunguNm": "강남구"
+            },
+            "temporaryContent": {
+              "temporaryId": "T1",
+              "estimateId": 1,
+              "estimateCarInfo": {
+                "carType": "car",
+                "plateNumber": "12가3456",
+                "manufacturer": {
+                  "code": "001",
+                  "value": "현대"
+                },
+                "model": {
+                  "code": "001",
+                  "value": "그랜저 IG"
+                },
+                "badge": {
+                  "code": "001",
+                  "value": "2.4 가솔린"
+                },
+                "badgeDetail": {
+                  "code": "001",
+                  "value": "프리미엄"
+                },
+                "fuel": {
+                  "code": "001",
+                  "value": "가솔린"
+                },
+                "transmission": {
+                  "code": "001",
+                  "value": "오토"
+                },
+                "displacement": 2359,
+                "year": "201905",
+                "formYear": "2019"
+              },
+              "exchangeType": "YES",
+              "exchangeComment": "",
+              "panel": {
+                "bonnet": "EXCHANGE",
+                "frontDoorLeft": "SHEETING",
+                "trunkDoor": "NO"
+              },
+              "frame": {
+                "frontPanel": "EXCHANGE",
+                "rearWheelHouseRight": "SHEETING"
+              },
+              "smartKeyCount": "ONE",
+              "panelScratchCount": "THREE_TO_FOUR",
+              "wheelScratchCount": "TWO",
+              "badTireStatusType": "FRONT",
+              "additionalRepairNeededPart": "엔진오일 누유가 조금 있습니다.",
+              "additionalRepairNeededPartFlag": "YES",
+              "vehicleOption": {
+                "list": [
+                  {
+                    "code": "010",
+                    "value": "선루프"
+                  },
+                  {
+                    "code": "005",
+                    "value": "내비게이션"
+                  },
+                  {
+                    "code": "021",
+                    "value": "열선시트(앞좌석)"
+                  },
+                  {
+                    "code": "022",
+                    "value": "열선시트(뒷좌석)"
+                  }
+                ],
+                "additionalAdvantage": "비흡연 차량, 실내 깨끗합니다.",
+                "additionalOption": "블랙박스, 하이패스",
+                "color": "흰색",
+                "customColor": "",
+                "leaseType": {
+                  "name": "NONE",
+                  "code": "NONE",
+                  "description": "일반 차량"
+                },
+                "pureNavigation": true
+              },
+              "drivenDistance": 46000
+            },
+            "accessBasicOption": true,
+            "accessEtcOption": true,
+            "accessAdvantage": true,
+            "encarUser": true,
+            "pageAccessPossible": true,
+            "estimateProResultType": null,
+            "sellerUniqueId": "U1",
+            "encryptedEstimateId": "E1"
+          }
+        }
+      },
+      "steps": [
+        {
+          "scroll": "text=차량 상태"
+        }
+      ]
+    },
+    {
+      "id": "no-reduction",
+      "title": "차량 상태 · 무감가로 견적받기",
+      "when": "차량 상태를 직접 입력하지 않고 \"무감가로 견적받기\"를 선택했을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+          "body": {
+            "estimateProcessType": "NO_REDUCTION",
+            "autoBeginsSelectedOptions": {
+              "autoBeginsOptionDtoList": [
+                {
+                  "optionName": "파노라마 선루프",
+                  "optionMemo": "",
+                  "optionPrice": "1100000"
+                },
+                {
+                  "optionName": "헤드업 디스플레이",
+                  "optionMemo": "",
+                  "optionPrice": "980000"
+                }
+              ]
+            },
+            "estimateAddImages": [],
+            "estimateImages": [
+              {
+                "id": 1,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-1.jpg",
+                "key": "estimate/sample/required-1.jpg",
+                "imageType": "VEHICLE_FRONT",
+                "created": 1764730800000
+              },
+              {
+                "id": 2,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-2.jpg",
+                "key": "estimate/sample/required-2.jpg",
+                "imageType": "VEHICLE_REAR",
+                "created": 1764730800000
+              },
+              {
+                "id": 3,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-3.jpg",
+                "key": "estimate/sample/required-3.jpg",
+                "imageType": "VEHICLE_LEFT",
+                "created": 1764730800000
+              },
+              {
+                "id": 4,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-4.jpg",
+                "key": "estimate/sample/required-4.jpg",
+                "imageType": "VEHICLE_RIGHT",
+                "created": 1764730800000
+              },
+              {
+                "id": 5,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-5.jpg",
+                "key": "estimate/sample/required-5.jpg",
+                "imageType": "VEHICLE_DASHBOARD",
+                "created": 1764730800000
+              }
+            ],
+            "location": {
+              "active": true,
+              "sidoCd": "SD001",
+              "sidoNm": "서울",
+              "sigunguCd": "SG001",
+              "sigunguNm": "강남구"
+            },
+            "temporaryContent": {
+              "temporaryId": "T1",
+              "estimateId": 1,
+              "estimateCarInfo": {
+                "carType": "car",
+                "plateNumber": "12가3456",
+                "manufacturer": {
+                  "code": "001",
+                  "value": "현대"
+                },
+                "model": {
+                  "code": "001",
+                  "value": "그랜저 IG"
+                },
+                "badge": {
+                  "code": "001",
+                  "value": "2.4 가솔린"
+                },
+                "badgeDetail": {
+                  "code": "001",
+                  "value": "프리미엄"
+                },
+                "fuel": {
+                  "code": "001",
+                  "value": "가솔린"
+                },
+                "transmission": {
+                  "code": "001",
+                  "value": "오토"
+                },
+                "displacement": 2359,
+                "year": "201905",
+                "formYear": "2019"
+              },
+              "exchangeType": "NO",
+              "exchangeComment": "",
+              "panel": null,
+              "frame": null,
+              "smartKeyCount": "TWO",
+              "panelScratchCount": "ONE_TO_TWO",
+              "wheelScratchCount": "NONE",
+              "badTireStatusType": "NONE",
+              "additionalRepairNeededPart": "",
+              "additionalRepairNeededPartFlag": "NO",
+              "vehicleOption": {
+                "list": [
+                  {
+                    "code": "010",
+                    "value": "선루프"
+                  },
+                  {
+                    "code": "005",
+                    "value": "내비게이션"
+                  },
+                  {
+                    "code": "021",
+                    "value": "열선시트(앞좌석)"
+                  },
+                  {
+                    "code": "022",
+                    "value": "열선시트(뒷좌석)"
+                  }
+                ],
+                "additionalAdvantage": "비흡연 차량, 실내 깨끗합니다.",
+                "additionalOption": "블랙박스, 하이패스",
+                "color": "흰색",
+                "customColor": "",
+                "leaseType": {
+                  "name": "NONE",
+                  "code": "NONE",
+                  "description": "일반 차량"
+                },
+                "pureNavigation": true
+              },
+              "drivenDistance": 46000
+            },
+            "accessBasicOption": true,
+            "accessEtcOption": true,
+            "accessAdvantage": true,
+            "encarUser": true,
+            "pageAccessPossible": true,
+            "estimateProResultType": null,
+            "sellerUniqueId": "U1",
+            "encryptedEstimateId": "E1"
+          }
+        }
+      },
+      "steps": [
+        {
+          "scroll": "text=차량 상태"
+        }
+      ]
+    },
+    {
+      "id": "highest-price",
+      "title": "차량 상태 · 최고가로 견적받기",
+      "when": "차량 상태를 직접 입력하지 않고 \"최고가로 견적받기\"를 선택했을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+          "body": {
+            "estimateProcessType": "HIGHEST_PRICE",
+            "autoBeginsSelectedOptions": {
+              "autoBeginsOptionDtoList": [
+                {
+                  "optionName": "파노라마 선루프",
+                  "optionMemo": "",
+                  "optionPrice": "1100000"
+                },
+                {
+                  "optionName": "헤드업 디스플레이",
+                  "optionMemo": "",
+                  "optionPrice": "980000"
+                }
+              ]
+            },
+            "estimateAddImages": [],
+            "estimateImages": [
+              {
+                "id": 1,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-1.jpg",
+                "key": "estimate/sample/required-1.jpg",
+                "imageType": "VEHICLE_FRONT",
+                "created": 1764730800000
+              },
+              {
+                "id": 2,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-2.jpg",
+                "key": "estimate/sample/required-2.jpg",
+                "imageType": "VEHICLE_REAR",
+                "created": 1764730800000
+              },
+              {
+                "id": 3,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-3.jpg",
+                "key": "estimate/sample/required-3.jpg",
+                "imageType": "VEHICLE_LEFT",
+                "created": 1764730800000
+              },
+              {
+                "id": 4,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-4.jpg",
+                "key": "estimate/sample/required-4.jpg",
+                "imageType": "VEHICLE_RIGHT",
+                "created": 1764730800000
+              },
+              {
+                "id": 5,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-5.jpg",
+                "key": "estimate/sample/required-5.jpg",
+                "imageType": "VEHICLE_DASHBOARD",
+                "created": 1764730800000
+              }
+            ],
+            "location": {
+              "active": true,
+              "sidoCd": "SD001",
+              "sidoNm": "서울",
+              "sigunguCd": "SG001",
+              "sigunguNm": "강남구"
+            },
+            "temporaryContent": {
+              "temporaryId": "T1",
+              "estimateId": 1,
+              "estimateCarInfo": {
+                "carType": "car",
+                "plateNumber": "12가3456",
+                "manufacturer": {
+                  "code": "001",
+                  "value": "현대"
+                },
+                "model": {
+                  "code": "001",
+                  "value": "그랜저 IG"
+                },
+                "badge": {
+                  "code": "001",
+                  "value": "2.4 가솔린"
+                },
+                "badgeDetail": {
+                  "code": "001",
+                  "value": "프리미엄"
+                },
+                "fuel": {
+                  "code": "001",
+                  "value": "가솔린"
+                },
+                "transmission": {
+                  "code": "001",
+                  "value": "오토"
+                },
+                "displacement": 2359,
+                "year": "201905",
+                "formYear": "2019"
+              },
+              "exchangeType": "NO",
+              "exchangeComment": "",
+              "panel": null,
+              "frame": null,
+              "smartKeyCount": "TWO",
+              "panelScratchCount": "ONE_TO_TWO",
+              "wheelScratchCount": "NONE",
+              "badTireStatusType": "NONE",
+              "additionalRepairNeededPart": "",
+              "additionalRepairNeededPartFlag": "NO",
+              "vehicleOption": {
+                "list": [
+                  {
+                    "code": "010",
+                    "value": "선루프"
+                  },
+                  {
+                    "code": "005",
+                    "value": "내비게이션"
+                  },
+                  {
+                    "code": "021",
+                    "value": "열선시트(앞좌석)"
+                  },
+                  {
+                    "code": "022",
+                    "value": "열선시트(뒷좌석)"
+                  }
+                ],
+                "additionalAdvantage": "비흡연 차량, 실내 깨끗합니다.",
+                "additionalOption": "블랙박스, 하이패스",
+                "color": "흰색",
+                "customColor": "",
+                "leaseType": {
+                  "name": "NONE",
+                  "code": "NONE",
+                  "description": "일반 차량"
+                },
+                "pureNavigation": true
+              },
+              "drivenDistance": 46000
+            },
+            "accessBasicOption": true,
+            "accessEtcOption": true,
+            "accessAdvantage": true,
+            "encarUser": true,
+            "pageAccessPossible": true,
+            "estimateProResultType": null,
+            "sellerUniqueId": "U1",
+            "encryptedEstimateId": "E1"
+          }
+        }
+      },
+      "steps": [
+        {
+          "scroll": "text=차량 상태"
+        }
+      ]
+    },
+    {
+      "id": "image-tip",
+      "title": "바텀시트 · 차량사진 안내",
+      "when": "차량사진 제목 옆 물음표를 눌렀을 때",
+      "steps": [
+        {
+          "click": "[aria-label=\"image_layer_open\"]"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "other-account",
+      "title": "레이어 · 다른 계정으로 로그인됨",
+      "when": "회원 신청 건인데 신청한 계정과 다른 계정으로 로그인해 들어왔을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/match": {
+          "status": 401,
+          "body": {}
+        }
+      }
+    },
+    {
+      "id": "not-accessible",
+      "title": "얼럿 · 잘못된 접근",
+      "when": "임시저장 전 단계의 신청 건으로 들어왔을 때 (확인을 누르면 내차팔기 홈으로 이동)",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+          "body": {
+            "estimateProcessType": "MANUAL",
+            "autoBeginsSelectedOptions": {
+              "autoBeginsOptionDtoList": [
+                {
+                  "optionName": "파노라마 선루프",
+                  "optionMemo": "",
+                  "optionPrice": "1100000"
+                },
+                {
+                  "optionName": "헤드업 디스플레이",
+                  "optionMemo": "",
+                  "optionPrice": "980000"
+                }
+              ]
+            },
+            "estimateAddImages": [],
+            "estimateImages": [
+              {
+                "id": 1,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-1.jpg",
+                "key": "estimate/sample/required-1.jpg",
+                "imageType": "VEHICLE_FRONT",
+                "created": 1764730800000
+              },
+              {
+                "id": 2,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-2.jpg",
+                "key": "estimate/sample/required-2.jpg",
+                "imageType": "VEHICLE_REAR",
+                "created": 1764730800000
+              },
+              {
+                "id": 3,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-3.jpg",
+                "key": "estimate/sample/required-3.jpg",
+                "imageType": "VEHICLE_LEFT",
+                "created": 1764730800000
+              },
+              {
+                "id": 4,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-4.jpg",
+                "key": "estimate/sample/required-4.jpg",
+                "imageType": "VEHICLE_RIGHT",
+                "created": 1764730800000
+              },
+              {
+                "id": 5,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-5.jpg",
+                "key": "estimate/sample/required-5.jpg",
+                "imageType": "VEHICLE_DASHBOARD",
+                "created": 1764730800000
+              }
+            ],
+            "location": {
+              "active": true,
+              "sidoCd": "SD001",
+              "sidoNm": "서울",
+              "sigunguCd": "SG001",
+              "sigunguNm": "강남구"
+            },
+            "temporaryContent": {
+              "temporaryId": "T1",
+              "estimateId": 1,
+              "estimateCarInfo": {
+                "carType": "car",
+                "plateNumber": "12가3456",
+                "manufacturer": {
+                  "code": "001",
+                  "value": "현대"
+                },
+                "model": {
+                  "code": "001",
+                  "value": "그랜저 IG"
+                },
+                "badge": {
+                  "code": "001",
+                  "value": "2.4 가솔린"
+                },
+                "badgeDetail": {
+                  "code": "001",
+                  "value": "프리미엄"
+                },
+                "fuel": {
+                  "code": "001",
+                  "value": "가솔린"
+                },
+                "transmission": {
+                  "code": "001",
+                  "value": "오토"
+                },
+                "displacement": 2359,
+                "year": "201905",
+                "formYear": "2019"
+              },
+              "exchangeType": "NO",
+              "exchangeComment": "",
+              "panel": null,
+              "frame": null,
+              "smartKeyCount": "TWO",
+              "panelScratchCount": "ONE_TO_TWO",
+              "wheelScratchCount": "NONE",
+              "badTireStatusType": "NONE",
+              "additionalRepairNeededPart": "",
+              "additionalRepairNeededPartFlag": "NO",
+              "vehicleOption": {
+                "list": [
+                  {
+                    "code": "010",
+                    "value": "선루프"
+                  },
+                  {
+                    "code": "005",
+                    "value": "내비게이션"
+                  },
+                  {
+                    "code": "021",
+                    "value": "열선시트(앞좌석)"
+                  },
+                  {
+                    "code": "022",
+                    "value": "열선시트(뒷좌석)"
+                  }
+                ],
+                "additionalAdvantage": "비흡연 차량, 실내 깨끗합니다.",
+                "additionalOption": "블랙박스, 하이패스",
+                "color": "흰색",
+                "customColor": "",
+                "leaseType": {
+                  "name": "NONE",
+                  "code": "NONE",
+                  "description": "일반 차량"
+                },
+                "pureNavigation": true
+              },
+              "drivenDistance": 46000
+            },
+            "accessBasicOption": true,
+            "accessEtcOption": true,
+            "accessAdvantage": true,
+            "encarUser": true,
+            "pageAccessPossible": false,
+            "estimateProResultType": null,
+            "sellerUniqueId": "U1",
+            "encryptedEstimateId": "E1"
+          }
+        }
+      }
+    },
+    {
+      "id": "not-displayed",
+      "title": "모달 · 차량을 찾을 수 없음",
+      "when": "내차고에서 삭제(숨김)된 차량의 신청 건으로 들어왔을 때 (확인을 누르면 내차팔기 홈으로 이동)",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+          "body": {
+            "estimateProcessType": "MANUAL",
+            "autoBeginsSelectedOptions": {
+              "autoBeginsOptionDtoList": [
+                {
+                  "optionName": "파노라마 선루프",
+                  "optionMemo": "",
+                  "optionPrice": "1100000"
+                },
+                {
+                  "optionName": "헤드업 디스플레이",
+                  "optionMemo": "",
+                  "optionPrice": "980000"
+                }
+              ]
+            },
+            "estimateAddImages": [],
+            "estimateImages": [
+              {
+                "id": 1,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-1.jpg",
+                "key": "estimate/sample/required-1.jpg",
+                "imageType": "VEHICLE_FRONT",
+                "created": 1764730800000
+              },
+              {
+                "id": 2,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-2.jpg",
+                "key": "estimate/sample/required-2.jpg",
+                "imageType": "VEHICLE_REAR",
+                "created": 1764730800000
+              },
+              {
+                "id": 3,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-3.jpg",
+                "key": "estimate/sample/required-3.jpg",
+                "imageType": "VEHICLE_LEFT",
+                "created": 1764730800000
+              },
+              {
+                "id": 4,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-4.jpg",
+                "key": "estimate/sample/required-4.jpg",
+                "imageType": "VEHICLE_RIGHT",
+                "created": 1764730800000
+              },
+              {
+                "id": 5,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-5.jpg",
+                "key": "estimate/sample/required-5.jpg",
+                "imageType": "VEHICLE_DASHBOARD",
+                "created": 1764730800000
+              }
+            ],
+            "location": {
+              "active": true,
+              "sidoCd": "SD001",
+              "sidoNm": "서울",
+              "sigunguCd": "SG001",
+              "sigunguNm": "강남구"
+            },
+            "temporaryContent": {
+              "temporaryId": "T1",
+              "estimateId": 1,
+              "estimateCarInfo": {
+                "carType": "car",
+                "plateNumber": "12가3456",
+                "manufacturer": {
+                  "code": "001",
+                  "value": "현대"
+                },
+                "model": {
+                  "code": "001",
+                  "value": "그랜저 IG"
+                },
+                "badge": {
+                  "code": "001",
+                  "value": "2.4 가솔린"
+                },
+                "badgeDetail": {
+                  "code": "001",
+                  "value": "프리미엄"
+                },
+                "fuel": {
+                  "code": "001",
+                  "value": "가솔린"
+                },
+                "transmission": {
+                  "code": "001",
+                  "value": "오토"
+                },
+                "displacement": 2359,
+                "year": "201905",
+                "formYear": "2019"
+              },
+              "exchangeType": "NO",
+              "exchangeComment": "",
+              "panel": null,
+              "frame": null,
+              "smartKeyCount": "TWO",
+              "panelScratchCount": "ONE_TO_TWO",
+              "wheelScratchCount": "NONE",
+              "badTireStatusType": "NONE",
+              "additionalRepairNeededPart": "",
+              "additionalRepairNeededPartFlag": "NO",
+              "vehicleOption": {
+                "list": [
+                  {
+                    "code": "010",
+                    "value": "선루프"
+                  },
+                  {
+                    "code": "005",
+                    "value": "내비게이션"
+                  },
+                  {
+                    "code": "021",
+                    "value": "열선시트(앞좌석)"
+                  },
+                  {
+                    "code": "022",
+                    "value": "열선시트(뒷좌석)"
+                  }
+                ],
+                "additionalAdvantage": "비흡연 차량, 실내 깨끗합니다.",
+                "additionalOption": "블랙박스, 하이패스",
+                "color": "흰색",
+                "customColor": "",
+                "leaseType": {
+                  "name": "NONE",
+                  "code": "NONE",
+                  "description": "일반 차량"
+                },
+                "pureNavigation": true
+              },
+              "drivenDistance": 46000
+            },
+            "accessBasicOption": true,
+            "accessEtcOption": true,
+            "accessAdvantage": true,
+            "encarUser": true,
+            "pageAccessPossible": true,
+            "estimateProResultType": null,
+            "sellerUniqueId": "U1",
+            "encryptedEstimateId": "E1",
+            "isDisplayed": false
+          }
+        }
+      }
+    },
+    {
+      "id": "picture-request-done",
+      "title": "얼럿 · 사진등록 완료로 신청 완료",
+      "when": "사진 대기 중이던 신청 건으로 들어왔고 입찰 시작 처리가 성공했을 때 (확인을 누르면 견적 상세로 이동)",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+          "body": {
+            "estimateProcessType": "MANUAL",
+            "autoBeginsSelectedOptions": {
+              "autoBeginsOptionDtoList": [
+                {
+                  "optionName": "파노라마 선루프",
+                  "optionMemo": "",
+                  "optionPrice": "1100000"
+                },
+                {
+                  "optionName": "헤드업 디스플레이",
+                  "optionMemo": "",
+                  "optionPrice": "980000"
+                }
+              ]
+            },
+            "estimateAddImages": [],
+            "estimateImages": [
+              {
+                "id": 1,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-1.jpg",
+                "key": "estimate/sample/required-1.jpg",
+                "imageType": "VEHICLE_FRONT",
+                "created": 1764730800000
+              },
+              {
+                "id": 2,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-2.jpg",
+                "key": "estimate/sample/required-2.jpg",
+                "imageType": "VEHICLE_REAR",
+                "created": 1764730800000
+              },
+              {
+                "id": 3,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-3.jpg",
+                "key": "estimate/sample/required-3.jpg",
+                "imageType": "VEHICLE_LEFT",
+                "created": 1764730800000
+              },
+              {
+                "id": 4,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-4.jpg",
+                "key": "estimate/sample/required-4.jpg",
+                "imageType": "VEHICLE_RIGHT",
+                "created": 1764730800000
+              },
+              {
+                "id": 5,
+                "estimateId": 1,
+                "imagePath": "/estimate/sample/required-5.jpg",
+                "key": "estimate/sample/required-5.jpg",
+                "imageType": "VEHICLE_DASHBOARD",
+                "created": 1764730800000
+              }
+            ],
+            "location": {
+              "active": true,
+              "sidoCd": "SD001",
+              "sidoNm": "서울",
+              "sigunguCd": "SG001",
+              "sigunguNm": "강남구"
+            },
+            "temporaryContent": {
+              "temporaryId": "T1",
+              "estimateId": 1,
+              "estimateCarInfo": {
+                "carType": "car",
+                "plateNumber": "12가3456",
+                "manufacturer": {
+                  "code": "001",
+                  "value": "현대"
+                },
+                "model": {
+                  "code": "001",
+                  "value": "그랜저 IG"
+                },
+                "badge": {
+                  "code": "001",
+                  "value": "2.4 가솔린"
+                },
+                "badgeDetail": {
+                  "code": "001",
+                  "value": "프리미엄"
+                },
+                "fuel": {
+                  "code": "001",
+                  "value": "가솔린"
+                },
+                "transmission": {
+                  "code": "001",
+                  "value": "오토"
+                },
+                "displacement": 2359,
+                "year": "201905",
+                "formYear": "2019"
+              },
+              "exchangeType": "NO",
+              "exchangeComment": "",
+              "panel": null,
+              "frame": null,
+              "smartKeyCount": "TWO",
+              "panelScratchCount": "ONE_TO_TWO",
+              "wheelScratchCount": "NONE",
+              "badTireStatusType": "NONE",
+              "additionalRepairNeededPart": "",
+              "additionalRepairNeededPartFlag": "NO",
+              "vehicleOption": {
+                "list": [
+                  {
+                    "code": "010",
+                    "value": "선루프"
+                  },
+                  {
+                    "code": "005",
+                    "value": "내비게이션"
+                  },
+                  {
+                    "code": "021",
+                    "value": "열선시트(앞좌석)"
+                  },
+                  {
+                    "code": "022",
+                    "value": "열선시트(뒷좌석)"
+                  }
+                ],
+                "additionalAdvantage": "비흡연 차량, 실내 깨끗합니다.",
+                "additionalOption": "블랙박스, 하이패스",
+                "color": "흰색",
+                "customColor": "",
+                "leaseType": {
+                  "name": "NONE",
+                  "code": "NONE",
+                  "description": "일반 차량"
+                },
+                "pureNavigation": true
+              },
+              "drivenDistance": 46000
+            },
+            "accessBasicOption": true,
+            "accessEtcOption": true,
+            "accessAdvantage": true,
+            "encarUser": true,
+            "pageAccessPossible": true,
+            "estimateProResultType": "PICTURE_REQUEST",
+            "sellerUniqueId": "U1",
+            "encryptedEstimateId": "E1"
+          }
+        },
+        "POST /estimate/*/id/*/picture-skip/begin/by-fe": {
+          "body": true
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청상세 조회 실패",
+      "when": "임시저장 신청상세 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "no-temporary-id",
+      "title": "오류 화면 · 잘못된 접근",
+      "when": "주소에 temporaryId 없이 들어왔을 때",
+      "query": {
+        "temporaryId": ""
+      }
+    }
+  ]
+}

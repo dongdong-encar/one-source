@@ -1,0 +1,928 @@
+{
+  "service": "fem",
+  "route": "/car-verification/details/interior/[carId]",
+  "entry": "/car-verification/details/interior/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationDetails/CarVerificationDetailsInteriorPage.js",
+  "title": "차량검수 내역 · 실내",
+  "now": "2026-12-04T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동"
+      }
+    },
+    "GET /verification/*/completed": {
+      "body": {}
+    },
+    "GET /verification/*/conditions": {
+      "body": {
+        "carUpdateProgress": false,
+        "carSale": true,
+        "completedVerification": true
+      }
+    },
+    "GET /legacy/usedcar/sale/car/*/simple": {
+      "body": {
+        "id": "mockuser",
+        "manufacturerNm": "현대",
+        "modelNm": "그랜저 IG",
+        "badgeNm": "가솔린 2.4",
+        "carNo": "12가3456",
+        "year": "201810",
+        "mileage": 68000
+      }
+    },
+    "GET /verification/option": {
+      "body": [
+        {
+          "id": 20,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "계기판",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 21,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "계기판 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 22,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "계기판 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 23,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "핸들",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 24,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "핸들 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 25,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "핸들 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 26,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "대시보드",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 27,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "대시보드 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 28,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "대시보드 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 29,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "센터페시아",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 30,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "센터페시아 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 31,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "센터페시아 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 32,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "앞좌석송풍구",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 33,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "앞좌석송풍구 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 34,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "앞좌석송풍구 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 35,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "콘솔글로브박스",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 36,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "콘솔글로브박스 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 37,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "콘솔글로브박스 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 38,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "실내등 파손포함",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 39,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "실내등 파손포함 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 40,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "실내등 파손포함 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 41,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "화장등 파손포함",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 42,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "화장등 파손포함 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 43,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "화장등 파손포함 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 44,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "필러",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 45,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "필러 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 46,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "필러 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 47,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "천장",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 48,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "천장 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 49,
+          "category": "INTERIOR",
+          "subCategory": "실내 1열",
+          "optionName": "천장 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 50,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "에어밴드 뒷좌석송풍구",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 51,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "에어밴드 뒷좌석송풍구 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 52,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "에어밴드 뒷좌석송풍구 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 53,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "암레스트",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 54,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "암레스트 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 55,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "암레스트 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 56,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "실내등 파손포함",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 57,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "실내등 파손포함 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 58,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "실내등 파손포함 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 59,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "필러",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 60,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "필러 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 61,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "필러 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 62,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "천장",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 63,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "천장 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 64,
+          "category": "INTERIOR",
+          "subCategory": "실내 2열",
+          "optionName": "천장 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 65,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "에어밴드 송풍구",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 66,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "에어밴드 송풍구 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 67,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "에어밴드 송풍구 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 68,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "암레스트",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 69,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "암레스트 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 70,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "암레스트 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 71,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "실내등 파손포함",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 72,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "실내등 파손포함 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 73,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "실내등 파손포함 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 74,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "필러",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 75,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "필러 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 76,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "필러 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 77,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "천장",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 78,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "천장 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 79,
+          "category": "INTERIOR",
+          "subCategory": "실내 3열",
+          "optionName": "천장 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        }
+      ]
+    },
+    "GET /verification/*/interior": {
+      "body": {
+        "carId": 10000001,
+        "car": null,
+        "verifier": {
+          "type": "CAM",
+          "userId": "inspector01",
+          "userName": "김검수"
+        },
+        "updatedAt": "2026-12-01T10:00:00",
+        "interior": [
+          {
+            "option": {
+              "id": 20
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 23
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 26
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 29
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 32
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 35
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 38
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 41
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 44
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 47
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 50
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 53
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 56
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 59
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 62
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 65
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 68
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 71
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 74
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 77
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          }
+        ],
+        "itemPictures": []
+      }
+    },
+    "IMAGE /mock/verification/handle.jpg": {
+      "label": "핸들"
+    },
+    "IMAGE /mock/verification/ceiling.jpg": {
+      "label": "천장"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "모든 항목 통과",
+      "when": "검수 내역의 실내 탭. 1열·2열·3열 항목이 모두 통과이고 첨부 사진이 없는 경우",
+      "note": "로그인한 판매자가 본인 차량의 완료된 검수 내역을 보는 진입. 조건: 쿠키 X-Auth-Token-Encar + GET /user/v2/me/details의 id가 GET /legacy/usedcar/sale/car/*/simple의 id와 같고, GET /verification/*/conditions의 completedVerification이 true(hook/carVerification/useCarVerificationPage.js 143~152행, useCarVerificationAuth.js 82~95행). 항목 id는 constants/carVerificationType.js의 값 그대로. 항목 이름(optionName)은 서버 값이라 코드에 없어 상수 키 이름으로 대신 썼다(실제 표기와 다를 수 있음). 응답 모양은 store/modules/carVerification.js의 GET_CAR_VERIFICATION_OPTION / GET_CAR_VERIFICATION_INFO / GET_DIAGNOSIS_INFO 처리부 기준."
+    },
+    {
+      "id": "check",
+      "title": "알림 항목과 사진이 있을 때",
+      "when": "핸들에 사용감(문제 안됨), 1열 천장에 오염이 확인되어 사진과 함께 알림으로 검수된 경우",
+      "note": "결함 유형(USED, DIRTY)과 정도(NO_PROBLEM)는 FAULT_OPTIONS 기준. 사진은 itemPictures의 attachments[].key 앞에 이미지 도메인을 붙여 그린다(CarVerificationDetailItem.js).",
+      "mocks": {
+        "GET /verification/*/interior": {
+          "body": {
+            "carId": 10000001,
+            "car": null,
+            "verifier": {
+              "type": "CAM",
+              "userId": "inspector01",
+              "userName": "김검수"
+            },
+            "updatedAt": "2026-12-01T10:00:00",
+            "interior": [
+              {
+                "option": {
+                  "id": 20
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 23
+                },
+                "value": "CHECK",
+                "faultOptionValue": "USED",
+                "faultStatusValue": "NO_PROBLEM"
+              },
+              {
+                "option": {
+                  "id": 26
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 29
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 32
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 35
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 38
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 41
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 44
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 47
+                },
+                "value": "CHECK",
+                "faultOptionValue": "DIRTY",
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 50
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 53
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 56
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 59
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 62
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 65
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 68
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 71
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 74
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 77
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              }
+            ],
+            "itemPictures": [
+              {
+                "optionId": 24,
+                "attachments": [
+                  {
+                    "id": 2001,
+                    "key": "/mock/verification/handle.jpg",
+                    "name": "handle.jpg"
+                  }
+                ]
+              },
+              {
+                "optionId": 48,
+                "attachments": [
+                  {
+                    "id": 2002,
+                    "key": "/mock/verification/ceiling.jpg",
+                    "name": "ceiling.jpg"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

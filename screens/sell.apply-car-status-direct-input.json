@@ -1,0 +1,124 @@
+{
+  "service": "sell",
+  "route": "/apply/car-status/direct-input",
+  "source": "services/sell/src/pages/apply/car-status/direct-input/index.tsx",
+  "title": "믿고 신청 · 기타 교환/판금 부위 직접 입력",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입력 전",
+      "when": "차량 상태 입력 중 기타 교환/판금 부위를 직접 설명하는 화면에 처음 들어왔을 때 (입력창에 커서가 놓임)",
+      "steps": [
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "typed",
+      "title": "입력 중",
+      "when": "기타 교환/판금 부위 설명을 입력하는 중일 때 (최대 200자)",
+      "steps": [
+        {
+          "fill": [
+            "#etc",
+            "뒷범퍼 교환, 운전석 앞문 판금 1회"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "from-legacy",
+      "title": "수정 진입 · 저장 버튼",
+      "when": "신청 후 정보 수정 경로(from=legacy)로 들어왔을 때 (아래 버튼이 '저장'으로 바뀌고, 이전에 입력한 내용이 채워져 있음)",
+      "query": {
+        "from": "legacy"
+      },
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "exchangeComment": "뒷범퍼 교환"
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 500
+        }
+      ],
+      "note": "버튼 문구는 서버 쪽 props isFromLegacy(쿼리 from=legacy)로, 입력값은 임시저장 신청정보의 exchangeComment로 정해집니다."
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 저장 실패",
+      "when": "내용을 입력하고 다음을 눌렀는데 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#etc",
+            "뒷범퍼 교환"
+          ]
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

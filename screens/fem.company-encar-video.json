@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/company/encar-video",
+	"source": "services/fem/src/pages/company/EncarVideoPage.js",
+	"title": "회사소개 - 브랜드영상",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "회사소개 메뉴의 '브랜드영상'. 맨 위에 최신 영상 재생 칸, 그 아래 영상 목록이 보인다",
+			"note": "API 없음. 영상 목록은 components/company/VideoList/VideoList.json(고정). 재생 칸은 유튜브 iframe(외부)이라 캡처에서는 빈 칸으로 찍힌다. 쿼리 video=번호로 다른 영상을 고를 수 있다(pages/company/EncarVideoPage.js)."
+		}
+	]
+}

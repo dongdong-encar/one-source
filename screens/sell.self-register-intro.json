@@ -1,0 +1,82 @@
+{
+	"service": "sell",
+	"route": "/self-register/intro",
+	"source": "services/sell/src/pages/self-register/intro/index.tsx",
+	"title": "직거래 간편등록 소개(비교견적에서 전환)",
+	"query": {
+		"temporaryId": "T1",
+		"seqnum": "1"
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "개인회원",
+			"when": "비교견적 신청 흐름(시세 확인·판매 준비 화면)에서 직거래 등록 안내로 넘어왔을 때. 개인회원은 '다른 차량번호 입력' 버튼도 보인다",
+			"note": "진입: MarketPriceABContents.tsx:43, apply/ready-sell/index.tsx:125. 화면 본문은 @encarpkg/design SwitchDirect의 고정 문구. 개인회원 여부는 GET /user/v2/me/details 의 grade(intro/index.tsx:29). 제목의 '원하는 가격으로 → +200/+250/+300 만원으로'는 5초 주기로 계속 바뀌는 애니메이션이라(SwitchDirect.module.scss textAnimate) 찍는 순간에 따라 제목 줄 그림이 달라질 수 있다."
+		},
+		{
+			"id": "other-car-modal",
+			"title": "모달 · 다른 차량으로 입력",
+			"when": "'다른 차량번호 입력'을 눌렀을 때",
+			"steps": [
+				{
+					"click": "button:text-is(\"다른 차량번호 입력\")"
+				},
+				{
+					"wait": 500
+				}
+			],
+			"note": "intro/index.tsx:99-124"
+		},
+		{
+			"id": "more",
+			"title": "후기 더보기 펼침",
+			"when": "직거래 간편 등록 후기의 '더보기'를 눌렀을 때",
+			"steps": [
+				{
+					"click": "button:text-is(\"더보기\")"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"scroll": "button:text-is(\"접기\")"
+				}
+			],
+			"note": "SwitchDirect.tsx:224-230"
+		},
+		{
+			"id": "dealer",
+			"title": "딜러회원 · 비로그인",
+			"when": "딜러회원이거나 로그인하지 않은 상태로 들어왔을 때 ('다른 차량번호 입력' 버튼 없음)",
+			"mocks": {
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "dealer01",
+						"name": "홍길동",
+						"phone": "01000000000",
+						"grade": "DEALER"
+					}
+				}
+			},
+			"note": "intro/index.tsx:29 — grade가 INDIVIDUAL이 아니면(비로그인 포함) 딜러로 본다. grade 값 'DEALER'는 자리 값."
+		}
+	]
+}

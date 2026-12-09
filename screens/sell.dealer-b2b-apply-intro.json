@@ -1,0 +1,18 @@
+{
+  "service": "sell",
+  "route": "/dealer/b2b/apply/intro",
+  "source": "services/sell/src/pages/dealer/b2b/apply/intro/index.tsx",
+  "title": "상사 간 안심거래 · 서비스 소개",
+  "query": {
+    "carId": "1001"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "서비스 소개",
+      "when": "딜러가 진단 차량의 '상사 간 안심거래' 안내로 들어왔을 때",
+      "note": "API 호출 없는 정적 화면입니다. carId는 다음 화면(희망 판매가 입력, /dealer/b2b/apply/diagnosis-to-baro?carId=)으로 넘기는 데만 씁니다(intro/index.tsx:990-992)."
+    }
+  ]
+}

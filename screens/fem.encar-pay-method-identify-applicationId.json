@@ -1,0 +1,77 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/method/identify/[applicationId]",
+  "entry": "/encar-pay/method/identify/1001",
+  "source": "services/fem/src/pages/encarpay/method/EncarpayMethodIdentifyPage.js",
+  "title": "홈서비스 최종 결제 · 차량 명의자 본인 확인",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "홈서비스 최종 결제 안내 링크로 들어온 직후. 결제수단을 고르기 전에 차량 명의자의 휴대전화번호를 입력한다"
+    },
+    {
+      "id": "phone-mismatch",
+      "title": "오류 · 휴대전화번호 불일치",
+      "when": "입력한 번호가 신청서의 차량 명의자 번호와 달라 '다음'을 눌러도 넘어가지 못한 경우",
+      "mocks": {
+        "POST /home/applications/*/payment-methods/possibility": {
+          "status": 400,
+          "body": {
+            "code": "NOT_FOUND_PHONE_NUMBER"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "expired",
+      "title": "얼럿 · 결제요청 기간 만료",
+      "when": "결제요청 기간이 지난 신청 건에서 번호를 입력하고 '다음'을 누른 경우",
+      "mocks": {
+        "POST /home/applications/*/payment-methods/possibility": {
+          "status": 400,
+          "body": {
+            "code": "EXPIRED_REQUEST_PAYMENT"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "meetgo",
+      "title": "믿고 최종 결제로 들어왔을 때",
+      "when": "엔카믿고 구매의 최종 결제 안내로 들어온 경우(주소에 type=meetgo). 상단에 뒤로가기가 있고 안내 문구가 다르다",
+      "query": {
+        "type": "meetgo"
+      }
+    }
+  ]
+}

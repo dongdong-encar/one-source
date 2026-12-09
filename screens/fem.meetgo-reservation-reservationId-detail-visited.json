@@ -1,0 +1,191 @@
+{
+	"service": "fem",
+	"route": "/meetgo/reservation/[reservationId]/detail/visited",
+	"entry": "/meetgo/reservation/2001/detail/visited",
+	"source": "services/fem/src/pages/meetgo/walkin-reservation/CenterVisitEndPage.js",
+	"title": "믿고 방문예약 · 방문완료",
+	"now": "2026-12-01T10:00:00+09:00",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser"
+			}
+		},
+		"IMAGE /mock/car-1.jpg": {
+			"label": "차량 사진"
+		},
+		"GET /reservation/sales-agent/reservation/*": {
+			"body": {
+				"salesAgentReservationId": 2001,
+				"salesAgentStatusType": "VISIT_COMPLETE",
+				"vehicleId": 10000001,
+				"serviceAdvertisementId": 10000002,
+				"vehiclePhotoPath": "/mock/car-1.jpg",
+				"manufacturerName": "현대",
+				"modelName": "그랜저 IG",
+				"gradeDetailName": "프리미엄",
+				"modelYear": "2019",
+				"modelYearMonth": "2018-10",
+				"mileage": 68000,
+				"finalPrice": 1850,
+				"advertisementPrice": 1850,
+				"vehicleNo": "12가3456",
+				"customerName": "홍길동",
+				"customerMobilePhoneNumber": "01000000000",
+				"customerUserId": "mockuser",
+				"useDate": "2026-11-30",
+				"useStartTime": "14:00",
+				"useEndTime": "15:00",
+				"centerCode": "7001",
+				"centerName": "가짜수원믿고센터",
+				"centerAddress": "경기 수원시 권선구 가짜로 11",
+				"centerPhoneNumber": "031-000-0011",
+				"reservationRequestDatetime": "2026-12-01T09:30:00"
+			}
+		},
+		"GET /reservation/vehicle/*": {
+			"body": {
+				"manager": null,
+				"center": {
+					"centerName": "가짜수원믿고센터",
+					"centerAddress": "경기 수원시 권선구 가짜로 11",
+					"centerPhoneNumber": "031-000-0011"
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "방문완료 · 차량을 확인하고 계약해 보세요",
+			"when": "믿고 센터에 방문해 차량을 본 뒤 예약 상태가 '방문완료'일 때. 진행 단계, 예약신청 정보(차량·예약자·방문일자), '차량 보기', '다음에 구매하기'·'차량 구매하기' 버튼이 보인다",
+			"note": "예약 상태 VISIT_COMPLETE이면 어느 예약 상세 주소로 들어와도 이 주소로 바뀜(hook/meetgo/useReservationStatusCheck.js:39-41). 로그인 아이디가 예약의 customerUserId와 같아야 열림(hook/meetgo/useMeetgoAuth.js:53-58). 화면은 containers/meetgo/walkin-reservation/CenterVisitEndContainer.js. 센터 정보(GET /reservation/vehicle/*)는 MeetgoProvider가 부르지만 이 화면에서 쓰지 않음."
+		},
+		{
+			"id": "price-discounted-sheet",
+			"title": "바텀시트 · 가격이 할인되었습니다",
+			"when": "방문 때 요청한 할인을 판매자가 받아들여 가격 조정이 끝난 뒤 들어왔을 때. 할인된 차량 가격, 판매자 한마디, '할인된 금액으로 구매' 버튼이 담긴 바텀시트가 처음부터 열린다",
+			"note": "salesAgentOfferStatusType이 PRICE_OFFER_COMPLETE이면 바텀시트를 자동으로 엶(CenterVisitEndContainer.js:91-101, 205-237). 할인 가격은 finalPrice, 원래 가격은 advertisementPrice, 한마디는 priceOffer에 COUNTER_OFFER가 없으면 priceOffer[0].offerReason(같은 파일:91). priceOffer[0]이 APPROVE이면 차량 카드 가격은 advertisementPrice로 보임(같은 파일:144-146). priceOffer 필드는 사용처 기준이며 APPROVE 항목의 offerPrice=finalPrice는 추정.",
+			"mocks": {
+				"GET /reservation/sales-agent/reservation/*": {
+					"body": {
+						"salesAgentReservationId": 2001,
+						"salesAgentStatusType": "VISIT_COMPLETE",
+						"vehicleId": 10000001,
+						"serviceAdvertisementId": 10000002,
+						"vehiclePhotoPath": "/mock/car-1.jpg",
+						"manufacturerName": "현대",
+						"modelName": "그랜저 IG",
+						"gradeDetailName": "프리미엄",
+						"modelYear": "2019",
+						"modelYearMonth": "2018-10",
+						"mileage": 68000,
+						"finalPrice": 1780,
+						"advertisementPrice": 1850,
+						"vehicleNo": "12가3456",
+						"customerName": "홍길동",
+						"customerMobilePhoneNumber": "01000000000",
+						"customerUserId": "mockuser",
+						"useDate": "2026-11-30",
+						"useStartTime": "14:00",
+						"useEndTime": "15:00",
+						"centerCode": "7001",
+						"centerName": "가짜수원믿고센터",
+						"centerAddress": "경기 수원시 권선구 가짜로 11",
+						"centerPhoneNumber": "031-000-0011",
+						"reservationRequestDatetime": "2026-12-01T09:30:00",
+						"salesAgentOfferStatusType": "PRICE_OFFER_COMPLETE",
+						"priceOffer": [
+							{
+								"salesAgentPriceOfferId": 3002,
+								"offerType": "APPROVE",
+								"offerPrice": 1780,
+								"offerReason": "타이어 상태를 고려해 할인해드려요",
+								"offerDatetime": "2026-11-30T15:30:00"
+							},
+							{
+								"salesAgentPriceOfferId": 3001,
+								"offerType": "OFFER",
+								"offerPrice": 1750,
+								"offerReason": "타이어 교체가 필요해 보여 할인을 요청드려요",
+								"offerDatetime": "2026-11-30T15:00:00"
+							}
+						]
+					}
+				}
+			},
+			"steps": [
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "price-pending-layer",
+			"title": "레이어 · 가격 조정이 아직 완료되지 않았습니다",
+			"when": "할인을 요청했지만 판매자가 아직 답하지 않은 상태에서 '차량 구매하기'를 눌렀을 때. 원래 가격으로 구매를 진행할지 묻는 레이어가 뜬다",
+			"note": "priceOffer[0].offerType이 OFFER·COUNTER_OFFER이면 구매 대신 레이어(CenterVisitEndContainer.js:38-46, 250-266).",
+			"mocks": {
+				"GET /reservation/sales-agent/reservation/*": {
+					"body": {
+						"salesAgentReservationId": 2001,
+						"salesAgentStatusType": "VISIT_COMPLETE",
+						"vehicleId": 10000001,
+						"serviceAdvertisementId": 10000002,
+						"vehiclePhotoPath": "/mock/car-1.jpg",
+						"manufacturerName": "현대",
+						"modelName": "그랜저 IG",
+						"gradeDetailName": "프리미엄",
+						"modelYear": "2019",
+						"modelYearMonth": "2018-10",
+						"mileage": 68000,
+						"finalPrice": 1850,
+						"advertisementPrice": 1850,
+						"vehicleNo": "12가3456",
+						"customerName": "홍길동",
+						"customerMobilePhoneNumber": "01000000000",
+						"customerUserId": "mockuser",
+						"useDate": "2026-11-30",
+						"useStartTime": "14:00",
+						"useEndTime": "15:00",
+						"centerCode": "7001",
+						"centerName": "가짜수원믿고센터",
+						"centerAddress": "경기 수원시 권선구 가짜로 11",
+						"centerPhoneNumber": "031-000-0011",
+						"reservationRequestDatetime": "2026-12-01T09:30:00",
+						"salesAgentOfferStatusType": "PRICE_OFFER",
+						"priceOffer": [
+							{
+								"salesAgentPriceOfferId": 3001,
+								"offerType": "OFFER",
+								"offerPrice": 1750,
+								"offerReason": "타이어 교체가 필요해 보여 할인을 요청드려요",
+								"offerDatetime": "2026-11-30T15:00:00"
+							}
+						]
+					}
+				}
+			},
+			"steps": [
+				{
+					"click": "text=차량 구매하기"
+				},
+				{
+					"wait": 500
+				}
+			]
+		}
+	]
+}

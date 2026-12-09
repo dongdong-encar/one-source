@@ -1,0 +1,153 @@
+{
+  "service": "sell",
+  "route": "/apply/complete",
+  "source": "services/sell/src/pages/apply/complete/index.tsx",
+  "title": "믿고 신청 · 신청 완료",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        },
+        "session": {
+          "siteUser": {
+            "id": "tester01"
+          }
+        }
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "sellerInputOwnerName": "홍길동",
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          },
+          "model": {
+            "code": "101",
+            "value": "그랜저 IG"
+          },
+          "badge": {
+            "code": "201",
+            "value": "가솔린 2.4"
+          }
+        }
+      }
+    },
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "AUTHENTICATED",
+        "remainingSeconds": 0,
+        "reason": "",
+        "phoneNumber": "01012345678",
+        "expiredAt": ""
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "done",
+      "title": "신청 완료",
+      "when": "회원 신청 건이고 소유주 인증이 끝난 경우"
+    },
+    {
+      "id": "verify-wait",
+      "title": "신청 완료 + 소유주 인증 대기",
+      "when": "소유주 인증이 대기(PENDING)·만료(EXPIRED)·미요청(NOT_REQUESTED) 상태인 경우",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "PENDING",
+            "remainingSeconds": 860000,
+            "reason": "",
+            "phoneNumber": "01098765432",
+            "expiredAt": "2026-12-13 10:00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "from-summary",
+      "title": "신청 완료 · 신청 내용 확인 화면에서 진입",
+      "group": "기본 상태",
+      "when": "주소에 id 값이 함께 넘어온 경우 (id=U1)",
+      "note": "화면은 '신청 완료'와 같고, '비교견적신청완료' 액션 지표가 추가로 전송됩니다.",
+      "query": {
+        "id": "U1"
+      }
+    },
+    {
+      "id": "owner-auth-fail",
+      "title": "얼럿 · 소유주인증 검증 오류",
+      "when": "소유주 인증 상태 조회 API가 실패했을 때 (확인을 누르면 이전 화면으로 돌아감)",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "status": 500
+        }
+      }
+    },
+    {
+      "id": "link-account-confirm",
+      "title": "확인창 · 현재 로그인 계정에 연결하기",
+      "when": "비회원으로 신청한 건을 로그인한 상태로 열었을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "guest",
+      "title": "로딩에서 멈춤 · 비회원 신청 건을 비로그인으로 열었을 때",
+      "group": "기본 상태",
+      "when": "비회원으로 신청한 건을 로그인하지 않은 상태로 열었을 때",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "status": 401
+        },
+        "GET /site": {
+          "status": 401
+        },
+        "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+          "body": false
+        }
+      },
+      "note": "완료 화면이 나오지 않고 로딩 화면이 계속 유지됩니다. 얼럿이나 이동도 없습니다.",
+      "unstable": "image"
+    },
+    {
+      "id": "load-fail",
+      "title": "로딩에서 멈춤 · 신청정보 조회 실패",
+      "group": "오류·얼럿",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      },
+      "note": "오류 안내 없이 로딩 화면이 계속 유지됩니다.",
+      "unstable": "image"
+    }
+  ]
+}

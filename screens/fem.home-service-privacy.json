@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/home-service/privacy",
+  "source": "services/fem/src/pages/hs/PrivacyPage.js",
+  "title": "내차사기 개인정보 수집 및 이용동의",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "현행 개인정보 수집·이용 동의",
+      "when": "내차사기(홈서비스) 신청 과정이나 약관 링크에서 개인정보 수집 및 이용동의를 열었을 때 (가장 최근 버전이 보임)",
+      "note": "API 호출 없음. 약관 본문·버전 목록은 패키지(@encarpkg/design/policy-hs hsTermsInfo)에 들어 있고 hook/hs/useTerms.js가 경로 두 번째 토막(privacy)으로 고른다. 약관이 개정되면 캡처도 바뀐다. 없는 버전을 쿼리로 주면 얼럿 후 엔카 홈으로 나간다(useTerms.js getComponent)."
+    }
+  ]
+}

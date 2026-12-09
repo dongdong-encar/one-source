@@ -1,0 +1,368 @@
+{
+  "service": "car",
+  "route": "/history",
+  "source": "services/car/src/pages/history/index.tsx",
+  "title": "차량 이력 정보",
+  "note": "차량 상세에서 여는 공개 이력 화면입니다. 주소의 carId가 필수이고, 서버가 차량 기본 정보(GET /v1/readside/vehicle/{carId}) → 이력 조회 가능 여부(GET /v1/vehicle/resume/valid) → 이력(GET /v1/vehicle/resume) 순서로 조회합니다(components/history/util/serverSideProps.ts). 응답 모양은 components/history/util/serverType.ts, 화면 문구로 바꾸는 규칙은 historyConverter.ts. 웹에서는 로그인해야 보이고(pages/history/index.tsx checkingView), 판매자 본인이 아니면 광고 중인 차량만 보입니다. 로그인은 쿠키 X-Auth-Token-Encar와 세션 조회(GET /site), 회원 정보(GET /user/v2/me/details) 두 응답으로 만들었습니다(store/modules/auth/thunks.ts, 둘 다 성공해야 로그인). 차량번호·이름·업체명은 가짜 값입니다.",
+  "query": {
+    "carId": "90000101"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-session",
+    "ENID_ACCESS_TOKEN": "mock-token"
+  },
+  "mocks": {
+    "POST /pass/user/verify": {
+      "body": {
+        "status": "VERIFIED"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        }
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 90000101,
+        "vehicleNo": "12가3456",
+        "condition": {
+          "accident": {
+            "recordView": true,
+            "resumeView": true
+          }
+        },
+        "category": {
+          "manufacturerName": "현대",
+          "modelName": "아반떼 (CN7)",
+          "gradeName": "1.6 인스퍼레이션",
+          "yearMonth": "202103",
+          "formYear": "2021"
+        },
+        "spec": {
+          "mileage": 44400
+        },
+        "photos": [
+          {
+            "code": "001",
+            "path": "/carpicture/mock/car-1.jpg"
+          }
+        ],
+        "contact": {
+          "userId": "dealer01"
+        },
+        "advertisement": {
+          "status": "ADVERTISE"
+        }
+      }
+    },
+    "GET /v1/vehicle/resume/valid": {
+      "body": {
+        "available": true
+      }
+    },
+    "GET /v1/vehicle/resume": {
+      "body": {
+        "releaseResponse": {
+          "registerDate": "2021-03-15",
+          "ledgerType": "NEW_REGISTRATION",
+          "owner": "홍*동",
+          "ownerType": "INDIVIDUAL",
+          "name": "홍*동",
+          "address": "서울특별시 강남구",
+          "homeBase": "서울특별시 강남구",
+          "newVehiclePrice": 25700000,
+          "releaseVehiclePrice": 24900000,
+          "fuel": "가솔린",
+          "manufacturingDate": "2021-03-02",
+          "manufacturerNation": "대한민국",
+          "manufacturingPurpose": "자가용",
+          "downtownFuelConsumptionRate": 13.1,
+          "freewayFuelConsumptionRate": 17.3,
+          "firstRegisterDate": "2021-03-15"
+        },
+        "cautionResponse": {
+          "recallNeedCount": 0,
+          "nonInsuranceFlag": "NO",
+          "specialAccidentFlag": "NO",
+          "governmentFlag": "NO",
+          "businessFlag": "NO",
+          "loanFlag": "NO"
+        },
+        "oneLineSentenceResponse": {
+          "directTransferExistFlag": "NO",
+          "myAccidentFlag": "YES",
+          "otherAccidentFlag": "NO",
+          "ownerChangedFlag": "YES",
+          "governmentFlag": "NO",
+          "businessFlag": "NO",
+          "loanFlag": "NO"
+        },
+        "maintainHistoryResponse": [
+          {
+            "mileage": 35100,
+            "requestDate": "2024-04-18",
+            "completeDate": "2024-04-18",
+            "companyName": "가상정비센터",
+            "companyAddress": "경기도 성남시 분당구",
+            "maintainDescriptionList": [
+              "엔진오일 교환",
+              "에어컨 필터 교환"
+            ]
+          }
+        ],
+        "accidentHistoryResponse": [
+          {
+            "accidentDate": "2022-09-05",
+            "accidentType": "USE_MY_INSURANCE",
+            "partCost": 420000,
+            "laborCost": 310000,
+            "paintingCost": 250000,
+            "repairCost": 980000,
+            "laborHistoryList": [
+              {
+                "type": "REPLACEMENT",
+                "labor": "앞범퍼"
+              },
+              {
+                "type": "PAINTING",
+                "labor": "앞범퍼"
+              },
+              {
+                "type": "SHEET_METAL",
+                "labor": "앞펜더(좌)"
+              }
+            ]
+          }
+        ],
+        "nonInsurancePeriodResponse": [],
+        "ownerHistoryResponse": [
+          {
+            "acquisitionDate": "2023-06-20",
+            "registrationDate": "2023-06-20",
+            "endDate": null,
+            "mileage": 28500,
+            "transferType": "DEALER",
+            "address": "경기도 성남시",
+            "ownerType": "INDIVIDUAL",
+            "owner": "김*수",
+            "name": "김*수"
+          }
+        ],
+        "checkUpResponse": [
+          {
+            "checkUpDate": "2025-03-10",
+            "mileage": 41200,
+            "checkUpType": "정기검사",
+            "checkUpStation": "가상자동차검사소"
+          }
+        ],
+        "changedHistoryResponse": [],
+        "recallResponse": [],
+        "estimateResponse": [],
+        "resumeTimeLineResponse": [
+          {
+            "date": "2025-03-10",
+            "category": "CHECK_UP",
+            "contents": {
+              "checkUpDate": "2025-03-10",
+              "mileage": 41200,
+              "checkUpType": "정기검사",
+              "checkUpStation": "가상자동차검사소"
+            }
+          },
+          {
+            "date": "2024-04-18",
+            "category": "MAINTAIN_HISTORY",
+            "contents": {
+              "mileage": 35100,
+              "requestDate": "2024-04-18",
+              "completeDate": "2024-04-18",
+              "companyName": "가상정비센터",
+              "companyAddress": "경기도 성남시 분당구",
+              "maintainDescriptionList": [
+                "엔진오일 교환",
+                "에어컨 필터 교환"
+              ]
+            }
+          },
+          {
+            "date": "2023-06-20",
+            "category": "OWNER_CHANGE",
+            "contents": {
+              "acquisitionDate": "2023-06-20",
+              "registrationDate": "2023-06-20",
+              "endDate": null,
+              "mileage": 28500,
+              "transferType": "DEALER",
+              "address": "경기도 성남시",
+              "ownerType": "INDIVIDUAL",
+              "owner": "김*수",
+              "name": "김*수"
+            }
+          },
+          {
+            "date": "2022-09-05",
+            "category": "ACCIDENT_HISTORY",
+            "contents": {
+              "accidentDate": "2022-09-05",
+              "accidentType": "USE_MY_INSURANCE",
+              "partCost": 420000,
+              "laborCost": 310000,
+              "paintingCost": 250000,
+              "repairCost": 980000,
+              "laborHistoryList": [
+                {
+                  "type": "REPLACEMENT",
+                  "labor": "앞범퍼"
+                },
+                {
+                  "type": "PAINTING",
+                  "labor": "앞범퍼"
+                },
+                {
+                  "type": "SHEET_METAL",
+                  "labor": "앞펜더(좌)"
+                }
+              ]
+            }
+          },
+          {
+            "date": "2021-03-15",
+            "category": "NEW_REGISTRATION",
+            "contents": {
+              "registerDate": "2021-03-15",
+              "ledgerType": "NEW_REGISTRATION",
+              "owner": "홍*동",
+              "ownerType": "INDIVIDUAL",
+              "name": "홍*동",
+              "address": "서울특별시 강남구",
+              "homeBase": "서울특별시 강남구",
+              "newVehiclePrice": 25700000,
+              "releaseVehiclePrice": 24900000,
+              "fuel": "가솔린",
+              "manufacturingDate": "2021-03-02",
+              "manufacturerNation": "대한민국",
+              "manufacturingPurpose": "자가용",
+              "downtownFuelConsumptionRate": 13.1,
+              "freewayFuelConsumptionRate": 17.3,
+              "firstRegisterDate": "2021-03-15"
+            }
+          }
+        ]
+      }
+    },
+    "IMAGE /carpicture/mock/*": {
+      "label": "차량 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "이력 · 시간순",
+      "when": "로그인한 사용자가 광고 중인 차량의 이력을 열었을 때. 차량 기본 정보와 한 줄 요약 아래에 이력이 최근 순서로 나옴"
+    },
+    {
+      "id": "tab-item",
+      "title": "이력 · 항목순",
+      "when": "'항목순' 탭을 눌렀을 때. 출고 정보, 주행 정보, 보험/정비 이력, 주의 이력, 엔카 비교견적 이력 순서로 묶여 나옴",
+      "steps": [
+        {
+          "click": "button:has-text('항목순')"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "no-history",
+      "title": "이력 없음",
+      "when": "조회된 이력이 한 건도 없는 차량일 때. '총 0건'과 '조회된 정보가 없어요!'가 나옴",
+      "mocks": {
+        "GET /v1/vehicle/resume": {
+          "body": {
+            "releaseResponse": {},
+            "cautionResponse": {
+              "recallNeedCount": 0,
+              "nonInsuranceFlag": "NO",
+              "specialAccidentFlag": "NO",
+              "governmentFlag": "NO",
+              "businessFlag": "NO",
+              "loanFlag": "NO"
+            },
+            "oneLineSentenceResponse": {
+              "directTransferExistFlag": "NO",
+              "myAccidentFlag": "NO",
+              "otherAccidentFlag": "NO",
+              "ownerChangedFlag": "YES",
+              "governmentFlag": "NO",
+              "businessFlag": "NO",
+              "loanFlag": "NO"
+            },
+            "maintainHistoryResponse": [],
+            "accidentHistoryResponse": [],
+            "nonInsurancePeriodResponse": [],
+            "ownerHistoryResponse": [],
+            "checkUpResponse": [],
+            "changedHistoryResponse": [],
+            "recallResponse": [],
+            "estimateResponse": [],
+            "resumeTimeLineResponse": []
+          }
+        }
+      }
+    },
+    {
+      "id": "sold-alert",
+      "title": "판매·삭제된 차량 얼럿",
+      "group": "오류·얼럿",
+      "when": "판매자 본인이 아닌 사용자가 광고가 끝난 차량의 이력을 열었을 때. 확인을 누르면 이전 화면으로 돌아감",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 90000101,
+            "vehicleNo": "12가3456",
+            "condition": {
+              "accident": {
+                "recordView": true,
+                "resumeView": true
+              }
+            },
+            "category": {
+              "manufacturerName": "현대",
+              "modelName": "아반떼 (CN7)",
+              "gradeName": "1.6 인스퍼레이션",
+              "yearMonth": "202103",
+              "formYear": "2021"
+            },
+            "spec": {
+              "mileage": 44400
+            },
+            "photos": [
+              {
+                "code": "001",
+                "path": "/carpicture/mock/car-1.jpg"
+              }
+            ],
+            "contact": {
+              "userId": "dealer01"
+            },
+            "advertisement": {
+              "status": "SOLD"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

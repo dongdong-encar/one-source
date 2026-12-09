@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/estimate/transaction-confirm-center",
+	"source": "services/fem/src/pages/estimate/TransactionConfirmCenterPage/index.js",
+	"title": "비교견적 · 거래확인센터 안내",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "거래확인센터 안내",
+			"when": "비교견적 화면이나 알림톡 링크로 거래확인센터 소개를 보러 들어왔을 때",
+			"note": "API 호출 없는 정적 안내 화면(statics/estimate/TransactionConfirmCenter). 쿼리 route=kakao/hit=kakao, templateId는 지표 전송에만 쓰이고 화면은 같다(TransactionConfirmCenterPage.js:12-31). 헤더 제목은 비어 있다."
+		}
+	]
+}

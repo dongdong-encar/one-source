@@ -1,0 +1,44 @@
+{
+	"service": "fem",
+	"route": "/callback/google",
+	"entry": "/callback/google#state=1700000000000&id_token=mock-google-id-token&_=",
+	"source": "services/fem/src/pages/callback/SnsCallbackPage/index.js",
+	"title": "구글 로그인 복귀 (경유 화면)",
+	"alert": "show",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "잘못된 접근 얼럿",
+			"when": "구글 인증을 마치고 돌아왔는데 로그인 시작 때 저장한 값(state)이 없거나 다를 때 (예: 다른 탭·브라우저에서 열림, 주소를 직접 엶)",
+			"group": "오류·얼럿",
+			"note": "구글은 결과를 주소의 # 뒤(id_token, state)로 돌려준다. id_token이 없거나 state가 sessionStorage sns_auth_data.state와 다르면 '잘못된 접근입니다.' (hook/sns/useSnsCallback.js initGoogle). 경유 화면이라 정상 흐름은 로딩만 보이고 곧바로 다음 화면으로 넘어간다. 머무는 상태는 브라우저 기본 얼럿뿐이며, 확인을 누르면 로그인 화면(/login)으로 간다. 캡처 도구가 주소 끝에 '?'를 붙이므로 entry의 # 뒤 마지막에 쓰이지 않는 '_='를 두어 값이 오염되지 않게 했다."
+		},
+		{
+			"id": "profile-fail",
+			"title": "SNS 정보 조회 실패 얼럿",
+			"when": "엔카에 가입되지 않은 구글 계정으로 로그인해 가입 화면으로 넘어가려는데, 구글 계정 정보 조회가 실패했을 때",
+			"group": "오류·얼럿",
+			"session": {
+				"sns_auth_data": {
+					"type": "LOGIN",
+					"state": "1700000000000",
+					"options": {}
+				}
+			},
+			"mocks": {
+				"POST /user/sign-in/GOOGLE": {
+					"status": 404,
+					"body": {
+						"code": "30008"
+					}
+				},
+				"GET /user/socials/GOOGLE/me": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"note": "POST /user/sign-in/GOOGLE이 404 + code '30008'(constants/errors.js NOT_FOUND_USER)이면 가입 대상으로 보고 GET /user/socials/GOOGLE/me(api/api-gateway/api-user.js:71)로 계정 정보를 읽는다. 이 조회가 실패하면 'SNS 정보 조회에 실패했습니다.' (hook/login/useLogin.js redirectSnsJoin의 catch). 얼럿 뒤 이동 코드가 없어 확인을 눌러도 로딩 화면에 머문다. 조회가 성공하면 얼럿 없이 /join/sns/terms로 넘어간다. 다른 SNS도 같은 분기."
+		}
+	]
+}

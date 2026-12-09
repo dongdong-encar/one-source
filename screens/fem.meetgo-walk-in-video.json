@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/meetgo/walk-in/video",
+  "source": "services/fem/src/pages/meetgo/reservation/WalkInReservationVideoPage.js",
+  "title": "안전거래존 소개영상",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "영상 재생 중",
+      "when": "차량 상세의 안전거래존 안내에서 소개영상 보기를 눌러 들어온 직후. 영상이 소리 없이 자동 재생되고 오른쪽 위 버튼으로 소리를 켠다",
+      "note": "API 호출 없음. 영상(CloudFront의 HLS 파일, components/meetgo/reservation/WalkInReservationVideo)이 실제로 재생되어 찍는 순간의 장면이 캡처마다 다를 수 있다(글자는 같음). 새 창으로 열렸을 때는 왼쪽 위가 뒤로가기 대신 닫기 버튼이다."
+    }
+  ]
+}

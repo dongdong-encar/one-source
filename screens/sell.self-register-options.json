@@ -1,0 +1,225 @@
+{
+	"service": "sell",
+	"route": "/self-register/options",
+	"source": "services/sell/src/pages/self-register/options/index.tsx",
+	"title": "셀프등록(단계별 입력) · 옵션 조회 결과",
+	"query": {
+		"carId": "40000001"
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car/simple": {
+			"body": []
+		},
+		"GET /usedcar/v1/users/possibility": {
+			"body": {
+				"possibility": true
+			}
+		},
+		"GET /legacy/usedcar/option/code": {
+			"body": {
+				"carOptions": [
+					{
+						"optionCd": "010",
+						"optionNm": "선루프",
+						"optionTypeCd": "01",
+						"active": true,
+						"imagePath": "",
+						"optionTitle": "",
+						"description": "",
+						"location": ""
+					},
+					{
+						"optionCd": "029",
+						"optionNm": "헤드램프(HID, LED)",
+						"optionTypeCd": "01",
+						"active": true,
+						"imagePath": "",
+						"optionTitle": "",
+						"description": "",
+						"location": ""
+					},
+					{
+						"optionCd": "001",
+						"optionNm": "에어백(운전석, 동승석)",
+						"optionTypeCd": "02",
+						"active": true,
+						"imagePath": "",
+						"optionTitle": "",
+						"description": "",
+						"location": ""
+					},
+					{
+						"optionCd": "058",
+						"optionNm": "후방 카메라",
+						"optionTypeCd": "02",
+						"active": true,
+						"imagePath": "",
+						"optionTitle": "",
+						"description": "",
+						"location": ""
+					},
+					{
+						"optionCd": "005",
+						"optionNm": "내비게이션",
+						"optionTypeCd": "03",
+						"active": true,
+						"imagePath": "",
+						"optionTitle": "",
+						"description": "",
+						"location": ""
+					},
+					{
+						"optionCd": "014",
+						"optionNm": "가죽시트",
+						"optionTypeCd": "04",
+						"active": true,
+						"imagePath": "",
+						"optionTitle": "",
+						"description": "",
+						"location": ""
+					},
+					{
+						"optionCd": "022",
+						"optionNm": "열선시트(앞좌석)",
+						"optionTypeCd": "04",
+						"active": true,
+						"imagePath": "",
+						"optionTitle": "",
+						"description": "",
+						"location": ""
+					}
+				]
+			}
+		},
+		"GET /usedcar/v1/vehicles/*": {
+			"body": {
+				"vehicleId": "40000001",
+				"vehicleType": "CAR",
+				"vehicleNo": "12가3456",
+				"vehicleNoType": "FULL_LICENSE",
+				"vehicleSpec": {
+					"manufacturer": {
+						"manufacturerCd": "001",
+						"manufacturerNm": "현대"
+					},
+					"modelGroup": {
+						"modelGroupCd": "101",
+						"modelGroupNm": "그랜저"
+					},
+					"model": {
+						"manufacturerCd": "001",
+						"modelCd": "1001",
+						"modelNm": "그랜저 IG"
+					},
+					"badge": {
+						"badgeCd": "1",
+						"badgeNm": "2.4 가솔린"
+					},
+					"badgeDetail": {
+						"badgeDetailCd": "1",
+						"badgeDetailNm": "모던"
+					},
+					"fuel": {
+						"fuelCd": "001",
+						"fuelNm": "가솔린"
+					},
+					"transmission": {
+						"transmissionCd": "001",
+						"transmissionNm": "오토"
+					},
+					"modelYear": "2019",
+					"modelYearMonth": "2019-05",
+					"displacement": "2359",
+					"color": null,
+					"seatColor": null,
+					"mileage": ""
+				},
+				"vehicleTotalOption": {
+					"vehicleOptionCds": [
+						"010",
+						"001",
+						"058",
+						"005",
+						"014"
+					],
+					"vehicleChoiceOption": {
+						"jatoVehicleId": "J1",
+						"choiceOptionIds": [
+							"C1"
+						]
+					}
+				},
+				"hopePrice": null
+			}
+		},
+		"GET /usedcar/v1/options/jato": {
+			"body": {
+				"vehicleOptions": [],
+				"vehicleChoiceOption": {
+					"jatoVehicleId": "J1",
+					"options": [
+						{
+							"optionId": "C1",
+							"optionNm": "파노라마 선루프",
+							"price": 1100000
+						},
+						{
+							"optionId": "C2",
+							"optionNm": "헤드업 디스플레이",
+							"price": 1000000
+						}
+					]
+				}
+			}
+		},
+		"PUT /usedcar/v1/vehicles/*/options": {
+			"body": {}
+		},
+		"PUT /usedcar/direct-deal/inquiry/next-input-page/*": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "옵션 조회 결과",
+			"when": "저장된 차량의 기본옵션 5개·출고옵션 1개가 조회됐을 때",
+			"note": "master 기준 이 화면으로 들어오는 앱 안 이동은 기본옵션 수정(options/modify)·출고옵션(options/choice)에서 돌아오는 경우뿐이다. 제목의 소유자명·차종은 앞 단계가 화면 메모리(redux selfRegister.pageData.autoBegins)에 넣어 둔 값인데(options/index.tsx:84-85), 새로 열면 비어 있어 '님의 옵션 정보를 찾았어요.'로만 나온다. 옵션 개수는 GET /usedcar/v1/vehicles/{carId}의 vehicleTotalOption, 출고옵션 금액 문구는 GET /usedcar/v1/options/jato의 vehicleChoiceOption.options[].price 합(OptionsPanel.tsx). 옵션 이름·가격은 자리 값."
+		},
+		{
+			"id": "save-fail",
+			"title": "얼럿 · 옵션 저장 실패",
+			"when": "다음을 눌렀는데 옵션 저장 API가 실패했을 때",
+			"mocks": {
+				"PUT /usedcar/v1/vehicles/*/options": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"steps": [
+				{
+					"click": "button:text-is(\"다음\")"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"note": "options/index.tsx:34-53. master 기준 이 화면으로 들어오는 앱 안 이동은 기본옵션 수정(options/modify)·출고옵션(options/choice)에서 돌아오는 경우뿐이다. 제목의 소유자명·차종은 앞 단계가 화면 메모리(redux selfRegister.pageData.autoBegins)에 넣어 둔 값인데(options/index.tsx:84-85), 새로 열면 비어 있어 '님의 옵션 정보를 찾았어요.'로만 나온다. 옵션 개수는 GET /usedcar/v1/vehicles/{carId}의 vehicleTotalOption, 출고옵션 금액 문구는 GET /usedcar/v1/options/jato의 vehicleChoiceOption.options[].price 합(OptionsPanel.tsx). 옵션 이름·가격은 자리 값."
+		}
+	]
+}

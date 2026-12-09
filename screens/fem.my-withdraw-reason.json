@@ -1,0 +1,195 @@
+{
+  "service": "fem",
+  "route": "/my/withdraw/reason",
+  "entry": "/my/withdraw/terms",
+  "source": "services/fem/src/pages/my/withdraw/MyWithdrawReasonPage.js",
+  "title": "회원탈퇴 · 탈퇴 이유 선택",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "name": "홍길동",
+        "grade": "INDIVIDUAL",
+        "identified": false,
+        "hasPassword": true,
+        "socials": [],
+        "phone": "01000000000"
+      }
+    },
+    "POST /user/sign-in": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "본인 확인을 마치고 '다음'을 눌러 들어온 직후. 이유를 고르기 전이라 '다음'이 눌리지 않는다",
+      "note": "유의사항 동의 → 본인 확인(비밀번호 입력) → '다음'으로 진입한다. 진입 단계를 줄이려고 본인인증을 하지 않은 일반 회원(비밀번호만 확인)으로 만들었다. 이 화면의 모양은 회원 종류와 무관하다. 로그인 판정: Layout checkAuth → GET /site(siteUser), 쿠키 X-Auth-Token-Encar. 탈퇴 진행 데이터(sessionStorage withdraw_data)는 ENID_ACCESS_TOKEN의 user.id로 소유자를 확인한다(hook/my/withdraw/useWithdrawData.js). POST /user/sign-in은 성공 여부만 본다(hook/my/withdraw/useWithdrawPasswordLogin.js). 탈퇴 이유 목록은 constants/withdraw.js WITHDRAW_REASONS 고정 값.",
+      "steps": [
+        {
+          "click": "#withdrawAgree"
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "fill": [
+            "#password",
+            "mock-password"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "etc",
+      "title": "'기타'를 골라 이유를 직접 적었을 때",
+      "when": "'기타'를 선택해 입력 칸이 나타나고, 10자 이상 적어 '다음'이 켜진 상태",
+      "note": "'기타'는 10자 이상 50자 이하로 적어야 '다음'이 켜진다(constants/withdraw.js).",
+      "steps": [
+        {
+          "click": "#withdrawAgree"
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "fill": [
+            "#password",
+            "mock-password"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "#withdrawReason_ETC"
+        },
+        {
+          "fill": [
+            "#withdrawReasonEtc",
+            "자주 쓰지 않아서 계정을 정리하려고 합니다."
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "confirm-modal",
+      "title": "모달 · 정말 탈퇴하시겠습니까?",
+      "when": "이유를 고르고 '다음'을 누른 직후",
+      "note": "'취소'는 홈으로 이동, '탈퇴'는 POST /user/v4/withdrawal 호출 후 본인인증 회원은 신청 완료(/my/withdraw/request-complete), 그 외는 탈퇴 완료(/my/withdraw/complete)로 이동(containers/my/withdraw/MyWithdrawReasonContainer.js).",
+      "steps": [
+        {
+          "click": "#withdrawAgree"
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "fill": [
+            "#password",
+            "mock-password"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "#withdrawReason_RARELY_USED"
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "submit-fail",
+      "title": "토스트 · 탈퇴 처리에 실패했을 때",
+      "when": "확인 모달에서 '탈퇴'를 눌렀는데 서버 오류로 처리되지 않은 경우",
+      "note": "소셜 연동이 없는 회원은 POST /user/v4/withdrawal이 500이거나 응답을 받지 못하면 토스트가 뜬다(MyWithdrawReasonContainer.js handleConfirm). 소셜 회원의 실패는 'SNS 인증이 만료되어 탈퇴를 완료하지 못했어요' 모달인데 SNS 재인증이 필요해 찍지 않았다.",
+      "mocks": {
+        "POST /user/v4/withdrawal": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "click": "#withdrawAgree"
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "fill": [
+            "#password",
+            "mock-password"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "#withdrawReason_RARELY_USED"
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "click": "button:text-is(\"탈퇴\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ]
+}

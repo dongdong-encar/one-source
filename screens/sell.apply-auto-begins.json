@@ -1,0 +1,517 @@
+{
+  "service": "sell",
+  "route": "/apply/auto-begins",
+  "source": "services/sell/src/pages/apply/auto-begins/index.tsx",
+  "title": "믿고 신청 · 차량정보 확인 중",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "sellerInputOwnerName": "홍길동"
+      }
+    },
+    "PUT /estimate/inquiry/temporary/base-spec": {
+      "body": {}
+    },
+    "POST /estimate/vehicle/v1/ts/detail": {
+      "body": {
+        "vehicleInquiryId": 101
+      }
+    },
+    "POST /estimate/vehicle/v1/integrated-module/detail": {
+      "body": {
+        "vehicleInquiryId": 202,
+        "tryCount": 1
+      }
+    },
+    "GET /estimate/vehicle/v1/ts/detail": {
+      "body": {
+        "inquiryResultType": "OK",
+        "vehicleName": "그랜저",
+        "vehicleType": "승용",
+        "responseType": "OK"
+      }
+    },
+    "GET /estimate/vehicle/v1/autobegins/detail": {
+      "body": {
+        "externalApiResultType": "NO_DATA",
+        "autoBeginsVehicleResponses": []
+      }
+    },
+    "GET /estimate/vehicle/v1/infotech/detail": {
+      "body": {
+        "externalApiResultType": "NO_DATA",
+        "infoTechTradeHistoryDtoList": [],
+        "infoTechInspectHistoryDtoList": [],
+        "infoTechMileageRenewalHistoryDtoList": [],
+        "infoTechResurrectionHistoryDtoList": [],
+        "vehicle": null
+      }
+    },
+    "GET /estimate/vehicle/*/try-count": {
+      "body": {
+        "tryCount": 1
+      }
+    },
+    "PUT /estimate/inquiry/external-api/result": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "loading-1",
+      "title": "조회 중 · 1단계 경쟁력 분석",
+      "when": "소유자명 확인을 누르고 들어온 직후 (약 3.5초 동안 노출)",
+      "unstable": "image"
+    },
+    {
+      "id": "loading-2",
+      "title": "조회 중 · 2단계 명의·이력 확인",
+      "when": "조회가 3.5초 넘게 걸릴 때 두 번째로 나오는 문구",
+      "steps": [
+        {
+          "wait": 3300
+        }
+      ],
+      "unstable": "image"
+    },
+    {
+      "id": "loading-3",
+      "title": "조회 중 · 3단계 차량 정보 불러오기",
+      "when": "조회가 7초 넘게 걸릴 때 세 번째로 나오는 문구",
+      "steps": [
+        {
+          "wait": 6800
+        }
+      ],
+      "unstable": "image"
+    },
+    {
+      "id": "loading-4",
+      "title": "조회 중 · 4단계 엔카 소개 문구",
+      "when": "조회가 10.5초 넘게 걸릴 때 네 번째로 나오는 문구 (이후 2→3→4단계를 반복)",
+      "steps": [
+        {
+          "wait": 10300
+        }
+      ],
+      "unstable": "image"
+    },
+    {
+      "id": "back-confirm",
+      "title": "확인창 · 조회 중 뒤로가기",
+      "when": "조회 중에 왼쪽 위 뒤로가기를 눌렀을 때 ('아니요'를 누르면 내차팔기 홈으로 이동)",
+      "steps": [
+        {
+          "click": "button:has-text(\"뒤로가기\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "owner-mismatch-1",
+      "title": "얼럿 · 소유자명 불일치 1회차",
+      "when": "입력한 소유자명이 등록 정보와 다르고, 이 차량번호로 조회한 횟수가 1회 이하일 때 (확인을 누르면 소유자명 입력으로 돌아감)",
+      "note": "이때 로딩 문구는 사라지고 뒤로가기 버튼만 남은 빈 화면 위에 표시됩니다.",
+      "mocks": {
+        "GET /estimate/vehicle/v1/infotech/detail": {
+          "body": {
+            "externalApiResultType": "MISMATCHED_DATA",
+            "infoTechTradeHistoryDtoList": [],
+            "infoTechInspectHistoryDtoList": [],
+            "infoTechMileageRenewalHistoryDtoList": [],
+            "infoTechResurrectionHistoryDtoList": [],
+            "vehicle": null
+          }
+        },
+        "GET /estimate/vehicle/*/try-count": {
+          "body": {
+            "tryCount": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-mismatch-guide",
+      "title": "레이어 · 소유자명 확인 안내",
+      "when": "소유자명 불일치가 2~4회째일 때 (닫기를 누르면 소유자명 입력으로 돌아감)",
+      "mocks": {
+        "GET /estimate/vehicle/v1/infotech/detail": {
+          "body": {
+            "externalApiResultType": "MISMATCHED_DATA",
+            "infoTechTradeHistoryDtoList": [],
+            "infoTechInspectHistoryDtoList": [],
+            "infoTechMileageRenewalHistoryDtoList": [],
+            "infoTechResurrectionHistoryDtoList": [],
+            "vehicle": null
+          }
+        },
+        "GET /estimate/vehicle/*/try-count": {
+          "body": {
+            "tryCount": 3
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "owner-mismatch-guide-bottom",
+      "title": "레이어 · 소유자명 확인 안내 (아래쪽)",
+      "when": "소유자명 확인 안내 레이어를 아래로 스크롤했을 때",
+      "mocks": {
+        "GET /estimate/vehicle/v1/infotech/detail": {
+          "body": {
+            "externalApiResultType": "MISMATCHED_DATA",
+            "infoTechTradeHistoryDtoList": [],
+            "infoTechInspectHistoryDtoList": [],
+            "infoTechMileageRenewalHistoryDtoList": [],
+            "infoTechResurrectionHistoryDtoList": [],
+            "vehicle": null
+          }
+        },
+        "GET /estimate/vehicle/*/try-count": {
+          "body": {
+            "tryCount": 3
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 600
+        },
+        {
+          "scroll": "text=상담 센터: 070-7467-1900"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "owner-mismatch-5",
+      "title": "얼럿 · 소유자명 조회 제한 1회 전",
+      "when": "소유자명 불일치가 5회째일 때 (확인을 누르면 소유자명 입력으로 돌아감)",
+      "mocks": {
+        "GET /estimate/vehicle/v1/infotech/detail": {
+          "body": {
+            "externalApiResultType": "MISMATCHED_DATA",
+            "infoTechTradeHistoryDtoList": [],
+            "infoTechInspectHistoryDtoList": [],
+            "infoTechMileageRenewalHistoryDtoList": [],
+            "infoTechResurrectionHistoryDtoList": [],
+            "vehicle": null
+          }
+        },
+        "GET /estimate/vehicle/*/try-count": {
+          "body": {
+            "tryCount": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-mismatch-limit",
+      "title": "얼럿 · 소유자명 조회 제한",
+      "when": "소유자명 불일치가 6회 이상일 때 (확인을 누르면 내차팔기 홈으로 이동)",
+      "mocks": {
+        "GET /estimate/vehicle/v1/infotech/detail": {
+          "body": {
+            "externalApiResultType": "MISMATCHED_DATA",
+            "infoTechTradeHistoryDtoList": [],
+            "infoTechInspectHistoryDtoList": [],
+            "infoTechMileageRenewalHistoryDtoList": [],
+            "infoTechResurrectionHistoryDtoList": [],
+            "vehicle": null
+          }
+        },
+        "GET /estimate/vehicle/*/try-count": {
+          "body": {
+            "tryCount": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "read-timeout",
+      "title": "얼럿 · 외부 조회 응답 지연",
+      "when": "차량 정보 조회(오토비긴즈·인포텍) 결과가 응답 지연(READ_TIMEOUT)으로 내려올 때 (확인을 누르면 소유자명 입력으로 돌아감)",
+      "mocks": {
+        "GET /estimate/vehicle/v1/autobegins/detail": {
+          "body": {
+            "externalApiResultType": "READ_TIMEOUT",
+            "autoBeginsVehicleResponses": []
+          }
+        }
+      }
+    },
+    {
+      "id": "abandoned",
+      "title": "얼럿 · 말소 차량",
+      "when": "말소된 차량번호로 확인될 때 (확인을 누르면 내차팔기 홈으로 이동)",
+      "mocks": {
+        "GET /estimate/vehicle/v1/ts/detail": {
+          "body": {
+            "inquiryResultType": "OK",
+            "vehicleName": null,
+            "vehicleType": null,
+            "responseType": "ABANDONED"
+          }
+        }
+      }
+    },
+    {
+      "id": "code-match-fail",
+      "title": "확인창 · 차량 정보를 불러올 수 없음",
+      "when": "조회는 됐지만 엔카 차량 코드와 매칭되지 않을 때 ('모델 직접 선택'은 직접 입력 화면으로, '뒤로가기'는 내차팔기 홈으로 이동)",
+      "mocks": {
+        "GET /estimate/vehicle/v1/autobegins/detail": {
+          "body": {
+            "externalApiResultType": "OK",
+            "autoBeginsVehicleResponses": [
+              {
+                "vehicleNo": "12가3456",
+                "vin": "KMHFAKE0000000001",
+                "vehicleType": "승용",
+                "capacity": "5",
+                "year": "2021",
+                "firstRegDate": "2021-03-15",
+                "encarManufacturerName": null,
+                "encarModelGroupName": null,
+                "encarModelName": null,
+                "encarGradeName": null,
+                "encarGradeDetailName": null,
+                "autobeginsManufacturerName": "현대",
+                "autobeginsModelGroupName": "그랜저",
+                "autobeginsModelName": "더 뉴 그랜저",
+                "autobeginsGradeName": "2.5 가솔린",
+                "autobeginsGradeDetailName": "익스클루시브",
+                "encarFuelCd": "가솔린",
+                "fuelName": "가솔린",
+                "transmission": "오토",
+                "colorName": "흰색",
+                "displacement": "2497",
+                "newVehiclePrice": 36810000,
+                "releaseVehiclePrice": 36810000,
+                "isImported": false,
+                "resultCode": "SUCCESS",
+                "resultMessage": "",
+                "options": []
+              }
+            ]
+          }
+        },
+        "GET /estimate/vehicle/v1/infotech/detail": {
+          "body": {
+            "externalApiResultType": "OK",
+            "infoTechTradeHistoryDtoList": [
+              {
+                "region": "서울",
+                "registerDate": "2021-03-15",
+                "state": "신규등록"
+              }
+            ],
+            "infoTechInspectHistoryDtoList": [
+              {
+                "region": "서울",
+                "registerDate": "2025-03-10",
+                "state": "정기검사"
+              }
+            ],
+            "infoTechMileageRenewalHistoryDtoList": [
+              {
+                "region": "서울",
+                "registerDate": "2025-03-10",
+                "state": "46000"
+              }
+            ],
+            "infoTechResurrectionHistoryDtoList": [],
+            "vehicle": {
+              "vehicleNo": "12가3456",
+              "ownerName": "홍길동",
+              "vehicleName": "그랜저",
+              "vehicleType": "승용",
+              "purpose": "자가용",
+              "color": "흰색",
+              "year": "2021",
+              "firstRegDate": "2021-03-15",
+              "mileage": "46000",
+              "inspectionFrom": "2025-03-15",
+              "inspectionTo": "2027-03-14",
+              "expungeRegDate": null,
+              "registrationHistories": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "result-none",
+      "title": "레이어 · 차량정보 조회 불가 (결과 없음)",
+      "when": "약 23초 동안 7번 다시 조회해도 차량 정보 결과가 오지 않을 때",
+      "steps": [
+        {
+          "wait": 24500
+        }
+      ],
+      "note": "전송되는 노출 이벤트의 screenname이 이 화면(비교견적신청_정보확인중)이 아니라 '비교견적신청_소유자확인'입니다."
+    },
+    {
+      "id": "network-error",
+      "title": "레이어 · 차량정보 조회 불가 (API 오류)",
+      "when": "차량 정보 조회 요청 API가 오류로 실패했을 때",
+      "mocks": {
+        "POST /estimate/vehicle/v1/integrated-module/detail": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "car-code-fail",
+      "title": "얼럿 · 차량 정보 조회 실패",
+      "when": "차량 정보는 받았지만 엔카 제조사·모델 코드 조회 API가 실패했을 때 (확인을 누르면 소유자명 입력으로 돌아감)",
+      "mocks": {
+        "GET /estimate/vehicle/v1/autobegins/detail": {
+          "body": {
+            "externalApiResultType": "OK",
+            "autoBeginsVehicleResponses": [
+              {
+                "vehicleNo": "12가3456",
+                "vin": "KMHFAKE0000000001",
+                "vehicleType": "승용",
+                "capacity": "5",
+                "year": "2021",
+                "firstRegDate": "2021-03-15",
+                "encarManufacturerName": "현대",
+                "encarModelGroupName": "그랜저",
+                "encarModelName": "더 뉴 그랜저 IG",
+                "encarGradeName": "가솔린 2.5",
+                "encarGradeDetailName": "익스클루시브",
+                "autobeginsManufacturerName": "현대",
+                "autobeginsModelGroupName": "그랜저",
+                "autobeginsModelName": "더 뉴 그랜저",
+                "autobeginsGradeName": "2.5 가솔린",
+                "autobeginsGradeDetailName": "익스클루시브",
+                "encarFuelCd": "가솔린",
+                "fuelName": "가솔린",
+                "transmission": "오토",
+                "colorName": "흰색",
+                "displacement": "2497",
+                "newVehiclePrice": 36810000,
+                "releaseVehiclePrice": 36810000,
+                "isImported": false,
+                "resultCode": "SUCCESS",
+                "resultMessage": "",
+                "options": []
+              }
+            ]
+          }
+        },
+        "GET /estimate/vehicle/v1/infotech/detail": {
+          "body": {
+            "externalApiResultType": "OK",
+            "infoTechTradeHistoryDtoList": [
+              {
+                "region": "서울",
+                "registerDate": "2021-03-15",
+                "state": "신규등록"
+              }
+            ],
+            "infoTechInspectHistoryDtoList": [
+              {
+                "region": "서울",
+                "registerDate": "2025-03-10",
+                "state": "정기검사"
+              }
+            ],
+            "infoTechMileageRenewalHistoryDtoList": [
+              {
+                "region": "서울",
+                "registerDate": "2025-03-10",
+                "state": "46000"
+              }
+            ],
+            "infoTechResurrectionHistoryDtoList": [],
+            "vehicle": {
+              "vehicleNo": "12가3456",
+              "ownerName": "홍길동",
+              "vehicleName": "그랜저",
+              "vehicleType": "승용",
+              "purpose": "자가용",
+              "color": "흰색",
+              "year": "2021",
+              "firstRegDate": "2021-03-15",
+              "mileage": "46000",
+              "inspectionFrom": "2025-03-15",
+              "inspectionTo": "2027-03-14",
+              "expungeRegDate": null,
+              "registrationHistories": []
+            }
+          }
+        },
+        "GET /estimate/common/code/car/manufacturer": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "note": "다른 오류와 달리 로딩 문구(1단계)가 뒤에 그대로 남은 채 얼럿이 뜨고, '정보확인 실패' 이벤트는 전송되지 않습니다."
+    },
+    {
+      "id": "already-applied",
+      "title": "얼럿 · 이미 신청 완료",
+      "when": "이미 신청이 끝난 건으로 다시 들어왔을 때 (확인을 누르면 내차팔기 홈으로 이동)",
+      "mocks": {
+        "GET /estimate/*/registration-possibility": {
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

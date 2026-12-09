@@ -1,0 +1,375 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/upload-img",
+  "source": "services/sell/src/pages/apply/plus/upload-img/index.tsx",
+  "title": "믿고+ 신청 · 타사 견적서 첨부",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "status": 401
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+      "body": {
+        "previousEstimateImagePath": null,
+        "addImages": []
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "intro",
+      "title": "첫 진입 · 안내 레이어",
+      "when": "재견적이 아닌 경로로 처음 들어왔을 때"
+    },
+    {
+      "id": "empty",
+      "title": "견적서 미등록",
+      "when": "안내 레이어를 닫은 직후, 등록한 견적서가 없을 때",
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        }
+      ]
+    },
+    {
+      "id": "guide-sheet",
+      "title": "바텀시트 · 견적서 첨부 안내",
+      "when": "견적서 등록 버튼을 눌렀을 때",
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "[data-enlog-dt-eventname=\"견적서첨부\"]"
+        }
+      ]
+    },
+    {
+      "id": "car-img-sheet",
+      "title": "바텀시트 · 차량 사진 업로드 전 확인",
+      "when": "차량 사진이 0장인 상태에서 추가 버튼을 눌렀을 때",
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "[data-enlog-dt-eventname=\"차량사진추가\"]"
+        }
+      ]
+    },
+    {
+      "id": "lead-panel",
+      "title": "패널 · 무감가 견적서가 없다면",
+      "when": "하단의 '가격이 확정된 무감가 견적서가 없다면?'을 눌렀을 때 (재견적 경로에서는 버튼 미노출)",
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "text=가격이 확정된 무감가 견적서가 없다면?"
+        }
+      ]
+    },
+    {
+      "id": "ai-valid",
+      "title": "AI 심사 · 전 항목 통과",
+      "when": "저장된 견적서가 있고 AI 결과가 VALID일 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+          "body": {
+            "previousEstimateImagePath": "/one-source/sample-estimate.jpg",
+            "addImages": []
+          }
+        },
+        "POST /estimate/plus-estimate-picture/analyze": {
+          "body": {
+            "carNumber": "12가3456",
+            "price": 2350,
+            "validDt": "2026-12-10",
+            "plusInquiryPossibleValidDt": "2026-12-10",
+            "isValidEstimate": true,
+            "resultType": "VALID",
+            "sourceCompany": "헤이딜러"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 2600
+        }
+      ]
+    },
+    {
+      "id": "ai-review-unknown",
+      "title": "AI 심사 · 가격 미확정 견적서",
+      "when": "AI 결과가 REVIEW이고 출처를 식별하지 못했을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+          "body": {
+            "previousEstimateImagePath": "/one-source/sample-estimate.jpg",
+            "addImages": []
+          }
+        },
+        "POST /estimate/plus-estimate-picture/analyze": {
+          "body": {
+            "carNumber": "12가3456",
+            "price": 2350,
+            "validDt": null,
+            "plusInquiryPossibleValidDt": "2026-12-10",
+            "isValidEstimate": false,
+            "resultType": "REVIEW",
+            "sourceCompany": "unknown"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 2600
+        }
+      ]
+    },
+    {
+      "id": "ai-review-expired",
+      "title": "AI 심사 · 유효기간 만료",
+      "when": "출처는 확인됐지만 견적서 유효기간이 지났을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+          "body": {
+            "previousEstimateImagePath": "/one-source/sample-estimate.jpg",
+            "addImages": []
+          }
+        },
+        "POST /estimate/plus-estimate-picture/analyze": {
+          "body": {
+            "carNumber": "12가3456",
+            "price": 2350,
+            "validDt": "2026-10-01",
+            "plusInquiryPossibleValidDt": "2026-12-10",
+            "isValidEstimate": false,
+            "resultType": "REVIEW",
+            "sourceCompany": "케이카"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 2600
+        }
+      ]
+    },
+    {
+      "id": "ai-no-price",
+      "title": "AI 심사 · 견적가 미인식",
+      "when": "견적가를 읽지 못해 다음 단계에서 입력받을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+          "body": {
+            "previousEstimateImagePath": "/one-source/sample-estimate.jpg",
+            "addImages": []
+          }
+        },
+        "POST /estimate/plus-estimate-picture/analyze": {
+          "body": {
+            "carNumber": "12가3456",
+            "price": null,
+            "validDt": "2026-12-10",
+            "plusInquiryPossibleValidDt": "2026-12-10",
+            "isValidEstimate": true,
+            "resultType": "REVIEW",
+            "sourceCompany": "케이카"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 2600
+        }
+      ]
+    },
+    {
+      "id": "ai-car-mismatch",
+      "title": "모달 · 차량번호 불일치",
+      "when": "견적서의 차량번호가 신청한 차량번호와 다를 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+          "body": {
+            "previousEstimateImagePath": "/one-source/sample-estimate.jpg",
+            "addImages": []
+          }
+        },
+        "POST /estimate/plus-estimate-picture/analyze": {
+          "body": {
+            "carNumber": "99나9999",
+            "price": 2350,
+            "validDt": "2026-12-10",
+            "plusInquiryPossibleValidDt": "2026-12-10",
+            "isValidEstimate": true,
+            "resultType": "REVIEW",
+            "sourceCompany": "헤이딜러"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 2600
+        }
+      ]
+    },
+    {
+      "id": "ai-not-estimate",
+      "title": "모달 · 견적서를 확인할 수 없음",
+      "when": "등록한 파일이 견적서가 아닐 때 (NOT_ESTIMATE)",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+          "body": {
+            "previousEstimateImagePath": "/one-source/sample-estimate.jpg",
+            "addImages": []
+          }
+        },
+        "POST /estimate/plus-estimate-picture/analyze": {
+          "body": {
+            "resultType": "NOT_ESTIMATE",
+            "carNumber": null,
+            "price": null,
+            "sourceCompany": null,
+            "validDt": null,
+            "isValidEstimate": false
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 2600
+        }
+      ]
+    },
+    {
+      "id": "ai-self",
+      "title": "AI 심사 · 헤이딜러 셀프 견적서",
+      "when": "믿고+ 신청이 불가한 셀프 견적서일 때 (SELF)",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+          "body": {
+            "previousEstimateImagePath": "/one-source/sample-estimate.jpg",
+            "addImages": []
+          }
+        },
+        "POST /estimate/plus-estimate-picture/analyze": {
+          "body": {
+            "carNumber": "12가3456",
+            "price": 2350,
+            "validDt": "2026-12-10",
+            "plusInquiryPossibleValidDt": "2026-12-10",
+            "isValidEstimate": true,
+            "resultType": "SELF",
+            "sourceCompany": "헤이딜러"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 2600
+        }
+      ]
+    },
+    {
+      "id": "ai-server-error",
+      "title": "AI 심사 서버 오류",
+      "when": "AI 심사 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+          "body": {
+            "previousEstimateImagePath": "/one-source/sample-estimate.jpg",
+            "addImages": []
+          }
+        },
+        "POST /estimate/plus-estimate-picture/analyze": {
+          "status": 500
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 2600
+        }
+      ]
+    },
+    {
+      "id": "image-load-fail",
+      "title": "얼럿 · 견적서 이미지 조회 실패",
+      "when": "저장된 견적서 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+          "status": 500
+        }
+      }
+    },
+    {
+      "id": "leave-confirm",
+      "title": "확인창 · 페이지 나가기",
+      "when": "헤더의 뒤로가기를 눌렀을 때",
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "[class*=\"Header_btn_left\"]"
+        }
+      ]
+    }
+  ]
+}

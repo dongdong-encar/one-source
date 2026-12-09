@@ -1,0 +1,46 @@
+{
+	"service": "fem",
+	"route": "/join/sns/duplicate",
+	"source": "services/fem/src/pages/join/SnsJoinDuplicatePage.js",
+	"title": "SNS 간편가입 · 이미 가입한 계정 안내",
+	"session": {
+		"join_data": {
+			"social": {
+				"platform": "KAKAO",
+				"token": "mock-sns-token"
+			},
+			"form": {
+				"name": "홍길동",
+				"email": "hong@example.com",
+				"phone": "010-0000-0000",
+				"certificationKey": "certified",
+				"birth": "1985-01-01",
+				"gender": "MALE"
+			}
+		}
+	},
+	"mocks": {
+		"POST /user/v2/sign-up/*/validate": {
+			"body": {
+				"signedSites": [
+					"ENCAR",
+					"NAVER"
+				],
+				"hasBeforeSocialAgreement": false
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "같은 정보로 가입한 계정이 있을 때",
+			"when": "카카오로 간편가입을 하려는데 이름·휴대전화번호가 같은 엔카 계정과 네이버 연결 계정이 이미 있어, 그 계정으로 로그인하거나 가입을 계속할지 고르는 화면",
+			"note": "진입: SNS가 이름·전화번호·생년월일·성별을 모두 준 카카오·네이버 가입 대상은 SNS 콜백에서 바로 이 화면으로(hook/login/useLogin.js:113-130). 정보입력 화면에서 중복이 확인돼도 옴(components/join/SnsJoinForm/SnsJoinForm.js:197-206). 화면 진입 시 POST /user/v2/sign-up/{platform}/validate(packages/api/src/common/api-gateway/api-user.ts:82-89, fem의 app/api는 @encarpkg/api 재수출)로 중복 계정을 조회하고 signedSites·hasBeforeSocialAgreement만 읽음(store/modules/join/sns.js:19-25). signedSites가 비면 이 화면에 머물지 않고 곧바로 가입을 진행(containers/join/SnsJoinDuplicateContainer.js:116-125). 사이트 이름은 constants/sns.js SNS_TYPE.",
+			"steps": [
+				{
+					"wait": 1000
+				}
+			]
+		}
+	]
+}

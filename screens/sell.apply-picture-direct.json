@@ -1,0 +1,93 @@
+{
+  "service": "sell",
+  "route": "/apply/picture/direct",
+  "source": "services/sell/src/pages/apply/picture/direct/index.tsx",
+  "title": "사진 등록 바로가기(경유)",
+  "now": "2026-12-01T10:00:00+09:00",
+  "query": {
+    "encryptEstimateId": "ENC1",
+    "id": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/decrypt/*": {
+      "body": 1
+    },
+    "GET /estimate/*/temporary-id": {
+      "body": "T1"
+    },
+    "GET /estimate/auction/*/availability": {
+      "body": true
+    },
+    "GET /estimate/by-seller/*": {
+      "body": {
+        "reqdate": "2026-11-25T10:00:00",
+        "front_uri": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "duplicated",
+      "title": "얼럿 · 동일 차량 중복 신청",
+      "when": "알림톡 등의 링크로 들어왔는데 같은 차량이 이미 서비스 이용 중일 때 (확인을 누르면 창을 닫거나 이전 화면으로)",
+      "note": "이 화면은 아무것도 그리지 않고 신청 상태를 확인한 뒤 추가정보 입력 화면(/apply/info-add-input)으로 넘기는 경유 화면입니다. 화면에 머무는 상태는 얼럿뿐입니다. 중복 확인(GET /estimate/auction/{id}/availability, api-estimate.ts:1026)이 오류 코드 40028로 실패한 경우입니다(페이지 파일 30행).",
+      "mocks": {
+        "GET /estimate/auction/*/availability": {
+          "status": 400,
+          "body": {
+            "code": 40028,
+            "message": "중복 신청"
+          }
+        }
+      }
+    },
+    {
+      "id": "over-count",
+      "title": "얼럿 · 월 신청횟수 초과",
+      "when": "중복 확인 API가 그 밖의 오류로 실패했을 때",
+      "mocks": {
+        "GET /estimate/auction/*/availability": {
+          "status": 400,
+          "body": {
+            "code": 40041
+          }
+        }
+      }
+    },
+    {
+      "id": "no-estimate",
+      "title": "얼럿 · 접근 가능 기간 만료",
+      "when": "신청 건을 조회했는데 내용이 없을 때 (확인을 누르면 내차팔기 홈으로 이동)",
+      "note": "신청 건 조회(GET /estimate/by-seller/{id}, api-estimate.ts:1012) 응답이 비어 있는 경우입니다.",
+      "mocks": {
+        "GET /estimate/by-seller/*": {
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "expired",
+      "title": "얼럿 · 유효기간 만료",
+      "when": "신청일로부터 59일이 지난 건으로 들어왔을 때 (확인을 누르면 내차팔기 홈으로 이동)",
+      "note": "신청일(reqdate)에 59일을 더한 날짜가 오늘보다 앞일 때입니다. 캡처는 시계를 2026-12-01로 고정하고 신청일을 2026-09-01로 두었습니다.",
+      "mocks": {
+        "GET /estimate/by-seller/*": {
+          "body": {
+            "reqdate": "2026-09-01T10:00:00",
+            "front_uri": null
+          }
+        }
+      }
+    }
+  ]
+}

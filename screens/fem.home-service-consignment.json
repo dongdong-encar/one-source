@@ -1,0 +1,24 @@
+{
+	"service": "fem",
+	"route": "/home-service/consignment",
+	"source": "services/fem/src/pages/hs/ConsignmentPage.js",
+	"title": "내차사기 · 개인정보처리의 위탁에 관한 사항 동의",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "현행 개인정보 처리위탁 동의서",
+			"when": "내차사기 신청 과정의 동의 항목에서 '개인정보처리의 위탁에 관한 사항' 보기를 눌렀을 때 (가장 최근 버전이 보임)",
+			"note": "API 호출 없음. 본문·버전은 패키지에 들어 있다(packages/design/src/components/policy/hs/hsTermsInfo.ts:154-185, hook/hs/useTerms.js:57-76). 이 화면에는 버전 선택 상자가 없다(pages/hs/ConsignmentPage.js). 동의서가 개정되면 캡처도 바뀐다."
+		},
+		{
+			"id": "old-version",
+			"title": "이전 버전 동의서 (2019/07/16)",
+			"when": "예전 신청서 등에 걸린 버전 지정 링크(?version=01)로 들어왔을 때",
+			"query": {
+				"version": "01"
+			},
+			"note": "useTerms.js:76 이 ?version 값을 그대로 쓴다. 화면 안에서 버전을 고르는 수단은 없다."
+		}
+	]
+}

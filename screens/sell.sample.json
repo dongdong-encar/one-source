@@ -1,0 +1,17 @@
+{
+  "service": "sell",
+  "route": "/sample",
+  "source": "services/sell/src/pages/sample/index.tsx",
+  "title": "샘플 페이지 (개발용 · 내차팔기 로딩 문구)",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "로딩 문구 1단계 (경쟁력 분석)",
+      "when": "개발용 샘플 주소(/sample)를 열었을 때 내차팔기 조회 로딩 문구의 첫 단계가 보인다",
+      "note": "pages/sample/index.tsx는 API 없이 AutoBeginsLoading만 그리는 개발용 페이지(소유자명 '이누리' 하드코딩, 서비스 화면에서 이어지는 링크 없음). 문구가 CSS 애니메이션으로 나타나고 3.5초마다 바뀌어 그림은 찍는 시점에 따라 조금 다를 수 있다(sell.apply-auto-begins와 같은 처리).",
+      "unstable": "image"
+    }
+  ]
+}

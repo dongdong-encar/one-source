@@ -1,0 +1,95 @@
+{
+	"service": "fem",
+	"route": "/consumer/protection-act",
+	"source": "services/fem/src/pages/consumer/ProtectionActPage.js",
+	"title": "금융소비자보호",
+	"mocks": {
+		"GET /loan/v2/consumer-protection/complaints/quarters": {
+			"body": [
+				{
+					"quarterCode": "2026Q3",
+					"quarterLabel": "2026년 3분기"
+				},
+				{
+					"quarterCode": "2026Q2",
+					"quarterLabel": "2026년 2분기"
+				}
+			]
+		},
+		"GET /loan/v2/consumer-protection/complaints/quarters/*": {
+			"body": {
+				"inhouseCount": 3,
+				"inhouseChangeRatePct": 50,
+				"inhousePer10k": 0.2,
+				"inhousePer10kChangeRatePct": 45.5,
+				"externalCount": 1,
+				"externalChangeRatePct": 0,
+				"externalPer10k": 0.1,
+				"externalPer10kChangeRatePct": -3.2,
+				"complaintTotalCount": 4,
+				"complaintTotalChangeRatePct": 33.3,
+				"complaintTotalPer10k": 0.3,
+				"complaintTotalPer10kChangeRatePct": 29.1,
+				"counselingCount": 2,
+				"counselingChangeRatePct": 100,
+				"counselingPer10k": 0.1,
+				"counselingPer10kChangeRatePct": 93.9,
+				"siteUsageCount": 1,
+				"siteUsageChangeRatePct": 0,
+				"siteUsagePer10k": 0.1,
+				"siteUsagePer10kChangeRatePct": -3.2,
+				"policyCount": 0,
+				"policyChangeRatePct": 0,
+				"policyPer10k": 0,
+				"policyPer10kChangeRatePct": 0,
+				"etcCount": 1,
+				"etcChangeRatePct": 0,
+				"etcPer10k": 0.1,
+				"etcPer10kChangeRatePct": -3.2,
+				"typeTotalCount": 4,
+				"typeTotalChangeRatePct": 33.3,
+				"typeTotalPer10k": 0.3,
+				"typeTotalPer10kChangeRatePct": 29.1,
+				"avgMonthlyUsers": 150000
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "금융소비자보호 메뉴 목록. 헌장·조직도·내부통제기준·보호 기준·민원처리절차·민원처리건수·금융감독원 소비자정보 포털·금융 상담사 조회로 들어가는 목록이 보인다",
+			"note": "쿼리 nav가 없을 때의 화면(pages/consumer/ProtectionActPage.js:15, statics/consumer/ProtectionActNav). API 없음. 각 항목은 같은 경로에 ?nav=...를 붙여 열고, '금융 상담사 조회'만 /usedcar-loan/counselor-inquiry로 간다."
+		},
+		{
+			"id": "charter",
+			"title": "헌장",
+			"when": "목록에서 '헌장'을 눌렀을 때 (?nav=charter)",
+			"note": "nav가 statistics가 아닌 값이면 정적 내용(statics/consumer/ProtectionStandard, category별 분기). 조직도·내부통제기준·보호 기준·포털도 같은 방식이다.",
+			"group": "상태",
+			"query": {
+				"nav": "charter"
+			}
+		},
+		{
+			"id": "procedures",
+			"title": "민원처리절차",
+			"when": "목록에서 '민원처리절차'를 눌렀을 때 (?nav=procedures)",
+			"note": "정적 내용(statics/consumer/ProtectionStandard category === 'procedures').",
+			"group": "상태",
+			"query": {
+				"nav": "procedures"
+			}
+		},
+		{
+			"id": "statistics",
+			"title": "민원처리건수",
+			"when": "목록에서 '민원처리건수'를 눌렀을 때 (?nav=statistics). 가장 최근 분기가 선택되어 민원 건수 표가 보인다",
+			"note": "GET /loan/v2/consumer-protection/complaints/quarters(분기 목록), GET .../quarters/{quarterCode}(분기 상세) — packages/api/src/common/api-gateway/encar-loan.ts:93,96. 응답 타입 정의가 없어 화면이 읽는 필드만 채웠다(statics/consumer/ProtectionStatistics/ProtectionStatistics.js). quarterCode의 실제 형식은 코드에 없다 — 화면이 마지막 글자를 분기 숫자로 쓰는 것(selectedQuarter.slice(-1))만 확인해 '2026Q3'으로 두었고, 수치는 모두 자리 채움용 가짜 값이다.",
+			"group": "상태",
+			"query": {
+				"nav": "statistics"
+			}
+		}
+	]
+}

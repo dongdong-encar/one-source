@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/my/withdraw/cancel-complete",
+  "source": "services/fem/src/pages/my/withdraw/MyWithdrawCancelCompletePage.js",
+  "title": "회원탈퇴 · 탈퇴 신청 취소 완료",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "탈퇴 신청 취소가 끝났을 때",
+      "when": "탈퇴 신청 취소 화면에서 약관에 동의하고 '확인'을 눌러 취소가 완료된 직후. 다시 모든 서비스를 이용할 수 있다고 안내하고 '홈으로 이동' 버튼이 있다",
+      "note": "로그인 없이 열리는 고정 문구 화면(pages/my/withdraw/MyWithdrawCancelCompletePage.js, API 호출 없음). 뒤로가기를 누르면 '탈퇴 신청 취소가 이미 완료되었습니다.' 모달이 뜨지만(containers/my/withdraw/MyWithdrawCancelCompleteContainer.js popstate) 캡처 도구에 뒤로가기 단계가 없어 찍지 않았다."
+    }
+  ]
+}

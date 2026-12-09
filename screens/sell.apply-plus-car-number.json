@@ -1,0 +1,106 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/car-number",
+  "source": "services/sell/src/pages/apply/plus/car-number/index.tsx",
+  "title": "믿고+ 신청 · 차량번호 입력",
+  "query": {},
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/vehicle/*/try-count": {
+      "body": {
+        "tryCount": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "바텀시트 · 미리 준비해주세요",
+      "when": "차량번호 입력 화면에 처음 들어왔을 때 (견적서 스크린샷·차량 사진을 준비하라는 안내 시트가 자동으로 열림)",
+      "steps": [
+        {
+          "wait": 800
+        }
+      ],
+      "note": "안내 시트는 처음부터 열린 상태입니다(plus/car-number/index.tsx:21 isLayerOpen 초깃값 true). 화면 진입 시 부르는 API는 없습니다. 이 화면으로 오는 링크는 모노레포 안에서 찾지 못했습니다(외부 진입 추정)."
+    },
+    {
+      "id": "sheet-closed",
+      "title": "입력 전 (시트 닫음)",
+      "when": "안내 시트를 닫고 차량번호를 입력하기 전 (다음 버튼 숨김)",
+      "steps": [
+        {
+          "click": "button:text-is(\"닫기\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "invalid-format",
+      "title": "얼럿 · 차량번호 형식 오류",
+      "when": "차량번호 형식에 맞지 않는 값을 넣고 다음을 눌렀을 때",
+      "steps": [
+        {
+          "click": "button:text-is(\"닫기\")"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "fill": [
+            "#inputCarNumber",
+            "12가34"
+          ]
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "testCarNumber 검사 실패 시 얼럿을 띄웁니다(plus/car-number/index.tsx:45-57)."
+    },
+    {
+      "id": "try-count-exceeded",
+      "title": "얼럿 · 조회 제한 중인 차량",
+      "when": "차량번호·소유자명 검증 횟수(6회)를 넘긴 차량번호를 입력했을 때",
+      "mocks": {
+        "GET /estimate/vehicle/*/try-count": {
+          "body": {
+            "tryCount": 6
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"닫기\")"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "fill": [
+            "#inputCarNumber",
+            "12가3456"
+          ]
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "'12가3456'처럼 형식에 맞는 번호를 넣으면 0.3초 뒤 자동으로 조회합니다(plus/car-number/index.tsx:190-199). GET /estimate/vehicle/{차량번호}/try-count 응답 { tryCount }가 6 이상이면 얼럿(같은 파일 62-74, packages/api/src/common/api-gateway/api-estimate.ts:981)."
+    }
+  ]
+}

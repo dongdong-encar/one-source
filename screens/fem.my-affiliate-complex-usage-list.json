@@ -1,0 +1,177 @@
+{
+	"service": "fem",
+	"route": "/my/affiliate/complex/usage/list",
+	"entry": "/my/affiliate/complex/usage/list?selectedComplex=S001&yearMonth=2026-12",
+	"source": "services/fem/src/pages/my/affiliate/AffiliateComplexUsagePage.js",
+	"title": "단지제휴 이용내역 정산 · 상세",
+	"now": "2026-12-01T10:00:00+09:00",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser"
+			}
+		},
+		"GET /legacy/user/admin/server/time": {
+			"body": "2026-12-01T10:00:00+09:00"
+		},
+		"GET /v2/partnership/calculate/maintenance": {
+			"body": {
+				"inMaintenance": false,
+				"nextStartDateTime": "2026-12-01T23:30:00",
+				"nextEndDateTime": "2026-12-02T00:30:00"
+			}
+		},
+		"GET /legacy/cooperation/dealership/settle/members": {
+			"body": {
+				"list": [
+					{
+						"dealershipCd": "S001",
+						"dealershipNm": "가짜오토단지"
+					}
+				]
+			}
+		},
+		"GET /v1/partnership/calculate/exists-specification": {
+			"body": {
+				"existsSpecificationFlag": "Y"
+			}
+		},
+		"GET /v1/partnership/calculate/target-firms": {
+			"body": [
+				{
+					"firmCode": "F001",
+					"firmName": "가짜모터스"
+				},
+				{
+					"firmCode": "F002",
+					"firmName": "새봄상사"
+				}
+			]
+		},
+		"POST /legacy/cooperation/dealership/stats/log": {
+			"body": {}
+		},
+		"GET /v1/partnership/calculate/histories": {
+			"body": {
+				"partnershipCalculateReadResponses": [
+					{
+						"vehicleId": 30000001,
+						"orderNumber": "ORD0001",
+						"yearMonth": "2026-12",
+						"shipCode": "S001",
+						"firmCode": "F001",
+						"firmName": "가짜모터스",
+						"dealerId": "dealer01",
+						"dealerName": "김딜러",
+						"issueDate": "2026-11-11",
+						"advertisementRegistrationDate": "2026-11-12",
+						"vehicleNumber": "12가3401",
+						"vehicleType": "CAR_DOMESTIC",
+						"manufacturerName": "현대",
+						"modelName": "그랜저 IG",
+						"productName": "엔카진단 일반",
+						"noShowFlag": "N",
+						"promotionFlag": "N",
+						"noShowEvaluationDate": null,
+						"adjustmentStatus": null
+					},
+					{
+						"vehicleId": 30000002,
+						"orderNumber": "ORD0002",
+						"yearMonth": "2026-12",
+						"shipCode": "S001",
+						"firmCode": "F001",
+						"firmName": "가짜모터스",
+						"dealerId": "dealer02",
+						"dealerName": "이딜러",
+						"issueDate": "2026-11-12",
+						"advertisementRegistrationDate": "2026-11-13",
+						"vehicleNumber": "34나5678",
+						"vehicleType": "CAR_DOMESTIC",
+						"manufacturerName": "기아",
+						"modelName": "K5 3세대",
+						"productName": "엔카진단 일반",
+						"noShowFlag": "N",
+						"promotionFlag": "N",
+						"noShowEvaluationDate": null,
+						"adjustmentStatus": null
+					},
+					{
+						"vehicleId": 30000003,
+						"orderNumber": "ORD0003",
+						"yearMonth": "2026-12",
+						"shipCode": "S001",
+						"firmCode": "F002",
+						"firmName": "새봄상사",
+						"dealerId": "dealer03",
+						"dealerName": "박딜러",
+						"issueDate": "2026-11-13",
+						"advertisementRegistrationDate": null,
+						"vehicleNumber": "56다7890",
+						"vehicleType": "CAR_DOMESTIC",
+						"manufacturerName": "제네시스",
+						"modelName": "G80 (RG3)",
+						"productName": "엔카진단 일반",
+						"noShowFlag": "Y",
+						"promotionFlag": "N",
+						"noShowEvaluationDate": "2026-11-17",
+						"adjustmentStatus": "READY"
+					}
+				],
+				"partnershipCalculatePageResponse": {
+					"totalElements": 3,
+					"noShowTotalElements": 1,
+					"dualAdvertisementTotalElements": 1
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "상세 · 차량별 이용내역",
+			"when": "이용내역 정산에서 '상세' 탭을 눌렀을 때. 조정신청·전체확정 버튼, 등록·노쇼 합계, 차량별 결제일·등록일·상사·딜러·차량번호·결제품목·구분(No-Show, 조정중) 표가 보인다",
+			"note": "딜러 로그인 필요(pages/my/affiliate/AffiliateComplexUsagePage.js:10-17 checkAuth·unAuthToLogin). 세 주소가 같은 페이지·컨테이너를 쓰고 주소로 요약/상세/조정내역을 나눔(pages/my/affiliate/AffiliatePage.js:26, containers/my/affiliate/ComplexUsageContainer.js:214-216). 관리 단지 목록 GET /legacy/cooperation/dealership/settle/members의 list[].dealershipCd·dealershipNm(ComplexUsageContainer.js:88-114), 상사 목록 GET /v1/partnership/calculate/target-firms의 [].firmCode·firmName(같은 파일:144-166), 정산 확정 여부 GET /v1/partnership/calculate/exists-specification의 existsSpecificationFlag('N'이면 확정완료, 같은 파일:120-138), 점검 여부 GET /v2/partnership/calculate/maintenance의 inMaintenance(hook/my/affiliate/useMaintenanceCheck.js), 서버 시각 GET /legacy/user/admin/server/time(hook/common/useNow.js). 조회 기록 POST /legacy/cooperation/dealership/stats/log는 응답을 쓰지 않음. '상세' 탭은 요약 화면의 검색 쿼리를 그대로 붙여 이동하므로(components/my/affiliate/ComplexUsageListTop/ComplexUsageListTop.js:17-36) entry에 단지·정산월 쿼리를 넣음. 목록 GET /v1/partnership/calculate/histories의 partnershipCalculateReadResponses·partnershipCalculatePageResponse(totalElements·noShowTotalElements·dualAdvertisementTotalElements)(containers/my/affiliate/ComplexUsageListContainer.js:83-89), 행 필드는 같은 파일:332-430 열 정의와 components/my/affiliate/ComplexUsageList/ComplexUsageList.js:76-135 사용처 기준. 조정신청은 이번 달·미확정일 때만 활성(ComplexUsageListContainer.js:90-91)."
+		},
+		{
+			"id": "no-car-selected",
+			"title": "레이어 · 차량을 선택해주세요",
+			"when": "차량을 고르지 않고 '조정신청'을 눌렀을 때",
+			"note": "ComplexUsageListContainer.js:199-203, 안내 레이어는 alertMessage(같은 파일:658-668).",
+			"steps": [
+				{
+					"click": "button:has-text(\"조정신청\")"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "confirmed",
+			"title": "확정완료된 정산월",
+			"when": "이미 전체확정을 마친 달(11월)을 조회했을 때. 조정신청·전체확정 대신 '확정완료' 버튼만 보인다",
+			"note": "existsSpecificationFlag가 'N'이면 확정완료(ComplexUsageListContainer.js:118-131, 594-607).",
+			"entry": "/my/affiliate/complex/usage/list?selectedComplex=S001&yearMonth=2026-11",
+			"mocks": {
+				"GET /v1/partnership/calculate/exists-specification": {
+					"body": {
+						"existsSpecificationFlag": "N"
+					}
+				}
+			}
+		}
+	]
+}

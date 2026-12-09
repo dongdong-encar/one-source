@@ -1,0 +1,39 @@
+{
+	"service": "fem",
+	"route": "/join/done",
+	"source": "services/fem/src/pages/join/JoinDonePage.js",
+	"title": "회원가입 · 가입완료",
+	"session": {
+		"join_data": {
+			"token": "mock-token"
+		}
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"grade": "INDIVIDUAL",
+				"id": "honggildong",
+				"email": "hong@example.com",
+				"signUpAt": "2026-12-07T10:00:00",
+				"terms": [
+					{
+						"termsType": "EMAIL",
+						"agreed": true
+					},
+					{
+						"termsType": "SMS",
+						"agreed": true
+					}
+				]
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "가입이 끝났을 때",
+			"when": "개인회원 가입 정보를 입력해 가입을 마친 직후 보는 완료 화면",
+			"note": "정상 진입은 가입 완료 직후 history.push('/join/done')이고, 회원 정보는 sessionStorage join_data.token으로 GET /user/v2/me/details 조회(containers/join/JoinDoneContainer.js:53-63, api/api-gateway/api-user.js:81-84) → 가입 API 성공을 재현할 수 없어 session으로 진입. grade·id·email·signUpAt·terms[termsType,agreed]만 읽음. 주의: 코드가 E-mail 줄에 SMS 동의값, SMS 줄에 EMAIL 동의값을 넣고 있어(JoinDoneContainer.js:132-133) 두 값을 같게(모두 동의) 둠."
+		}
+	]
+}

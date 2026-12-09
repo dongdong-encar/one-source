@@ -1,0 +1,3888 @@
+{
+  "service": "fem",
+  "route": "/loan/recomand-model",
+  "source": "services/fem/src/pages/lo/RecomandModelPage/index.js",
+  "entry": "/loan/recomand-model?advance=0&limit=3000&loan=1000&month=36&q=(And.ModelCarType.A._.Price.range(970..1030).)",
+  "title": "한도조회 - 구입가능 차량(모델 추천)",
+  "query": {},
+  "mocks": {
+    "GET /search/car/list/mobile": {
+      "status": 200,
+      "body": {
+        "Count": 334,
+        "iNav": {
+          "Nodes": [
+            {
+              "IsSelected": true,
+              "PlaceholderExpression": "(And.Price.range(970..1030)._.(<!>))",
+              "MultiSelectMode": "None",
+              "RemoveAction": "Price.range(970..1030).",
+              "Facets": [
+                {
+                  "IsSelected": true,
+                  "Value": "A",
+                  "DisplayValue": "A",
+                  "Action": "Price.range(970..1030).",
+                  "Count": 334,
+                  "Refinements": {
+                    "Nodes": [
+                      {
+                        "IsSelected": false,
+                        "PlaceholderExpression": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.(<!>)))",
+                        "MultiSelectMode": "Or",
+                        "RemoveAction": "",
+                        "Facets": [
+                          {
+                            "IsSelected": false,
+                            "Value": "현대",
+                            "DisplayValue": "현대",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.현대.))",
+                            "Count": 102,
+                            "Expression": "MultiManufacturer.현대.",
+                            "Metadata": {
+                              "Ordering": [
+                                10
+                              ],
+                              "EngName": [
+                                "Hyundai"
+                              ],
+                              "Expression": [
+                                "GreenType"
+                              ],
+                              "Code": [
+                                "001"
+                              ],
+                              "CarType": [
+                                "Y"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "제네시스",
+                            "DisplayValue": "제네시스",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.제네시스.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.제네시스.",
+                            "Metadata": {
+                              "Ordering": [
+                                15
+                              ],
+                              "EngName": [
+                                "Genesis"
+                              ],
+                              "Code": [
+                                "007"
+                              ],
+                              "CarType": [
+                                "Y"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "기아",
+                            "DisplayValue": "기아",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.기아.))",
+                            "Count": 79,
+                            "Expression": "MultiManufacturer.기아.",
+                            "Metadata": {
+                              "Ordering": [
+                                20
+                              ],
+                              "EngName": [
+                                "Kia"
+                              ],
+                              "Expression": [
+                                "GreenType"
+                              ],
+                              "Code": [
+                                "002"
+                              ],
+                              "CarType": [
+                                "Y"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "쉐보레(GM대우)",
+                            "DisplayValue": "쉐보레(GM대우)",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.쉐보레(GM대우_).))",
+                            "Count": 18,
+                            "Expression": "MultiManufacturer.쉐보레(GM대우_).",
+                            "Metadata": {
+                              "Ordering": [
+                                30
+                              ],
+                              "EngName": [
+                                "Chevrolet(GMDeawoo)"
+                              ],
+                              "Expression": [
+                                "GreenType"
+                              ],
+                              "Code": [
+                                "003"
+                              ],
+                              "CarType": [
+                                "Y"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "르노삼성",
+                            "DisplayValue": "르노삼성",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.르노삼성.))",
+                            "Count": 25,
+                            "Expression": "MultiManufacturer.르노삼성.",
+                            "Metadata": {
+                              "Ordering": [
+                                40
+                              ],
+                              "EngName": [
+                                "Renault-Samsung"
+                              ],
+                              "Expression": [
+                                "GreenType"
+                              ],
+                              "Code": [
+                                "005"
+                              ],
+                              "CarType": [
+                                "Y"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "쌍용",
+                            "DisplayValue": "쌍용",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.쌍용.))",
+                            "Count": 13,
+                            "Expression": "MultiManufacturer.쌍용.",
+                            "Metadata": {
+                              "Ordering": [
+                                50
+                              ],
+                              "EngName": [
+                                "Ssangyong"
+                              ],
+                              "Code": [
+                                "004"
+                              ],
+                              "CarType": [
+                                "Y"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "기타 제조사",
+                            "DisplayValue": "기타 제조사",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.기타 제조사.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.기타 제조사.",
+                            "Metadata": {
+                              "Ordering": [
+                                100
+                              ],
+                              "EngName": [
+                                "Others"
+                              ],
+                              "Code": [
+                                "006"
+                              ],
+                              "CarType": [
+                                "Y"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "BMW",
+                            "DisplayValue": "BMW",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.BMW.))",
+                            "Count": 13,
+                            "Expression": "MultiManufacturer.BMW.",
+                            "Metadata": {
+                              "Ordering": [
+                                110
+                              ],
+                              "EngName": [
+                                "BMW"
+                              ],
+                              "Expression": [
+                                "GreenType"
+                              ],
+                              "Code": [
+                                "012"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "GMC",
+                            "DisplayValue": "GMC",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.GMC.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.GMC.",
+                            "Metadata": {
+                              "Ordering": [
+                                130
+                              ],
+                              "EngName": [
+                                "GMC"
+                              ],
+                              "Code": [
+                                "056"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "닛산",
+                            "DisplayValue": "닛산",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.닛산.))",
+                            "Count": 1,
+                            "Expression": "MultiManufacturer.닛산.",
+                            "Metadata": {
+                              "Ordering": [
+                                140
+                              ],
+                              "EngName": [
+                                "Nissan"
+                              ],
+                              "Code": [
+                                "033"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "다이하쯔",
+                            "DisplayValue": "다이하쯔",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.다이하쯔.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.다이하쯔.",
+                            "Metadata": {
+                              "Ordering": [
+                                150
+                              ],
+                              "EngName": [
+                                "Daihatsu"
+                              ],
+                              "Code": [
+                                "051"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "닷지",
+                            "DisplayValue": "닷지",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.닷지.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.닷지.",
+                            "Metadata": {
+                              "Ordering": [
+                                160
+                              ],
+                              "EngName": [
+                                "Dodge"
+                              ],
+                              "Code": [
+                                "034"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "도요타",
+                            "DisplayValue": "도요타",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.도요타.))",
+                            "Count": 2,
+                            "Expression": "MultiManufacturer.도요타.",
+                            "Metadata": {
+                              "Ordering": [
+                                170
+                              ],
+                              "EngName": [
+                                "Toyota"
+                              ],
+                              "Expression": [
+                                "GreenType"
+                              ],
+                              "Code": [
+                                "031"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "동풍소콘",
+                            "DisplayValue": "동풍소콘",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.동풍소콘.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.동풍소콘.",
+                            "Metadata": {
+                              "Ordering": [
+                                175
+                              ],
+                              "EngName": [
+                                "DFSK"
+                              ],
+                              "Code": [
+                                "088"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "람보르기니",
+                            "DisplayValue": "람보르기니",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.람보르기니.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.람보르기니.",
+                            "Metadata": {
+                              "Ordering": [
+                                180
+                              ],
+                              "EngName": [
+                                "Lamborghini"
+                              ],
+                              "Code": [
+                                "049"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "랜드로버",
+                            "DisplayValue": "랜드로버",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.랜드로버.))",
+                            "Count": 5,
+                            "Expression": "MultiManufacturer.랜드로버.",
+                            "Metadata": {
+                              "Ordering": [
+                                190
+                              ],
+                              "EngName": [
+                                "Land Rover"
+                              ],
+                              "Expression": [
+                                "GreenType"
+                              ],
+                              "Code": [
+                                "020"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "렉서스",
+                            "DisplayValue": "렉서스",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.렉서스.))",
+                            "Count": 4,
+                            "Expression": "MultiManufacturer.렉서스.",
+                            "Metadata": {
+                              "Ordering": [
+                                200
+                              ],
+                              "EngName": [
+                                "Lexus"
+                              ],
+                              "Expression": [
+                                "GreenType"
+                              ],
+                              "Code": [
+                                "035"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "MG로버",
+                            "DisplayValue": "MG로버",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.MG로버.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.MG로버.",
+                            "Metadata": {
+                              "Ordering": [
+                                210
+                              ],
+                              "EngName": [
+                                "MG Rover"
+                              ],
+                              "Code": [
+                                "055"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "로터스",
+                            "DisplayValue": "로터스",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.로터스.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.로터스.",
+                            "Metadata": {
+                              "Ordering": [
+                                220
+                              ],
+                              "EngName": [
+                                "Lotus"
+                              ],
+                              "Code": [
+                                "069"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "롤스로이스",
+                            "DisplayValue": "롤스로이스",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.롤스로이스.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.롤스로이스.",
+                            "Metadata": {
+                              "Ordering": [
+                                230
+                              ],
+                              "EngName": [
+                                "Rolls-Royce"
+                              ],
+                              "Code": [
+                                "047"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "르노",
+                            "DisplayValue": "르노",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.르노.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.르노.",
+                            "Metadata": {
+                              "Ordering": [
+                                240
+                              ],
+                              "EngName": [
+                                "Renault"
+                              ],
+                              "Code": [
+                                "078"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "링컨",
+                            "DisplayValue": "링컨",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.링컨.))",
+                            "Count": 4,
+                            "Expression": "MultiManufacturer.링컨.",
+                            "Metadata": {
+                              "Ordering": [
+                                250
+                              ],
+                              "EngName": [
+                                "Lincoln"
+                              ],
+                              "Code": [
+                                "044"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "마세라티",
+                            "DisplayValue": "마세라티",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.마세라티.))",
+                            "Count": 1,
+                            "Expression": "MultiManufacturer.마세라티.",
+                            "Metadata": {
+                              "Ordering": [
+                                260
+                              ],
+                              "EngName": [
+                                "Maserati"
+                              ],
+                              "Code": [
+                                "053"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "마이바흐",
+                            "DisplayValue": "마이바흐",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.마이바흐.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.마이바흐.",
+                            "Metadata": {
+                              "Ordering": [
+                                270
+                              ],
+                              "EngName": [
+                                "Maybach"
+                              ],
+                              "Code": [
+                                "080"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "마쯔다",
+                            "DisplayValue": "마쯔다",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.마쯔다.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.마쯔다.",
+                            "Metadata": {
+                              "Ordering": [
+                                280
+                              ],
+                              "EngName": [
+                                "Mazda"
+                              ],
+                              "Code": [
+                                "029"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "맥라렌",
+                            "DisplayValue": "맥라렌",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.맥라렌.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.맥라렌.",
+                            "Metadata": {
+                              "Ordering": [
+                                300
+                              ],
+                              "EngName": [
+                                "Mclaren"
+                              ],
+                              "Code": [
+                                "084"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "머큐리",
+                            "DisplayValue": "머큐리",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.머큐리.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.머큐리.",
+                            "Metadata": {
+                              "Ordering": [
+                                310
+                              ],
+                              "EngName": [
+                                "Mercury"
+                              ],
+                              "Code": [
+                                "036"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "미니",
+                            "DisplayValue": "미니",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.미니.))",
+                            "Count": 7,
+                            "Expression": "MultiManufacturer.미니.",
+                            "Metadata": {
+                              "Ordering": [
+                                320
+                              ],
+                              "EngName": [
+                                "Mini"
+                              ],
+                              "Code": [
+                                "054"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "미쯔비시",
+                            "DisplayValue": "미쯔비시",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.미쯔비시.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.미쯔비시.",
+                            "Metadata": {
+                              "Ordering": [
+                                330
+                              ],
+                              "EngName": [
+                                "Mitsubishi"
+                              ],
+                              "Code": [
+                                "030"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "미쯔오까",
+                            "DisplayValue": "미쯔오까",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.미쯔오까.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.미쯔오까.",
+                            "Metadata": {
+                              "Ordering": [
+                                340
+                              ],
+                              "EngName": [
+                                "Mitsuoka"
+                              ],
+                              "Code": [
+                                "059"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "벤츠",
+                            "DisplayValue": "벤츠",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.벤츠.))",
+                            "Count": 17,
+                            "Expression": "MultiManufacturer.벤츠.",
+                            "Metadata": {
+                              "Ordering": [
+                                350
+                              ],
+                              "EngName": [
+                                "Mercedes-Benz"
+                              ],
+                              "Code": [
+                                "013"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "벤틀리",
+                            "DisplayValue": "벤틀리",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.벤틀리.))",
+                            "Count": 2,
+                            "Expression": "MultiManufacturer.벤틀리.",
+                            "Metadata": {
+                              "Ordering": [
+                                360
+                              ],
+                              "EngName": [
+                                "Bentley"
+                              ],
+                              "Code": [
+                                "050"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "볼보",
+                            "DisplayValue": "볼보",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.볼보.))",
+                            "Count": 5,
+                            "Expression": "MultiManufacturer.볼보.",
+                            "Metadata": {
+                              "Ordering": [
+                                370
+                              ],
+                              "EngName": [
+                                "Volvo"
+                              ],
+                              "Code": [
+                                "017"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "부가티",
+                            "DisplayValue": "부가티",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.부가티.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.부가티.",
+                            "Metadata": {
+                              "Ordering": [
+                                380
+                              ],
+                              "EngName": [
+                                "Bugatti"
+                              ],
+                              "Code": [
+                                "077"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "북기은상",
+                            "DisplayValue": "북기은상",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.북기은상.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.북기은상.",
+                            "Metadata": {
+                              "Ordering": [
+                                385
+                              ],
+                              "EngName": [
+                                "Baic Yinxiang"
+                              ],
+                              "Code": [
+                                "086"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "뷰익",
+                            "DisplayValue": "뷰익",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.뷰익.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.뷰익.",
+                            "Metadata": {
+                              "Ordering": [
+                                390
+                              ],
+                              "EngName": [
+                                "Buick"
+                              ],
+                              "Code": [
+                                "045"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "사브",
+                            "DisplayValue": "사브",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.사브.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.사브.",
+                            "Metadata": {
+                              "Ordering": [
+                                400
+                              ],
+                              "EngName": [
+                                "Saab"
+                              ],
+                              "Code": [
+                                "016"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "사이언",
+                            "DisplayValue": "사이언",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.사이언.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.사이언.",
+                            "Metadata": {
+                              "Ordering": [
+                                410
+                              ],
+                              "EngName": [
+                                "Scion"
+                              ],
+                              "Code": [
+                                "082"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "새턴",
+                            "DisplayValue": "새턴",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.새턴.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.새턴.",
+                            "Metadata": {
+                              "Ordering": [
+                                420
+                              ],
+                              "EngName": [
+                                "Saturn"
+                              ],
+                              "Code": [
+                                "079"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "쉐보레",
+                            "DisplayValue": "쉐보레",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.쉐보레.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.쉐보레.",
+                            "Metadata": {
+                              "Ordering": [
+                                430
+                              ],
+                              "EngName": [
+                                "Chevrolet"
+                              ],
+                              "Expression": [
+                                "GreenType"
+                              ],
+                              "Code": [
+                                "038"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "스마트",
+                            "DisplayValue": "스마트",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.스마트.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.스마트.",
+                            "Metadata": {
+                              "Ordering": [
+                                440
+                              ],
+                              "EngName": [
+                                "Smart"
+                              ],
+                              "Code": [
+                                "081"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "스바루",
+                            "DisplayValue": "스바루",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.스바루.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.스바루.",
+                            "Metadata": {
+                              "Ordering": [
+                                450
+                              ],
+                              "EngName": [
+                                "Subaru"
+                              ],
+                              "Code": [
+                                "052"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "스즈키",
+                            "DisplayValue": "스즈키",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.스즈키.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.스즈키.",
+                            "Metadata": {
+                              "Ordering": [
+                                460
+                              ],
+                              "EngName": [
+                                "Suzuki"
+                              ],
+                              "Code": [
+                                "037"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "시트로엥",
+                            "DisplayValue": "시트로엥",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.시트로엥.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.시트로엥.",
+                            "Metadata": {
+                              "Ordering": [
+                                490
+                              ],
+                              "EngName": [
+                                "Citroen"
+                              ],
+                              "Code": [
+                                "022"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "아우디",
+                            "DisplayValue": "아우디",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.아우디.))",
+                            "Count": 6,
+                            "Expression": "MultiManufacturer.아우디.",
+                            "Metadata": {
+                              "Ordering": [
+                                500
+                              ],
+                              "EngName": [
+                                "Audi"
+                              ],
+                              "Code": [
+                                "011"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "알파 로메오",
+                            "DisplayValue": "알파 로메오",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.알파 로메오.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.알파 로메오.",
+                            "Metadata": {
+                              "Ordering": [
+                                510
+                              ],
+                              "EngName": [
+                                "Alfa Romeo"
+                              ],
+                              "Code": [
+                                "040"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "애스턴마틴",
+                            "DisplayValue": "애스턴마틴",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.애스턴마틴.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.애스턴마틴.",
+                            "Metadata": {
+                              "Ordering": [
+                                520
+                              ],
+                              "EngName": [
+                                "Astonmartin"
+                              ],
+                              "Code": [
+                                "070"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "어큐라",
+                            "DisplayValue": "어큐라",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.어큐라.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.어큐라.",
+                            "Metadata": {
+                              "Ordering": [
+                                530
+                              ],
+                              "EngName": [
+                                "Acura"
+                              ],
+                              "Code": [
+                                "057"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "오펠",
+                            "DisplayValue": "오펠",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.오펠.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.오펠.",
+                            "Metadata": {
+                              "Ordering": [
+                                540
+                              ],
+                              "EngName": [
+                                "Opel"
+                              ],
+                              "Code": [
+                                "039"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "올즈모빌",
+                            "DisplayValue": "올즈모빌",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.올즈모빌.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.올즈모빌.",
+                            "Metadata": {
+                              "Ordering": [
+                                550
+                              ],
+                              "EngName": [
+                                "Oldsmoblie"
+                              ],
+                              "Code": [
+                                "046"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "이스즈",
+                            "DisplayValue": "이스즈",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.이스즈.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.이스즈.",
+                            "Metadata": {
+                              "Ordering": [
+                                570
+                              ],
+                              "EngName": [
+                                "Isuzu"
+                              ],
+                              "Code": [
+                                "028"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "인피니티",
+                            "DisplayValue": "인피니티",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.인피니티.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.인피니티.",
+                            "Metadata": {
+                              "Ordering": [
+                                580
+                              ],
+                              "EngName": [
+                                "Infinity"
+                              ],
+                              "Code": [
+                                "058"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "재규어",
+                            "DisplayValue": "재규어",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.재규어.))",
+                            "Count": 2,
+                            "Expression": "MultiManufacturer.재규어.",
+                            "Metadata": {
+                              "Ordering": [
+                                590
+                              ],
+                              "EngName": [
+                                "Jaguar"
+                              ],
+                              "Code": [
+                                "019"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "지프",
+                            "DisplayValue": "지프",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.지프.))",
+                            "Count": 4,
+                            "Expression": "MultiManufacturer.지프.",
+                            "Metadata": {
+                              "Ordering": [
+                                600
+                              ],
+                              "EngName": [
+                                "Jeep"
+                              ],
+                              "Code": [
+                                "083"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "캐딜락",
+                            "DisplayValue": "캐딜락",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.캐딜락.))",
+                            "Count": 3,
+                            "Expression": "MultiManufacturer.캐딜락.",
+                            "Metadata": {
+                              "Ordering": [
+                                610
+                              ],
+                              "EngName": [
+                                "Cadillac"
+                              ],
+                              "Code": [
+                                "043"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "코닉세그",
+                            "DisplayValue": "코닉세그",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.코닉세그.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.코닉세그.",
+                            "Metadata": {
+                              "Ordering": [
+                                620
+                              ],
+                              "EngName": [
+                                "Koenigsegg"
+                              ],
+                              "Code": [
+                                "076"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "크라이슬러",
+                            "DisplayValue": "크라이슬러",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.크라이슬러.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.크라이슬러.",
+                            "Metadata": {
+                              "Ordering": [
+                                630
+                              ],
+                              "EngName": [
+                                "Chrysler"
+                              ],
+                              "Code": [
+                                "023"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "테슬라",
+                            "DisplayValue": "테슬라",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.테슬라.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.테슬라.",
+                            "Metadata": {
+                              "Ordering": [
+                                635
+                              ],
+                              "EngName": [
+                                "Tesla"
+                              ],
+                              "Code": [
+                                "087"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "파가니",
+                            "DisplayValue": "파가니",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.파가니.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.파가니.",
+                            "Metadata": {
+                              "Ordering": [
+                                640
+                              ],
+                              "EngName": [
+                                "Pagani"
+                              ],
+                              "Code": [
+                                "075"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "페라리",
+                            "DisplayValue": "페라리",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.페라리.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.페라리.",
+                            "Metadata": {
+                              "Ordering": [
+                                650
+                              ],
+                              "EngName": [
+                                "Ferrari"
+                              ],
+                              "Code": [
+                                "041"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "포드",
+                            "DisplayValue": "포드",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.포드.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.포드.",
+                            "Metadata": {
+                              "Ordering": [
+                                660
+                              ],
+                              "EngName": [
+                                "Ford"
+                              ],
+                              "Code": [
+                                "024"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "포르쉐",
+                            "DisplayValue": "포르쉐",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.포르쉐.))",
+                            "Count": 5,
+                            "Expression": "MultiManufacturer.포르쉐.",
+                            "Metadata": {
+                              "Ordering": [
+                                670
+                              ],
+                              "EngName": [
+                                "Porsche"
+                              ],
+                              "Code": [
+                                "015"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "포톤",
+                            "DisplayValue": "포톤",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.포톤.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.포톤.",
+                            "Metadata": {
+                              "Ordering": [
+                                675
+                              ],
+                              "EngName": [
+                                "FOTON"
+                              ],
+                              "Code": [
+                                "085"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "폭스바겐",
+                            "DisplayValue": "폭스바겐",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.폭스바겐.))",
+                            "Count": 11,
+                            "Expression": "MultiManufacturer.폭스바겐.",
+                            "Metadata": {
+                              "Ordering": [
+                                680
+                              ],
+                              "EngName": [
+                                "Volkswagen"
+                              ],
+                              "Code": [
+                                "014"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "폰티악",
+                            "DisplayValue": "폰티악",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.폰티악.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.폰티악.",
+                            "Metadata": {
+                              "Ordering": [
+                                690
+                              ],
+                              "EngName": [
+                                "Pontiac"
+                              ],
+                              "Code": [
+                                "042"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "푸조",
+                            "DisplayValue": "푸조",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.푸조.))",
+                            "Count": 4,
+                            "Expression": "MultiManufacturer.푸조.",
+                            "Metadata": {
+                              "Ordering": [
+                                700
+                              ],
+                              "EngName": [
+                                "Peugeot"
+                              ],
+                              "Code": [
+                                "021"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "피아트",
+                            "DisplayValue": "피아트",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.피아트.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.피아트.",
+                            "Metadata": {
+                              "Ordering": [
+                                710
+                              ],
+                              "EngName": [
+                                "Fiat"
+                              ],
+                              "Code": [
+                                "018"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "험머",
+                            "DisplayValue": "험머",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.험머.))",
+                            "Count": 0,
+                            "Expression": "MultiManufacturer.험머.",
+                            "Metadata": {
+                              "Ordering": [
+                                720
+                              ],
+                              "EngName": [
+                                "Hummer"
+                              ],
+                              "Code": [
+                                "048"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "혼다",
+                            "DisplayValue": "혼다",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.혼다.))",
+                            "Count": 1,
+                            "Expression": "MultiManufacturer.혼다.",
+                            "Metadata": {
+                              "Ordering": [
+                                730
+                              ],
+                              "EngName": [
+                                "Honda"
+                              ],
+                              "Code": [
+                                "027"
+                              ],
+                              "CarType": [
+                                "N"
+                              ]
+                            }
+                          }
+                        ],
+                        "Metadata": {},
+                        "Name": "MultiManufacturer",
+                        "DisplayName": "제조사",
+                        "Type": "Aspect"
+                      },
+                      {
+                        "IsSelected": false,
+                        "PlaceholderExpression": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.(<!>)))",
+                        "MultiSelectMode": "None",
+                        "RemoveAction": "",
+                        "Facets": [
+                          {
+                            "IsSelected": false,
+                            "Value": "싼타페 CM",
+                            "DisplayValue": "싼타페 CM",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.ModelPath.싼타페 CM.))",
+                            "Count": 8,
+                            "Expression": "ModelPath.싼타페 CM.",
+                            "Metadata": {
+                              "Ordering": [
+                                3
+                              ],
+                              "ManufacturerName": [
+                                "현대"
+                              ],
+                              "ManufacturerCode": [
+                                "001"
+                              ],
+                              "ModelEndDate": [
+                                "201206"
+                              ],
+                              "ModelStartDate": [
+                                "200511"
+                              ],
+                              "Code": [
+                                "080"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "SM5 뉴 임프레션",
+                            "DisplayValue": "SM5 뉴 임프레션",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.ModelPath.SM5 뉴 임프레션.))",
+                            "Count": 7,
+                            "Expression": "ModelPath.SM5 뉴 임프레션.",
+                            "Metadata": {
+                              "Ordering": [
+                                3
+                              ],
+                              "ManufacturerName": [
+                                "르노삼성"
+                              ],
+                              "ManufacturerCode": [
+                                "005"
+                              ],
+                              "ModelEndDate": [
+                                "201010"
+                              ],
+                              "ModelStartDate": [
+                                "200707"
+                              ],
+                              "Code": [
+                                "006"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "레이",
+                            "DisplayValue": "레이",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.ModelPath.레이.))",
+                            "Count": 7,
+                            "Expression": "ModelPath.레이.",
+                            "Metadata": {
+                              "Ordering": [
+                                1
+                              ],
+                              "ManufacturerName": [
+                                "기아"
+                              ],
+                              "ManufacturerCode": [
+                                "002"
+                              ],
+                              "ModelEndDate": [
+                                "201712"
+                              ],
+                              "ModelStartDate": [
+                                "201111"
+                              ],
+                              "Code": [
+                                "099"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "올 뉴 모닝",
+                            "DisplayValue": "올 뉴 모닝",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.ModelPath.올 뉴 모닝.))",
+                            "Count": 7,
+                            "Expression": "ModelPath.올 뉴 모닝.",
+                            "Metadata": {
+                              "Ordering": [
+                                2
+                              ],
+                              "ManufacturerName": [
+                                "기아"
+                              ],
+                              "ManufacturerCode": [
+                                "002"
+                              ],
+                              "ModelEndDate": [
+                                "201503"
+                              ],
+                              "ModelStartDate": [
+                                "201101"
+                              ],
+                              "Code": [
+                                "095"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "그랜저 TG",
+                            "DisplayValue": "그랜저 TG",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.ModelPath.그랜저 TG.))",
+                            "Count": 7,
+                            "Expression": "ModelPath.그랜저 TG.",
+                            "Metadata": {
+                              "Ordering": [
+                                6
+                              ],
+                              "ManufacturerName": [
+                                "현대"
+                              ],
+                              "ManufacturerCode": [
+                                "001"
+                              ],
+                              "ModelEndDate": [
+                                "200804"
+                              ],
+                              "ModelStartDate": [
+                                "200505"
+                              ],
+                              "Code": [
+                                "040"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "NF 쏘나타 트랜스폼",
+                            "DisplayValue": "NF 쏘나타 트랜스폼",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.ModelPath.NF 쏘나타 트랜스폼.))",
+                            "Count": 6,
+                            "Expression": "ModelPath.NF 쏘나타 트랜스폼.",
+                            "Metadata": {
+                              "Ordering": [
+                                9
+                              ],
+                              "ManufacturerName": [
+                                "현대"
+                              ],
+                              "ManufacturerCode": [
+                                "001"
+                              ],
+                              "ModelEndDate": [
+                                "201305"
+                              ],
+                              "ModelStartDate": [
+                                "200711"
+                              ],
+                              "Code": [
+                                "092"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "그랜저 IG 하이브리드",
+                            "DisplayValue": "그랜저 IG 하이브리드",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.ModelPath.그랜저 IG 하이브리드.))",
+                            "Count": 6,
+                            "Expression": "ModelPath.그랜저 IG 하이브리드.",
+                            "Metadata": {
+                              "Ordering": [
+                                1
+                              ],
+                              "ManufacturerName": [
+                                "현대"
+                              ],
+                              "ManufacturerCode": [
+                                "001"
+                              ],
+                              "ModelEndDate": [
+                                null
+                              ],
+                              "ModelStartDate": [
+                                "201703"
+                              ],
+                              "Code": [
+                                "143"
+                              ]
+                            }
+                          },
+                          {
+                            "IsSelected": false,
+                            "Value": "올 뉴 말리부",
+                            "DisplayValue": "올 뉴 말리부",
+                            "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.ModelPath.올 뉴 말리부.))",
+                            "Count": 5,
+                            "Expression": "ModelPath.올 뉴 말리부.",
+                            "Metadata": {
+                              "Ordering": [
+                                1
+                              ],
+                              "ManufacturerName": [
+                                "쉐보레(GM대우)"
+                              ],
+                              "ManufacturerCode": [
+                                "003"
+                              ],
+                              "ModelEndDate": [
+                                "201812"
+                              ],
+                              "ModelStartDate": [
+                                "201605"
+                              ],
+                              "Code": [
+                                "088"
+                              ]
+                            }
+                          }
+                        ],
+                        "Metadata": {},
+                        "Name": "ModelPath",
+                        "DisplayName": "모델",
+                        "Type": "Aspect"
+                      }
+                    ],
+                    "BreadCrumbs": []
+                  },
+                  "Expression": "ModelCarType.A.",
+                  "Metadata": {}
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "N",
+                  "DisplayValue": "N",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.N.)",
+                  "Count": 97,
+                  "Expression": "ModelCarType.N.",
+                  "Metadata": {}
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "Y",
+                  "DisplayValue": "Y",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.Y.)",
+                  "Count": 237,
+                  "Expression": "ModelCarType.Y.",
+                  "Metadata": {}
+                }
+              ],
+              "Metadata": {},
+              "Name": "ModelCarType",
+              "DisplayName": "국산여부",
+              "Type": "Aspect"
+            },
+            {
+              "LowerPlaceholder": "<!lower>",
+              "UpperPlaceholder": "<!upper>",
+              "LowerBound": "970",
+              "UpperBound": "1030",
+              "QueryWithPlaceholder": "(And.ModelCarType.A._.Price.range(<!lower>..<!upper>).)",
+              "IsSelected": true,
+              "RemoveAction": "ModelCarType.A.",
+              "Name": "Price",
+              "DisplayName": "가격",
+              "Type": "RangeAction"
+            },
+            {
+              "IsSelected": false,
+              "PlaceholderExpression": "(And.Price.range(970..1030)._.ModelCarType.A._.(<!>))",
+              "MultiSelectMode": "Or",
+              "RemoveAction": "",
+              "Facets": [
+                {
+                  "IsSelected": false,
+                  "Value": "경차",
+                  "DisplayValue": "경차",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.경차.)",
+                  "Count": 26,
+                  "Expression": "Category.경차.",
+                  "Metadata": {
+                    "Code": [
+                      "001"
+                    ]
+                  }
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "소형차",
+                  "DisplayValue": "소형차",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.소형차.)",
+                  "Count": 17,
+                  "Expression": "Category.소형차.",
+                  "Metadata": {
+                    "Code": [
+                      "002"
+                    ]
+                  }
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "준중형차",
+                  "DisplayValue": "준중형차",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.준중형차.)",
+                  "Count": 62,
+                  "Expression": "Category.준중형차.",
+                  "Metadata": {
+                    "Code": [
+                      "003"
+                    ]
+                  }
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "중형차",
+                  "DisplayValue": "중형차",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.중형차.)",
+                  "Count": 77,
+                  "Expression": "Category.중형차.",
+                  "Metadata": {
+                    "Code": [
+                      "004"
+                    ]
+                  }
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "대형차",
+                  "DisplayValue": "대형차",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.대형차.)",
+                  "Count": 69,
+                  "Expression": "Category.대형차.",
+                  "Metadata": {
+                    "Code": [
+                      "005"
+                    ]
+                  }
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "스포츠카",
+                  "DisplayValue": "스포츠카",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.스포츠카.)",
+                  "Count": 14,
+                  "Expression": "Category.스포츠카.",
+                  "Metadata": {
+                    "Code": [
+                      "006"
+                    ]
+                  }
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "SUV",
+                  "DisplayValue": "SUV",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.SUV.)",
+                  "Count": 55,
+                  "Expression": "Category.SUV.",
+                  "Metadata": {
+                    "Code": [
+                      "007"
+                    ]
+                  }
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "RV",
+                  "DisplayValue": "RV",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.RV.)",
+                  "Count": 10,
+                  "Expression": "Category.RV.",
+                  "Metadata": {
+                    "Code": [
+                      "008"
+                    ]
+                  }
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "경승합차",
+                  "DisplayValue": "경승합차",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.경승합차.)",
+                  "Count": 0,
+                  "Expression": "Category.경승합차.",
+                  "Metadata": {
+                    "Code": [
+                      "009"
+                    ]
+                  }
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "승합차",
+                  "DisplayValue": "승합차",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.승합차.)",
+                  "Count": 2,
+                  "Expression": "Category.승합차.",
+                  "Metadata": {
+                    "Code": [
+                      "010"
+                    ]
+                  }
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "화물차",
+                  "DisplayValue": "화물차",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.화물차.)",
+                  "Count": 2,
+                  "Expression": "Category.화물차.",
+                  "Metadata": {
+                    "Code": [
+                      "011"
+                    ]
+                  }
+                },
+                {
+                  "IsSelected": false,
+                  "Value": "기타",
+                  "DisplayValue": "기타",
+                  "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.기타.)",
+                  "Count": 0,
+                  "Expression": "Category.기타.",
+                  "Metadata": {
+                    "Code": [
+                      "099"
+                    ]
+                  }
+                }
+              ],
+              "Metadata": {},
+              "Name": "Category",
+              "DisplayName": "차종",
+              "Type": "Aspect"
+            },
+            {
+              "LowerPlaceholder": "<!lower>",
+              "UpperPlaceholder": "<!upper>",
+              "QueryWithPlaceholder": "(And.ModelCarType.A._.Price.range(970..1030)._.Year.range(<!lower>..<!upper>).)",
+              "IsSelected": false,
+              "Name": "Year",
+              "DisplayName": "연식",
+              "Type": "RangeAction"
+            }
+          ]
+        },
+        "SearchResults": []
+      }
+    },
+    "GET /legacy/usedcar/car/representative-images": {
+      "status": 200,
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "modelCd": "080",
+          "filePath": "/carsdata/cars/cm_cardb/file/",
+          "fileFullPath": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='240'><rect width='100%' height='100%' fill='%23dde3ea'/><text x='50%' y='50%' font-size='24' text-anchor='middle' fill='%23667'>모델 대표 사진</text></svg>",
+          "fileName": "mock.png",
+          "year": "2012"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "대출금에 맞는 모델 목록",
+      "when": "대출 한도조회 후 대출금 1,000만원·36개월 기준으로 살 수 있는 차량 모델을 볼 때",
+      "note": "진입 쿼리는 pages/lo/RecomandModelPage/RecomandModelPage.test.js의 초기 경로와 같음(advance/limit/loan/month/q). 목록 응답은 store/modules/model.js GET_MODEL이 읽는 iNav.Nodes(ModelCarType>Refinements>MultiManufacturer·ModelPath, Category, Year RangeAction, Price RangeAction)만 mockData/getRyvuss.js MODEL_DEFAULT_DATA에서 잘라 씀(모델 8개). 모델 사진은 components/lo/ModelInfo가 부르는 representative-images 응답의 fileFullPath를 자리 그림으로."
+    },
+    {
+      "id": "no-model",
+      "title": "구입 가능한 모델 없음",
+      "when": "입력한 대출금·조건에 맞는 차량 모델이 하나도 없을 때",
+      "note": "ModelPath Facets가 빈 배열이면 RecomandModelContainer가 NoticeNone을 그림.",
+      "mocks": {
+        "GET /search/car/list/mobile": {
+          "status": 200,
+          "body": {
+            "Count": 334,
+            "iNav": {
+              "Nodes": [
+                {
+                  "IsSelected": true,
+                  "PlaceholderExpression": "(And.Price.range(970..1030)._.(<!>))",
+                  "MultiSelectMode": "None",
+                  "RemoveAction": "Price.range(970..1030).",
+                  "Facets": [
+                    {
+                      "IsSelected": true,
+                      "Value": "A",
+                      "DisplayValue": "A",
+                      "Action": "Price.range(970..1030).",
+                      "Count": 334,
+                      "Refinements": {
+                        "Nodes": [
+                          {
+                            "IsSelected": false,
+                            "PlaceholderExpression": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.(<!>)))",
+                            "MultiSelectMode": "Or",
+                            "RemoveAction": "",
+                            "Facets": [
+                              {
+                                "IsSelected": false,
+                                "Value": "현대",
+                                "DisplayValue": "현대",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.현대.))",
+                                "Count": 102,
+                                "Expression": "MultiManufacturer.현대.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    10
+                                  ],
+                                  "EngName": [
+                                    "Hyundai"
+                                  ],
+                                  "Expression": [
+                                    "GreenType"
+                                  ],
+                                  "Code": [
+                                    "001"
+                                  ],
+                                  "CarType": [
+                                    "Y"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "제네시스",
+                                "DisplayValue": "제네시스",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.제네시스.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.제네시스.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    15
+                                  ],
+                                  "EngName": [
+                                    "Genesis"
+                                  ],
+                                  "Code": [
+                                    "007"
+                                  ],
+                                  "CarType": [
+                                    "Y"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "기아",
+                                "DisplayValue": "기아",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.기아.))",
+                                "Count": 79,
+                                "Expression": "MultiManufacturer.기아.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    20
+                                  ],
+                                  "EngName": [
+                                    "Kia"
+                                  ],
+                                  "Expression": [
+                                    "GreenType"
+                                  ],
+                                  "Code": [
+                                    "002"
+                                  ],
+                                  "CarType": [
+                                    "Y"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "쉐보레(GM대우)",
+                                "DisplayValue": "쉐보레(GM대우)",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.쉐보레(GM대우_).))",
+                                "Count": 18,
+                                "Expression": "MultiManufacturer.쉐보레(GM대우_).",
+                                "Metadata": {
+                                  "Ordering": [
+                                    30
+                                  ],
+                                  "EngName": [
+                                    "Chevrolet(GMDeawoo)"
+                                  ],
+                                  "Expression": [
+                                    "GreenType"
+                                  ],
+                                  "Code": [
+                                    "003"
+                                  ],
+                                  "CarType": [
+                                    "Y"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "르노삼성",
+                                "DisplayValue": "르노삼성",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.르노삼성.))",
+                                "Count": 25,
+                                "Expression": "MultiManufacturer.르노삼성.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    40
+                                  ],
+                                  "EngName": [
+                                    "Renault-Samsung"
+                                  ],
+                                  "Expression": [
+                                    "GreenType"
+                                  ],
+                                  "Code": [
+                                    "005"
+                                  ],
+                                  "CarType": [
+                                    "Y"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "쌍용",
+                                "DisplayValue": "쌍용",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.쌍용.))",
+                                "Count": 13,
+                                "Expression": "MultiManufacturer.쌍용.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    50
+                                  ],
+                                  "EngName": [
+                                    "Ssangyong"
+                                  ],
+                                  "Code": [
+                                    "004"
+                                  ],
+                                  "CarType": [
+                                    "Y"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "기타 제조사",
+                                "DisplayValue": "기타 제조사",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.기타 제조사.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.기타 제조사.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    100
+                                  ],
+                                  "EngName": [
+                                    "Others"
+                                  ],
+                                  "Code": [
+                                    "006"
+                                  ],
+                                  "CarType": [
+                                    "Y"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "BMW",
+                                "DisplayValue": "BMW",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.BMW.))",
+                                "Count": 13,
+                                "Expression": "MultiManufacturer.BMW.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    110
+                                  ],
+                                  "EngName": [
+                                    "BMW"
+                                  ],
+                                  "Expression": [
+                                    "GreenType"
+                                  ],
+                                  "Code": [
+                                    "012"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "GMC",
+                                "DisplayValue": "GMC",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.GMC.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.GMC.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    130
+                                  ],
+                                  "EngName": [
+                                    "GMC"
+                                  ],
+                                  "Code": [
+                                    "056"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "닛산",
+                                "DisplayValue": "닛산",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.닛산.))",
+                                "Count": 1,
+                                "Expression": "MultiManufacturer.닛산.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    140
+                                  ],
+                                  "EngName": [
+                                    "Nissan"
+                                  ],
+                                  "Code": [
+                                    "033"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "다이하쯔",
+                                "DisplayValue": "다이하쯔",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.다이하쯔.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.다이하쯔.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    150
+                                  ],
+                                  "EngName": [
+                                    "Daihatsu"
+                                  ],
+                                  "Code": [
+                                    "051"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "닷지",
+                                "DisplayValue": "닷지",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.닷지.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.닷지.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    160
+                                  ],
+                                  "EngName": [
+                                    "Dodge"
+                                  ],
+                                  "Code": [
+                                    "034"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "도요타",
+                                "DisplayValue": "도요타",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.도요타.))",
+                                "Count": 2,
+                                "Expression": "MultiManufacturer.도요타.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    170
+                                  ],
+                                  "EngName": [
+                                    "Toyota"
+                                  ],
+                                  "Expression": [
+                                    "GreenType"
+                                  ],
+                                  "Code": [
+                                    "031"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "동풍소콘",
+                                "DisplayValue": "동풍소콘",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.동풍소콘.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.동풍소콘.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    175
+                                  ],
+                                  "EngName": [
+                                    "DFSK"
+                                  ],
+                                  "Code": [
+                                    "088"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "람보르기니",
+                                "DisplayValue": "람보르기니",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.람보르기니.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.람보르기니.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    180
+                                  ],
+                                  "EngName": [
+                                    "Lamborghini"
+                                  ],
+                                  "Code": [
+                                    "049"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "랜드로버",
+                                "DisplayValue": "랜드로버",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.랜드로버.))",
+                                "Count": 5,
+                                "Expression": "MultiManufacturer.랜드로버.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    190
+                                  ],
+                                  "EngName": [
+                                    "Land Rover"
+                                  ],
+                                  "Expression": [
+                                    "GreenType"
+                                  ],
+                                  "Code": [
+                                    "020"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "렉서스",
+                                "DisplayValue": "렉서스",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.렉서스.))",
+                                "Count": 4,
+                                "Expression": "MultiManufacturer.렉서스.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    200
+                                  ],
+                                  "EngName": [
+                                    "Lexus"
+                                  ],
+                                  "Expression": [
+                                    "GreenType"
+                                  ],
+                                  "Code": [
+                                    "035"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "MG로버",
+                                "DisplayValue": "MG로버",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.MG로버.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.MG로버.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    210
+                                  ],
+                                  "EngName": [
+                                    "MG Rover"
+                                  ],
+                                  "Code": [
+                                    "055"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "로터스",
+                                "DisplayValue": "로터스",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.로터스.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.로터스.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    220
+                                  ],
+                                  "EngName": [
+                                    "Lotus"
+                                  ],
+                                  "Code": [
+                                    "069"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "롤스로이스",
+                                "DisplayValue": "롤스로이스",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.롤스로이스.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.롤스로이스.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    230
+                                  ],
+                                  "EngName": [
+                                    "Rolls-Royce"
+                                  ],
+                                  "Code": [
+                                    "047"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "르노",
+                                "DisplayValue": "르노",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.르노.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.르노.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    240
+                                  ],
+                                  "EngName": [
+                                    "Renault"
+                                  ],
+                                  "Code": [
+                                    "078"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "링컨",
+                                "DisplayValue": "링컨",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.링컨.))",
+                                "Count": 4,
+                                "Expression": "MultiManufacturer.링컨.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    250
+                                  ],
+                                  "EngName": [
+                                    "Lincoln"
+                                  ],
+                                  "Code": [
+                                    "044"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "마세라티",
+                                "DisplayValue": "마세라티",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.마세라티.))",
+                                "Count": 1,
+                                "Expression": "MultiManufacturer.마세라티.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    260
+                                  ],
+                                  "EngName": [
+                                    "Maserati"
+                                  ],
+                                  "Code": [
+                                    "053"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "마이바흐",
+                                "DisplayValue": "마이바흐",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.마이바흐.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.마이바흐.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    270
+                                  ],
+                                  "EngName": [
+                                    "Maybach"
+                                  ],
+                                  "Code": [
+                                    "080"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "마쯔다",
+                                "DisplayValue": "마쯔다",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.마쯔다.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.마쯔다.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    280
+                                  ],
+                                  "EngName": [
+                                    "Mazda"
+                                  ],
+                                  "Code": [
+                                    "029"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "맥라렌",
+                                "DisplayValue": "맥라렌",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.맥라렌.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.맥라렌.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    300
+                                  ],
+                                  "EngName": [
+                                    "Mclaren"
+                                  ],
+                                  "Code": [
+                                    "084"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "머큐리",
+                                "DisplayValue": "머큐리",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.머큐리.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.머큐리.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    310
+                                  ],
+                                  "EngName": [
+                                    "Mercury"
+                                  ],
+                                  "Code": [
+                                    "036"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "미니",
+                                "DisplayValue": "미니",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.미니.))",
+                                "Count": 7,
+                                "Expression": "MultiManufacturer.미니.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    320
+                                  ],
+                                  "EngName": [
+                                    "Mini"
+                                  ],
+                                  "Code": [
+                                    "054"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "미쯔비시",
+                                "DisplayValue": "미쯔비시",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.미쯔비시.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.미쯔비시.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    330
+                                  ],
+                                  "EngName": [
+                                    "Mitsubishi"
+                                  ],
+                                  "Code": [
+                                    "030"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "미쯔오까",
+                                "DisplayValue": "미쯔오까",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.미쯔오까.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.미쯔오까.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    340
+                                  ],
+                                  "EngName": [
+                                    "Mitsuoka"
+                                  ],
+                                  "Code": [
+                                    "059"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "벤츠",
+                                "DisplayValue": "벤츠",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.벤츠.))",
+                                "Count": 17,
+                                "Expression": "MultiManufacturer.벤츠.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    350
+                                  ],
+                                  "EngName": [
+                                    "Mercedes-Benz"
+                                  ],
+                                  "Code": [
+                                    "013"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "벤틀리",
+                                "DisplayValue": "벤틀리",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.벤틀리.))",
+                                "Count": 2,
+                                "Expression": "MultiManufacturer.벤틀리.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    360
+                                  ],
+                                  "EngName": [
+                                    "Bentley"
+                                  ],
+                                  "Code": [
+                                    "050"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "볼보",
+                                "DisplayValue": "볼보",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.볼보.))",
+                                "Count": 5,
+                                "Expression": "MultiManufacturer.볼보.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    370
+                                  ],
+                                  "EngName": [
+                                    "Volvo"
+                                  ],
+                                  "Code": [
+                                    "017"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "부가티",
+                                "DisplayValue": "부가티",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.부가티.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.부가티.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    380
+                                  ],
+                                  "EngName": [
+                                    "Bugatti"
+                                  ],
+                                  "Code": [
+                                    "077"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "북기은상",
+                                "DisplayValue": "북기은상",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.북기은상.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.북기은상.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    385
+                                  ],
+                                  "EngName": [
+                                    "Baic Yinxiang"
+                                  ],
+                                  "Code": [
+                                    "086"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "뷰익",
+                                "DisplayValue": "뷰익",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.뷰익.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.뷰익.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    390
+                                  ],
+                                  "EngName": [
+                                    "Buick"
+                                  ],
+                                  "Code": [
+                                    "045"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "사브",
+                                "DisplayValue": "사브",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.사브.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.사브.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    400
+                                  ],
+                                  "EngName": [
+                                    "Saab"
+                                  ],
+                                  "Code": [
+                                    "016"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "사이언",
+                                "DisplayValue": "사이언",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.사이언.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.사이언.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    410
+                                  ],
+                                  "EngName": [
+                                    "Scion"
+                                  ],
+                                  "Code": [
+                                    "082"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "새턴",
+                                "DisplayValue": "새턴",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.새턴.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.새턴.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    420
+                                  ],
+                                  "EngName": [
+                                    "Saturn"
+                                  ],
+                                  "Code": [
+                                    "079"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "쉐보레",
+                                "DisplayValue": "쉐보레",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.쉐보레.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.쉐보레.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    430
+                                  ],
+                                  "EngName": [
+                                    "Chevrolet"
+                                  ],
+                                  "Expression": [
+                                    "GreenType"
+                                  ],
+                                  "Code": [
+                                    "038"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "스마트",
+                                "DisplayValue": "스마트",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.스마트.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.스마트.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    440
+                                  ],
+                                  "EngName": [
+                                    "Smart"
+                                  ],
+                                  "Code": [
+                                    "081"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "스바루",
+                                "DisplayValue": "스바루",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.스바루.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.스바루.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    450
+                                  ],
+                                  "EngName": [
+                                    "Subaru"
+                                  ],
+                                  "Code": [
+                                    "052"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "스즈키",
+                                "DisplayValue": "스즈키",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.스즈키.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.스즈키.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    460
+                                  ],
+                                  "EngName": [
+                                    "Suzuki"
+                                  ],
+                                  "Code": [
+                                    "037"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "시트로엥",
+                                "DisplayValue": "시트로엥",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.시트로엥.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.시트로엥.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    490
+                                  ],
+                                  "EngName": [
+                                    "Citroen"
+                                  ],
+                                  "Code": [
+                                    "022"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "아우디",
+                                "DisplayValue": "아우디",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.아우디.))",
+                                "Count": 6,
+                                "Expression": "MultiManufacturer.아우디.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    500
+                                  ],
+                                  "EngName": [
+                                    "Audi"
+                                  ],
+                                  "Code": [
+                                    "011"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "알파 로메오",
+                                "DisplayValue": "알파 로메오",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.알파 로메오.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.알파 로메오.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    510
+                                  ],
+                                  "EngName": [
+                                    "Alfa Romeo"
+                                  ],
+                                  "Code": [
+                                    "040"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "애스턴마틴",
+                                "DisplayValue": "애스턴마틴",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.애스턴마틴.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.애스턴마틴.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    520
+                                  ],
+                                  "EngName": [
+                                    "Astonmartin"
+                                  ],
+                                  "Code": [
+                                    "070"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "어큐라",
+                                "DisplayValue": "어큐라",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.어큐라.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.어큐라.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    530
+                                  ],
+                                  "EngName": [
+                                    "Acura"
+                                  ],
+                                  "Code": [
+                                    "057"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "오펠",
+                                "DisplayValue": "오펠",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.오펠.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.오펠.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    540
+                                  ],
+                                  "EngName": [
+                                    "Opel"
+                                  ],
+                                  "Code": [
+                                    "039"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "올즈모빌",
+                                "DisplayValue": "올즈모빌",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.올즈모빌.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.올즈모빌.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    550
+                                  ],
+                                  "EngName": [
+                                    "Oldsmoblie"
+                                  ],
+                                  "Code": [
+                                    "046"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "이스즈",
+                                "DisplayValue": "이스즈",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.이스즈.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.이스즈.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    570
+                                  ],
+                                  "EngName": [
+                                    "Isuzu"
+                                  ],
+                                  "Code": [
+                                    "028"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "인피니티",
+                                "DisplayValue": "인피니티",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.인피니티.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.인피니티.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    580
+                                  ],
+                                  "EngName": [
+                                    "Infinity"
+                                  ],
+                                  "Code": [
+                                    "058"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "재규어",
+                                "DisplayValue": "재규어",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.재규어.))",
+                                "Count": 2,
+                                "Expression": "MultiManufacturer.재규어.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    590
+                                  ],
+                                  "EngName": [
+                                    "Jaguar"
+                                  ],
+                                  "Code": [
+                                    "019"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "지프",
+                                "DisplayValue": "지프",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.지프.))",
+                                "Count": 4,
+                                "Expression": "MultiManufacturer.지프.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    600
+                                  ],
+                                  "EngName": [
+                                    "Jeep"
+                                  ],
+                                  "Code": [
+                                    "083"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "캐딜락",
+                                "DisplayValue": "캐딜락",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.캐딜락.))",
+                                "Count": 3,
+                                "Expression": "MultiManufacturer.캐딜락.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    610
+                                  ],
+                                  "EngName": [
+                                    "Cadillac"
+                                  ],
+                                  "Code": [
+                                    "043"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "코닉세그",
+                                "DisplayValue": "코닉세그",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.코닉세그.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.코닉세그.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    620
+                                  ],
+                                  "EngName": [
+                                    "Koenigsegg"
+                                  ],
+                                  "Code": [
+                                    "076"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "크라이슬러",
+                                "DisplayValue": "크라이슬러",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.크라이슬러.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.크라이슬러.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    630
+                                  ],
+                                  "EngName": [
+                                    "Chrysler"
+                                  ],
+                                  "Code": [
+                                    "023"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "테슬라",
+                                "DisplayValue": "테슬라",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.테슬라.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.테슬라.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    635
+                                  ],
+                                  "EngName": [
+                                    "Tesla"
+                                  ],
+                                  "Code": [
+                                    "087"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "파가니",
+                                "DisplayValue": "파가니",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.파가니.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.파가니.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    640
+                                  ],
+                                  "EngName": [
+                                    "Pagani"
+                                  ],
+                                  "Code": [
+                                    "075"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "페라리",
+                                "DisplayValue": "페라리",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.페라리.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.페라리.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    650
+                                  ],
+                                  "EngName": [
+                                    "Ferrari"
+                                  ],
+                                  "Code": [
+                                    "041"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "포드",
+                                "DisplayValue": "포드",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.포드.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.포드.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    660
+                                  ],
+                                  "EngName": [
+                                    "Ford"
+                                  ],
+                                  "Code": [
+                                    "024"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "포르쉐",
+                                "DisplayValue": "포르쉐",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.포르쉐.))",
+                                "Count": 5,
+                                "Expression": "MultiManufacturer.포르쉐.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    670
+                                  ],
+                                  "EngName": [
+                                    "Porsche"
+                                  ],
+                                  "Code": [
+                                    "015"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "포톤",
+                                "DisplayValue": "포톤",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.포톤.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.포톤.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    675
+                                  ],
+                                  "EngName": [
+                                    "FOTON"
+                                  ],
+                                  "Code": [
+                                    "085"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "폭스바겐",
+                                "DisplayValue": "폭스바겐",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.폭스바겐.))",
+                                "Count": 11,
+                                "Expression": "MultiManufacturer.폭스바겐.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    680
+                                  ],
+                                  "EngName": [
+                                    "Volkswagen"
+                                  ],
+                                  "Code": [
+                                    "014"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "폰티악",
+                                "DisplayValue": "폰티악",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.폰티악.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.폰티악.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    690
+                                  ],
+                                  "EngName": [
+                                    "Pontiac"
+                                  ],
+                                  "Code": [
+                                    "042"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "푸조",
+                                "DisplayValue": "푸조",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.푸조.))",
+                                "Count": 4,
+                                "Expression": "MultiManufacturer.푸조.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    700
+                                  ],
+                                  "EngName": [
+                                    "Peugeot"
+                                  ],
+                                  "Code": [
+                                    "021"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "피아트",
+                                "DisplayValue": "피아트",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.피아트.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.피아트.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    710
+                                  ],
+                                  "EngName": [
+                                    "Fiat"
+                                  ],
+                                  "Code": [
+                                    "018"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "험머",
+                                "DisplayValue": "험머",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.험머.))",
+                                "Count": 0,
+                                "Expression": "MultiManufacturer.험머.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    720
+                                  ],
+                                  "EngName": [
+                                    "Hummer"
+                                  ],
+                                  "Code": [
+                                    "048"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              },
+                              {
+                                "IsSelected": false,
+                                "Value": "혼다",
+                                "DisplayValue": "혼다",
+                                "Action": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.MultiManufacturer.혼다.))",
+                                "Count": 1,
+                                "Expression": "MultiManufacturer.혼다.",
+                                "Metadata": {
+                                  "Ordering": [
+                                    730
+                                  ],
+                                  "EngName": [
+                                    "Honda"
+                                  ],
+                                  "Code": [
+                                    "027"
+                                  ],
+                                  "CarType": [
+                                    "N"
+                                  ]
+                                }
+                              }
+                            ],
+                            "Metadata": {},
+                            "Name": "MultiManufacturer",
+                            "DisplayName": "제조사",
+                            "Type": "Aspect"
+                          },
+                          {
+                            "IsSelected": false,
+                            "PlaceholderExpression": "(And.Price.range(970..1030)._.(C.ModelCarType.A._.(<!>)))",
+                            "MultiSelectMode": "None",
+                            "RemoveAction": "",
+                            "Facets": [],
+                            "Metadata": {},
+                            "Name": "ModelPath",
+                            "DisplayName": "모델",
+                            "Type": "Aspect"
+                          }
+                        ],
+                        "BreadCrumbs": []
+                      },
+                      "Expression": "ModelCarType.A.",
+                      "Metadata": {}
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "N",
+                      "DisplayValue": "N",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.N.)",
+                      "Count": 97,
+                      "Expression": "ModelCarType.N.",
+                      "Metadata": {}
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "Y",
+                      "DisplayValue": "Y",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.Y.)",
+                      "Count": 237,
+                      "Expression": "ModelCarType.Y.",
+                      "Metadata": {}
+                    }
+                  ],
+                  "Metadata": {},
+                  "Name": "ModelCarType",
+                  "DisplayName": "국산여부",
+                  "Type": "Aspect"
+                },
+                {
+                  "LowerPlaceholder": "<!lower>",
+                  "UpperPlaceholder": "<!upper>",
+                  "LowerBound": "970",
+                  "UpperBound": "1030",
+                  "QueryWithPlaceholder": "(And.ModelCarType.A._.Price.range(<!lower>..<!upper>).)",
+                  "IsSelected": true,
+                  "RemoveAction": "ModelCarType.A.",
+                  "Name": "Price",
+                  "DisplayName": "가격",
+                  "Type": "RangeAction"
+                },
+                {
+                  "IsSelected": false,
+                  "PlaceholderExpression": "(And.Price.range(970..1030)._.ModelCarType.A._.(<!>))",
+                  "MultiSelectMode": "Or",
+                  "RemoveAction": "",
+                  "Facets": [
+                    {
+                      "IsSelected": false,
+                      "Value": "경차",
+                      "DisplayValue": "경차",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.경차.)",
+                      "Count": 26,
+                      "Expression": "Category.경차.",
+                      "Metadata": {
+                        "Code": [
+                          "001"
+                        ]
+                      }
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "소형차",
+                      "DisplayValue": "소형차",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.소형차.)",
+                      "Count": 17,
+                      "Expression": "Category.소형차.",
+                      "Metadata": {
+                        "Code": [
+                          "002"
+                        ]
+                      }
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "준중형차",
+                      "DisplayValue": "준중형차",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.준중형차.)",
+                      "Count": 62,
+                      "Expression": "Category.준중형차.",
+                      "Metadata": {
+                        "Code": [
+                          "003"
+                        ]
+                      }
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "중형차",
+                      "DisplayValue": "중형차",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.중형차.)",
+                      "Count": 77,
+                      "Expression": "Category.중형차.",
+                      "Metadata": {
+                        "Code": [
+                          "004"
+                        ]
+                      }
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "대형차",
+                      "DisplayValue": "대형차",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.대형차.)",
+                      "Count": 69,
+                      "Expression": "Category.대형차.",
+                      "Metadata": {
+                        "Code": [
+                          "005"
+                        ]
+                      }
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "스포츠카",
+                      "DisplayValue": "스포츠카",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.스포츠카.)",
+                      "Count": 14,
+                      "Expression": "Category.스포츠카.",
+                      "Metadata": {
+                        "Code": [
+                          "006"
+                        ]
+                      }
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "SUV",
+                      "DisplayValue": "SUV",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.SUV.)",
+                      "Count": 55,
+                      "Expression": "Category.SUV.",
+                      "Metadata": {
+                        "Code": [
+                          "007"
+                        ]
+                      }
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "RV",
+                      "DisplayValue": "RV",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.RV.)",
+                      "Count": 10,
+                      "Expression": "Category.RV.",
+                      "Metadata": {
+                        "Code": [
+                          "008"
+                        ]
+                      }
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "경승합차",
+                      "DisplayValue": "경승합차",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.경승합차.)",
+                      "Count": 0,
+                      "Expression": "Category.경승합차.",
+                      "Metadata": {
+                        "Code": [
+                          "009"
+                        ]
+                      }
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "승합차",
+                      "DisplayValue": "승합차",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.승합차.)",
+                      "Count": 2,
+                      "Expression": "Category.승합차.",
+                      "Metadata": {
+                        "Code": [
+                          "010"
+                        ]
+                      }
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "화물차",
+                      "DisplayValue": "화물차",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.화물차.)",
+                      "Count": 2,
+                      "Expression": "Category.화물차.",
+                      "Metadata": {
+                        "Code": [
+                          "011"
+                        ]
+                      }
+                    },
+                    {
+                      "IsSelected": false,
+                      "Value": "기타",
+                      "DisplayValue": "기타",
+                      "Action": "(And.Price.range(970..1030)._.ModelCarType.A._.Category.기타.)",
+                      "Count": 0,
+                      "Expression": "Category.기타.",
+                      "Metadata": {
+                        "Code": [
+                          "099"
+                        ]
+                      }
+                    }
+                  ],
+                  "Metadata": {},
+                  "Name": "Category",
+                  "DisplayName": "차종",
+                  "Type": "Aspect"
+                },
+                {
+                  "LowerPlaceholder": "<!lower>",
+                  "UpperPlaceholder": "<!upper>",
+                  "QueryWithPlaceholder": "(And.ModelCarType.A._.Price.range(970..1030)._.Year.range(<!lower>..<!upper>).)",
+                  "IsSelected": false,
+                  "Name": "Year",
+                  "DisplayName": "연식",
+                  "Type": "RangeAction"
+                }
+              ]
+            },
+            "SearchResults": []
+          }
+        }
+      }
+    }
+  ]
+}

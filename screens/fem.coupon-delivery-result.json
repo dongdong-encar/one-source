@@ -1,0 +1,114 @@
+{
+	"service": "fem",
+	"route": "/coupon/delivery/result",
+	"source": "services/fem/src/pages/coupon/CouponResultPage.js",
+	"title": "무료배송 쿠폰 발급 결과",
+	"note": "쿠폰 받기 화면에서 발급 성공(type=success) 또는 기발급 쿠폰이 있을 때(type=already_issued) 넘어오는 화면(DeliveryCouponContainer.js:104-107, 197-201). type·inflow가 유효하지 않으면 '잘못된 접근' 얼럿 후 닫힘, 로그인 안 했으면 로그인으로 이동(DeliveryCouponResultContainer.js:120-137). 만료일은 GET /v2/coupons/my(usable)의 배송 쿠폰 expiredAt(같은 파일 140-160). 로그인 응답은 fem.my-info-update.json 것, AB는 bucketing 응답 type으로 A/B 분기(B는 success일 때만 다른 문구).",
+	"query": {
+		"type": "success",
+		"inflow": "PERFORMANCE_MARKETING",
+		"couponId": "1001"
+	},
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"POST /ab/v2/tester/bucketing": {
+			"body": {
+				"type": "A",
+				"status": "ONGOING",
+				"allocated": true,
+				"properties": {}
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser",
+				"grade": "INDIVIDUAL",
+				"identified": true,
+				"name": "홍길동",
+				"email": "hong@example.com",
+				"birth": "1990-01-01",
+				"gender": "MALE",
+				"phone": "01000000000",
+				"contact": "",
+				"address": {},
+				"openSellerInformation": true,
+				"hasPassword": true,
+				"socials": [],
+				"hasMarketingV2": true,
+				"agreements": [
+					{
+						"agreementType": "MARKETING_COLLECTION_INFORMATION",
+						"agreed": true
+					}
+				],
+				"terms": [
+					{
+						"termsType": "SMS",
+						"agreed": true
+					},
+					{
+						"termsType": "EMAIL",
+						"agreed": false
+					},
+					{
+						"termsType": "APP-PUSH",
+						"agreed": false
+					}
+				],
+				"lastModifiedAt": "2026-12-01T10:00:00"
+			}
+		},
+		"GET /v2/coupons/my": {
+			"body": {
+				"coupons": [
+					{
+						"userCouponId": 1001,
+						"issueType": "PERFORMANCE_MARKETING",
+						"expiredAt": "2026-12-31T23:59:00"
+					}
+				]
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "쿠폰 발급 완료",
+			"when": "'쿠폰 받기'로 무료배송 쿠폰이 새로 발급된 직후. 쿠폰 사용 기한이 함께 나온다"
+		},
+		{
+			"id": "already-issued",
+			"title": "이미 쿠폰을 받은 경우",
+			"when": "사용 가능한 무료배송 쿠폰이 이미 있는 계정으로 '쿠폰 받기'를 누른 경우",
+			"query": {
+				"type": "already_issued"
+			}
+		},
+		{
+			"id": "variant-b",
+			"title": "쿠폰 발급 완료 (B안)",
+			"when": "AB 테스트 B군 사용자가 쿠폰을 새로 발급받은 경우. 제목·안내 문구·버튼 문구가 다르다",
+			"mocks": {
+				"POST /ab/v2/tester/bucketing": {
+					"body": {
+						"type": "B",
+						"status": "ONGOING",
+						"allocated": true,
+						"properties": {}
+					}
+				}
+			}
+		}
+	]
+}

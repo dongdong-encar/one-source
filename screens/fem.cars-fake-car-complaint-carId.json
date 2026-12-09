@@ -1,0 +1,298 @@
+{
+  "service": "fem",
+  "route": "/cars/fake-car/complaint/[carId]",
+  "entry": "/cars/fake-car/complaint/10000001",
+  "source": "services/fem/src/pages/cars/FakeCarComplaintPage.js",
+  "title": "허위매물 신고",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동"
+      }
+    },
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [],
+          "tuning": []
+        },
+        "photos": [],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "신고 내용 입력",
+      "when": "본인인증을 마친 로그인 회원이 판매 중인 차량의 상세에서 허위매물 신고를 눌러 들어왔을 때",
+      "note": "로그인(Layout checkAuth)·본인인증(userInfo.identified) 필요: containers/cars/FakeCarComplaintContainer.js 36~55행. 차량 광고 상태가 ADVERTISE여야 폼이 나온다."
+    },
+    {
+      "id": "toast-kind",
+      "title": "토스트 · 신고 구분을 선택해 주세요",
+      "when": "아무것도 고르지 않고 신고하기를 눌렀을 때",
+      "group": "레이어·안내",
+      "steps": [
+        {
+          "click": "button[type=submit]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "not-on-sale",
+      "title": "신고불가 차량",
+      "when": "판매 중이 아닌(판매완료 등) 차량을 신고하려고 들어왔을 때",
+      "note": "advertisement.status !== 'ADVERTISE' → FakeCarComplaintLanding type=waitCar (FakeCarComplaintContainer.js 47~49행)",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "vehicleType": "CAR",
+            "vehicleNo": "12가3456",
+            "category": {
+              "domestic": true,
+              "importType": null,
+              "originPrice": 3112,
+              "warranty": null,
+              "manufacturerCd": "001",
+              "manufacturerName": "현대",
+              "manufacturerEnglishName": "Hyundai",
+              "modelGroupCd": "004",
+              "modelGroupName": "그랜저",
+              "modelGroupEnglishName": "Grandeur",
+              "modelCd": "106",
+              "modelName": "그랜저 IG",
+              "gradeCd": "001",
+              "gradeName": "가솔린 2.4",
+              "gradeDetailCd": "001",
+              "gradeDetailName": "프리미엄",
+              "formYear": "2019",
+              "yearMonth": "201810"
+            },
+            "spec": {
+              "mileage": 68000,
+              "fuelCd": "001",
+              "fuelName": "가솔린",
+              "transmissionName": "오토",
+              "colorName": "흰색",
+              "bodyName": "대형차",
+              "tradeType": null,
+              "tradeOwnerType": null,
+              "tradeCompanyName": null
+            },
+            "advertisement": {
+              "status": "SOLD",
+              "salesStatus": null,
+              "advertisementType": "NORMAL",
+              "price": 1850,
+              "oneLineText": null,
+              "trust": [],
+              "hotMark": [],
+              "encarCheck": false,
+              "directInspected": false,
+              "deemedExtendWarranty": false,
+              "verification": {
+                "reportExists": false,
+                "reportVersion": null
+              },
+              "innerPanorama": {
+                "available": false,
+                "thumbnail": null,
+                "photos": []
+              },
+              "underBodyPhotos": []
+            },
+            "contact": {
+              "userId": "dealer01",
+              "userType": "DEALER",
+              "contactType": null,
+              "no": "050-0000-0000",
+              "address": "경기 수원시 권선구 000",
+              "isVerifyOwner": false
+            },
+            "manage": {
+              "dummy": false,
+              "dummyVehicleId": null,
+              "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+            },
+            "condition": {
+              "accident": {
+                "recordView": false,
+                "resumeView": false
+              },
+              "inspection": {
+                "formats": []
+              }
+            },
+            "options": {
+              "standard": [
+                "010",
+                "032",
+                "058",
+                "022",
+                "034",
+                "085"
+              ],
+              "choice": [],
+              "tuning": []
+            },
+            "photos": [],
+            "partnership": {
+              "brand": false,
+              "certifiedBrand": null,
+              "rent": null,
+              "lease": null,
+              "testdrive": null,
+              "dealer": {
+                "visitReservation": false,
+                "firm": {
+                  "diag2Partnered": false,
+                  "meetgoCenters": []
+                }
+              }
+            },
+            "view": {
+              "encarDiagnosis": null,
+              "encarMeetGo": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "차량정보 조회 실패 얼럿",
+      "when": "차량 정보를 불러오지 못했을 때",
+      "group": "오류·얼럿",
+      "alert": "show",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    }
+  ]
+}

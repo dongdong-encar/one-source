@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/landing/inspection-photo-app",
+	"source": "services/fem/src/pages/landing/InspectionPhotoAppPage/index.js",
+	"title": "성능 사진 앱 다운로드 안내",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "성능 사진 앱 다운로드 화면",
+			"when": "성능 사진 촬영 앱 설치 링크로 들어왔을 때. 앱 아이콘과 \"다운로드\" 버튼이 보인다",
+			"note": "API 호출 없음. 화면 전체가 InspectionPhotoAppPage.js에 고정. 다운로드 버튼은 apk 파일 주소로 바로 연결되므로 누르지 않음."
+		}
+	]
+}

@@ -1,0 +1,423 @@
+{
+	"service": "fem",
+	"route": "/escrow/contract/preview",
+	"entry": "/escrow/contract/certify",
+	"source": "services/fem/src/pages/escrow/contract/PreviewPage.js",
+	"title": "안전거래 전자계약 · 계약내용 미리보기",
+	"query": {
+		"key": "mock-contract-key",
+		"dkey": "mock-document-key",
+		"targetType": "MAIN_APPLICANT_NOMINEE"
+	},
+	"session": {
+		"identify_temp_data": {
+			"name": "홍길동",
+			"phoneNumber": "01000000000"
+		}
+	},
+	"mocks": {
+		"GET /escrow/contracts": {
+			"body": {
+				"lastProgress": "IN_PROGRESS_CONTRACT",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000"
+					}
+				],
+				"lastDocument": {
+					"key": "mock-document-key",
+					"useInspection": false,
+					"signatures": [
+						{
+							"id": 1,
+							"signature": null
+						}
+					],
+					"notifications": []
+				}
+			}
+		},
+		"GET /escrow/contracts/form/nominees": {
+			"body": {
+				"carNm": "현대 그랜저 IG 2.4 프리미엄",
+				"plate": "12가3456",
+				"namePlate": null,
+				"inspectSheetMobileUrl": "",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000",
+						"applicantType": "PERSONAL",
+						"benefits": [],
+						"certifiedBuildingCd": "mock-building-1",
+						"certifiedDetail": "101동 101호",
+						"postalBuildingCd": "mock-building-1",
+						"postalDetail": "101동 101호",
+						"invoiceType": "CASH_RECEIPT",
+						"invoiceIssueRequest": false
+					}
+				]
+			}
+		},
+		"POST /user/sign/identity/encoding": {
+			"body": {
+				"encodedData": "mock-encoded-data"
+			}
+		},
+		"GET /location/*": {
+			"body": {
+				"address": "서울 중구 세종대로 1",
+				"postCd": "04500"
+			}
+		}
+	},
+	"now": "2026-12-01T10:00:00+09:00",
+	"note": "직접 열면 '잘못된 접근입니다.' 얼럿 뒤 홈으로 간다(pages/escrow/contract/PreviewPage.js:12, 본인인증 성공 때 redux에만 넣는 targetInfo가 필요). 그래서 본인인증 화면(entry /escrow/contract/certify)을 본인인증 결과가 저장된 상태(sessionStorage identify_temp_data, hook/identify/useIdentify.js initIdentifyKey)로 열어, 이름·번호가 명의자와 일치해 주의사항으로 넘어오는 실제 흐름(containers/escrow/contract/CertifyContainer.js:22-40)을 탄 뒤 눌러 들어온다. GET /escrow/contracts?key=(api/api-gateway/biz-transaction.js:100): lastProgress·nominees[].name/phone·lastDocument.key/useInspection/signatures[].id/signature. GET /escrow/contracts/form/nominees(같은 파일:102, store/modules/escrow/contracts.js GET_CONTRACT_FORM): carNm·plate·namePlate·inspectSheetMobileUrl·nominees[]. 명의자 주소 GET /location/{buildingCd}(address·postCd, containers/escrow/contract/NoticeContainer.js initPage). 응답 타입 정의가 없어 코드가 읽는 필드만 채웠다. 단독 명의 기준. 정보입력에서 가짜 주민등록번호 900101-1234567 입력 후 '다음'으로 들어온다. 아래 날짜가 오늘 날짜(components/escrow/contract/InfoPreview/InfoPreview.js:145)라 now로 시계를 고정했다.",
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "정보입력을 마치고 '다음'을 눌러 들어온 화면. 차량·명의자 정보를 확인하고 서명하기 전이라 '작성완료'가 회색",
+			"steps": [
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice2\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice3\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice4\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice5\"]"
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=\"contractCheck\"]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=\"privacyCheck\"]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=\"refundCheck\"]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"click": "a:has-text(\"서명 했습니다.\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"fill": [
+						"#mainRegId",
+						"9001011234567"
+					]
+				},
+				{
+					"click": "a:has-text(\"다음\")"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "layer-sign-pad",
+			"title": "서명패드 레이어",
+			"group": "레이어·안내",
+			"when": "'서명하기'를 눌러 서명패드가 열린 상태. 아직 서명하지 않아 '서명완료'가 비활성",
+			"steps": [
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice2\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice3\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice4\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice5\"]"
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=\"contractCheck\"]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=\"privacyCheck\"]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=\"refundCheck\"]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"click": "a:has-text(\"서명 했습니다.\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"fill": [
+						"#mainRegId",
+						"9001011234567"
+					]
+				},
+				{
+					"click": "a:has-text(\"다음\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"click": "button:has-text(\"서명하기\")"
+				},
+				{
+					"wait": 500
+				}
+			],
+			"note": "서명을 그리는 동작은 캡처 도구에 없어 서명 후 상태는 만들지 않았다."
+		},
+		{
+			"id": "alert-need-sign",
+			"title": "서명 없이 작성완료를 눌렀을 때 얼럿",
+			"group": "오류·얼럿",
+			"alert": "show",
+			"when": "서명하지 않고 '작성완료'를 눌렀을 때",
+			"steps": [
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice2\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice3\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice4\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice5\"]"
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=\"contractCheck\"]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=\"privacyCheck\"]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=\"refundCheck\"]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"click": "a:has-text(\"서명 했습니다.\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"fill": [
+						"#mainRegId",
+						"9001011234567"
+					]
+				},
+				{
+					"click": "a:has-text(\"다음\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"click": "button:has-text(\"작성완료\")"
+				},
+				{
+					"wait": 300
+				}
+			],
+			"note": "'서명이 필요합니다.'(containers/escrow/contract/PreviewContainer.js:89)."
+		}
+	]
+}

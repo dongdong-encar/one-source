@@ -1,0 +1,16 @@
+{
+	"service": "fem",
+	"route": "/meetgo/policy/refund",
+	"source": "services/fem/src/pages/meetgo/policy/RefundPage.js",
+	"title": "엔카 믿고 - 환불약관",
+	"query": {},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "약관 본문",
+			"when": "엔카 믿고 약관 화면에서 '믿고 환불약관' 탭을 열었을 때(현행 버전)",
+			"note": "hook/meetgo/usePolicy.js: 경로 3번째 토막 'refund' → libs/meetgoPolicyInfo.js terms.refund(최신 ver 1) → statics/meetgo/policy/Refund/Refund_01. 배포 버전이 1개라 버전 선택 상자는 안 보임. API 호출 없음."
+		}
+	]
+}

@@ -1,0 +1,76 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/verification/home-service",
+  "source": "services/fem/src/pages/encarpay/verification/EncarpayVerificationHomeServicePage.js",
+  "title": "홈서비스 엔카페이 · 지불가능여부 확인 안내",
+  "query": {
+    "carId": "10000001",
+    "inflow": "MOBILE_ENCAR_PAY_HOME_SERVICE"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /v1/readside/vehicles": {
+      "body": [
+        {
+          "vehicleId": 10000001,
+          "vehicleNo": "12가3456",
+          "category": {
+            "modelName": "그랜저"
+          }
+        }
+      ]
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "로그인한 고객이 엔카믿고(홈서비스) 신청 중 결제 수단으로 엔카페이를 골라 들어온 직후. 서비스 소개와 '시작하기' 버튼이 보인다",
+      "note": "차량 조회 GET /v1/readside/vehicles(api/api-gateway/cannon-api-readside.js getCarsItems)는 res.data[0].vehicleNo가 있어야 화면을 그린다(EncarpayVerificationHomeServicePage.js). inflow가 MOBILE_ENCAR_PAY_HOME_SERVICE면 Layout unAuthToLogin이라 로그인 쿠키를 넣었다. 이 화면으로 들어오는 링크는 fem 안에서는 statics/encarpay/EncarpayReapplyIntro에서만 확인했고, 첫 신청 진입처(홈서비스 신청 화면)는 다른 서비스로 추정. 로그인: useAuth.js는 X-Auth-Token-Encar와 ENID_ACCESS_TOKEN 쿠키, GET /user/v2/me/details·GET /site 응답이 있어야 통과한다(fem.car-verification-details-basic-carId.json과 같은 값)."
+    },
+    {
+      "id": "terms-layer",
+      "title": "레이어 · 엔카금융 약관 동의",
+      "when": "'시작하기'를 눌렀을 때 올라오는 약관 동의 창(개인정보 수집이용, 제3자 제공 동의)",
+      "steps": [
+        {
+          "click": "button:has-text(\"시작하기\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "free-interest",
+      "title": "무이자 할부 엔카페이로 들어왔을 때",
+      "when": "홈서비스에서 6개월 무이자 할부 엔카페이(새 대출 버전)를 골라 들어온 경우. 현대캐피탈 로고와 차종 이름, 무이자 혜택 안내가 보인다",
+      "note": "payment=ENCAR_PAY & loanVersion=V2이면 무이자 화면(useApplyEncarpay.js isFreeInterestEncarPay, FreeInterestContent.js).",
+      "query": {
+        "carId": "10000001",
+        "inflow": "MOBILE_ENCAR_PAY_HOME_SERVICE",
+        "payment": "ENCAR_PAY",
+        "loanVersion": "V2"
+      }
+    }
+  ]
+}

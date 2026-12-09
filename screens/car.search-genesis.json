@@ -1,0 +1,298 @@
+{
+  "service": "car",
+  "route": "/search/genesis",
+  "source": "services/car/src/pages/search/genesis/index.tsx",
+  "title": "제네시스 옵션 검색 필터",
+  "note": "검색 화면에서 제네시스 모델을 고른 뒤 '제네시스 옵션' 전용 필터로 들어오는 화면입니다. 주소의 search(검색 조건 문자열)가 없으면 홈으로 보냅니다(pages/search/genesis/index.tsx). 먼저 GET /search/car/list/mobile(packages/api ryvuss-car-search.ts getRyvuss)로 대수와 iNav를 받고, iNav의 CarType>Manufacturer>ModelGroup>Model 선택 항목의 Metadata.Code로 GET /legacy/usedcar/jato/option/filters/categories(packages/api legacy-usedcar.ts getFilterData)를 부릅니다. 옵션은 두 응답 모두에 있는 이름만 카테고리별로 보입니다(hooks/search/genesis/useSearchGenesisState). 응답 모양은 store/modules/search/genesis/types.ts. 제조사·모델 코드와 옵션 이름·대수는 가짜 값입니다. 모노레포 안에는 이 주소로 보내는 링크가 없어(구 검색 화면에서 진입하는 것으로 보임) 검색 조건 문자열은 코드 형식에 맞춰 지었습니다.",
+  "query": {
+    "search": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3).))))",
+    "carType": "car"
+  },
+  "mocks": {
+    "GET /search/car/list/mobile": {
+      "body": {
+        "Count": 120,
+        "iNav": {
+          "Nodes": [
+            {
+              "Name": "CarType",
+              "RemoveAction": "",
+              "Facets": [
+                {
+                  "DisplayValue": "Y",
+                  "Action": "",
+                  "Expression": "",
+                  "Count": 120,
+                  "IsSelected": true,
+                  "Refinements": {
+                    "Nodes": [
+                      {
+                        "Name": "Manufacturer",
+                        "RemoveAction": "",
+                        "Facets": [
+                          {
+                            "DisplayValue": "제네시스",
+                            "Action": "",
+                            "Expression": "",
+                            "Count": 120,
+                            "IsSelected": true,
+                            "Metadata": {
+                              "Code": [
+                                "M0"
+                              ]
+                            },
+                            "Refinements": {
+                              "Nodes": [
+                                {
+                                  "Name": "ModelGroup",
+                                  "RemoveAction": "",
+                                  "Facets": [
+                                    {
+                                      "DisplayValue": "G80",
+                                      "Action": "",
+                                      "Expression": "",
+                                      "Count": 120,
+                                      "IsSelected": true,
+                                      "Refinements": {
+                                        "Nodes": [
+                                          {
+                                            "Name": "Model",
+                                            "RemoveAction": "",
+                                            "Facets": [
+                                              {
+                                                "DisplayValue": "G80 (RG3)",
+                                                "Action": "",
+                                                "Expression": "",
+                                                "Count": 120,
+                                                "IsSelected": true,
+                                                "Metadata": {
+                                                  "Code": [
+                                                    "M001"
+                                                  ]
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "JatoOptions",
+              "RemoveAction": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3).))))",
+              "Facets": [
+                {
+                  "DisplayValue": "스포츠 패키지",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.스포츠 패키지.))))",
+                  "Expression": "JatoOptions.스포츠 패키지",
+                  "Count": 30,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "무광 컬러",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.무광 컬러.))))",
+                  "Expression": "JatoOptions.무광 컬러",
+                  "Count": 29,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "유광 컬러",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.유광 컬러.))))",
+                  "Expression": "JatoOptions.유광 컬러",
+                  "Count": 28,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "19인치 휠",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.19인치 휠.))))",
+                  "Expression": "JatoOptions.19인치 휠",
+                  "Count": 27,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "20인치 휠",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.20인치 휠.))))",
+                  "Expression": "JatoOptions.20인치 휠",
+                  "Count": 26,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "2열 VIP 시트",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.2열 VIP 시트.))))",
+                  "Expression": "JatoOptions.2열 VIP 시트",
+                  "Count": 25,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "천연 가죽 시트",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.천연 가죽 시트.))))",
+                  "Expression": "JatoOptions.천연 가죽 시트",
+                  "Count": 24,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "나파 가죽 시트",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.나파 가죽 시트.))))",
+                  "Expression": "JatoOptions.나파 가죽 시트",
+                  "Count": 23,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "파퓰러 패키지",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.파퓰러 패키지.))))",
+                  "Expression": "JatoOptions.파퓰러 패키지",
+                  "Count": 22,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "드라이빙 어시스턴스 패키지",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.드라이빙 어시스턴스 패키지.))))",
+                  "Expression": "JatoOptions.드라이빙 어시스턴스 패키지",
+                  "Count": 21,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "파노라마 선루프",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.파노라마 선루프.))))",
+                  "Expression": "JatoOptions.파노라마 선루프",
+                  "Count": 20,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "렉시콘 사운드 패키지",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.렉시콘 사운드 패키지.))))",
+                  "Expression": "JatoOptions.렉시콘 사운드 패키지",
+                  "Count": 19,
+                  "IsSelected": false
+                },
+                {
+                  "DisplayValue": "후석 컴포트 패키지",
+                  "Action": "(And.Hidden.N._.(C.CarType.Y._.(C.Manufacturer.제네시스._.(C.ModelGroup.G80._.Model.G80 (RG3)._.JatoOptions.후석 컴포트 패키지.))))",
+                  "Expression": "JatoOptions.후석 컴포트 패키지",
+                  "Count": 18,
+                  "IsSelected": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "GET /legacy/usedcar/jato/option/filters/categories": {
+      "body": {
+        "list": [
+          {
+            "filterId": 1,
+            "category": "스포츠 패키지",
+            "filterName": "스포츠 패키지"
+          },
+          {
+            "filterId": 2,
+            "category": "외장 컬러",
+            "filterName": "무광 컬러"
+          },
+          {
+            "filterId": 3,
+            "category": "외장 컬러",
+            "filterName": "유광 컬러"
+          },
+          {
+            "filterId": 4,
+            "category": "휠 타입",
+            "filterName": "19인치 휠"
+          },
+          {
+            "filterId": 5,
+            "category": "휠 타입",
+            "filterName": "20인치 휠"
+          },
+          {
+            "filterId": 6,
+            "category": "시트 구성",
+            "filterName": "2열 VIP 시트"
+          },
+          {
+            "filterId": 7,
+            "category": "내장 디자인",
+            "filterName": "천연 가죽 시트"
+          },
+          {
+            "filterId": 8,
+            "category": "내장 디자인",
+            "filterName": "나파 가죽 시트"
+          },
+          {
+            "filterId": 9,
+            "category": "패키지",
+            "filterName": "파퓰러 패키지"
+          },
+          {
+            "filterId": 10,
+            "category": "패키지",
+            "filterName": "드라이빙 어시스턴스 패키지"
+          },
+          {
+            "filterId": 11,
+            "category": "패키지",
+            "filterName": "파노라마 선루프"
+          },
+          {
+            "filterId": 12,
+            "category": "선택 품목",
+            "filterName": "렉시콘 사운드 패키지"
+          },
+          {
+            "filterId": 13,
+            "category": "선택 품목",
+            "filterName": "후석 컴포트 패키지"
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "옵션 선택 전",
+      "when": "제네시스 G80을 고른 상태로 옵션 필터에 들어왔을 때. 위에 카테고리 탭, 카테고리마다 옵션 버튼, 아래에 '초기화'와 '확인 120대' 버튼"
+    },
+    {
+      "id": "option-info",
+      "title": "옵션 설명 바텀시트",
+      "when": "카테고리 제목 옆 안내(ⓘ) 아이콘을 눌렀을 때. 그 카테고리의 설명이 바텀시트로 나옴",
+      "group": "레이어·안내",
+      "steps": [
+        {
+          "click": "button:has-text('툴팁') >> nth=0"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "package",
+      "title": "패키지·선택 품목 영역",
+      "when": "화면을 내려 여러 개를 고를 수 있는 패키지·선택 품목 체크 목록이 보일 때",
+      "steps": [
+        {
+          "scroll": "h3:has-text('선택 품목')"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ]
+}

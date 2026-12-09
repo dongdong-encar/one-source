@@ -1,0 +1,14 @@
+{
+  "service": "fem",
+  "route": "/cars/report/diagnosis-range/accident",
+  "source": "services/fem/src/pages/cars/diagnosisCompensate/CompensateAccidentPage.js",
+  "title": "사고 보상 범위",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "사고 보상 범위 안내",
+      "when": "보상 범위 안내에서 사고 보상 범위 옆의 범위보기를 눌렀을 때"
+    }
+  ]
+}

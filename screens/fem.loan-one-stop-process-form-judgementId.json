@@ -1,0 +1,87 @@
+{
+  "service": "fem",
+  "route": "/loan/one-stop-process/form/[judgementId]",
+  "source": "services/fem/src/pages/lo/OneStopLoanExecuteFormPage/index.js",
+  "entry": "/loan/one-stop-process/pending/8001",
+  "title": "원스톱 대출 - 대출 신청 정보 입력",
+  "query": {},
+  "session": {
+    "persist:encarpay.apply": "{\"applicationId\":\"\\\"U2FsdGVkX18QaYnUePhMkHwpy0Pw0NrD+FJwqFOz9jM=\\\"\",\"applicationStorage\":\"\\\"U2FsdGVkX1/fRVzkiTGR1N+PAPd5mh5OzolZZ8MjCZpXgCY9RebaFevRMqBPjYTMMWSe/R+DmnnI1eRd7oZ2DuVvz25L5Cm7QRFP3Me65tp/qx0wHeDvTdOMMvS5bDvChQhtwa/v/EB24m+2Bwm2mI1t1/9/SQh4JpwJe7qtrJjWWraE1P1/86/6gjZWc3dYbAEWVWHIpXH1v4774qrsxlrLs+8RzecSgD92gG+IYEBCByLdv5l3fK7Je8RIbIMe1NmnJSqAZ+kvOTHIWNK0+xmEELFNz2taK/2aoFtAmbbM6pufwnGeD1iauLBpQ1fgBRifnmPU4mr3KHGa3WLakGkIkB/WUXKibfs/7CFwGwhpBNMVNBQKzgzy8N4t5rHubgfN6EtRv7AK97l+M28EBuSrERpEUmFw2+Uqy3J9lYJgkbS1p+gycb5uPJJdGu+k3w4kPQmLcyVlULwLRyaRDUy6Z/LBtk6ggfAnJSjoZjjQAv6CkZfKOeUz071gEfAv9Yam6ICoTpjncL9O6v0cb1P6B0W79K8kNezB4OhES3c=\\\"\",\"_persist\":\"\\\"U2FsdGVkX18QI25t/i0uTX/01IccFo3H9eP8OgL8X8ke6HT/7qt34C+9CylRdOGVwwhQfMWvOmA3AyYa6d11vA==\\\"\"}"
+  },
+  "mocks": {
+    "GET /loan/v2/hyundai-capital/one-stop/judgements/*/vehicles/credit-limit": {
+      "status": 200,
+      "body": {
+        "carMaximumLimit": 25000000,
+        "interestRate": 5.9,
+        "judgementStatus": "APPROVE",
+        "maximumMonths": 60
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "대출 한도·금리 확인 후 신청 정보 입력 전",
+      "when": "엔카페이 한도조회 후 원스톱(현대캐피탈 우대금리) 신청을 눌러 대출 한도·금리와 차량 정보가 보이고, 신청 금액·이용기간을 아직 고르지 않은 상태",
+      "steps": [
+        {
+          "scroll": "#amount"
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "note": "진입: 실제 흐름대로 대기 화면 /loan/one-stop-process/pending/{judgementId}(statics/lo/OneStop/OneStopLoanPending.js)를 열면 GET /loan/v2/hyundai-capital/one-stop/judgements/{id}/vehicles/credit-limit(packages/api/src/common/api-gateway/encar-loan.ts:81) 성공 후 이 화면으로 replace. 응답은 store/modules/encarpay/apply.js:162 GET_ENCARPAY_ONESTOP_CREDIT_LIMIT가 읽는 carMaximumLimit·interestRate·judgementStatus·maximumMonths(60이면 이용기간 60/48/36/24, 아니면 36/24). 앞 단계(한도조회 결과 화면)가 남긴 encarpay.apply 저장값(applicationId, applicationStorage[id]의 client.name, car.manufactuerNm/modelNm/badgeDetailNm/year/plate/price(만원), creditMaximumLimit)은 libs/encryptPersistReducer.js 방식으로 암호화해 session에 넣음. 차량명 필드는 코드(components/lo/OneStopApply/OneStopApply.js:43)가 'manufactuerNm'(오타)으로 읽어 실제 API가 manufacturerNm만 주면 제조사가 빠질 수 있음(응답 타입 없음, 확인 못 함)."
+    },
+    {
+      "id": "filled",
+      "title": "신청 금액·이용기간 입력 완료",
+      "when": "대출 신청 금액(2,000만원)과 이용기간(48개월)을 고르고 '다음' 버튼이 활성화된 상태",
+      "steps": [
+        {
+          "scroll": "#amount"
+        },
+        {
+          "fill": [
+            "#amount",
+            "2000"
+          ]
+        },
+        {
+          "scroll": "input[name=\"duration\"][value=\"48\"]"
+        },
+        {
+          "click": "input[name=\"duration\"][value=\"48\"]"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "OneStopLoanExecuteFormContainer: 금액과 이용기간이 모두 있으면 '다음' 활성."
+    },
+    {
+      "id": "amount-unit-error",
+      "title": "10만원 단위가 아닌 금액 입력",
+      "when": "대출 신청 금액을 10만원 단위가 아닌 값(1,234만원)으로 입력하고 칸을 벗어났을 때, 10만원 단위로 내림되고 안내 문구가 보이는 상태",
+      "steps": [
+        {
+          "scroll": "#amount"
+        },
+        {
+          "fill": [
+            "#amount",
+            "1234"
+          ]
+        },
+        {
+          "click": "text=대출 신청 정보"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "handleBlur → amountValidation: 입력값·차량가·차량한도·신용한도 중 최소값을 10만원 단위로 내림하고 validation 문구 '10만원 단위로 입력해주세요'."
+    }
+  ]
+}

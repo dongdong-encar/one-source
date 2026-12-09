@@ -1,0 +1,85 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/wish-price",
+  "source": "services/sell/src/pages/apply/plus/wish-price/index.tsx",
+  "title": "믿고+ 재견적 · 판매 희망가 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1",
+    "from": "retryPlusToPlus"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "thirdEstimatePrice": 2350
+      }
+    },
+    "GET /estimate/by-seller/*/hope-price/form": {
+      "body": {
+        "previousAuctionMaxBidPrice": 2300
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "희망가 선택 · 타사 견적가가 기준",
+      "when": "믿고+ 재견적(믿고+ → 믿고+)에서 새로 등록한 타사 견적가(2,350만원)가 이전 경매 최고가(2,300만원)보다 높을 때. 기준 금액의 +1%·2%·3% 금액과 직접 입력 중에서 고른다",
+      "note": "진입: from=retryPlusToPlus(isFromManage.ts). 기준 금액은 임시저장(GET /estimate/inquiry/temporary/*)의 thirdEstimatePrice(또는 plusEstimateAiAnalyze.price, resultType=VALID일 때)와 hope-price/form의 previousAuctionMaxBidPrice 중 큰 값(plus/wish-price/index.tsx:28-44). 응답 타입 선언이 없어 금액 단위(만원)는 WishPriceSelector.tsx 표기에서 읽었다. useApply(…, ignoreApplyCheck=true)라 신청 가능 여부 API는 부르지 않는다."
+    },
+    {
+      "id": "previous-higher",
+      "title": "희망가 선택 · 이전 견적 최고가가 기준",
+      "when": "이전 경매 최고가(2,500만원)가 새 타사 견적가보다 높을 때 (라벨이 '이전 견적 최고가'로 바뀜)",
+      "mocks": {
+        "GET /estimate/by-seller/*/hope-price/form": {
+          "body": {
+            "previousAuctionMaxBidPrice": 2500
+          }
+        }
+      }
+    },
+    {
+      "id": "user-input-low",
+      "title": "직접 입력 · 기준 금액보다 낮음",
+      "when": "'직접 입력'을 골라 기준 금액보다 낮은 금액(2,000만원)을 입력했을 때 (안내 문구 노출, 다음 버튼 비활성)",
+      "steps": [
+        {
+          "click": "text=직접 입력"
+        },
+        {
+          "fill": [
+            "#userInputPrice",
+            "2000"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "얼럿 · 견적 금액 조회 실패",
+      "when": "희망가 기준 금액 조회 API가 실패했을 때 (확인을 누르면 이전 화면으로 돌아감)",
+      "mocks": {
+        "GET /estimate/by-seller/*/hope-price/form": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

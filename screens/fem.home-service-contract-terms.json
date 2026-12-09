@@ -1,0 +1,233 @@
+{
+	"service": "fem",
+	"route": "/home-service/contract/terms",
+	"entry": "/home-service/contract/certify",
+	"source": "services/fem/src/pages/hs/contract/ContractTermsPage.js",
+	"title": "홈서비스 전자계약 · 약관동의",
+	"query": {
+		"key": "mock-contract-key",
+		"dkey": "mock-document-key",
+		"targetType": "MAIN_APPLICANT_NOMINEE"
+	},
+	"session": {
+		"identify_temp_data": {
+			"name": "홍길동",
+			"phoneNumber": "01000000000"
+		}
+	},
+	"mocks": {
+		"GET /home/contracts": {
+			"body": {
+				"lastProgress": "IN_PROGRESS_CONTRACT",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000"
+					}
+				],
+				"lastDocument": {
+					"key": "mock-document-key",
+					"useInspection": false,
+					"signatures": [
+						{
+							"id": 1,
+							"signature": null
+						}
+					],
+					"notifications": []
+				}
+			}
+		},
+		"GET /home/contracts/form/nominees": {
+			"body": {
+				"carNm": "현대 그랜저 IG 2.4 프리미엄",
+				"plate": "12가3456",
+				"namePlate": null,
+				"inspectSheetMobileUrl": "",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000",
+						"applicantType": "PERSONAL",
+						"benefits": [],
+						"certifiedBuildingCd": "mock-building-1",
+						"certifiedDetail": "101동 101호",
+						"postalBuildingCd": "mock-building-1",
+						"postalDetail": "101동 101호",
+						"invoiceType": "CASH_RECEIPT",
+						"invoiceIssueRequest": false
+					}
+				]
+			}
+		},
+		"POST /user/sign/identity/encoding": {
+			"body": {
+				"encodedData": "mock-encoded-data"
+			}
+		},
+		"GET /location/*": {
+			"body": {
+				"address": "서울 중구 세종대로 1",
+				"postCd": "04500"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "약관 동의 전",
+			"when": "주의사항 5개를 모두 체크하고 '내용을 확인했습니다.'를 눌러 약관동의 단계로 들어온 직후. 아직 아무 약관에도 동의하지 않아 하단 버튼이 회색",
+			"steps": [
+				{
+					"scroll": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice2\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice3\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice4\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice5\"]"
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 500
+				}
+			],
+			"note": "직접 열면 '잘못된 접근입니다.' 얼럿 뒤 홈으로 간다(pages/hs/contract/ContractTermsPage.js:10, 본인인증 성공 때 리덕스 스토어 hsContracts.targetInfo를 채워야 함 — containers/hs/CertifyContainer.js:31). 그래서 본인인증 화면 /home-service/contract/certify(entry)를 본인인증 결과가 저장된 상태(sessionStorage identify_temp_data, hook/identify/useIdentify.js)로 열어 명의자 이름·번호가 일치해 넘어오는 실제 흐름을 탄다. 약관 본문은 앱에 들어 있는 정적 문서(hook/hs/useTermsOld.js)라 API가 없다. 약관은 필수 3개(매매계약서·개인정보(필수)·환불규정)와 선택 1개(개인정보(선택))이며 필수 3개만 동의하면 버튼이 활성화된다(containers/hs/ContractTermsContainer.js:20)."
+		},
+		{
+			"id": "terms-open",
+			"title": "매매계약서 약관 전문 화면",
+			"when": "'중고자동차 매매계약서 약관'을 눌러 약관 전문이 열린 상태. 끝까지 내려야 '동의' 버튼이 눌린다",
+			"steps": [
+				{
+					"scroll": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice2\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice3\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice4\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice5\"]"
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=\"contractCheck\"]"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"note": "components/hs/contract/PageTermsContract, containers/hs/TermsPageContainer.js(스크롤 끝 도달 시 '동의' 활성)."
+		},
+		{
+			"id": "all-agreed",
+			"title": "필수 약관 3개 모두 동의",
+			"when": "필수 약관 세 개를 차례로 열어 끝까지 읽고 '동의'를 눌러 체크된 상태. 하단 버튼이 빨간색으로 바뀐다(선택 약관은 미동의)",
+			"steps": [
+				{
+					"scroll": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice2\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice3\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice4\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice5\"]"
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=\"contractCheck\"]"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"click": "label[for=\"privacyCheck\"]"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"click": "label[for=\"refundCheck\"]"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 300
+				}
+			],
+			"note": "선택 약관(개인정보 수집,이용,제공 동의서(선택))은 동의하지 않아도 넘어갈 수 있다(ContractTermsContainer.js:20)."
+		}
+	]
+}

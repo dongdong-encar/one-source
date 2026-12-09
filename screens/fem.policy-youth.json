@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/policy/youth",
+	"source": "services/fem/src/pages/policy/YouthPage.js",
+	"title": "약관·정책 · 청소년 보호정책",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "현행 버전",
+			"when": "청소년 보호정책 화면을 처음 연 상태. 버전이 하나(Ver 1.0)뿐이라 그 본문이 보인다",
+			"note": "API 호출이 없는 고정 문구 화면. 본문은 statics/policy/Youth 아래 파일이고, 버전 목록은 libs/policyInfo.js(youth, Ver 1.0 하나)에 있다."
+		}
+	]
+}

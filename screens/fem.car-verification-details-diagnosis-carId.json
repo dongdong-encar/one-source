@@ -1,0 +1,1372 @@
+{
+  "service": "fem",
+  "route": "/car-verification/details/diagnosis/[carId]",
+  "entry": "/car-verification/details/basic/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationDetails/CarVerificationDetailsDiagnosisPage.js",
+  "title": "차량검수 내역 · 옵션",
+  "now": "2026-12-04T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동"
+      }
+    },
+    "GET /verification/*/completed": {
+      "body": {}
+    },
+    "GET /verification/*/conditions": {
+      "body": {
+        "carUpdateProgress": false,
+        "carSale": true,
+        "completedVerification": true
+      }
+    },
+    "GET /legacy/usedcar/sale/car/*/simple": {
+      "body": {
+        "id": "mockuser",
+        "manufacturerNm": "현대",
+        "modelNm": "그랜저 IG",
+        "badgeNm": "가솔린 2.4",
+        "carNo": "12가3456",
+        "year": "201810",
+        "mileage": 68000
+      }
+    },
+    "GET /verification/option": {
+      "body": [
+        {
+          "id": 248,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "선루프 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 249,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "선루프 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 250,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "파워전동트렁크 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 251,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "파워전동트렁크 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 252,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "고스트도어클로징 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 253,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "고스트도어클로징 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 254,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "전동접이사이드미러 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 255,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "전동접이사이드미러 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 256,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "열선스티어링휠 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 257,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "열선스티어링휠 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 258,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "전동조절스티어링휠 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 259,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "전동조절스티어링휠 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 260,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "스티어링휠리모컨 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 261,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "스티어링휠리모컨 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 262,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "ECM룸미러 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 263,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "ECM룸미러 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 264,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "하이패스 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 265,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "하이패스 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 266,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "파워도어록 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 267,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "파워도어록 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 268,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "파워윈도우 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 269,
+          "category": "DIAGNOSIS",
+          "subCategory": "외관/내장",
+          "optionName": "파워윈도우 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 270,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "브레이크잠금방지 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 271,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "브레이크잠금방지 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 272,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "미끄럼방지 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 273,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "미끄럼방지 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 274,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "차체자세제어장치 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 275,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "차체자세제어장치 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 276,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "타이어공기압센서 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 277,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "타이어공기압센서 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 278,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "주차감지센서 전방 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 279,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "주차감지센서 전방 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 280,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "주차감지센서 후방 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 281,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "주차감지센서 후방 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 282,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "후방카메라 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 283,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "후방카메라 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 284,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "360어라운드뷰 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 285,
+          "category": "DIAGNOSIS",
+          "subCategory": "안전",
+          "optionName": "360어라운드뷰 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 286,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "HUD 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 287,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "HUD 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 288,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "전자식주차브레이크 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 289,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "전자식주차브레이크 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 290,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "자동에어컨 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 291,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "자동에어컨 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 292,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "스마트키 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 293,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "스마트키 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 294,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "무선도어잠금장치 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 295,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "무선도어잠금장치 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 296,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "커튼블라인드 뒷자석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 297,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "커튼블라인드 뒷좌석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 298,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "커튼블라인드 후방 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 299,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "커튼블라인드 후방 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 300,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "내비게이션 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 301,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "내비게이션 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 302,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "블루투스 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 303,
+          "category": "DIAGNOSIS",
+          "subCategory": "편의/멀티미디어",
+          "optionName": "블루투스 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 304,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "전동시트 운전석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 305,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "전동시트 운전석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 306,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "전동시트 동승석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 307,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "전동시트 동승석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 308,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "전동시트 뒷좌석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 309,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "전동시트 뒷좌석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 310,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "열선시트 앞좌석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 311,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "열선시트 앞좌석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 312,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "열선시트 뒷좌석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 313,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "열선시트 뒷좌석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 314,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "메모리시트 운전석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 315,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "메모리시트 운전석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 316,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "메모리시트 동승석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 317,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "메모리시트 동승석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 318,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "통풍시트 운전석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 319,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "통풍시트 운전석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 326,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "통풍시트 동승석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 325,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "통풍시트 동승석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 320,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "통풍시트 뒷좌석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 321,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "통풍시트 뒷좌석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 322,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "마사지시트 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 323,
+          "category": "DIAGNOSIS",
+          "subCategory": "시트",
+          "optionName": "마사지시트 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        }
+      ]
+    },
+    "GET /verification/option?category=BASIC": {
+      "body": [
+        {
+          "id": 1,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "전면사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 2,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "사이드 리피터 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 3,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "사이드 리피터 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 4,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "전면램프 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 5,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "전면램프 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 6,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "후면사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 7,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "후면램프 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 8,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "후면램프 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 9,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "번호판 램프",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 331,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 332,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 338,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 10,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키수량",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 11,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "제조사매뉴얼",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 337,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "제조사매뉴얼 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 324,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "제조사매뉴얼 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 13,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "블랙박스",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 14,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "블랙박스 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 15,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "블랙박스 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 16,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "정면유리 틴팅",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 18,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "정면유리 틴팅 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 19,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "정면유리 틴팅 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 17,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "실내냄새",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 343,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "실내냄새 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        }
+      ]
+    },
+    "GET /verification/*/basic": {
+      "body": {
+        "carId": 10000001,
+        "car": null,
+        "verifier": {
+          "type": "CAM",
+          "userId": "inspector01",
+          "userName": "김검수"
+        },
+        "updatedAt": "2026-12-01T10:00:00",
+        "basic": [
+          {
+            "option": {
+              "id": 2
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 3
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 4
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 5
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 7
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 8
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 9
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 331
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 10
+            },
+            "value": "2",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 11
+            },
+            "value": "INCLUDE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 13
+            },
+            "value": "INCLUDE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 16
+            },
+            "value": "INCLUDE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 17
+            },
+            "value": "FINE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          }
+        ],
+        "itemPictures": []
+      }
+    },
+    "GET /verification/*/diagnosis": {
+      "body": {
+        "carId": 10000001,
+        "car": null,
+        "verifier": {
+          "type": "CAM",
+          "userId": "inspector01",
+          "userName": "김검수"
+        },
+        "updatedAt": "2026-12-01T10:00:00",
+        "diagnosis": [
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "01",
+            "optionCd": "010",
+            "optionName": "선루프",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "01",
+            "optionCd": "024",
+            "optionName": "전동접이사이드미러",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "01",
+            "optionCd": "031",
+            "optionName": "스티어링휠리모컨",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "01",
+            "optionCd": "074",
+            "optionName": "하이패스",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "02",
+            "optionCd": "001",
+            "optionName": "브레이크잠김방지",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "02",
+            "optionCd": "019",
+            "optionName": "미끄럼방지",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "02",
+            "optionCd": "032",
+            "optionName": "주차감지센서 후방",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "02",
+            "optionCd": "058",
+            "optionName": "후방카메라",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "03",
+            "optionCd": "023",
+            "optionName": "자동에어컨",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "03",
+            "optionCd": "057",
+            "optionName": "스마트키",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "03",
+            "optionCd": "005",
+            "optionName": "내비게이션",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "03",
+            "optionCd": "096",
+            "optionName": "블루투스",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "04",
+            "optionCd": "021",
+            "optionName": "전동시트 운전석",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "04",
+            "optionCd": "022",
+            "optionName": "열선시트 앞좌석",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "category": "DIAGNOSIS",
+            "subCategory": "04",
+            "optionCd": "034",
+            "optionName": "통풍시트 운전석",
+            "active": true,
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          }
+        ],
+        "itemDiagnosis": [],
+        "itemPictures": []
+      }
+    },
+    "IMAGE /mock/verification/sunroof.jpg": {
+      "label": "선루프"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "모든 옵션 통과",
+      "when": "검수 내역의 옵션 탭. 차량에 장착된 옵션(선루프, 후방카메라, 내비게이션, 열선시트 등)이 모두 통과로 검수된 경우",
+      "note": "로그인한 판매자가 본인 차량의 완료된 검수 내역을 보는 진입. 조건: 쿠키 X-Auth-Token-Encar + GET /user/v2/me/details의 id가 GET /legacy/usedcar/sale/car/*/simple의 id와 같고, GET /verification/*/conditions의 completedVerification이 true(hook/carVerification/useCarVerificationPage.js 143~152행, useCarVerificationAuth.js 82~95행). 항목 id는 constants/carVerificationType.js의 값 그대로. 항목 이름(optionName)은 서버 값이라 코드에 없어 상수 키 이름으로 대신 썼다(실제 표기와 다를 수 있음). 응답 모양은 store/modules/carVerification.js의 GET_CAR_VERIFICATION_OPTION / GET_CAR_VERIFICATION_INFO / GET_DIAGNOSIS_INFO 처리부 기준. 옵션 목록은 GET /verification/*/diagnosis 응답의 diagnosis[](optionCd, optionName, subCategory, value)에서 오고, 응답에 없는 옵션은 화면에 나오지 않는다(DiagnosisDetail.js, CarVerificationDetailItem.js 61행). optionCd는 상수의 코드 그대로, optionName은 상수 키 이름으로 대신 썼다. 옵션 탭 응답에는 검수자·수정일이 반영되지 않아(GET_DIAGNOSIS_INFO 처리부) 주소를 바로 열면 '최종 수정자'가 비므로, 기본정보 탭으로 들어가 옵션 탭을 누르는 실제 동선으로 진입한다.",
+      "steps": [
+        {
+          "click": "a[href*=\"/details/diagnosis/\"]"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "작동 불량 옵션이 있을 때",
+      "when": "선루프가 작동 불량으로, 하이패스가 알림으로 검수되고 선루프 사진이 첨부된 경우",
+      "note": "결함 유형 DEFECTIVE(작동)는 FAULT_OPTIONS 기준.",
+      "mocks": {
+        "GET /verification/*/diagnosis": {
+          "body": {
+            "carId": 10000001,
+            "car": null,
+            "verifier": {
+              "type": "CAM",
+              "userId": "inspector01",
+              "userName": "김검수"
+            },
+            "updatedAt": "2026-12-01T10:00:00",
+            "diagnosis": [
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "01",
+                "optionCd": "010",
+                "optionName": "선루프",
+                "active": true,
+                "value": "CHECK",
+                "faultOptionValue": "DEFECTIVE",
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "01",
+                "optionCd": "024",
+                "optionName": "전동접이사이드미러",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "01",
+                "optionCd": "031",
+                "optionName": "스티어링휠리모컨",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "01",
+                "optionCd": "074",
+                "optionName": "하이패스",
+                "active": true,
+                "value": "CHECK",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "02",
+                "optionCd": "001",
+                "optionName": "브레이크잠김방지",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "02",
+                "optionCd": "019",
+                "optionName": "미끄럼방지",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "02",
+                "optionCd": "032",
+                "optionName": "주차감지센서 후방",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "02",
+                "optionCd": "058",
+                "optionName": "후방카메라",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "03",
+                "optionCd": "023",
+                "optionName": "자동에어컨",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "03",
+                "optionCd": "057",
+                "optionName": "스마트키",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "03",
+                "optionCd": "005",
+                "optionName": "내비게이션",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "03",
+                "optionCd": "096",
+                "optionName": "블루투스",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "04",
+                "optionCd": "021",
+                "optionName": "전동시트 운전석",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "04",
+                "optionCd": "022",
+                "optionName": "열선시트 앞좌석",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "category": "DIAGNOSIS",
+                "subCategory": "04",
+                "optionCd": "034",
+                "optionName": "통풍시트 운전석",
+                "active": true,
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              }
+            ],
+            "itemDiagnosis": [],
+            "itemPictures": [
+              {
+                "optionId": 248,
+                "attachments": [
+                  {
+                    "id": 6001,
+                    "key": "/mock/verification/sunroof.jpg",
+                    "name": "sunroof.jpg"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "a[href*=\"/details/diagnosis/\"]"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

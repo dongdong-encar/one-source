@@ -1,0 +1,19 @@
+{
+  "service": "sell",
+  "route": "/self-register/payment/error",
+  "source": "services/sell/src/pages/self-register/payment/error/index.tsx",
+  "title": "엔카등록(셀프등록) · 결제 실패",
+  "query": {
+    "carId": "40000001",
+    "orderNo": "ORDER0001"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "결제 실패",
+      "when": "광고 상품 결제가 실패해 결제 오류 화면으로 돌아왔을 때 (고객센터 안내, 확인 버튼)",
+      "note": "carId 쿼리만 필수(validateCarId). orderNo는 통계 전송용. API 호출 없는 정적 화면."
+    }
+  ]
+}

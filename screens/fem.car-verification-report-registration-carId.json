@@ -1,0 +1,48 @@
+{
+  "service": "fem",
+  "route": "/car-verification/report/registration/[carId]",
+  "entry": "/car-verification/report/registration/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationReport/CarVerificationRegistrationPage.js",
+  "title": "차량등록증 이미지",
+  "mocks": {
+    "GET /verification/*/pictures/registration": {
+      "body": {
+        "pictures": [
+          {
+            "key": "/mock/doc-1.jpg"
+          },
+          {
+            "key": "/mock/doc-2.jpg"
+          }
+        ]
+      }
+    },
+    "IMAGE /mock/doc-1.jpg": {
+      "label": "차량등록증 1"
+    },
+    "IMAGE /mock/doc-2.jpg": {
+      "label": "차량등록증 2"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "이미지 2장",
+      "when": "홈서비스 구매자 등이 차량등록증 이미지를 열어 보는 화면",
+      "note": "응답은 pictures[].key만 읽고 이미지 도메인을 앞에 붙여 그린다(containers/carVerification/CarVerificationRegistrationContainer.js 24·60행, api/api-gateway/api-verification.js 31행). 로그인 가드 없음. 쿼리 serviceType은 API로 그대로 넘기기만 하며 fem 안에 이 화면으로 오는 링크가 없어 값을 확인하지 못해 생략했다. 조회 실패 시에는 /car-verification/error로 넘어간다."
+    },
+    {
+      "id": "empty",
+      "title": "이미지 없음",
+      "when": "등록된 이미지가 한 장도 없을 때. 헤더만 있고 본문은 비어 있다",
+      "note": "pictures가 빈 배열이면 목록이 비어 나온다(컨테이너 return의 record/registration map).",
+      "mocks": {
+        "GET /verification/*/pictures/registration": {
+          "body": {
+            "pictures": []
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/estimate/depreciated",
+  "source": "services/fem/src/pages/estimate/EstimateDepreciatedPage/index.js",
+  "title": "비교견적 감가기준표",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "감가기준표",
+      "when": "비교견적의 감가 기준표를 열었을 때",
+      "note": "정적 표(statics/estimate/EstimateDepreciated). API 호출 없음."
+    }
+  ]
+}

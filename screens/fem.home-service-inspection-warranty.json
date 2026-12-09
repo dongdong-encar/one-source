@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/home-service/inspection-warranty",
+  "source": "services/fem/src/pages/hs/InspectionWarrantyPage.js",
+  "title": "중고자동차 성능·상태 점검 보증범위",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "현행 보증범위 안내",
+      "when": "성능·상태 점검 보증범위 링크를 눌러 열었을 때 (가장 최근 버전이 보임)",
+      "note": "API 호출 없음. 본문은 패키지(@encarpkg/design/policy-hs HsInspectionWarranty, hsTermsInfo의 inspection-warranty)이며 hook/hs/useTerms.js가 경로로 고른다."
+    }
+  ]
+}

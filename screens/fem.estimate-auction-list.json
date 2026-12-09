@@ -1,0 +1,418 @@
+{
+	"service": "fem",
+	"route": "/estimate/auction-list",
+	"source": "services/fem/src/pages/estimate/AuctionListPage/index.js",
+	"title": "비교견적 · 내 차량 전체보기",
+	"query": {
+		"id": "U1"
+	},
+	"mocks": {
+		"GET /estimate/read/front/seller/my-car-all-view/v2": {
+			"body": {
+				"estimateList": [
+					{
+						"type": "PRO",
+						"estimateId": 1001,
+						"temporaryId": "T1",
+						"status": "입찰 진행중",
+						"dateLabel": "신청일",
+						"date": "2026-11-20T10:00:00",
+						"carNumber": "12가3456",
+						"vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+						"frontImageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+						"deletable": false
+					},
+					{
+						"type": "SELF",
+						"estimateId": 1002,
+						"temporaryId": "T2",
+						"status": "정보 입력 중",
+						"dateLabel": "신청일",
+						"date": "2026-11-18T10:00:00",
+						"carNumber": "34나5678",
+						"vehicleTitle": "기아 K5 2.0 프레스티지",
+						"frontImageUrl": null,
+						"deletable": true
+					},
+					{
+						"type": "SELF",
+						"estimateId": 1003,
+						"temporaryId": "T3",
+						"status": "입찰 대기중",
+						"dateLabel": "신청일",
+						"date": "2026-11-15T10:00:00",
+						"carNumber": "56다7890",
+						"vehicleTitle": "쉐보레 스파크 1.0 LT",
+						"frontImageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+						"deletable": false
+					},
+					{
+						"type": "PRO",
+						"estimateId": 1004,
+						"temporaryId": "T4",
+						"status": "거래 완료",
+						"dateLabel": "신청일",
+						"date": "2026-10-02T10:00:00",
+						"carNumber": "78라1234",
+						"vehicleTitle": "제네시스 G80 3.3 프리미엄 럭셔리",
+						"frontImageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+						"deletable": true
+					},
+					{
+						"type": "SELF",
+						"estimateId": 1005,
+						"temporaryId": "T5",
+						"status": "바로거래 중",
+						"dateLabel": "신청일",
+						"date": null,
+						"carNumber": "90마5678",
+						"vehicleTitle": "르노코리아 SM6 2.0 LE",
+						"frontImageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+						"deletable": false
+					}
+				]
+			}
+		},
+		"PUT /estimate/by-seller/inquiry/*/invisibility": {
+			"body": {}
+		},
+		"GET /estimate/v3/*": {
+			"body": [
+				{
+					"seqnum": 1002,
+					"carnum": "34나5678",
+					"vehicleTitle": "기아 K5 2.0 프레스티지",
+					"front_uri": "",
+					"sellerResult": {
+						"code": "TEMPORARY",
+						"name": "정보 입력 중"
+					},
+					"proresult": null,
+					"temporaryId": "T2",
+					"sortAt": "2026-11-18T10:00:00",
+					"isDisplayed": true
+				},
+				{
+					"seqnum": 1003,
+					"carnum": "56다7890",
+					"vehicleTitle": "쉐보레 스파크 1.0 LT",
+					"front_uri": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+					"sellerResult": {
+						"code": "BID_WAIT",
+						"name": "입찰 대기중"
+					},
+					"proresult": null,
+					"temporaryId": "T3",
+					"sortAt": "2026-11-15T10:00:00",
+					"isDisplayed": true
+				},
+				{
+					"seqnum": 1005,
+					"carnum": "90마5678",
+					"vehicleTitle": "르노코리아 SM6 2.0 LE",
+					"front_uri": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+					"sellerResult": {
+						"code": "BARO_DEAL",
+						"name": "바로거래 중"
+					},
+					"proresult": null,
+					"temporaryId": "T5",
+					"sortAt": "2026-09-20T10:00:00",
+					"isDisplayed": true
+				}
+			]
+		},
+		"GET /estimate-pro/progress/*": {
+			"body": {
+				"estimateProList": [
+					{
+						"estimateId": 1001,
+						"temporaryId": "T1",
+						"carNumber": "12가3456",
+						"manufacturer": "현대",
+						"model": "그랜저 IG 2.4 프리미엄",
+						"badge": "",
+						"badgeDetail": "",
+						"carFrontPicture": null,
+						"processMasterType": {
+							"name": "PRO_IN_AUCTION",
+							"sellerDescription": "입찰 진행중"
+						},
+						"sortAt": "2026-11-20T10:00:00",
+						"isDisplayed": true
+					},
+					{
+						"estimateId": 1004,
+						"temporaryId": "T4",
+						"carNumber": "78라1234",
+						"manufacturer": "제네시스",
+						"model": "G80 3.3 프리미엄 럭셔리",
+						"badge": "",
+						"badgeDetail": "",
+						"carFrontPicture": null,
+						"processMasterType": {
+							"name": "PRO_DEAL_COMPLETE",
+							"sellerDescription": "거래 완료"
+						},
+						"sortAt": "2026-10-02T10:00:00",
+						"isDisplayed": true
+					}
+				]
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "신청 차량 목록",
+			"when": "회원으로 신청한 차량이 여러 대 있을 때 (상태 뱃지 5종, 사진 없는 차량, 날짜 없는 차량, 삭제 가능한 차량 포함)"
+		},
+		{
+			"id": "not-member",
+			"title": "신청 차량 목록 · 비회원 조회",
+			"when": "비회원 신청 조회로 들어왔을 때 (아래 버튼이 '엔카 회원 신청 조회'로 바뀜)",
+			"query": {
+				"notMember": "true"
+			}
+		},
+		{
+			"id": "empty",
+			"title": "신청내역 없음",
+			"when": "신청한 차량이 한 대도 없을 때",
+			"mocks": {
+				"GET /estimate/read/front/seller/my-car-all-view/v2": {
+					"body": {
+						"estimateList": []
+					}
+				},
+				"GET /estimate/v3/*": {
+					"body": []
+				},
+				"GET /estimate-pro/progress/*": {
+					"body": {
+						"estimateProList": []
+					}
+				}
+			}
+		},
+		{
+			"id": "empty-not-member",
+			"title": "신청내역 없음 · 비회원 조회",
+			"when": "비회원 신청 조회로 들어왔는데 신청한 차량이 없을 때",
+			"query": {
+				"notMember": "true"
+			},
+			"mocks": {
+				"GET /estimate/read/front/seller/my-car-all-view/v2": {
+					"body": {
+						"estimateList": []
+					}
+				},
+				"GET /estimate/v3/*": {
+					"body": []
+				},
+				"GET /estimate-pro/progress/*": {
+					"body": {
+						"estimateProList": []
+					}
+				}
+			}
+		},
+		{
+			"id": "load-fail",
+			"title": "얼럿 · 목록 조회 실패",
+			"when": "차량 목록 조회 API가 실패했을 때 (신청내역 없음 화면 위에 오류 안내)",
+			"mocks": {
+				"GET /estimate/read/front/seller/my-car-all-view/v2": {
+					"status": 500,
+					"body": {}
+				},
+				"GET /estimate/v3/*": {
+					"status": 500,
+					"body": {}
+				},
+				"GET /estimate-pro/progress/*": {
+					"status": 500,
+					"body": {}
+				}
+			}
+		},
+		{
+			"id": "remove-confirm",
+			"title": "확인창 · 차량 삭제",
+			"when": "삭제 가능한 차량의 삭제(X) 버튼을 눌렀을 때",
+			"steps": [
+				{
+					"click": "li:has-text(\"34나5678\") button:has-text(\"삭제\")"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "remove-fail",
+			"title": "얼럿 · 차량 삭제 실패",
+			"when": "삭제 확인창에서 삭제를 눌렀는데 삭제 API가 실패했을 때",
+			"mocks": {
+				"PUT /estimate/by-seller/inquiry/*/invisibility": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"steps": [
+				{
+					"click": "li:has-text(\"34나5678\") button:has-text(\"삭제\")"
+				},
+				{
+					"click": "button:text-is(\"삭제\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "remove-done",
+			"title": "토스트 · 차량 삭제 완료",
+			"when": "삭제 확인창에서 삭제를 눌러 차량이 목록에서 사라졌을 때",
+			"steps": [
+				{
+					"click": "li:has-text(\"34나5678\") button:has-text(\"삭제\")"
+				},
+				{
+					"mock": {
+						"GET /estimate/read/front/seller/my-car-all-view/v2": {
+							"body": {
+								"estimateList": [
+									{
+										"type": "PRO",
+										"estimateId": 1001,
+										"temporaryId": "T1",
+										"status": "입찰 진행중",
+										"dateLabel": "신청일",
+										"date": "2026-11-20T10:00:00",
+										"carNumber": "12가3456",
+										"vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+										"frontImageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+										"deletable": false
+									},
+									{
+										"type": "SELF",
+										"estimateId": 1003,
+										"temporaryId": "T3",
+										"status": "입찰 대기중",
+										"dateLabel": "신청일",
+										"date": "2026-11-15T10:00:00",
+										"carNumber": "56다7890",
+										"vehicleTitle": "쉐보레 스파크 1.0 LT",
+										"frontImageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+										"deletable": false
+									},
+									{
+										"type": "PRO",
+										"estimateId": 1004,
+										"temporaryId": "T4",
+										"status": "거래 완료",
+										"dateLabel": "신청일",
+										"date": "2026-10-02T10:00:00",
+										"carNumber": "78라1234",
+										"vehicleTitle": "제네시스 G80 3.3 프리미엄 럭셔리",
+										"frontImageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+										"deletable": true
+									},
+									{
+										"type": "SELF",
+										"estimateId": 1005,
+										"temporaryId": "T5",
+										"status": "바로거래 중",
+										"dateLabel": "신청일",
+										"date": null,
+										"carNumber": "90마5678",
+										"vehicleTitle": "르노코리아 SM6 2.0 LE",
+										"frontImageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+										"deletable": false
+									}
+								]
+							}
+						},
+						"GET /estimate/v3/*": {
+							"body": [
+								{
+									"seqnum": 1003,
+									"carnum": "56다7890",
+									"vehicleTitle": "쉐보레 스파크 1.0 LT",
+									"front_uri": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+									"sellerResult": {
+										"code": "BID_WAIT",
+										"name": "입찰 대기중"
+									},
+									"proresult": null,
+									"temporaryId": "T3",
+									"sortAt": "2026-11-15T10:00:00",
+									"isDisplayed": true
+								},
+								{
+									"seqnum": 1005,
+									"carnum": "90마5678",
+									"vehicleTitle": "르노코리아 SM6 2.0 LE",
+									"front_uri": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22172%22%20height%3D%22104%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%B0%A8%EB%9F%89%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E#",
+									"sellerResult": {
+										"code": "BARO_DEAL",
+										"name": "바로거래 중"
+									},
+									"proresult": null,
+									"temporaryId": "T5",
+									"sortAt": "2026-09-20T10:00:00",
+									"isDisplayed": true
+								}
+							]
+						},
+						"GET /estimate-pro/progress/*": {
+							"body": {
+								"estimateProList": [
+									{
+										"estimateId": 1001,
+										"temporaryId": "T1",
+										"carNumber": "12가3456",
+										"manufacturer": "현대",
+										"model": "그랜저 IG 2.4 프리미엄",
+										"badge": "",
+										"badgeDetail": "",
+										"carFrontPicture": null,
+										"processMasterType": {
+											"name": "PRO_IN_AUCTION",
+											"sellerDescription": "입찰 진행중"
+										},
+										"sortAt": "2026-11-20T10:00:00",
+										"isDisplayed": true
+									},
+									{
+										"estimateId": 1004,
+										"temporaryId": "T4",
+										"carNumber": "78라1234",
+										"manufacturer": "제네시스",
+										"model": "G80 3.3 프리미엄 럭셔리",
+										"badge": "",
+										"badgeDetail": "",
+										"carFrontPicture": null,
+										"processMasterType": {
+											"name": "PRO_DEAL_COMPLETE",
+											"sellerDescription": "거래 완료"
+										},
+										"sortAt": "2026-10-02T10:00:00",
+										"isDisplayed": true
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"click": "button:text-is(\"삭제\")"
+				}
+			]
+		}
+	],
+	"note": "master와 feature/PL-17030-epic의 목록 코드가 달라 두 쪽의 API를 모두 적었다. master는 GET /estimate/v3/*(일반)와 GET /estimate-pro/progress/*(프로) 두 목록을 합치고, 에픽 브랜치는 my-car-all-view/v2 하나를 쓴다. master용 응답의 sellerResult.code 값(TEMPORARY 외)은 추측이며 화면에는 글자가 아닌 스타일 이름으로만 쓰인다."
+}

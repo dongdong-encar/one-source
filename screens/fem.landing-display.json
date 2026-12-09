@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/landing/display",
+	"source": "services/fem/src/pages/landing/DisplayPage/index.js",
+	"title": "디스플레이 광고 상품 안내",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "디스플레이 광고 안내 첫 화면",
+			"when": "광고주가 엔카 디스플레이(DA) 광고 상품 안내 페이지를 연 상태",
+			"note": "정적 페이지(statics/landing/Display/DisplayStatic.js), API 호출 없음. Layout checkAuth+isPassAuth라 비로그인도 그대로 열림(pages/landing/DisplayPage/DisplayPage.js:26-27)."
+		}
+	]
+}

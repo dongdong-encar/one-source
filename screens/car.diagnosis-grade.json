@@ -1,0 +1,51 @@
+{
+  "service": "car",
+  "route": "/diagnosis/grade",
+  "source": "services/car/src/pages/diagnosis/grade/index.tsx",
+  "title": "엔카진단 항목",
+  "note": "진단++·진단+·진단 세 등급이 각각 무엇을 확인하는지 보여 주는 정적 화면입니다. 로그인·조회가 없습니다. 주소의 active(p2·p1·p0)가 처음 보여 줄 등급이고 없으면 진단++ 입니다. 항목 옆 물음표를 누르면 설명 바텀시트가 열립니다(components/diagnosis/DiagnosisGradeDetail, DiagnosisGradeDetailBottomSheets).",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본 (진단++)",
+      "when": "엔카진단 소개의 진단++ '진단 항목 보기'로 들어왔을 때"
+    },
+    {
+      "id": "active-p1",
+      "title": "진단+ 등급으로 진입",
+      "when": "엔카진단 소개의 진단+ '진단 항목 보기'로 들어왔을 때. 진단+ 구역까지 내려간 상태",
+      "query": {
+        "active": "p1"
+      },
+      "note": "active=p0(진단)은 맨 아래 구역이라 화면 끝까지 내려가도 위 탭은 진단+ 로 표시됩니다(구역이 75% 이상 보이는 첫 탭을 고르는 방식, DiagnosisGradeDetail activeTabIndex)."
+    },
+    {
+      "id": "help-accident",
+      "title": "무사고 확인 안내 바텀시트",
+      "when": "'무사고 확인' 옆 물음표를 눌렀을 때",
+      "steps": [
+        {
+          "click": "#p2 [data-enlog-dt-eventname=\"무사고확인툴팁\"]"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "help-underbody",
+      "title": "차량 하부 점검 확인 안내 바텀시트",
+      "when": "진단++ 의 '차량 하부 점검 확인' 옆 물음표를 눌렀을 때",
+      "steps": [
+        {
+          "click": "#p2 [data-enlog-dt-eventname=\"차량하부점검확인툴팁\"]"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ]
+}

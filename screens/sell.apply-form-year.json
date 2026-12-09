@@ -1,0 +1,95 @@
+{
+  "service": "sell",
+  "route": "/apply/form-year",
+  "source": "services/sell/src/pages/apply/form-year/index.tsx",
+  "title": "믿고 신청 · 형식연도 선택 (수기 입력)",
+  "entry": "/apply/model",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          },
+          "modelGroup": {
+            "code": "101",
+            "value": "그랜저"
+          }
+        }
+      }
+    },
+    "GET /estimate/common/code/car/model": {
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "101",
+          "modelGroupNm": "그랜저",
+          "modelCd": "1001",
+          "modelNm": "그랜저 IG",
+          "makeStartYearMonth": "201611",
+          "makeEndYearMonth": "201910"
+        },
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "101",
+          "modelGroupNm": "그랜저",
+          "modelCd": "1002",
+          "modelNm": "더 뉴 그랜저 IG",
+          "makeStartYearMonth": "201911",
+          "makeEndYearMonth": "202210"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "형식연도 목록",
+      "when": "차량 정보를 직접 고르는 흐름에서 세부모델(그랜저 IG 16~19년)과 연식(2018년 03월)을 고른 직후",
+      "steps": [
+        {
+          "click": "text=그랜저 IG (16년~19년)"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button[data-value=\"2018\"]"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "button[data-value=\"2018_03\"]"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "목록은 세부모델의 생산 시작 전년도부터 종료 다음 해까지입니다. 세부모델 화면에서 고른 값이 있어야 열리므로 세부모델 화면부터 눌러서 진입합니다."
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+	"service": "sell",
+	"route": "/self-register/info-all",
+	"source": "services/sell/src/pages/self-register/info-all/index.tsx",
+	"title": "셀프등록 · 내 차 정보 입력(한 화면)",
+	"query": {
+		"carId": "40000001"
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car/simple": {
+			"body": []
+		},
+		"GET /usedcar/v1/users/possibility": {
+			"body": {
+				"possibility": true
+			}
+		},
+		"GET /estimate/read/common/v2/code": {
+			"body": {
+				"colors": [
+					{
+						"code": "WHITE",
+						"displayName": "흰색",
+						"hex": [
+							"#FFFFFF",
+							"#FFFFFF"
+						],
+						"type": "COLOR"
+					},
+					{
+						"code": "BLACK",
+						"displayName": "검정색",
+						"hex": [
+							"#111111",
+							"#111111"
+						],
+						"type": "COLOR"
+					},
+					{
+						"code": "SILVER",
+						"displayName": "은색",
+						"hex": [
+							"#C0C0C0",
+							"#C0C0C0"
+						],
+						"type": "COLOR"
+					},
+					{
+						"code": "GRAY",
+						"displayName": "쥐색",
+						"hex": [
+							"#6B6B6B",
+							"#6B6B6B"
+						],
+						"type": "COLOR"
+					},
+					{
+						"code": "PEARL",
+						"displayName": "진주색",
+						"hex": [
+							"#F3EFE6",
+							"#F3EFE6"
+						],
+						"type": "COLOR"
+					},
+					{
+						"code": "BLUE",
+						"displayName": "청색",
+						"hex": [
+							"#1F4E9C",
+							"#1F4E9C"
+						],
+						"type": "COLOR"
+					},
+					{
+						"code": "RED",
+						"displayName": "빨간색",
+						"hex": [
+							"#C8202F",
+							"#C8202F"
+						],
+						"type": "COLOR"
+					},
+					{
+						"code": "BROWN",
+						"displayName": "갈색",
+						"hex": [
+							"#6B4A2E",
+							"#6B4A2E"
+						],
+						"type": "COLOR"
+					}
+				],
+				"seatColors": [
+					{
+						"code": "SEAT_BLACK",
+						"displayName": "검정",
+						"hex": [
+							"#111111",
+							"#111111"
+						],
+						"type": "SEAT_COLOR"
+					},
+					{
+						"code": "SEAT_BEIGE",
+						"displayName": "베이지",
+						"hex": [
+							"#D8C7A8",
+							"#D8C7A8"
+						],
+						"type": "SEAT_COLOR"
+					},
+					{
+						"code": "SEAT_BROWN",
+						"displayName": "갈색 계열",
+						"hex": [
+							"#6B4A2E",
+							"#6B4A2E"
+						],
+						"type": "SEAT_COLOR"
+					},
+					{
+						"code": "SEAT_GRAY",
+						"displayName": "회색 계열",
+						"hex": [
+							"#8A8A8A",
+							"#8A8A8A"
+						],
+						"type": "SEAT_COLOR"
+					}
+				]
+			}
+		},
+		"GET /usedcar/direct-deal/inquiry/*": {
+			"body": {
+				"vehicle": {
+					"vehicleId": 40000001,
+					"vehicleNo": "12가3456",
+					"vehicleType": "CAR",
+					"vehicleNoType": "FULL_LICENSE",
+					"vehicleSpec": {
+						"manufacturer": {
+							"manufacturerCd": "001",
+							"manufacturerNm": "현대"
+						},
+						"modelGroup": {
+							"modelGroupCd": "101",
+							"modelGroupNm": "그랜저"
+						},
+						"model": {
+							"manufacturerCd": "001",
+							"modelCd": "1001",
+							"modelNm": "그랜저 IG"
+						},
+						"badge": {
+							"badgeCd": "1",
+							"badgeNm": "2.4 가솔린"
+						},
+						"badgeDetail": {
+							"badgeDetailCd": "1",
+							"badgeDetailNm": "모던"
+						},
+						"fuel": {
+							"fuelCd": "001",
+							"fuelNm": "가솔린"
+						},
+						"transmission": {
+							"transmissionCd": "001",
+							"transmissionNm": "오토"
+						},
+						"modelYear": "2019",
+						"modelYearMonth": "2019-05",
+						"displacement": 2359,
+						"color": {
+							"colorCd": "WHITE",
+							"colorNm": "흰색",
+							"customColorNm": "",
+							"rgb": ""
+						},
+						"seatColor": {
+							"colorCd": "SEAT_BLACK",
+							"colorNm": "검정색",
+							"customColorNm": "",
+							"rgb": ""
+						},
+						"mileage": 46000
+					},
+					"vehicleTotalOption": {
+						"vehicleOptionCds": [
+							"010",
+							"001",
+							"058",
+							"005",
+							"014"
+						],
+						"vehicleChoiceOption": {
+							"jatoVehicleId": "J1",
+							"choiceOptionIds": [
+								"C1"
+							]
+						}
+					},
+					"hopePrice": 2450
+				},
+				"bridgeType": "DIRECT_DEAL",
+				"nextInputPageType": "",
+				"processType": "",
+				"dealLocation": "서울 강남구",
+				"ownerName": "홍길동"
+			}
+		},
+		"GET /usedcar/v1/vehicles/*/specs/inspection-mileage": {
+			"body": {
+				"inspectionMileage": "45200",
+				"inspectionTo": "2026-09-14"
+			}
+		},
+		"GET /usedcar/direct-deal/inquiry/route/*": {
+			"body": "DIRECT_DEAL"
+		},
+		"GET /price/car/individual": {
+			"body": {
+				"price": 2520
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "모두 입력됨",
+			"when": "옵션·판매가·거래 지역·주행거리·색상이 모두 채워져 '판매 계속하기'를 누를 수 있을 때",
+			"note": "신청정보는 GET /usedcar/direct-deal/inquiry/{carId} (usedcar.ts GetSelfRegisterInfoResponse). 색상 목록은 GET /estimate/read/common/v2/code(COLOR_30, SEAT_COLOR)이며 색상 종류·코드는 자리 값이다. 최근 주행거리는 GET /usedcar/v1/vehicles/{carId}/specs/inspection-mileage. 진입: 차량 생성 후 소유주 인증 확인을 거쳐 들어온다(self-register/index.tsx:72, validate-info/index.tsx:67 등). 쿼리 carId 필수, 로그인 개인회원."
+		},
+		{
+			"id": "incomplete",
+			"title": "필수 정보 입력 전",
+			"when": "차량 조회 직후 판매가·거래 지역·주행거리·색상이 아직 비어 있을 때 ('입력하기' 표시, 버튼 비활성)",
+			"mocks": {
+				"GET /usedcar/direct-deal/inquiry/*": {
+					"body": {
+						"vehicle": {
+							"vehicleId": 40000001,
+							"vehicleNo": "12가3456",
+							"vehicleType": "CAR",
+							"vehicleNoType": "FULL_LICENSE",
+							"vehicleSpec": {
+								"manufacturer": {
+									"manufacturerCd": "001",
+									"manufacturerNm": "현대"
+								},
+								"modelGroup": {
+									"modelGroupCd": "101",
+									"modelGroupNm": "그랜저"
+								},
+								"model": {
+									"manufacturerCd": "001",
+									"modelCd": "1001",
+									"modelNm": "그랜저 IG"
+								},
+								"badge": {
+									"badgeCd": "1",
+									"badgeNm": "2.4 가솔린"
+								},
+								"badgeDetail": {
+									"badgeDetailCd": "1",
+									"badgeDetailNm": "모던"
+								},
+								"fuel": {
+									"fuelCd": "001",
+									"fuelNm": "가솔린"
+								},
+								"transmission": {
+									"transmissionCd": "001",
+									"transmissionNm": "오토"
+								},
+								"modelYear": "2019",
+								"modelYearMonth": "2019-05",
+								"displacement": 2359,
+								"color": null,
+								"seatColor": null,
+								"mileage": null
+							},
+							"vehicleTotalOption": {
+								"vehicleOptionCds": [
+									"010",
+									"001",
+									"058",
+									"005",
+									"014"
+								],
+								"vehicleChoiceOption": {
+									"jatoVehicleId": "J1",
+									"choiceOptionIds": []
+								}
+							},
+							"hopePrice": null
+						},
+						"bridgeType": "DIRECT_DEAL",
+						"nextInputPageType": "",
+						"processType": "",
+						"dealLocation": null,
+						"ownerName": "홍길동"
+					}
+				}
+			},
+			"note": "신청정보는 GET /usedcar/direct-deal/inquiry/{carId} (usedcar.ts GetSelfRegisterInfoResponse). 색상 목록은 GET /estimate/read/common/v2/code(COLOR_30, SEAT_COLOR)이며 색상 종류·코드는 자리 값이다. 최근 주행거리는 GET /usedcar/v1/vehicles/{carId}/specs/inspection-mileage. 기본옵션이 0개면 옵션 입력 화면으로 넘어가므로(info-all/index.tsx:388-400) 기본옵션은 채워 둔 상태다."
+		},
+		{
+			"id": "price-sheet",
+			"title": "바텀시트 · 판매가 입력",
+			"when": "판매가를 눌렀을 때 (엔카 추천 시세 노출)",
+			"steps": [
+				{
+					"click": "[data-enlog-dt-eventname=\"판매가\"]"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"note": "DealInfoSection.tsx:59-62, 시세는 GET /price/car/individual 의 price(자리 값)."
+		},
+		{
+			"id": "register-fail",
+			"title": "얼럿 · 대기몰 등록 실패",
+			"when": "'판매 계속하기'를 눌렀는데 차량 등록 API가 실패했을 때 (확인을 누르면 화면을 떠남)",
+			"mocks": {
+				"POST /usedcar/v1/vehicles/*/regist": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"steps": [
+				{
+					"click": "button:text-is(\"판매 계속하기\")"
+				},
+				{
+					"wait": 1000
+				}
+			],
+			"note": "info-all/index.tsx:101-125"
+		}
+	]
+}

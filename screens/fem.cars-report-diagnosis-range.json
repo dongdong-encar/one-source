@@ -1,0 +1,14 @@
+{
+  "service": "fem",
+  "route": "/cars/report/diagnosis-range",
+  "source": "services/fem/src/pages/cars/diagnosisCompensate/DiagnosisRangePage.js",
+  "title": "진단 기준/보상 범위 - 보상 범위",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "보상 범위 안내",
+      "when": "엔카진단 화면에서 진단 기준/보상 범위를 눌러 보상 범위 탭의 안내를 볼 때"
+    }
+  ]
+}

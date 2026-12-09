@@ -1,0 +1,29 @@
+{
+  "service": "fem",
+  "route": "/estimate/billing-system/guide",
+  "source": "services/fem/src/pages/estimate/BillingSystemGuidePage/index.js",
+  "title": "비교견적 제휴딜러 · 월이용료/성사수수료 변경 공지",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "공지 처음 화면",
+      "when": "제휴딜러가 월이용료·성사수수료 변경 공지를 열었을 때",
+      "note": "이미지로 된 정적 공지(statics/estimate/BillingSystemGuide/BillingSystemGuide.js). API 호출 없음, 로그인 확인 없음."
+    },
+    {
+      "id": "old-fee",
+      "title": "기존 성사수수료 펼침",
+      "when": "공지 아래쪽 '기존 성사수수료보기' 버튼을 누른 경우. 버튼 자리에 기존 성사수수료 표 이미지가 나온다",
+      "note": "isMore 상태로 billing_system_guide_02 이미지와 버튼이 billing_system_guide_03 이미지로 바뀐다.",
+      "steps": [
+        {
+          "click": "button:has-text(\"기존 성사수수료보기\")"
+        },
+        {
+          "scroll": "img[alt=\"기존 성사수수료 안내\"]"
+        }
+      ]
+    }
+  ]
+}

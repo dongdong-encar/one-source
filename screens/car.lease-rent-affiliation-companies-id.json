@@ -1,0 +1,51 @@
+{
+  "service": "car",
+  "route": "/lease-rent-affiliation/companies/[id]",
+  "source": "services/car/src/pages/lease-rent-affiliation/companies/[id]/index.tsx",
+  "entry": "/lease-rent-affiliation/companies/74",
+  "title": "신차 리스/렌트 제휴사 (모바일)",
+  "note": "모바일에서 열면 제휴사별 차량 카드 목록이 나옵니다(PC에서는 다른 화면). 상단 그림과 차량·월 납입 금액은 코드에 들어 있는 값이고(constants/leaseRent.ts, 제휴사 번호 74 카피아·75 카베이만 있음), API는 머리글의 제휴사 이름만 가져옵니다(GET /v2/partnership/company/detail, api/leaseRent/index.ts·api/types/leaseRent.ts). 차량 그림은 외부 주소라 자리 그림으로 바꿨습니다. 카베이(75) 주소는 그림과 차량 목록만 다르고 구성은 같습니다(케이스마다 주소를 바꿀 수 없어 카피아만 찍음). 카드를 누르면 제휴사 사이트가 새 창으로 열립니다. 제휴사 종류 값(LEASE_RENT)은 지표에만 쓰이며 추정입니다.",
+  "mocks": {
+    "GET /v2/partnership/company/detail": {
+      "body": {
+        "company": {
+          "companyName": "카피아",
+          "companyType": "LEASE_RENT",
+          "siteUrl": "https://example.com",
+          "companyImages": [
+            {
+              "imageType": "MALL_HEADER",
+              "imagePath": "/mock/lease-rent-header.jpg"
+            },
+            {
+              "imageType": "MALL_INTRODUCE",
+              "imagePath": "/mock/lease-rent-introduce.jpg"
+            }
+          ]
+        }
+      }
+    },
+    "IMAGE /carsdata/cars/cm_cardb/file/*": {
+      "label": "차량"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "제휴사 차량 목록 · 카피아",
+      "when": "모바일에서 제휴사(카피아) 주소로 들어왔을 때. 제휴사 안내 그림 아래에 차량별 월 납입 금액 카드가 나옴"
+    },
+    {
+      "id": "info-fail",
+      "title": "제휴사 정보 조회 실패",
+      "group": "오류·얼럿",
+      "when": "제휴사 정보 응답을 받지 못했을 때. 머리글이 제휴사 이름 없이 '신차 리스/렌트'로만 나오고 차량 목록은 그대로 보임",
+      "mocks": {
+        "GET /v2/partnership/company/detail": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    }
+  ]
+}

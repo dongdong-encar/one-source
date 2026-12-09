@@ -1,0 +1,274 @@
+{
+	"service": "fem",
+	"route": "/estimate/sheet",
+	"source": "services/fem/src/pages/estimate/EstimateSheetPage/index.js",
+	"title": "비교견적 · 견적결과 자세히보기",
+	"query": {
+		"estimateId": "1001"
+	},
+	"mocks": {
+		"GET /estimate/car/*": {
+			"body": {
+				"manufacturer": "현대",
+				"model": "그랜저 IG",
+				"badge": "2.4",
+				"badgeDetail": "프리미엄",
+				"year": "201810",
+				"mileage": 68000,
+				"fuel": "가솔린",
+				"color": "흰색",
+				"accident": "무사고",
+				"addOption": "블랙박스",
+				"options": [
+					{
+						"optionCode": "010",
+						"optionName": "선루프"
+					},
+					{
+						"optionCode": "057",
+						"optionName": "스마트키"
+					},
+					{
+						"optionCode": "005",
+						"optionName": "내비게이션"
+					},
+					{
+						"optionCode": "014",
+						"optionName": "가죽시트"
+					},
+					{
+						"optionCode": "058",
+						"optionName": "후방 카메라"
+					},
+					{
+						"optionCode": "024",
+						"optionName": "전동접이 사이드 미러"
+					},
+					{
+						"optionCode": "023",
+						"optionName": "자동 에어컨"
+					}
+				],
+				"sellerType": {
+					"code": "1",
+					"name": "INDIVIDUAL",
+					"description": "개인"
+				},
+				"leaseType": {
+					"code": "2",
+					"name": "NONE",
+					"description": "없음"
+				}
+			}
+		},
+		"GET /estimate/bids": {
+			"body": [
+				{
+					"price": 2050,
+					"isSuccess": false
+				},
+				{
+					"price": 2150,
+					"isSuccess": true
+				},
+				{
+					"price": 2100,
+					"isSuccess": false
+				},
+				{
+					"price": 1980,
+					"isSuccess": false
+				},
+				{
+					"price": 2020,
+					"isSuccess": false
+				}
+			]
+		},
+		"GET /estimate/bid/success/*": {
+			"body": {
+				"bidPrice": 2150,
+				"dealPrice": 2120,
+				"dealDtm": "2026-11-20T15:00:00",
+				"auctionType": "NORMAL",
+				"dealExposure": "EXPOSED",
+				"isPlus": false,
+				"estimateAddInfo": {
+					"estimateImages": [
+						{
+							"id": 1,
+							"imagePath": "/mock/est-front.jpg",
+							"imageType": "VEHICLE_FRONT"
+						},
+						{
+							"id": 2,
+							"imagePath": "/mock/est-rear.jpg",
+							"imageType": "VEHICLE_REAR"
+						},
+						{
+							"id": 3,
+							"imagePath": "/mock/est-dash.jpg",
+							"imageType": "VEHICLE_DASHBOARD"
+						}
+					]
+				},
+				"dealReductionList": [
+					{
+						"dealReductionId": 1,
+						"part": {
+							"name": "PLATING_STAMPING",
+							"description": "외판 수리 필요"
+						},
+						"content": "",
+						"reductionPrice": 20,
+						"partCount": 1,
+						"reductionImages": [
+							{
+								"key": "/mock/reduce-1.jpg"
+							}
+						]
+					},
+					{
+						"dealReductionId": 2,
+						"part": {
+							"name": "CHANGE_TIRE",
+							"description": "타이어 교체"
+						},
+						"content": "",
+						"reductionPrice": 10,
+						"partCount": 2,
+						"reductionImages": []
+					}
+				]
+			}
+		},
+		"GET /estimate/by-seller/auction/judgement/exists": {
+			"body": {
+				"exists": false
+			}
+		},
+		"IMAGE /mock/est-front.jpg": {
+			"label": "차량 앞"
+		},
+		"IMAGE /mock/est-rear.jpg": {
+			"label": "차량 뒤"
+		},
+		"IMAGE /mock/est-dash.jpg": {
+			"label": "계기판"
+		},
+		"IMAGE /mock/reduce-1.jpg": {
+			"label": "감가 사진"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "일반 비교견적 · 감가 내역이 있는 거래",
+			"when": "딜러 프로필의 판매 후기에서 \"자세히 보기\"를 눌러, 딜러 5명이 입찰하고 현장 감가 2건이 있었던 거래의 견적서를 볼 때",
+			"note": "진입: 딜러 프로필 후기의 \"자세히 보기\" → /estimate/sheet?estimateId=(Depreciation.js:36-38). 로그인 불필요. API 4개: 차량(GET /estimate/car/{id}), 입찰 목록(GET /estimate/bids), 낙찰 건(GET /estimate/bid/success/{id}), 믿고+ 여부(GET /estimate/by-seller/auction/judgement/exists) — containers/estimate/EstimateSheetContainer.js:36-53. 응답 모양은 mockData/estimate.js의 CAR/BIDS/BID와 컴포넌트가 읽는 필드(CarResult.js, CarInfo.js:16-34, Depreciation.js:16-28) 기준. 추측이 섞인 값: sellerType/leaseType의 code·name, part.description 문구(constants/estimate.js:2699 DEAL_REDUCE_TYPE에서 가져옴), 감가 사진 reductionImages의 {key} 모양(Depreciation.js:55-58), auctionType \"NORMAL\". 감가 내역은 dealDtm이 2024-01-01 이후일 때만 나온다(EstimateSheetContainer.js:33). 막대 그래프는 Highcharts로 그려진다."
+		},
+		{
+			"id": "pro",
+			"title": "비교견적 믿고 거래 · 감가 없음",
+			"when": "평가사 확인 후 딜러 만남 없이 낙찰가 그대로 팔린 \"비교견적 믿고\" 거래의 견적서를 볼 때",
+			"note": "auctionType === \"PRO\"이면 안내 문구가 붙고 사진은 앞·뒤·계기판만, \"기타추가옵션\"은 숨긴다(Depreciation.js:138-142, CarInfo.js:47-55,166).",
+			"mocks": {
+				"GET /estimate/bid/success/*": {
+					"body": {
+						"bidPrice": 2150,
+						"dealPrice": 2150,
+						"dealDtm": "2026-11-20T15:00:00",
+						"auctionType": "PRO",
+						"dealExposure": "EXPOSED",
+						"isPlus": false,
+						"estimateAddInfo": {
+							"estimateImages": [
+								{
+									"id": 1,
+									"imagePath": "/mock/est-front.jpg",
+									"imageType": "VEHICLE_FRONT"
+								},
+								{
+									"id": 2,
+									"imagePath": "/mock/est-rear.jpg",
+									"imageType": "VEHICLE_REAR"
+								},
+								{
+									"id": 3,
+									"imagePath": "/mock/est-dash.jpg",
+									"imageType": "VEHICLE_DASHBOARD"
+								}
+							]
+						},
+						"dealReductionList": []
+					}
+				}
+			}
+		},
+		{
+			"id": "blind",
+			"title": "관리자가 거래 내역을 블라인드 처리한 견적서",
+			"when": "관리자가 해당 거래의 매입가·감가 내역을 가려 둔 견적서를 볼 때",
+			"note": "dealExposure === \"UNEXPOSED\"이면 매입가와 감가 내역이 빠지고 블라인드 문구가 나온다(Depreciation.js:88,112,148-156).",
+			"mocks": {
+				"GET /estimate/bid/success/*": {
+					"body": {
+						"bidPrice": 2150,
+						"dealPrice": 2120,
+						"dealDtm": "2026-11-20T15:00:00",
+						"auctionType": "NORMAL",
+						"dealExposure": "UNEXPOSED",
+						"isPlus": false,
+						"estimateAddInfo": {
+							"estimateImages": [
+								{
+									"id": 1,
+									"imagePath": "/mock/est-front.jpg",
+									"imageType": "VEHICLE_FRONT"
+								},
+								{
+									"id": 2,
+									"imagePath": "/mock/est-rear.jpg",
+									"imageType": "VEHICLE_REAR"
+								},
+								{
+									"id": 3,
+									"imagePath": "/mock/est-dash.jpg",
+									"imageType": "VEHICLE_DASHBOARD"
+								}
+							]
+						},
+						"dealReductionList": [
+							{
+								"dealReductionId": 1,
+								"part": {
+									"name": "PLATING_STAMPING",
+									"description": "외판 수리 필요"
+								},
+								"content": "",
+								"reductionPrice": 20,
+								"partCount": 1,
+								"reductionImages": [
+									{
+										"key": "/mock/reduce-1.jpg"
+									}
+								]
+							},
+							{
+								"dealReductionId": 2,
+								"part": {
+									"name": "CHANGE_TIRE",
+									"description": "타이어 교체"
+								},
+								"content": "",
+								"reductionPrice": 10,
+								"partCount": 2,
+								"reductionImages": []
+							}
+						]
+					}
+				}
+			}
+		}
+	]
+}

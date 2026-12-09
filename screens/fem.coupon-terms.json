@@ -1,0 +1,26 @@
+{
+	"service": "fem",
+	"route": "/coupon/terms",
+	"source": "services/fem/src/pages/coupon/CouponTermsPage.js",
+	"title": "무료배송 쿠폰 약관 전문",
+	"note": "쿠폰 받기 약관 바텀시트의 '약관보기'가 새 창으로 여는 화면(DeliveryCouponContainer.js:376-393). type 쿼리로 약관을 고르고, 없거나 모르는 값이면 빈 화면(CouponTermsContainer.js:22-30). API 호출 없음.",
+	"query": {
+		"type": "DELIVERY_COUPON_PERSONAL_INFO_THIRD_PARTY_PROVISION"
+	},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "개인정보 제3자 제공 동의",
+			"when": "약관동의 바텀시트에서 '개인정보 제3자 제공 동의 (필수)'의 약관보기를 누른 경우"
+		},
+		{
+			"id": "event-benefit-expiry",
+			"title": "이벤트 혜택 만료 안내 수신 동의",
+			"when": "약관동의 바텀시트에서 '이벤트 혜택 만료 안내 수신 동의 (선택)'의 약관보기를 누른 경우",
+			"query": {
+				"type": "DELIVERY_COUPON_EVENT_BENEFIT_EXPIRY_NOTIFICATION"
+			}
+		}
+	]
+}

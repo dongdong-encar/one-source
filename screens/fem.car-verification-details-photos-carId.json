@@ -1,0 +1,397 @@
+{
+  "service": "fem",
+  "route": "/car-verification/details/photos/[carId]",
+  "entry": "/car-verification/details/photos/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationDetails/CarVerificationDetailsPhotoPage.js",
+  "title": "차량검수 내역 · 사진 크게 보기",
+  "query": {
+    "category": "basic",
+    "id": "1001"
+  },
+  "mocks": {
+    "GET /verification/option": {
+      "body": [
+        {
+          "id": 1,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "전면사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 2,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "사이드 리피터 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 3,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "사이드 리피터 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 4,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "전면램프 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 5,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "전면램프 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 6,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "후면사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 7,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "후면램프 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 8,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "후면램프 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 9,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "번호판 램프",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 331,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 332,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 338,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 10,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키수량",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 11,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "제조사매뉴얼",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 337,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "제조사매뉴얼 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 324,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "제조사매뉴얼 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 13,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "블랙박스",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 14,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "블랙박스 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 15,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "블랙박스 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 16,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "정면유리 틴팅",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 18,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "정면유리 틴팅 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 19,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "정면유리 틴팅 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 17,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "실내냄새",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 343,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "실내냄새 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        }
+      ]
+    },
+    "GET /verification/*/basic": {
+      "body": {
+        "carId": 10000001,
+        "car": null,
+        "verifier": {
+          "type": "CAM",
+          "userId": "inspector01",
+          "userName": "김검수"
+        },
+        "updatedAt": "2026-12-01T10:00:00",
+        "basic": [
+          {
+            "option": {
+              "id": 2
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 3
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 4
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 5
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 7
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 8
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 9
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 331
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 10
+            },
+            "value": "2",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 11
+            },
+            "value": "INCLUDE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 13
+            },
+            "value": "INCLUDE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 16
+            },
+            "value": "INCLUDE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 17
+            },
+            "value": "FINE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          }
+        ],
+        "itemPictures": [
+          {
+            "optionId": 1,
+            "attachments": [
+              {
+                "id": 1001,
+                "key": "/mock/verification/front.jpg",
+                "name": "front.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 6,
+            "attachments": [
+              {
+                "id": 1002,
+                "key": "/mock/verification/rear.jpg",
+                "name": "rear.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 332,
+            "attachments": [
+              {
+                "id": 1003,
+                "key": "/mock/verification/key.jpg",
+                "name": "key.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 14,
+            "attachments": [
+              {
+                "id": 1004,
+                "key": "/mock/verification/blackbox.jpg",
+                "name": "blackbox.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "IMAGE /mock/verification/front.jpg": {
+      "label": "전면 사진"
+    },
+    "IMAGE /mock/verification/rear.jpg": {
+      "label": "후면 사진"
+    },
+    "IMAGE /mock/verification/key.jpg": {
+      "label": "차량 키"
+    },
+    "IMAGE /mock/verification/blackbox.jpg": {
+      "label": "블랙박스"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본정보 탭의 첫 사진",
+      "when": "검수 내역 기본정보 탭에서 전면 사진을 눌러 크게 볼 때. 그 탭의 사진 4장 중 1번째가 열린다",
+      "note": "진입 쿼리 category(탭)·id(누른 사진의 첨부 id)는 BasicDetail.js 68행의 링크 기준. 같은 탭의 사진 전체를 넘겨 볼 수 있고 누른 사진이 처음 보인다(PhotoDetail.js 18, 45행). 사진 아래 글자는 basic·state 탭은 항목 이름(optionName, 서버 값이라 상수 키 이름으로 대신 씀), 그 외 탭은 subCategory. 이 화면은 로그인 검사를 하지 않는다."
+    },
+    {
+      "id": "third",
+      "title": "세 번째 사진부터 열었을 때",
+      "when": "기본정보 탭의 기타 사진 중 차량 키 사진을 눌러 들어온 경우. 3/4에서 시작하고 앞뒤로 넘길 수 있다",
+      "query": {
+        "id": "1003"
+      }
+    }
+  ]
+}

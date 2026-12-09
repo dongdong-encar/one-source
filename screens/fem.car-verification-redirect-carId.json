@@ -1,0 +1,49 @@
+{
+  "service": "fem",
+  "route": "/car-verification/redirect/[carId]",
+  "entry": "/car-verification/redirect/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationRedirectPage.js",
+  "title": "차량검수 진입 (경유 화면)",
+  "alert": "show",
+  "cookies": {
+    "X-Auth-Token-Diagnosis": "mock-token",
+    "viewerId": "inspector01"
+  },
+  "mocks": {
+    "GET /diagnosis/v2/user/login/info": {
+      "body": {
+        "id": "inspector01",
+        "name": "김검수"
+      }
+    },
+    "GET /diagnosis/v2/input/status/*": {
+      "body": [
+        {
+          "step": "VEHICLE_VERIFICATION",
+          "status": "PROGRESS"
+        }
+      ]
+    },
+    "GET /v2/verification/*/version": {
+      "body": {
+        "version": "V3"
+      }
+    },
+    "GET /verification/*/conditions": {
+      "body": {
+        "completedVerification": false,
+        "camActive": false,
+        "carUpdateProgress": true
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "검수 권한 없음 얼럿",
+      "group": "오류·얼럿",
+      "when": "검수 담당자가 진단앱에서 차량검수로 들어왔는데, 검수 등록 지점이 아니거나 거래가 진행 중이 아닌 차량이라 등록할 수 없을 때",
+      "note": "경유 화면이라 정상 흐름은 빈 화면에서 곧바로 검수 화면(/car-verification/v2/…, /details/basic/…, /forms/basic/…)으로 넘어간다. 머무는 상태는 이 브라우저 기본 얼럿과 진단앱 버전 불일치 안내 모달뿐이다(CarVerificationRedirectPage.js 마지막 useEffect). 얼럿 조건: 구버전 데이터(GET /v2/verification/{carId}/version 이 V3)이고 검수 미완료인데 GET /verification/{carId}/conditions 의 camActive 또는 carUpdateProgress가 false. 확인을 누르면 이전 화면으로 돌아간다. 진입: 쿠키 X-Auth-Token-Diagnosis·viewerId(진단앱이 심는 값)로 GET /diagnosis/v2/user/login/info(id), GET /diagnosis/v2/input/status/{carId}(step이 VEHICLE_VERIFICATION인 항목의 status)를 읽는다(store/modules/carVerification.js). status는 코드가 'WAIT'인지만 보므로 'PROGRESS'는 임의 값이다. 버전 불일치 모달('최신 버전에서 등록된 정보입니다' 등)은 진단앱 웹뷰(window.DiagnosisApp)에서만 떠서 캡처하지 못했다."
+    }
+  ]
+}

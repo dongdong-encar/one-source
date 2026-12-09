@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/company/about-encar",
+  "source": "services/fem/src/pages/company/AboutEncarPage.js",
+  "title": "회사소개 - 우리 회사는요",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "회사소개 메뉴의 '우리 회사는요'. 회사 소개 글과 연혁이 보이는 고정 내용 화면",
+      "note": "API 없음. 내용은 statics/company/AboutEncarStatic.js. 라우트 pages/company/CompanyPage.js."
+    }
+  ]
+}

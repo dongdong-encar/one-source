@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/estimate/pro/guide",
+	"source": "services/fem/src/pages/estimate/ProGuidePage/index.js",
+	"title": "비교견적 믿고 · 자세히보기 안내",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "믿고 서비스 안내",
+			"when": "믿고 신청 완료·진행 현황 화면 등에서 '자세히보기'로 믿고 서비스 진행 절차를 볼 때",
+			"note": "API 호출 없는 정적 안내(components/estimate/ProGuide/ProGuide.js). 하단 버튼은 /estimate/pro/required-documents로 이동(containers/estimate/ProGuideContainer.js:9)."
+		}
+	]
+}

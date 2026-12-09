@@ -1,0 +1,72 @@
+{
+	"service": "fem",
+	"route": "/callback/identify",
+	"source": "services/fem/src/pages/callback/IdentifyCallbackPage.js",
+	"title": "본인인증 복귀 (경유 화면)",
+	"alert": "show",
+	"query": {
+		"state": "mock-state-0001",
+		"id": "mock-identity-0001",
+		"nextPath": "%2Faccount%2Ffind%2Fpassword"
+	},
+	"cookies": {
+		"identify_state": "mock-state-0001"
+	},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "잘못된 접근 얼럿",
+			"when": "본인인증을 마치고 돌아왔는데 인증 시작 때 저장한 값(state)이 없거나 다를 때 (예: 주소를 직접 엶, 다른 브라우저에서 열림)",
+			"group": "오류·얼럿",
+			"cookies": {
+				"identify_state": "mock-state-other"
+			},
+			"note": "쿠키 identify_state(hook/identify/useIdentify.js:15에서 저장)와 쿼리 state가 다르면 '잘못된 접근입니다.' (hook/identify/useIdentifyCallback.js initIdentifyCallback). 경유 화면이라 정상 흐름은 로딩만 보이고 곧바로 nextPath로 넘어간다. 모바일에서는 확인을 누르면 로그인 화면(/login)으로 간다(PC는 창 닫기)."
+		},
+		{
+			"id": "id-mismatch",
+			"title": "인증한 아이디 불일치 얼럿",
+			"when": "비밀번호 찾기에서 입력한 아이디가 본인인증으로 확인된 아이디 목록에 없을 때",
+			"group": "오류·얼럿",
+			"session": {
+				"id_name_data": {
+					"id": "hong123"
+				}
+			},
+			"mocks": {
+				"GET /user/sign/identity/*": {
+					"body": {
+						"userIds": [
+							"gildong77"
+						]
+					}
+				}
+			},
+			"note": "nextPath가 /account/find/password이고 GET /user/sign/identity/{id}(api/api-gateway/api-user.js:85) 응답의 userIds에 sessionStorage id_name_data.id가 없으면 이 문구(hook/identify/useIdentifyCallback.js getIdentityInfo). 응답은 코드가 읽는 userIds만 채웠다. 경유 화면이라 정상 흐름은 로딩만 보이고 곧바로 nextPath로 넘어간다. 모바일에서는 확인을 누르면 로그인 화면(/login)으로 간다(PC는 창 닫기)."
+		},
+		{
+			"id": "api-fail",
+			"title": "문제 발생 얼럿",
+			"when": "본인인증 결과 조회(서버)가 실패했을 때",
+			"group": "오류·얼럿",
+			"mocks": {
+				"GET /user/sign/identity/*": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"note": "GET /user/sign/identity/{id}가 실패하면 '문제가 발생했습니다.' (hook/identify/useIdentifyCallback.js getIdentityInfo의 catch). 경유 화면이라 정상 흐름은 로딩만 보이고 곧바로 nextPath로 넘어간다. 모바일에서는 확인을 누르면 로그인 화면(/login)으로 간다(PC는 창 닫기)."
+		},
+		{
+			"id": "identify-error",
+			"title": "본인인증 오류 코드 얼럿",
+			"when": "본인인증 기관이 오류와 함께 돌려보냈을 때 (인증 취소·실패 등)",
+			"group": "오류·얼럿",
+			"query": {
+				"error": "E0001"
+			},
+			"note": "쿼리에 error가 있으면 '죄송합니다. 문제가 발생했습니다. 에러코드 : {error}' (hook/identify/useIdentify.js failureIdentify). 에러코드 값 E0001은 자리 채움용 가짜 값이다(실제 코드 체계는 프런트 코드에 없어 확인하지 못함). 확인을 누르면 nextPath로 돌아간다."
+		}
+	]
+}

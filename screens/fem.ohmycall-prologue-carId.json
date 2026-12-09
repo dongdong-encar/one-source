@@ -1,0 +1,608 @@
+{
+  "service": "fem",
+  "route": "/ohmycall/prologue/[carId]",
+  "entry": "/ohmycall/prologue/10000001?customerNumber=01000000000",
+  "source": "services/fem/src/pages/ohmycall/ProloguePage.js",
+  "title": "오마이콜 - 구매문의 전화 응대",
+  "now": "2026-12-04T10:00:00+09:00",
+  "mocks": {
+    "GET /user/mycall": {
+      "body": {
+        "usedCar": {
+          "vehicleId": 10000001,
+          "vehicleType": "CAR",
+          "vehicleNo": "12가3456",
+          "category": {
+            "domestic": true,
+            "importType": null,
+            "originPrice": 3112,
+            "warranty": null,
+            "manufacturerCd": "001",
+            "manufacturerName": "현대",
+            "manufacturerEnglishName": "Hyundai",
+            "modelGroupCd": "004",
+            "modelGroupName": "그랜저",
+            "modelGroupEnglishName": "Grandeur",
+            "modelCd": "106",
+            "modelName": "그랜저 IG",
+            "gradeCd": "001",
+            "gradeName": "가솔린 2.4",
+            "gradeDetailCd": "001",
+            "gradeDetailName": "프리미엄",
+            "formYear": "2019",
+            "yearMonth": "201810"
+          },
+          "spec": {
+            "mileage": 68000,
+            "fuelCd": "001",
+            "fuelName": "가솔린",
+            "transmissionName": "오토",
+            "colorName": "흰색",
+            "bodyName": "대형차",
+            "tradeType": null,
+            "tradeOwnerType": null,
+            "tradeCompanyName": null
+          },
+          "advertisement": {
+            "status": "ADVERTISE",
+            "salesStatus": null,
+            "advertisementType": "NORMAL",
+            "price": 1850,
+            "oneLineText": null,
+            "trust": [],
+            "hotMark": [],
+            "encarCheck": false,
+            "directInspected": false,
+            "deemedExtendWarranty": false,
+            "verification": {
+              "reportExists": false,
+              "reportVersion": null
+            },
+            "innerPanorama": {
+              "available": false,
+              "thumbnail": null,
+              "photos": []
+            },
+            "underBodyPhotos": []
+          },
+          "contact": {
+            "userId": "dealer01",
+            "userType": "DEALER",
+            "contactType": null,
+            "no": "050-0000-0000",
+            "address": "경기 수원시 권선구 000",
+            "isVerifyOwner": false
+          },
+          "manage": {
+            "dummy": false,
+            "dummyVehicleId": null,
+            "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+          },
+          "condition": {
+            "accident": {
+              "recordView": true,
+              "resumeView": false
+            },
+            "inspection": {
+              "formats": []
+            }
+          },
+          "options": {
+            "standard": [
+              "010",
+              "032",
+              "058",
+              "022",
+              "034",
+              "085"
+            ],
+            "choice": [],
+            "tuning": []
+          },
+          "photos": [
+            {
+              "code": "001",
+              "type": "OUTER",
+              "path": "/mock/car-1.jpg",
+              "updateDateTime": "2026-11-20T10:00:00"
+            }
+          ],
+          "partnership": {
+            "brand": false,
+            "certifiedBrand": null,
+            "rent": null,
+            "lease": null,
+            "testdrive": null,
+            "dealer": {
+              "visitReservation": false,
+              "firm": {
+                "diag2Partnered": false,
+                "meetgoCenters": []
+              }
+            }
+          },
+          "view": {
+            "encarDiagnosis": null,
+            "encarMeetGo": null
+          }
+        },
+        "record": {
+          "myAccidentCnt": 1,
+          "otherAccidentCnt": 0
+        },
+        "enquiry": {
+          "phone": 2
+        },
+        "memos": [
+          {
+            "memoText": "오후에 직접 방문 희망",
+            "createdAt": "2026-12-02T14:00:00"
+          },
+          {
+            "memoText": "할부 문의함",
+            "createdAt": "2026-12-01T11:00:00"
+          }
+        ],
+        "loan": {
+          "existsAffiliateDealers": true,
+          "existsApplications": true
+        }
+      }
+    },
+    "IMAGE /mock/car-1.jpg": {
+      "label": "차량 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "광고 중인 차량의 구매문의 전화",
+      "when": "딜러가 엔카 고객의 구매문의 전화를 받을 때 앱에 뜨는 화면. 문의 차량 정보, 이 고객과의 통화 횟수, 메모, 엔카금융 한도조회 이력이 보임",
+      "note": "API GET /user/mycall?carId&customerNumber (api/api-gateway/api-user.js getPrologue). 응답 타입 파일 없음 — components/ohmycall/Prologue/Prologue.js가 읽는 usedCar(차량 readside 응답과 같은 모양으로 가정)·record.myAccidentCnt/otherAccidentCnt·enquiry.phone·memos[].memoText/createdAt·loan.existsAffiliateDealers/existsApplications만 채움. 사진은 photos 중 code '001'."
+    },
+    {
+      "id": "first-call",
+      "title": "처음 거는 고객 (메모·금융 이력 없음)",
+      "when": "이 고객과 처음 통화하고 메모가 없으며, 엔카금융 제휴 딜러가 아닐 때",
+      "mocks": {
+        "GET /user/mycall": {
+          "body": {
+            "usedCar": {
+              "vehicleId": 10000001,
+              "vehicleType": "CAR",
+              "vehicleNo": "12가3456",
+              "category": {
+                "domestic": true,
+                "importType": null,
+                "originPrice": 3112,
+                "warranty": null,
+                "manufacturerCd": "001",
+                "manufacturerName": "현대",
+                "manufacturerEnglishName": "Hyundai",
+                "modelGroupCd": "004",
+                "modelGroupName": "그랜저",
+                "modelGroupEnglishName": "Grandeur",
+                "modelCd": "106",
+                "modelName": "그랜저 IG",
+                "gradeCd": "001",
+                "gradeName": "가솔린 2.4",
+                "gradeDetailCd": "001",
+                "gradeDetailName": "프리미엄",
+                "formYear": "2019",
+                "yearMonth": "201810"
+              },
+              "spec": {
+                "mileage": 68000,
+                "fuelCd": "001",
+                "fuelName": "가솔린",
+                "transmissionName": "오토",
+                "colorName": "흰색",
+                "bodyName": "대형차",
+                "tradeType": null,
+                "tradeOwnerType": null,
+                "tradeCompanyName": null
+              },
+              "advertisement": {
+                "status": "ADVERTISE",
+                "salesStatus": null,
+                "advertisementType": "NORMAL",
+                "price": 1850,
+                "oneLineText": null,
+                "trust": [],
+                "hotMark": [],
+                "encarCheck": false,
+                "directInspected": false,
+                "deemedExtendWarranty": false,
+                "verification": {
+                  "reportExists": false,
+                  "reportVersion": null
+                },
+                "innerPanorama": {
+                  "available": false,
+                  "thumbnail": null,
+                  "photos": []
+                },
+                "underBodyPhotos": []
+              },
+              "contact": {
+                "userId": "dealer01",
+                "userType": "DEALER",
+                "contactType": null,
+                "no": "050-0000-0000",
+                "address": "경기 수원시 권선구 000",
+                "isVerifyOwner": false
+              },
+              "manage": {
+                "dummy": false,
+                "dummyVehicleId": null,
+                "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+              },
+              "condition": {
+                "accident": {
+                  "recordView": true,
+                  "resumeView": false
+                },
+                "inspection": {
+                  "formats": []
+                }
+              },
+              "options": {
+                "standard": [
+                  "010",
+                  "032",
+                  "058",
+                  "022",
+                  "034",
+                  "085"
+                ],
+                "choice": [],
+                "tuning": []
+              },
+              "photos": [
+                {
+                  "code": "001",
+                  "type": "OUTER",
+                  "path": "/mock/car-1.jpg",
+                  "updateDateTime": "2026-11-20T10:00:00"
+                }
+              ],
+              "partnership": {
+                "brand": false,
+                "certifiedBrand": null,
+                "rent": null,
+                "lease": null,
+                "testdrive": null,
+                "dealer": {
+                  "visitReservation": false,
+                  "firm": {
+                    "diag2Partnered": false,
+                    "meetgoCenters": []
+                  }
+                }
+              },
+              "view": {
+                "encarDiagnosis": null,
+                "encarMeetGo": null
+              }
+            },
+            "record": {
+              "myAccidentCnt": 1,
+              "otherAccidentCnt": 0
+            },
+            "enquiry": {
+              "phone": 0
+            },
+            "memos": [],
+            "loan": {
+              "existsAffiliateDealers": false,
+              "existsApplications": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "not-advertised",
+      "title": "광고 중이 아닌 차량",
+      "when": "문의한 차량이 판매완료 등으로 더 이상 광고 중이 아닐 때 (사진 없이 흐리게 표시)",
+      "mocks": {
+        "GET /user/mycall": {
+          "body": {
+            "usedCar": {
+              "vehicleId": 10000001,
+              "vehicleType": "CAR",
+              "vehicleNo": "12가3456",
+              "category": {
+                "domestic": true,
+                "importType": null,
+                "originPrice": 3112,
+                "warranty": null,
+                "manufacturerCd": "001",
+                "manufacturerName": "현대",
+                "manufacturerEnglishName": "Hyundai",
+                "modelGroupCd": "004",
+                "modelGroupName": "그랜저",
+                "modelGroupEnglishName": "Grandeur",
+                "modelCd": "106",
+                "modelName": "그랜저 IG",
+                "gradeCd": "001",
+                "gradeName": "가솔린 2.4",
+                "gradeDetailCd": "001",
+                "gradeDetailName": "프리미엄",
+                "formYear": "2019",
+                "yearMonth": "201810"
+              },
+              "spec": {
+                "mileage": 68000,
+                "fuelCd": "001",
+                "fuelName": "가솔린",
+                "transmissionName": "오토",
+                "colorName": "흰색",
+                "bodyName": "대형차",
+                "tradeType": null,
+                "tradeOwnerType": null,
+                "tradeCompanyName": null
+              },
+              "advertisement": {
+                "status": "SOLD",
+                "salesStatus": null,
+                "advertisementType": "NORMAL",
+                "price": 1850,
+                "oneLineText": null,
+                "trust": [],
+                "hotMark": [],
+                "encarCheck": false,
+                "directInspected": false,
+                "deemedExtendWarranty": false,
+                "verification": {
+                  "reportExists": false,
+                  "reportVersion": null
+                },
+                "innerPanorama": {
+                  "available": false,
+                  "thumbnail": null,
+                  "photos": []
+                },
+                "underBodyPhotos": []
+              },
+              "contact": {
+                "userId": "dealer01",
+                "userType": "DEALER",
+                "contactType": null,
+                "no": "050-0000-0000",
+                "address": "경기 수원시 권선구 000",
+                "isVerifyOwner": false
+              },
+              "manage": {
+                "dummy": false,
+                "dummyVehicleId": null,
+                "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+              },
+              "condition": {
+                "accident": {
+                  "recordView": true,
+                  "resumeView": false
+                },
+                "inspection": {
+                  "formats": []
+                }
+              },
+              "options": {
+                "standard": [
+                  "010",
+                  "032",
+                  "058",
+                  "022",
+                  "034",
+                  "085"
+                ],
+                "choice": [],
+                "tuning": []
+              },
+              "photos": [
+                {
+                  "code": "001",
+                  "type": "OUTER",
+                  "path": "/mock/car-1.jpg",
+                  "updateDateTime": "2026-11-20T10:00:00"
+                }
+              ],
+              "partnership": {
+                "brand": false,
+                "certifiedBrand": null,
+                "rent": null,
+                "lease": null,
+                "testdrive": null,
+                "dealer": {
+                  "visitReservation": false,
+                  "firm": {
+                    "diag2Partnered": false,
+                    "meetgoCenters": []
+                  }
+                }
+              },
+              "view": {
+                "encarDiagnosis": null,
+                "encarMeetGo": null
+              }
+            },
+            "record": {
+              "myAccidentCnt": 1,
+              "otherAccidentCnt": 0
+            },
+            "enquiry": {
+              "phone": 2
+            },
+            "memos": [
+              {
+                "memoText": "오후에 직접 방문 희망",
+                "createdAt": "2026-12-02T14:00:00"
+              },
+              {
+                "memoText": "할부 문의함",
+                "createdAt": "2026-12-01T11:00:00"
+              }
+            ],
+            "loan": {
+              "existsAffiliateDealers": true,
+              "existsApplications": true
+            }
+          }
+        }
+      },
+      "note": "advertisement.status가 ADVERTISE가 아니면 안내 문구와 흐림 처리. SOLD 값은 자리 값."
+    },
+    {
+      "id": "truck",
+      "title": "화물차량 (지원 안 함)",
+      "when": "문의한 차량이 화물차라 오마이콜 정보를 지원하지 않을 때",
+      "mocks": {
+        "GET /user/mycall": {
+          "body": {
+            "usedCar": {
+              "vehicleId": 10000001,
+              "vehicleType": "CAR",
+              "vehicleNo": "12가3456",
+              "category": {
+                "domestic": true,
+                "importType": null,
+                "originPrice": 3112,
+                "warranty": null,
+                "manufacturerCd": "001",
+                "manufacturerName": "현대",
+                "manufacturerEnglishName": "Hyundai",
+                "modelGroupCd": "004",
+                "modelGroupName": "그랜저",
+                "modelGroupEnglishName": "Grandeur",
+                "modelCd": "106",
+                "modelName": "그랜저 IG",
+                "gradeCd": "001",
+                "gradeName": "가솔린 2.4",
+                "gradeDetailCd": "001",
+                "gradeDetailName": "프리미엄",
+                "formYear": "2019",
+                "yearMonth": "201810"
+              },
+              "spec": {
+                "mileage": 68000,
+                "fuelCd": "001",
+                "fuelName": "가솔린",
+                "transmissionName": "오토",
+                "colorName": "흰색",
+                "bodyName": "대형차",
+                "tradeType": null,
+                "tradeOwnerType": null,
+                "tradeCompanyName": null,
+                "type": "TRUCK"
+              },
+              "advertisement": {
+                "status": "ADVERTISE",
+                "salesStatus": null,
+                "advertisementType": "NORMAL",
+                "price": 1850,
+                "oneLineText": null,
+                "trust": [],
+                "hotMark": [],
+                "encarCheck": false,
+                "directInspected": false,
+                "deemedExtendWarranty": false,
+                "verification": {
+                  "reportExists": false,
+                  "reportVersion": null
+                },
+                "innerPanorama": {
+                  "available": false,
+                  "thumbnail": null,
+                  "photos": []
+                },
+                "underBodyPhotos": []
+              },
+              "contact": {
+                "userId": "dealer01",
+                "userType": "DEALER",
+                "contactType": null,
+                "no": "050-0000-0000",
+                "address": "경기 수원시 권선구 000",
+                "isVerifyOwner": false
+              },
+              "manage": {
+                "dummy": false,
+                "dummyVehicleId": null,
+                "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+              },
+              "condition": {
+                "accident": {
+                  "recordView": true,
+                  "resumeView": false
+                },
+                "inspection": {
+                  "formats": []
+                }
+              },
+              "options": {
+                "standard": [
+                  "010",
+                  "032",
+                  "058",
+                  "022",
+                  "034",
+                  "085"
+                ],
+                "choice": [],
+                "tuning": []
+              },
+              "photos": [
+                {
+                  "code": "001",
+                  "type": "OUTER",
+                  "path": "/mock/car-1.jpg",
+                  "updateDateTime": "2026-11-20T10:00:00"
+                }
+              ],
+              "partnership": {
+                "brand": false,
+                "certifiedBrand": null,
+                "rent": null,
+                "lease": null,
+                "testdrive": null,
+                "dealer": {
+                  "visitReservation": false,
+                  "firm": {
+                    "diag2Partnered": false,
+                    "meetgoCenters": []
+                  }
+                }
+              },
+              "view": {
+                "encarDiagnosis": null,
+                "encarMeetGo": null
+              }
+            },
+            "record": {
+              "myAccidentCnt": 1,
+              "otherAccidentCnt": 0
+            },
+            "enquiry": {
+              "phone": 2
+            },
+            "memos": [
+              {
+                "memoText": "오후에 직접 방문 희망",
+                "createdAt": "2026-12-02T14:00:00"
+              },
+              {
+                "memoText": "할부 문의함",
+                "createdAt": "2026-12-01T11:00:00"
+              }
+            ],
+            "loan": {
+              "existsAffiliateDealers": true,
+              "existsApplications": true
+            }
+          }
+        }
+      },
+      "note": "usedCar.spec.type === 'TRUCK' 분기 (Prologue.js). spec.type 필드는 이 화면 코드에만 근거."
+    }
+  ]
+}

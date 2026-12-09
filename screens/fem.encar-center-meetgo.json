@@ -1,0 +1,54 @@
+{
+  "service": "fem",
+  "route": "/encar-center/meetgo",
+  "source": "services/fem/src/pages/encarcenter/MeetgoCenterListPage.js",
+  "title": "엔카지점 - 엔카믿고센터 목록",
+  "mocks": {
+    "GET /adstream_sx.ads/m.encar.com/*": {
+      "body": {}
+    },
+    "GET /legacy/user/branches": {
+      "body": {
+        "list": [
+          {
+            "code": "7001",
+            "centerName": "가짜수원믿고센터",
+            "simpleAddress": "경기 수원시 권선구 가짜로 11",
+            "tel": "031-000-0011"
+          },
+          {
+            "code": "7002",
+            "centerName": "가짜용인믿고센터",
+            "simpleAddress": "경기 용인시 기흥구 가짜로 12",
+            "tel": "031-000-0012"
+          },
+          {
+            "code": "7003",
+            "centerName": "가짜부산믿고센터",
+            "simpleAddress": "부산 기장군 가짜로 13",
+            "tel": "051-000-0013"
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "믿고센터 목록",
+      "when": "엔카지점 화면에서 엔카믿고센터 탭을 눌러 믿고센터 목록을 볼 때"
+    },
+    {
+      "id": "load-fail",
+      "title": "목록 불러오기 실패",
+      "when": "믿고센터 목록 조회가 실패했을 때",
+      "group": "오류·얼럿",
+      "mocks": {
+        "GET /legacy/user/branches": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    }
+  ]
+}

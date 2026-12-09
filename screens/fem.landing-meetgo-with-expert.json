@@ -1,0 +1,54 @@
+{
+	"service": "fem",
+	"route": "/landing/meetgo/with-expert",
+	"source": "services/fem/src/pages/landing/MeetgoWithExpertPage/index.js",
+	"title": "전문가 동행 서비스 안내",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "전문가 동행 안내 첫 화면",
+			"when": "전문가 동행 서비스 안내 페이지에 들어왔을 때. 서비스 소개가 보인다",
+			"note": "API 호출 없음. 모든 문구·가격은 components/landing/MeetgoWithExpert/MeetgoWithExpert.js에 고정."
+		},
+		{
+			"id": "inspection",
+			"title": "아래로 내렸을 때 · 검수 항목 및 보증 항목",
+			"when": "안내 페이지를 내려 \"1 제공 검수 항목 및 보증 항목\"을 보는 상태",
+			"steps": [
+				{
+					"scroll": "#inspection-title"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "cost",
+			"title": "아래로 내렸을 때 · 비용 안내",
+			"when": "안내 페이지를 내려 \"2 비용 안내\"를 보는 상태",
+			"steps": [
+				{
+					"scroll": "#cost-title"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "refund",
+			"title": "아래로 내렸을 때 · 환불안내",
+			"when": "안내 페이지를 내려 \"3 환불안내\"를 보는 상태",
+			"steps": [
+				{
+					"scroll": "#refund-title"
+				},
+				{
+					"wait": 300
+				}
+			]
+		}
+	]
+}

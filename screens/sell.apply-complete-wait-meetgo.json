@@ -1,0 +1,106 @@
+{
+  "service": "sell",
+  "route": "/apply/complete-wait/meetgo",
+  "source": "services/sell/src/pages/apply/complete-wait/meetgo/index.tsx",
+  "title": "믿고 신청 · 신청 완료 후 소유주 인증 대기",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "신청 완료 · 소유주 인증 대기 (개인 회원)",
+      "when": "개인 회원이 신청을 마친 뒤 차량 소유주 인증을 아직 하지 않았을 때 (딜러 입찰 안내, 더 자세히 보기 노출)",
+      "note": "회원 등급(GET /user/v2/me/details의 grade)이 INDIVIDUAL이면 경매형 안내, 그 외 등급이면 바로구매형 안내입니다(complete-wait/meetgo/index.tsx isBaroBuy)."
+    },
+    {
+      "id": "baro-buy",
+      "title": "신청 완료 · 소유주 인증 대기 (개인 회원 외 등급)",
+      "when": "개인 회원이 아닌 등급(예: 딜러)으로 신청을 마쳤을 때 (구매자 찾기·판매 철회 불가 안내, 더 자세히 보기 없음)",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "body": {
+            "id": "tester01",
+            "name": "홍길동",
+            "phone": "01000000000",
+            "grade": "DEALER"
+          }
+        }
+      }
+    },
+    {
+      "id": "progress-fail",
+      "title": "얼럿 · 판매자 식별값 조회 실패",
+      "when": "'진행 상황 보기'를 눌렀는데 판매자 식별값 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/*/seller-unique-id": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"진행 상황 보기\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "owner-auth-fail",
+      "title": "얼럿 · 소유주 인증 상태 조회 실패",
+      "when": "'차량 소유주 인증하기'를 눌렀는데 인증 상태 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"차량 소유주 인증하기\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

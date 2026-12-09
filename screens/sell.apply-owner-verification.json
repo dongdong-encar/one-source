@@ -1,0 +1,108 @@
+{
+  "service": "sell",
+  "route": "/apply/owner-verification",
+  "source": "services/sell/src/pages/apply/owner-verification/index.tsx",
+  "title": "소유주 인증 · 타인 소유주 전화번호 입력",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "serviceType": "self",
+    "successUrl": "/apply/complete?temporaryId=T1&seqnum=1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "POST /estimate/owner-auth/*/auth-types/phone-auth/other": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입력 전",
+      "when": "소유주가 따로 있다고 고른 뒤 소유주 전화번호 입력 화면에 들어왔을 때 (인증 요청 버튼 비활성)"
+    },
+    {
+      "id": "invalid",
+      "title": "번호 형식 오류",
+      "when": "휴대전화번호 형식에 맞지 않는 번호를 입력했을 때",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "0212345"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "modify",
+      "title": "인증 대기 중 · 번호 수정",
+      "when": "이미 인증 요청을 보낸 뒤 번호를 바꿔 다시 요청하러 들어왔을 때 (기존 번호와 인증 만료 기한 노출, 버튼 '인증 재요청')",
+      "query": {
+        "mode": "modify"
+      },
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "PENDING",
+            "remainingSeconds": 3600,
+            "reason": "",
+            "phoneNumber": "01000000000",
+            "expiredAt": "2026-12-10T18:00:00"
+          }
+        }
+      },
+      "note": "기존 번호와 만료 기한은 getOwnerAuthStatus 응답의 phoneNumber, expiredAt입니다(owner-verification/index.tsx). 응답 모양: packages/api api-estimate.ts GetOwnerAuthStatusResponse."
+    },
+    {
+      "id": "limit-exceeded",
+      "title": "모달 · 재인증 요청 횟수 초과",
+      "when": "인증 요청을 눌렀는데 같은 번호로 하루 10회를 넘겼을 때",
+      "mocks": {
+        "POST /estimate/owner-auth/*/auth-types/phone-auth/other": {
+          "body": {
+            "reason": "OWNER_AUTH_DAILY_LIMIT_EXCEEDED"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:text-is(\"인증 요청\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

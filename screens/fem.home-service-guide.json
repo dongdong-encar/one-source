@@ -1,0 +1,34 @@
+{
+  "service": "fem",
+  "route": "/home-service/guide",
+  "source": "services/fem/src/pages/hs/GuidePage/index.js",
+  "title": "홈서비스 이용 안내",
+  "mocks": {},
+  "entry": "/home-service/guide/customer/progress",
+  "cases": [
+    {
+      "id": "default",
+      "title": "고객용 · 홈서비스 안내/진행 절차",
+      "when": "홈서비스 구매 고객이 안내 링크로 진행 절차를 열었을 때",
+      "note": "/home-service/guide 자체는 하위 경로가 없으면 404로 넘어가므로(pages/hs/GuidePage/GuidePage.js 마지막 Route) 대표 하위 경로로 연다. 본문은 statics/hs/Guide의 정적 안내, API 호출 없음. 하위 경로: customer/progress·guarantee·receive·confirm·receipt·insurance, dealer/progress·check·ready·document·out, driver/start·document·out, manager/check."
+    },
+    {
+      "id": "dealer-progress",
+      "title": "딜러용 · 진행 절차",
+      "when": "홈서비스 판매 딜러가 안내 링크로 진행 절차를 열었을 때",
+      "entry": "/home-service/guide/dealer/progress"
+    },
+    {
+      "id": "driver-start",
+      "title": "탁송 기사용 · 출발 전 안내",
+      "when": "홈서비스 차량을 배송하는 기사가 출발 전 안내를 열었을 때",
+      "entry": "/home-service/guide/driver/start"
+    },
+    {
+      "id": "manager-check",
+      "title": "매니저용 · 차량 검수 방법",
+      "when": "홈서비스 매니저가 차량 검수 방법 안내를 열었을 때",
+      "entry": "/home-service/guide/manager/check"
+    }
+  ]
+}

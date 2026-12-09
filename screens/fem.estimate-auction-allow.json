@@ -1,0 +1,87 @@
+{
+  "service": "fem",
+  "route": "/estimate/auction-allow",
+  "source": "services/fem/src/pages/estimate/AuctionAllowPage/index.js",
+  "title": "비교견적 · 사진 없이 견적받기 시작",
+  "query": {
+    "seqnum": "1",
+    "id": "U1"
+  },
+  "mocks": {
+    "GET /estimate/read/bids/*/view": {
+      "body": {
+        "estimate": {
+          "isDisplayed": true,
+          "carnum": "12가3456",
+          "sellerResult": {
+            "code": "PICTURE_WAIT"
+          }
+        }
+      }
+    },
+    "GET /estimate/by-seller/*": {
+      "body": {
+        "reqdate": "2026-11-25T10:00:00"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "사진 없이 견적받기 안내",
+      "when": "비교견적을 신청하고 사진 등록을 기다리는 상태(사진 대기)에서 안내 링크로 들어온 경우. 사진 없이 바로 견적받기를 시작하거나 취소할 수 있다",
+      "note": "진입 쿼리 seqnum(견적 번호), id(판매자 고유 id). GET /estimate/read/bids/{seqnum}/view(api/api-gateway/api-estimate-read.js:11, store/modules/auction.js가 estimate를 auctionDetail로 저장)의 estimate.isDisplayed, sellerResult.code, carnum과 GET /estimate/by-seller/{seqnum}(api-estimate.js:150, 헤더 seller-unique-id)의 reqdate만 쓴다(containers/estimate/AuctionAllowContainer.js, components/estimate/AuctionAllow/AuctionAllow.js). 신청일+59일 만료 검사는 dayjs add('days', 59) 인자 순서가 뒤바뀌어 유효하지 않은 날짜가 되므로 실제로는 걸리지 않는다(그래서 now 고정 불필요). 로그인 확인 없음."
+    },
+    {
+      "id": "in-progress",
+      "title": "얼럿 · 이미 견적 진행 중",
+      "when": "사진 대기가 아닌(이미 견적이 진행 중인) 신청 건으로 들어온 경우. 확인 후 창이 닫힌다",
+      "note": "sellerResult.code가 PICTURE_WAIT가 아니면 얼럿 후 window.close(카카오 인앱은 인앱 닫기).",
+      "alert": "show",
+      "mocks": {
+        "GET /estimate/read/bids/*/view": {
+          "body": {
+            "estimate": {
+              "isDisplayed": true,
+              "carnum": "12가3456",
+              "sellerResult": {
+                "code": "PROGRESS"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "expired",
+      "title": "얼럿 · 접근 기간 만료",
+      "when": "신청 정보를 더 이상 조회할 수 없는(접근 가능 기간이 지난) 신청 건으로 들어온 경우. 확인 후 비교견적 홈으로 이동한다",
+      "note": "GET /estimate/by-seller/{seqnum} 응답 본문이 비어 있으면 얼럿 후 /estimate로 replace(AuctionAllowContainer.js).",
+      "alert": "show",
+      "mocks": {
+        "GET /estimate/by-seller/*": {
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "deleted",
+      "title": "확인창 · 차량을 찾을 수 없어요",
+      "when": "신청 차량이 삭제(비노출)된 경우. 확인을 누르면 내차팔기 홈으로 이동한다",
+      "note": "estimate.isDisplayed가 false면 Modal.Declare(@encarpkg/design) 확인창.",
+      "mocks": {
+        "GET /estimate/read/bids/*/view": {
+          "body": {
+            "estimate": {
+              "isDisplayed": false,
+              "carnum": "12가3456",
+              "sellerResult": {
+                "code": "PICTURE_WAIT"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

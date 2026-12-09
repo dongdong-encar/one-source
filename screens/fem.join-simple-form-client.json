@@ -1,0 +1,79 @@
+{
+	"service": "fem",
+	"route": "/join/simple/form/client",
+	"entry": "/join/simple/terms",
+	"query": {
+		"type": "client"
+	},
+	"source": "services/fem/src/pages/join/JoinSimpleFormClientPage.js",
+	"title": "간편가입 · 개인회원 정보입력",
+	"session": {
+		"join_data": {
+			"social": {
+				"platform": "KAKAO",
+				"token": "mock-sns-token"
+			},
+			"form": {
+				"name": "홍길동",
+				"email": "hong@example.com"
+			}
+		}
+	},
+	"mocks": {
+		"GET /user/socials/*/me": {
+			"body": {
+				"site": "KAKAO",
+				"name": "홍길동",
+				"email": "hong@example.com"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "정보를 입력하기 전",
+			"when": "SNS 간편가입(개인회원) 중 약관에 모두 동의하고 '다음'을 눌러 정보입력 화면에 처음 들어왔을 때. 이름·이메일은 SNS 계정 정보로 미리 채워져 있다",
+			"note": "진입: 간편가입은 SNS 로그인 뒤 가입 대상일 때 sessionStorage join_data.social{platform,token}·form을 남기고 들어오는 흐름(hook/login/useLogin.js:122, containers/join/JoinSnsConnectContainer.js:89)이라 이 저장 값을 미리 넣어 재현. /join/simple/* 은 join_data.social이 없으면 /login으로 보냄(pages/join/JoinPage.js:41-43, hook/join/useJoin.js:58-60). 약관 화면(/join/simple/terms?type=client)에서 전체 동의 후 '다음' → containers/join/JoinTermsContainer.js:126-127. 이 화면은 join_data.terms·agreements가 없으면 /login(pages/join/JoinPage.js:38-40). 이름·이메일 초기값은 join_data.form(containers/join/JoinSimpleFormClientContainer.js:12-16). 간편가입은 비밀번호 입력이 없음. SNS 토큰 확인 GET /user/socials/{platform}/me(packages/api/src/common/api-gateway/api-user.ts:130-133)는 성공 여부만 봄(hook/join/useJoin.js:40-62). 응답 필드 site·name·email은 SNS 콜백에서 읽는 값(hook/login/useLogin.js:111-125).",
+			"steps": [
+				{
+					"click": "label:has-text(\"전체 동의하기\")"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "#name"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "empty-submit",
+			"title": "아이디·휴대전화 인증 없이 다음을 눌렀을 때 (입력 오류 안내)",
+			"when": "아이디를 비워 두고 휴대전화 인증도 하지 않은 채 '다음'을 눌러 입력 오류 문구가 뜬 상태",
+			"note": "containers/join/JoinSimpleFormClientContainer.js:54-83에서 이름·이메일·아이디 검사 문구를 세팅하고 첫 오류 칸에 포커스.",
+			"steps": [
+				{
+					"click": "label:has-text(\"전체 동의하기\")"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "#name"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,137 @@
+{
+  "service": "sell",
+  "route": "/self-register/address",
+  "source": "services/sell/src/pages/self-register/address/index.tsx",
+  "title": "셀프등록 · 거래지역 주소 검색",
+  "query": {
+    "carId": "40000001"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        },
+        "session": {
+          "siteUser": {
+            "id": "tester01"
+          }
+        }
+      }
+    },
+    "GET /usedcar/v1/users/possibility": {
+      "body": {
+        "possibility": true
+      }
+    },
+    "GET /legacy/usedcar/sale/car/simple": {
+      "body": []
+    },
+    "GET /location/search/*": {
+      "body": [
+        {
+          "postCd": "04516",
+          "address": "서울 중구 통일로 2길 16",
+          "landAddress": "서울 중구 순화동 1-1",
+          "buildingCd": "B0000000001",
+          "abbreviationNm": "서울",
+          "sigunguNm": "중구",
+          "eupmyeondongNm": "순화동"
+        },
+        {
+          "postCd": "04517",
+          "address": "서울 중구 통일로 2길 20",
+          "landAddress": "서울 중구 순화동 5-2",
+          "buildingCd": "B0000000002",
+          "abbreviationNm": "서울",
+          "sigunguNm": "중구",
+          "eupmyeondongNm": "순화동"
+        }
+      ]
+    },
+    "PUT /usedcar/v1/users/address": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "검색 전",
+      "when": "거래지역 주소 검색 화면에 처음 들어왔을 때 (검색 방법 안내 노출)",
+      "note": "주소 검색은 공용 Address 컴포넌트(packages/design Address)이고 결과 항목에서 화면이 쓰는 필드는 postCd, address, landAddress입니다(GetSearchAddressListItem, packages/api api-pay-env.ts). 주소를 누르면 저장 후 판매가 화면으로 넘어갑니다."
+    },
+    {
+      "id": "results",
+      "title": "검색 결과",
+      "when": "주소를 입력해 검색 결과가 나왔을 때",
+      "steps": [
+        {
+          "fill": [
+            "#address",
+            "통일로 2길"
+          ]
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "no-result",
+      "title": "검색 결과 없음",
+      "when": "입력한 주소로 찾은 결과가 없을 때",
+      "mocks": {
+        "GET /location/search/*": {
+          "body": []
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#address",
+            "없는주소"
+          ]
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 거래지역 저장 실패",
+      "when": "주소를 골랐는데 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /usedcar/v1/users/address": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#address",
+            "통일로 2길"
+          ]
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button:has-text(\"04516\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

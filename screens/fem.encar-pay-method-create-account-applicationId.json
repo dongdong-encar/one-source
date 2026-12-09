@@ -1,0 +1,211 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/method/create-account/[applicationId]",
+  "entry": "/encar-pay/method/identify/1001",
+  "source": "services/fem/src/pages/encarpay/method/EncarpayMethodCreateAccountPage.js",
+  "title": "홈서비스 최종 결제 · 입금 계좌 발급 정보 입력",
+  "mocks": {
+    "POST /home/applications/*/payment-methods/possibility": {
+      "status": 400,
+      "body": {
+        "code": "ALREADY_EXIST_SELECTED_PAYMENT_METHOD"
+      }
+    },
+    "GET /home/applications/*/payments/completions/amounts": {
+      "body": {
+        "paymentCompleteAmount": 300000
+      }
+    },
+    "GET /home/applications/*": {
+      "body": {
+        "id": 1001,
+        "applicant": {
+          "nominees": [
+            {
+              "phone": "01000000000"
+            }
+          ]
+        },
+        "car": {
+          "carId": 10000001
+        },
+        "homeServiceCar": {
+          "car": {
+            "manufacturerNm": "현대",
+            "modelNm": "그랜저",
+            "badgeNm": "2.5 프리미엄"
+          }
+        },
+        "estimate": {
+          "carPrice": 20000000,
+          "transferCost": 1200000,
+          "sellingCost": 330000,
+          "transferAgencyFee": 33000,
+          "consignmentFee": 100000,
+          "fee": 300000
+        },
+        "encarPayLoan": {
+          "applicationId": 9001
+        },
+        "payment": {
+          "paymentV2": {
+            "transactionId": "mock-transaction-1"
+          },
+          "userPaymentMethod": "ENCAR_PAY"
+        }
+      }
+    },
+    "GET /v2/orders/transactions/*": {
+      "body": {
+        "payments": [
+          {
+            "paymentMethod": "VIRTUAL_ACCOUNT",
+            "status": "COMPLETE",
+            "amount": 300000,
+            "createdAt": "2026-11-20T10:00:00",
+            "account": {
+              "bank": "가짜은행",
+              "number": "000-000-000000"
+            }
+          }
+        ]
+      }
+    },
+    "GET /applications/*": {
+      "body": {
+        "application": {
+          "lastest_judgement": {
+            "amt": 2000,
+            "mons": 60,
+            "rate": 7.9,
+            "financialcorp": {
+              "nm": "가짜캐피탈"
+            }
+          }
+        }
+      }
+    },
+    "GET /installment-amount-per-month": {
+      "body": {
+        "instamtmons": 404570
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "엔카페이 선택 · 입금 정보 입력",
+      "when": "결제수단으로 엔카페이를 고른 뒤 들어온 직후. 엔카페이로 결제되는 차량가격을 뺀 나머지 비용의 입금 금액이 채워져 있고 입금 은행을 고른다",
+      "note": "주소를 직접 열면 본인확인 화면으로 돌려보내므로 본인확인 화면에서 번호를 입력하고 '다음'을 눌러 들어간다. 본인확인 응답 코드 ALREADY_EXIST_SELECTED_PAYMENT_METHOD + userPaymentMethod=ENCAR_PAY + 계약금 외 발급 계좌 없음이면 바로 이 화면으로 온다(EncarpayMethodIdentifyContainer.js handleIdentify). 한 번에 입금이면 금액은 useMethod.js balanceAmount로 채워지고 고칠 수 없다(EncarpayMethodCreateAccountContainer.js). 금액은 가짜 값.",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "bank-chooser",
+      "title": "레이어 · 입금 은행 선택",
+      "when": "'은행 선택'을 눌러 아래에서 올라오는 은행 목록",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"은행 선택\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "cash-split",
+      "title": "현금 · 나눠서 입금하기",
+      "when": "현금 결제를 고르고 입금 방법에서 '나눠서 입금할게요'를 선택해 들어온 경우. 입금 계좌 2개의 금액·은행을 직접 입력하고 계좌를 더 추가할 수 있다",
+      "note": "잔금 입금 방법 선택 화면에서 '나눠서 입금할게요' → '다음'으로 들어간다(paymentType=SPLIT).",
+      "mocks": {
+        "GET /home/applications/*": {
+          "body": {
+            "id": 1001,
+            "applicant": {
+              "nominees": [
+                {
+                  "phone": "01000000000"
+                }
+              ]
+            },
+            "car": {
+              "carId": 10000001
+            },
+            "homeServiceCar": {
+              "car": {
+                "manufacturerNm": "현대",
+                "modelNm": "그랜저",
+                "badgeNm": "2.5 프리미엄"
+              }
+            },
+            "estimate": {
+              "carPrice": 20000000,
+              "transferCost": 1200000,
+              "sellingCost": 330000,
+              "transferAgencyFee": 33000,
+              "consignmentFee": 100000,
+              "fee": 300000
+            },
+            "encarPayLoan": {
+              "applicationId": 9001
+            },
+            "payment": {
+              "paymentV2": {
+                "transactionId": "mock-transaction-1"
+              },
+              "userPaymentMethod": "CASH"
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:text-is(\"나눠서 입금할게요\")"
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ]
+}

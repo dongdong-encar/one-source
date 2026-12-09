@@ -1,0 +1,213 @@
+{
+	"service": "fem",
+	"route": "/meetgo/reservation/[reservationId]/detail/not-want-purchase",
+	"entry": "/meetgo/reservation/2001/detail/not-want-purchase",
+	"source": "services/fem/src/pages/meetgo/walkin-reservation/NotWantPurchasePage.js",
+	"title": "믿고 방문예약 · 구매취소",
+	"now": "2026-12-01T10:00:00+09:00",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser"
+			}
+		},
+		"GET /reservation/sales-agent/reservation/*": {
+			"body": {
+				"salesAgentReservationId": 2001,
+				"salesAgentStatusType": "PURCHASE_NOT",
+				"vehicleId": 10000001,
+				"serviceAdvertisementId": 10000002,
+				"vehiclePhotoPath": "/mock/car-1.jpg",
+				"manufacturerName": "현대",
+				"modelName": "그랜저 IG",
+				"gradeDetailName": "프리미엄",
+				"modelYear": "2019",
+				"modelYearMonth": "2018-10",
+				"mileage": 68000,
+				"finalPrice": 1850,
+				"advertisementPrice": 1850,
+				"vehicleNo": "12가3456",
+				"customerName": "홍길동",
+				"customerMobilePhoneNumber": "01000000000",
+				"customerUserId": "mockuser",
+				"useDate": "2026-11-30",
+				"useStartTime": "14:00",
+				"useEndTime": "15:00",
+				"centerCode": "7001",
+				"centerName": "가짜수원믿고센터",
+				"centerAddress": "경기 수원시 권선구 가짜로 11",
+				"centerPhoneNumber": "031-000-0011",
+				"reservationRequestDatetime": "2026-12-01T09:30:00"
+			}
+		},
+		"GET /reservation/vehicle/*": {
+			"body": {
+				"manager": {
+					"employeeName": "김엔카",
+					"employeePhotoPath": "/mock/manager-1.jpg",
+					"vehicleSafetyPhoneNumber": "050-0000-0000"
+				},
+				"center": {
+					"centerName": "가짜수원믿고센터",
+					"centerAddress": "경기 수원시 권선구 가짜로 11",
+					"centerPhoneNumber": "031-000-0011"
+				}
+			}
+		},
+		"GET /v1/readside/vehicle/*": {
+			"body": {
+				"vehicleId": 10000001,
+				"vehicleType": "CAR",
+				"vehicleNo": "12가3456",
+				"category": {
+					"domestic": true,
+					"importType": null,
+					"originPrice": 3112,
+					"warranty": null,
+					"manufacturerCd": "001",
+					"manufacturerName": "현대",
+					"manufacturerEnglishName": "Hyundai",
+					"modelGroupCd": "004",
+					"modelGroupName": "그랜저",
+					"modelGroupEnglishName": "Grandeur",
+					"modelCd": "106",
+					"modelName": "그랜저 IG",
+					"gradeCd": "001",
+					"gradeName": "가솔린 2.4",
+					"gradeDetailCd": "001",
+					"gradeDetailName": "프리미엄",
+					"formYear": "2019",
+					"yearMonth": "201810"
+				},
+				"spec": {
+					"mileage": 68000,
+					"fuelCd": "001",
+					"fuelName": "가솔린",
+					"transmissionName": "오토",
+					"colorName": "흰색",
+					"bodyName": "대형차",
+					"tradeType": null,
+					"tradeOwnerType": null,
+					"tradeCompanyName": null
+				},
+				"advertisement": {
+					"status": "ADVERTISE",
+					"salesStatus": null,
+					"advertisementType": "NORMAL",
+					"price": 1850,
+					"oneLineText": null,
+					"trust": [
+						"Meetgo"
+					],
+					"hotMark": [],
+					"encarCheck": false,
+					"directInspected": false,
+					"deemedExtendWarranty": false,
+					"verification": {
+						"reportExists": false,
+						"reportVersion": null
+					},
+					"innerPanorama": {
+						"available": false,
+						"thumbnail": null,
+						"photos": []
+					},
+					"underBodyPhotos": []
+				},
+				"contact": {
+					"userId": "dealer01",
+					"userType": "DEALER",
+					"contactType": null,
+					"no": "050-0000-0000",
+					"address": "경기 수원시 권선구 000",
+					"isVerifyOwner": false
+				},
+				"manage": {
+					"dummy": false,
+					"dummyVehicleId": null,
+					"firstAdvertisedDateTime": "2026-11-20T10:00:00"
+				},
+				"condition": {
+					"accident": {
+						"recordView": true,
+						"resumeView": false
+					},
+					"inspection": {
+						"formats": []
+					}
+				},
+				"options": {
+					"standard": [
+						"010",
+						"032",
+						"058",
+						"022",
+						"034",
+						"085"
+					],
+					"choice": [],
+					"tuning": []
+				},
+				"photos": [],
+				"partnership": {
+					"brand": false,
+					"certifiedBrand": null,
+					"rent": null,
+					"lease": null,
+					"testdrive": null,
+					"dealer": {
+						"visitReservation": false,
+						"firm": {
+							"diag2Partnered": false,
+							"meetgoCenters": [
+								{
+									"code": "7001",
+									"name": "가짜수원믿고센터",
+									"major": true
+								}
+							]
+						}
+					}
+				},
+				"view": {
+					"encarDiagnosis": null,
+					"encarMeetGo": null
+				}
+			}
+		},
+		"GET /reservation/sales-agent/reservation/*/add-reservation": {
+			"body": {
+				"availableAddReservation": true
+			}
+		},
+		"IMAGE /mock/car-1.jpg": {
+			"label": "차량 사진"
+		},
+		"IMAGE /mock/manager-1.jpg": {
+			"label": "매니저"
+		},
+		"POST /indicator/call": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "차량 구매를 취소했을 때",
+			"when": "센터 방문 후 차량 구매를 하지 않기로(구매취소) 한 뒤 들어왔을 때. '차량 구매가 취소되었어요' 안내와 예약 차량·예약자·방문일, 방문 장소, 담당 안내가 보인다",
+			"note": "예약 상태 PURCHASE_NOT. 예약 상태(GET /reservation/sales-agent/reservation/*의 salesAgentStatusType)에 맞는 주소로 자동 이동(hook/meetgo/useReservationStatusCheck.js:24-44). 예약의 customerUserId와 로그인 아이디가 같아야 열림(hook/meetgo/useMeetgoAuth.js). 가짜 응답은 예약신청 완료 화면 정의와 같고 상태·방문일만 바꿈. 방문 장소 지도(카카오맵)는 외부 스크립트 차단으로 빈 칸. 시계 2026-12-01 10:00 고정. 화면 구성은 containers/meetgo/walkin-reservation/NotWantPurchaseContainer.js."
+		}
+	]
+}

@@ -1,0 +1,28 @@
+{
+	"service": "fem",
+	"route": "/landing/display/ad-info",
+	"source": "services/fem/src/pages/landing/DisplayAdInfoPage/index.js",
+	"title": "디스플레이 광고 안내 (엔카 웹 탭)",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "광고안내 첫 화면 · 엔카 웹 브랜딩 타입",
+			"when": "광고주가 디스플레이 광고 안내 페이지에 처음 들어왔을 때. 탭 주소가 없으면 \"엔카 웹\" 탭과 \"브랜딩 타입\" 설명 이미지가 보인다",
+			"note": "API 호출 없음. 탭 이름이 없으면 web(DisplayAdInfoPage.js:11, statics/landing/DisplayAdInfo/index.js:9). 모바일은 DisplayAdInfoMobile, 설명은 /assets/images/landing/displayAd/{탭}_{타입}.jpeg 고정 이미지(DisplayAdInfoMobile.js:30)."
+		},
+		{
+			"id": "targeting",
+			"title": "타켓팅 타입 선택",
+			"when": "엔카 웹 탭에서 광고 타입 선택 상자를 \"타켓팅 타입\"으로 바꿨을 때",
+			"note": "선택 상자는 네이티브 select(id=type). 문구 \"타켓팅\"은 constants/displayAdInfo.js 그대로.",
+			"steps": [{ "select": ["#type", "targeting"] }, { "wait": 500 }]
+		},
+		{
+			"id": "normal",
+			"title": "일반 노출 타입 선택",
+			"when": "엔카 웹 탭에서 광고 타입 선택 상자를 \"일반 노출 타입\"으로 바꿨을 때",
+			"steps": [{ "select": ["#type", "normal"] }, { "wait": 500 }]
+		}
+	]
+}

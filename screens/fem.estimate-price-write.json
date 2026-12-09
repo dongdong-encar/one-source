@@ -1,0 +1,44 @@
+{
+	"service": "fem",
+	"route": "/estimate/price-write",
+	"source": "services/fem/src/pages/estimate/EstimatePriceWritePage/index.js",
+	"title": "비교견적 후기 작성 · 판매 가격 입력",
+	"query": {
+		"estimateId": "8390"
+	},
+	"mocks": {
+		"GET /estimate/secure/bid/success/*": {
+			"body": {
+				"estimateId": 8390,
+				"bidPrice": 1600,
+				"isDeal": true,
+				"dealPrice": 1600,
+				"estimateAddInfo": {
+					"manufacturer": "현대",
+					"model": "그랜저 IG",
+					"badge": "2.4",
+					"badgeDetail": "프리미엄"
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "판매 가격 입력 전",
+			"when": "거래를 마친 판매자가 알림톡 링크로 들어와 후기 작성의 2단계(판매 가격 입력)를 볼 때",
+			"note": "라우트 주석상 '미사용(알림톡만 남아있음)'(pages/estimate/EstimatePage.js:114-118). 진입 쿼리 estimateId(containers/estimate/EstimatePriceWriteContainer.js:21). 응답 모양은 테스트 목업 mockData/estimate.js:418 BID와 컨테이너가 읽는 estimateAddInfo·estimateId만 사용."
+		},
+		{
+			"id": "empty-price-alert",
+			"title": "얼럿 · 판매 가격 미입력",
+			"when": "가격을 입력하지 않고 '가격 입력 완료'를 눌렀을 때",
+			"note": "EstimatePriceWriteContainer.js:36-39.",
+			"alert": "show",
+			"steps": [
+				{ "click": "button:has-text(\"가격 입력 완료\")" },
+				{ "wait": 300 }
+			]
+		}
+	]
+}

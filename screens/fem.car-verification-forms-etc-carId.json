@@ -1,0 +1,275 @@
+{
+  "service": "fem",
+  "route": "/car-verification/forms/etc/[carId]",
+  "entry": "/car-verification/forms/etc/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationForms/CarVerificationFormsEtcPage.js",
+  "title": "차량검수 등록 · 부가정보",
+  "now": "2026-12-04T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동"
+      }
+    },
+    "GET /verification/*/completed": {
+      "body": {}
+    },
+    "GET /verification/*/conditions": {
+      "body": {
+        "carUpdateProgress": true,
+        "carSale": true,
+        "completedVerification": false
+      }
+    },
+    "GET /legacy/usedcar/sale/car/*/simple": {
+      "body": {
+        "id": "mockuser",
+        "manufacturerNm": "현대",
+        "modelNm": "그랜저 IG",
+        "badgeNm": "가솔린 2.4",
+        "carNo": "12가3456",
+        "year": "201810",
+        "mileage": 68000
+      }
+    },
+    "GET /verification/option": {
+      "body": [
+        {
+          "id": 234,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "차량등록증 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 235,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "성능기록부 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 236,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "의무성능보험료",
+          "dataType": "NUMBER",
+          "defaultValue": null
+        },
+        {
+          "id": 238,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "기타상세 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 239,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "정비내역서 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 240,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "보증서 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 241,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "기타 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 242,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "기타 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 243,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "외부외관상태 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 244,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "실내상태 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 246,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "휠타이어상태 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 247,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "총평 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        }
+      ]
+    },
+    "GET /verification/*/etc": {
+      "body": {
+        "carId": 10000001,
+        "car": null,
+        "verifier": {
+          "type": "CAM",
+          "userId": "inspector01",
+          "userName": "김검수"
+        },
+        "updatedAt": "2026-12-01T10:00:00",
+        "etc": [
+          {
+            "option": {
+              "id": 236
+            },
+            "value": "33000",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 238
+            },
+            "value": "정비내역서 원본을 함께 전달드립니다.",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 247
+            },
+            "value": "연식과 주행거리 대비 내·외관 관리 상태가 양호한 차량입니다.",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          }
+        ],
+        "itemPictures": [
+          {
+            "optionId": 234,
+            "attachments": [
+              {
+                "id": 5001,
+                "key": "/mock/verification/registration.jpg",
+                "name": "registration.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 235,
+            "attachments": [
+              {
+                "id": 5002,
+                "key": "/mock/verification/inspection.jpg",
+                "name": "inspection.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 239,
+            "attachments": [
+              {
+                "id": 5003,
+                "key": "/mock/verification/maintenance.jpg",
+                "name": "maintenance.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "IMAGE /mock/verification/registration.jpg": {
+      "label": "자동차 등록증"
+    },
+    "IMAGE /mock/verification/inspection.jpg": {
+      "label": "성능기록부"
+    },
+    "IMAGE /mock/verification/maintenance.jpg": {
+      "label": "정비내역서"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "등록 화면 (항목 접힘)",
+      "when": "검수가 아직 완료되지 않은 차량의 검수 등록 화면에서 부가정보 탭을 처음 열었을 때. 항목 묶음이 모두 접혀 있다",
+      "note": "진입 조건: 로그인 쿠키 + GET /verification/*/conditions 의 carUpdateProgress·carSale이 true이고 completedVerification이 false면 등록 화면(임시저장/등록 버튼), true면 수정 화면(취소/수정 버튼)이다(hook/carVerification/useCarVerificationPage.js isVerifierFormPage·isVerifierUpdatePage, components/carVerification/BottomSection). 항목·값 가짜 응답은 같은 API를 쓰는 조회 화면 정의(fem.car-verification-details-etc-carId.json)의 것을 그대로 썼다(GET /verification/option, GET /verification/*/etc; store/modules/carVerification.js). 항목 이름(optionName)은 서버 값이라 실제 표기와 다를 수 있다. 값은 임시저장해 둔 내용이 내려오는 경우로 만들었다. 한 번도 저장하지 않은 차량에 이 API가 무엇을 돌려주는지는 프런트 코드에 없어 확인하지 못했다. 실제로는 검수 담당자가 진단앱(웹뷰)에서 /car-verification/redirect 를 거쳐 들어오는 경우(CAM)가 있는데, 캡처는 브라우저에 로그인한 판매자(SELLER) 진입이다. 진단앱에서는 상단 헤더가 없고 기본정보 탭 하단에 '검수 데이터 초기화' 버튼이 더 보인다. 선택 항목의 선택지는 옵션 응답의 expectedValue(쉼표 구분, 첫 값이 켜짐 쪽)에서 온다(hook/carVerification/useCarVerificationForm.js getOptions, components/carVerification/ToggleStatus). 값 목록은 서버 값이라 프런트 상수(constants/carVerificationType.js의 통과/알림, 있음/없음, 1~3개, 양호/알림)로 채웠고 순서는 추정이다. 항목별 필수 표시(required)와 결함 선택지(faultOption)도 서버 값인데 알 수 없어 넣지 않았다."
+    },
+    {
+      "id": "open",
+      "title": "첫 항목 묶음을 펼쳤을 때",
+      "when": "부가정보 탭에서 첫 번째 항목 묶음의 '자세히보기'를 눌러 입력 항목을 펼친 상태",
+      "steps": [
+        {
+          "click": "button:has-text(\"자세히보기\") >> nth=0"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "펼침은 components/carVerification/CarVerificationAccordion. 나머지 묶음도 같은 방식으로 펼친다."
+    },
+    {
+      "id": "update",
+      "title": "수정 화면 (하단 최종 수정 정보)",
+      "when": "검수가 완료된 차량의 부가정보 내용을 수정하러 들어와 화면 아래쪽을 볼 때. 최종 수정일·수정자가 보이고 하단 버튼이 취소/수정으로 바뀐다",
+      "steps": [
+        {
+          "scroll": "text=최종 수정일"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "mocks": {
+        "GET /verification/*/conditions": {
+          "body": {
+            "carUpdateProgress": true,
+            "carSale": true,
+            "completedVerification": true
+          }
+        }
+      },
+      "note": "completedVerification이 true인 경우(components/carVerification/BottomSection). 항목 묶음의 모양은 등록 화면과 같다. 알림 값이 있는 상태는 넣지 않았다: 알림을 고르면 나오는 '결함 항목' 선택지는 서버 옵션 응답의 faultOption에서 오는데 그 목록이 프런트 코드에 없다."
+    }
+  ]
+}

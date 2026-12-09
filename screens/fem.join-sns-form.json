@@ -1,0 +1,59 @@
+{
+	"service": "fem",
+	"route": "/join/sns/form",
+	"source": "services/fem/src/pages/join/SnsJoinFormPage.js",
+	"title": "SNS 간편가입 · 회원정보 입력",
+	"session": {
+		"join_data": {
+			"social": {
+				"platform": "KAKAO",
+				"token": "mock-sns-token"
+			},
+			"form": {
+				"name": "홍길동",
+				"email": "hong@example.com"
+			},
+			"agreements": []
+		}
+	},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "정보를 입력하기 전",
+			"when": "카카오·네이버로 처음 로그인했는데 SNS가 휴대전화번호·생년월일·성별을 주지 않아 직접 입력해야 할 때. 이름·이메일만 SNS 정보로 채워져 있다",
+			"note": "진입: SNS 로그인 콜백에서 가입 대상이고 카카오·네이버인데 필수 정보가 빠지면 join_data{social, form, agreements: []}를 남기고 이 화면으로(hook/login/useLogin.js:111-135). 구글·애플은 약관 화면(/join/sns/terms)을 거쳐 옴(containers/join/SnsJoinTermsContainer.js:77). join_data.social이 없으면 /login(pages/join/JoinPage.js:59-61). 초기값은 join_data.form(components/join/SnsJoinForm/SnsJoinForm.js:38-45). 휴대전화 인증 전에는 '가입하기'가 꺼져 있음(같은 파일 :333). 화면 진입 시 API 호출 없음.",
+			"steps": [
+				{
+					"scroll": "#name"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "invalid-birth",
+			"title": "생년월일을 잘못 입력했을 때 (입력 오류 안내)",
+			"when": "생년월일에 8자리가 아닌 숫자를 입력하고 다음 칸으로 넘어가 '생년월일 8자리를 입력해주세요.'가 뜬 상태",
+			"note": "생년월일 칸을 벗어날 때 검사(components/join/SnsJoinForm/SnsJoinForm.js:52, libs/inputValidation/inputValidation.js:96-104).",
+			"steps": [
+				{
+					"scroll": "#name"
+				},
+				{
+					"fill": [
+						"#birth",
+						"1985"
+					]
+				},
+				{
+					"click": "#email"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,70 @@
+{
+  "service": "fem",
+  "route": "/encar-center/location/[code]",
+  "entry": "/encar-center/location/1001",
+  "source": "services/fem/src/pages/encarcenter/CenterDetailPage.js",
+  "title": "엔카지점 상세",
+  "mocks": {
+    "GET /adstream_sx.ads/m.encar.com/*": {
+      "body": {}
+    },
+    "GET /legacy/user/branches/*": {
+      "body": {
+        "code": "1001",
+        "centerName": "가짜강남진단센터",
+        "address": "서울 강남구 가짜로 1",
+        "branchImages": [
+          {
+            "imagePath": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22480%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2240%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%A7%80%EC%A0%90%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E"
+          }
+        ],
+        "officeHours": "평일 09:00 ~ 18:00",
+        "tel": "02-0000-0001",
+        "centerPhone": "010-0000-0000",
+        "serviceType": "엔카진단, 차량 광고 등록",
+        "wayPath": {
+          "subway": "가짜역 1번 출구에서 도보 5분",
+          "bus": "0000번 승차 &gt; 가짜사거리 하차<br>도보 3분"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "지점 상세 정보",
+      "when": "지점 목록에서 지점 하나를 눌러 사진·영업시간·주소·오시는 길을 볼 때",
+      "note": "약도(카카오 지도)는 캡처 환경에서 외부 지도 스크립트를 막아 빈 영역으로 찍힌다"
+    },
+    {
+      "id": "minimal",
+      "title": "사진·오시는 길이 없는 지점",
+      "when": "지점 사진과 업무안내, 지하철·버스 안내가 등록되지 않은 지점을 볼 때",
+      "mocks": {
+        "GET /legacy/user/branches/*": {
+          "body": {
+            "code": "1001",
+            "centerName": "가짜강남진단센터",
+            "address": "서울 강남구 가짜로 1",
+            "branchImages": [],
+            "officeHours": "평일 09:00 ~ 18:00",
+            "tel": "02-0000-0001"
+          }
+        }
+      },
+      "note": "약도(카카오 지도)는 캡처 환경에서 외부 지도 스크립트를 막아 빈 영역으로 찍힌다"
+    },
+    {
+      "id": "load-fail",
+      "title": "지점 정보 불러오기 실패",
+      "when": "지점 정보 조회가 실패했을 때",
+      "group": "오류·얼럿",
+      "mocks": {
+        "GET /legacy/user/branches/*": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    }
+  ]
+}

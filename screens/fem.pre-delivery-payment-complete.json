@@ -1,0 +1,16 @@
+{
+  "service": "fem",
+  "route": "/pre-delivery/payment-complete",
+  "entry": "/pre-delivery/payment-complete?id=900001",
+  "source": "services/fem/src/pages/preDelivery/payment/PaymentCompletePage.js",
+  "title": "엔카부름 예약 결제 완료",
+  "note": "결제 콜백(PaymentCallbackPage)이 예약 등록 후 ?id={신청ID}로 이동해 오는 화면. 화면 문구는 고정이고, 세션의 신청 정보는 통계(braze/enlog) 전송에만 쓰여 넣지 않았다(PaymentComplete.js). 하단 광고 배너 이미지는 /assets 정적 파일.",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "결제 완료 안내",
+      "when": "엔카부름 예약 신청 후 배송비 결제를 마쳤을 때"
+    }
+  ]
+}

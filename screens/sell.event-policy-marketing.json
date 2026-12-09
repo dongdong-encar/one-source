@@ -1,0 +1,16 @@
+{
+  "service": "sell",
+  "route": "/event/policy/marketing",
+  "source": "services/sell/src/pages/event/policy/marketing/index.tsx",
+  "title": "마케팅 정보 수신 및 활용 동의 (필수)",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "이벤트 화면의 약관·유의사항 링크를 눌러 들어왔을 때",
+      "note": "고정 문구 화면(API 호출 없음). 문구는 components/event/Policy 아래 파일."
+    }
+  ]
+}

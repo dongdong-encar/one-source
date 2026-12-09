@@ -1,0 +1,16 @@
+{
+  "service": "car",
+  "route": "/static/event-hcs",
+  "source": "services/car/src/pages/static/event-hcs/index.tsx",
+  "title": "현대캐피탈 다이렉트카 렌트 전용관",
+  "note": "현대캐피탈 다이렉트카(신차 렌트) 상품 카드를 보여 주는 정적 화면입니다(containers/static/eventHcsContainer). API 호출이 없고, 카드를 누르면 현대캐피탈 사이트가 새 창으로 열립니다.",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "배너·링크로 현대캐피탈 다이렉트카 렌트 전용관에 들어왔을 때"
+    }
+  ]
+}

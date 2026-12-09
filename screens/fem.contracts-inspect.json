@@ -1,0 +1,166 @@
+{
+	"service": "fem",
+	"route": "/contracts/inspect",
+	"entry": "/contracts/certify",
+	"source": "services/fem/src/pages/contracts/InspectPage.js",
+	"title": "전자계약서 · 성능점검기록부 확인",
+	"query": {
+		"key": "mock-contract-key",
+		"dkey": "mock-document-key",
+		"targetType": "MAIN_APPLICANT_NOMINEE"
+	},
+	"session": {
+		"identify_temp_data": {
+			"name": "홍길동",
+			"phoneNumber": "01000000000"
+		}
+	},
+	"mocks": {
+		"GET /biz/contracts": {
+			"body": {
+				"lastProgress": "IN_PROGRESS_CONTRACT",
+				"bizType": "MEETGO",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000"
+					}
+				],
+				"lastDocument": {
+					"key": "mock-document-key",
+					"useInspection": false,
+					"signatures": [
+						{
+							"id": 1,
+							"signature": null
+						}
+					]
+				}
+			}
+		},
+		"GET /biz/contracts/form/nominees": {
+			"body": {
+				"carNm": "현대 그랜저 IG 2.4 프리미엄",
+				"plate": "12가3456",
+				"namePlate": null,
+				"inspectSheetMobileUrl": "",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000",
+						"applicantType": "PERSONAL",
+						"benefits": [],
+						"certifiedBuildingCd": "mock-building-1",
+						"certifiedDetail": "101동 101호",
+						"postalBuildingCd": "mock-building-1",
+						"postalDetail": "101동 101호",
+						"invoiceType": "CASH_RECEIPT",
+						"invoiceIssueRequest": false
+					}
+				]
+			}
+		},
+		"POST /user/sign/identity/encoding": {
+			"body": {
+				"encodedData": "mock-encoded-data"
+			}
+		},
+		"GET /location/*": {
+			"body": {
+				"address": "서울 중구 세종대로 1",
+				"postCd": "04500"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "성능점검기록부 확인 안내",
+			"when": "전자계약서 작성 3단계. 약관동의를 마치고 넘어온 화면으로, 성능·상태 점검기록부를 확인했는지 묻는다",
+			"steps": [
+				{
+					"click": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice2\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice3\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice4\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice5\"]"
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=\"contractCheck\"]"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"click": "label[for=\"privacyCheck\"]"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"click": "label[for=\"refundCheck\"]"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"note": "직접 열면 '잘못된 접근입니다.' 얼럿 뒤 홈으로 간다(본인인증 성공 때 스토어에 넣는 targetInfo가 필요). 그래서 본인인증 화면(entry)을 본인인증 결과가 저장된 상태(sessionStorage identify_temp_data)로 열고 실제 흐름대로 눌러 들어온다: 주의사항 5개 체크 → 약관 3종을 각각 열어 끝까지 내리고 '동의' → '내용을 확인했습니다.'(pages/contracts/InspectPage.js:27, containers/contracts/ContractTermsContainer.js:64). GET /biz/contracts의 lastDocument.useInspection이 참이고 계약 양식(GET /biz/contracts/form/nominees)의 inspectSheetMobileUrl이 있으면 안내 문구 자리에 성능점검기록부가 iframe으로 들어간다(containers/contracts/InspectContainer.js:26,61). 그 주소는 다른 서비스 문서라 캡처에서 그릴 수 없어, 기록부를 화면 안에 띄우지 않는 경우(useInspection 거짓)를 찍었다. 실제로 어느 쪽이 더 흔한지는 코드로 알 수 없다."
+		}
+	]
+}

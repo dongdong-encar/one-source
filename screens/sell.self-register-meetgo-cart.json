@@ -1,0 +1,342 @@
+{
+	"service": "sell",
+	"route": "/self-register/meetgo/cart",
+	"source": "services/sell/src/pages/self-register/meetgo/cart/index.tsx",
+	"title": "직거래 믿고(엔카체크) · 구매정보 확인(결제 전)",
+	"query": {
+		"carId": "40000001",
+		"mode": "regist",
+		"serviceType": "MEETGO",
+		"seqnum": "1"
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car/simple": {
+			"body": []
+		},
+		"GET /legacy/usedcar/sale/car/*": {
+			"body": {
+				"carId": 40000001,
+				"id": "tester01",
+				"carType": "CAR",
+				"manufacturerCd": "001",
+				"manufacturerNm": "현대",
+				"modelCd": 1,
+				"modelNm": "그랜저 IG",
+				"badgeCd": 1,
+				"badgeNm": "2.4 가솔린",
+				"badgeDetailCd": 1,
+				"carNo": "12가3456",
+				"price": 2450,
+				"color": "흰색",
+				"year": 201905,
+				"formYear": 2019,
+				"mileage": 46000,
+				"transmission": "오토",
+				"fuelNm": "가솔린",
+				"location": "서울",
+				"saleStatus": "WAIT"
+			}
+		},
+		"GET /v3/order/v3/cart/users/*/cart": {
+			"body": {
+				"userId": "tester01",
+				"vehicles": [
+					{
+						"vehicleId": "40000001",
+						"price": 219000,
+						"discount": 77000,
+						"amount": 142000,
+						"contents": {
+							"advertisementWords": "",
+							"hotMarks": []
+						},
+						"products": [
+							{
+								"productCode": "00C",
+								"productName": "차량등록",
+								"productDisplayName": "차량등록",
+								"price": 27000,
+								"amount": 27000,
+								"discountAmount": 0,
+								"discounts": []
+							}
+						],
+						"packageProducts": [
+							{
+								"packageId": 32,
+								"packageName": "스탠다드",
+								"price": 192000,
+								"discountAmount": 77000,
+								"amount": 115000,
+								"products": [
+									{
+										"productCode": "CK1",
+										"productName": "엔카체크",
+										"productDisplayName": "엔카체크",
+										"price": 40000,
+										"amount": 40000,
+										"discountAmount": 0,
+										"discounts": []
+									},
+									{
+										"productCode": "017",
+										"productName": "모바일 강조형",
+										"productDisplayName": "모바일 강조형",
+										"price": 20000,
+										"amount": 20000,
+										"discountAmount": 0,
+										"discounts": []
+									},
+									{
+										"productCode": "005",
+										"productName": "자동업데이트 스탠다드",
+										"productDisplayName": "자동업데이트 스탠다드",
+										"price": 50000,
+										"amount": 50000,
+										"discountAmount": 0,
+										"discounts": []
+									},
+									{
+										"productCode": "003",
+										"productName": "우대등록",
+										"productDisplayName": "우대등록",
+										"price": 72000,
+										"amount": 72000,
+										"discountAmount": 0,
+										"discounts": []
+									},
+									{
+										"productCode": "004",
+										"productName": "핫마크",
+										"productDisplayName": "핫마크",
+										"price": 10000,
+										"amount": 10000,
+										"discountAmount": 0,
+										"discounts": []
+									}
+								]
+							}
+						]
+					}
+				],
+				"userProducts": [],
+				"summary": {
+					"totalPrice": 219000,
+					"totalAmount": 142000,
+					"totalDiscount": 77000,
+					"totalEmployeeDiscount": 0,
+					"totalPackageDiscount": 77000
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "등록비 + 스탠다드 패키지",
+			"when": "직거래 믿고 광고상품 선택 화면에서 스탠다드 패키지를 고르고 '결제하기'로 넘어왔을 때",
+			"note": "GET /v3/order/v3/cart/users/{userId}/cart (GetCartResponse)의 패키지 이름·상품 줄·summary를 그린다(AdRegisterInfo.tsx, PaymentInfo.tsx). 상품 이름·가격·할인액은 자리 값이며 실제 서버 값과 다를 수 있다. 등록비 상품 코드는 AdRegisterInfo.tsx:22가 걸러내는 '00C'로 두었다. '진단 등록비 할인' 문구는 마이페이지 유입이 아니면 코드가 항상 붙인다(PaymentInfo.tsx:36-38). 진입: /self-register/meetgo/ad-product 에서 장바구니 담기 후 이동. 쿼리 carId 필수."
+		},
+		{
+			"id": "with-addon",
+			"title": "패키지 + 광고 추가",
+			"when": "패키지에 더해 모바일 프리미엄 광고를 추가로 골랐을 때 (광고상품 칸에 추가 광고 이름 표시)",
+			"mocks": {
+				"GET /v3/order/v3/cart/users/*/cart": {
+					"body": {
+						"userId": "tester01",
+						"vehicles": [
+							{
+								"vehicleId": "40000001",
+								"price": 329000,
+								"discount": 88000,
+								"amount": 241000,
+								"contents": {
+									"advertisementWords": "",
+									"hotMarks": []
+								},
+								"products": [
+									{
+										"productCode": "00C",
+										"productName": "차량등록",
+										"productDisplayName": "차량등록",
+										"price": 27000,
+										"amount": 27000,
+										"discountAmount": 0,
+										"discounts": []
+									},
+									{
+										"productCode": "008",
+										"productName": "모바일 프리미엄",
+										"productDisplayName": "모바일 프리미엄",
+										"price": 110000,
+										"amount": 99000,
+										"discountAmount": 11000,
+										"discounts": []
+									}
+								],
+								"packageProducts": [
+									{
+										"packageId": 32,
+										"packageName": "스탠다드",
+										"price": 192000,
+										"discountAmount": 77000,
+										"amount": 115000,
+										"products": [
+											{
+												"productCode": "CK1",
+												"productName": "엔카체크",
+												"productDisplayName": "엔카체크",
+												"price": 40000,
+												"amount": 40000,
+												"discountAmount": 0,
+												"discounts": []
+											},
+											{
+												"productCode": "017",
+												"productName": "모바일 강조형",
+												"productDisplayName": "모바일 강조형",
+												"price": 20000,
+												"amount": 20000,
+												"discountAmount": 0,
+												"discounts": []
+											},
+											{
+												"productCode": "005",
+												"productName": "자동업데이트 스탠다드",
+												"productDisplayName": "자동업데이트 스탠다드",
+												"price": 50000,
+												"amount": 50000,
+												"discountAmount": 0,
+												"discounts": []
+											},
+											{
+												"productCode": "003",
+												"productName": "우대등록",
+												"productDisplayName": "우대등록",
+												"price": 72000,
+												"amount": 72000,
+												"discountAmount": 0,
+												"discounts": []
+											},
+											{
+												"productCode": "004",
+												"productName": "핫마크",
+												"productDisplayName": "핫마크",
+												"price": 10000,
+												"amount": 10000,
+												"discountAmount": 0,
+												"discounts": []
+											}
+										]
+									}
+								]
+							}
+						],
+						"userProducts": [],
+						"summary": {
+							"totalPrice": 329000,
+							"totalAmount": 241000,
+							"totalDiscount": 88000,
+							"totalEmployeeDiscount": 0,
+							"totalPackageDiscount": 88000
+						}
+					}
+				}
+			},
+			"note": "GET /v3/order/v3/cart/users/{userId}/cart (GetCartResponse)의 패키지 이름·상품 줄·summary를 그린다(AdRegisterInfo.tsx, PaymentInfo.tsx). 상품 이름·가격·할인액은 자리 값이며 실제 서버 값과 다를 수 있다. 등록비 상품 코드는 AdRegisterInfo.tsx:22가 걸러내는 '00C'로 두었다. '진단 등록비 할인' 문구는 마이페이지 유입이 아니면 코드가 항상 붙인다(PaymentInfo.tsx:36-38)."
+		},
+		{
+			"id": "from-mypage",
+			"title": "광고만 추가(마이페이지 유입)",
+			"when": "마이페이지에서 광고만 추가하러 들어와 단품 광고만 담았을 때 (패키지·등록비 없음)",
+			"query": {
+				"from": "mypage"
+			},
+			"mocks": {
+				"GET /v3/order/v3/cart/users/*/cart": {
+					"body": {
+						"userId": "tester01",
+						"vehicles": [
+							{
+								"vehicleId": "40000001",
+								"price": 120000,
+								"discount": 11000,
+								"amount": 109000,
+								"contents": {
+									"advertisementWords": "",
+									"hotMarks": []
+								},
+								"products": [
+									{
+										"productCode": "008",
+										"productName": "모바일 프리미엄",
+										"productDisplayName": "모바일 프리미엄",
+										"price": 110000,
+										"amount": 99000,
+										"discountAmount": 11000,
+										"discounts": []
+									},
+									{
+										"productCode": "004",
+										"productName": "핫마크",
+										"productDisplayName": "핫마크",
+										"price": 10000,
+										"amount": 10000,
+										"discountAmount": 0,
+										"discounts": []
+									}
+								],
+								"packageProducts": []
+							}
+						],
+						"userProducts": [],
+						"summary": {
+							"totalPrice": 120000,
+							"totalAmount": 109000,
+							"totalDiscount": 11000,
+							"totalEmployeeDiscount": 0,
+							"totalPackageDiscount": 11000
+						}
+					}
+				}
+			},
+			"note": "GET /v3/order/v3/cart/users/{userId}/cart (GetCartResponse)의 패키지 이름·상품 줄·summary를 그린다(AdRegisterInfo.tsx, PaymentInfo.tsx). 상품 이름·가격·할인액은 자리 값이며 실제 서버 값과 다를 수 있다. 등록비 상품 코드는 AdRegisterInfo.tsx:22가 걸러내는 '00C'로 두었다. '진단 등록비 할인' 문구는 마이페이지 유입이 아니면 코드가 항상 붙인다(PaymentInfo.tsx:36-38). from=mypage 는 meetgo/cart/index.tsx:44."
+		},
+		{
+			"id": "order-fail",
+			"title": "얼럿 · 결제 진행 오류",
+			"when": "'결제하기'를 눌렀는데 주문 생성 API가 실패했을 때",
+			"mocks": {
+				"POST /v3/order": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"steps": [
+				{
+					"click": "button:text-is(\"결제하기\")"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"note": "meetgo/cart/index.tsx:82-118"
+		}
+	]
+}

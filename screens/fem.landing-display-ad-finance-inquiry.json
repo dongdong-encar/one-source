@@ -1,0 +1,40 @@
+{
+	"service": "fem",
+	"route": "/landing/display/ad/finance-inquiry",
+	"source": "services/fem/src/pages/landing/FinanceInquiryPage/index.js",
+	"title": "현대캐피탈 금융상품 이동 안내 (광고 연결 페이지)",
+	"mocks": {
+		"GET /v1/readside/vehicle/*": {
+			"body": { "vehicleNo": "12가3456" }
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "대출 한도조회 이동 안내",
+			"when": "광고를 눌러 현대캐피탈 대출 한도조회로 넘어가기 전 안내 화면. 쿼리 없이 들어오면 대출(loan) 안내가 보인다",
+			"note": "API 호출 없음. product 기본값 loan_text1(FinanceInquiryPage.js:26), 버튼 이름 기본값 \"이동하기\"(statics/landing/FinanceInquiry/FinanceInquiry.js:27). 실제 광고에서는 btnName, btnTarget, btnurl 쿼리가 붙음. 버튼은 외부(광고주) 페이지로 나가므로 누르지 않음."
+		},
+		{
+			"id": "lease",
+			"title": "리스 상품조회 이동 안내",
+			"when": "리스 상품 광고(product=lease_text1)로 들어왔을 때",
+			"query": { "product": "lease_text1", "btnName": "리스 상품 보러가기", "btnTarget": "1" },
+			"note": "제목 PRODUCT_TITLE(FinanceInquiryPage.js:9-13). btnName은 광고 쿼리 값을 그대로 버튼에 씀(예시 값)."
+		},
+		{
+			"id": "loan-text2",
+			"title": "대출 한도조회 안내 · 차량번호 복사형",
+			"when": "차량 상세에서 대출 광고(product=loan_text2)로 들어왔을 때. 구매 예정 차량번호와 복사 버튼, 현대캐피탈 약관 안내가 보인다",
+			"query": { "product": "loan_text2", "carId": "12345678", "btnName": "한도 조회하기", "btnTarget": "1" },
+			"note": "loan_text2이고 carId가 있을 때만 차량 조회(FinanceInquiry.js:44-49, getCarsBase = GET /v1/readside/vehicle/{carId}). 화면은 vehicleNo만 씀. 약관 문구는 constants/financeInquery.js 고정."
+		},
+		{
+			"id": "lease-text2",
+			"title": "중고차리스 안내 · 혜택 설명형",
+			"when": "리스 광고(product=lease_text2)로 들어왔을 때. 주요 부품 무료 보장, 적은 초기 비용 안내와 리스 약관이 보인다",
+			"query": { "product": "lease_text2", "btnName": "리스 상품 보러가기", "btnTarget": "1" },
+			"note": "FinanceInquiry.js:174-209."
+		}
+	]
+}

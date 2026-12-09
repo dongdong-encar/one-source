@@ -1,0 +1,241 @@
+{
+  "service": "fem",
+  "route": "/cars/option-info",
+  "source": "services/fem/src/pages/cars/PeerIntoCarOptionInfoPage.js",
+  "title": "옵션설명보기",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "carType": "car"
+  },
+  "mocks": {
+    "GET /v1/readside/vehicles/car/options/standard": {
+      "body": {
+        "options": [
+          {
+            "optionCd": "010",
+            "optionName": "선루프",
+            "optionTitle": "선루프",
+            "optionTypeCd": "01",
+            "imagePath": "/mock/option.jpg",
+            "description": "차량 지붕에 설치된 개폐식 유리창으로 <b>환기와 채광</b>에 도움을 줍니다.",
+            "location": "차량 천장에서 확인할 수 있습니다."
+          },
+          {
+            "optionCd": "029",
+            "optionName": "헤드램프(HID)",
+            "optionTitle": "헤드램프(HID)",
+            "optionTypeCd": "01",
+            "imagePath": "/mock/option.jpg",
+            "description": "일반 할로겐 램프보다 밝고 수명이 긴 전조등입니다.",
+            "location": "차량 전면 전조등에서 확인할 수 있습니다."
+          },
+          {
+            "optionCd": "024",
+            "optionName": "전동접이 사이드 미러",
+            "optionTitle": "전동접이 사이드 미러",
+            "optionTypeCd": "01",
+            "imagePath": "/mock/option.jpg",
+            "description": "버튼을 누르거나 문을 잠그면 사이드 미러가 자동으로 접힙니다.",
+            "location": null
+          },
+          {
+            "optionCd": "014",
+            "optionName": "가죽시트",
+            "optionTitle": "가죽시트",
+            "optionTypeCd": "01",
+            "imagePath": "/mock/option.jpg",
+            "description": "시트 표면이 가죽 소재로 되어 있습니다.",
+            "location": null
+          },
+          {
+            "group": true,
+            "optionName": "주차감지센서",
+            "optionTitle": "주차감지센서(전방, 후방)",
+            "optionTypeCd": "02",
+            "imagePath": "/mock/option.jpg",
+            "description": "주차 시 장애물과의 거리를 경고음으로 알려줍니다.",
+            "subOptions": [
+              {
+                "optionCd": "085",
+                "optionName": "주차감지센서(전방)",
+                "location": "앞·뒤 범퍼의 동그란 센서로 확인할 수 있습니다."
+              },
+              {
+                "optionCd": "032",
+                "optionName": "주차감지센서(후방)",
+                "location": "앞·뒤 범퍼의 동그란 센서로 확인할 수 있습니다."
+              }
+            ]
+          },
+          {
+            "optionCd": "058",
+            "optionName": "후방 카메라",
+            "optionTitle": "후방 카메라",
+            "optionTypeCd": "02",
+            "imagePath": "/mock/option.jpg",
+            "description": "후진 시 차량 뒤쪽 영상을 화면으로 보여줍니다.",
+            "location": "트렁크 손잡이 부근에서 확인할 수 있습니다."
+          },
+          {
+            "optionCd": "057",
+            "optionName": "스마트키",
+            "optionTitle": "스마트키",
+            "optionTypeCd": "03",
+            "imagePath": "/mock/option.jpg",
+            "description": "키를 꺼내지 않고 문을 열고 시동을 걸 수 있습니다.",
+            "location": null
+          },
+          {
+            "optionCd": "005",
+            "optionName": "내비게이션",
+            "optionTitle": "내비게이션",
+            "optionTypeCd": "03",
+            "imagePath": "/mock/option.jpg",
+            "description": "목적지까지의 경로를 안내합니다.",
+            "location": "센터페시아 화면에서 확인할 수 있습니다."
+          },
+          {
+            "optionCd": "023",
+            "optionName": "자동 에어컨",
+            "optionTitle": "자동 에어컨",
+            "optionTypeCd": "03",
+            "imagePath": "/mock/option.jpg",
+            "description": "설정한 온도에 맞춰 풍량과 온도를 자동으로 조절합니다.",
+            "location": null
+          },
+          {
+            "group": true,
+            "optionName": "열선시트",
+            "optionTitle": "열선시트(앞좌석, 뒷좌석)",
+            "optionTypeCd": "04",
+            "imagePath": "/mock/option.jpg",
+            "description": "시트 내부의 열선으로 시트를 따뜻하게 합니다.",
+            "subOptions": [
+              {
+                "optionCd": "022",
+                "optionName": "열선시트(앞좌석)",
+                "location": "센터페시아 또는 도어의 열선 버튼으로 확인할 수 있습니다."
+              },
+              {
+                "optionCd": "063",
+                "optionName": "열선시트(뒷좌석)",
+                "location": "센터페시아 또는 도어의 열선 버튼으로 확인할 수 있습니다."
+              }
+            ]
+          },
+          {
+            "group": true,
+            "optionName": "통풍시트",
+            "optionTitle": "통풍시트(운전석, 동승석)",
+            "optionTypeCd": "04",
+            "imagePath": "/mock/option.jpg",
+            "description": "시트 표면으로 바람이 나와 쾌적하게 해줍니다.",
+            "subOptions": [
+              {
+                "optionCd": "034",
+                "optionName": "통풍시트(운전석)",
+                "location": "센터페시아의 통풍 버튼으로 확인할 수 있습니다."
+              },
+              {
+                "optionCd": "077",
+                "optionName": "통풍시트(동승석)",
+                "location": "센터페시아의 통풍 버튼으로 확인할 수 있습니다."
+              }
+            ]
+          },
+          {
+            "optionCd": "021",
+            "optionName": "전동시트(운전석)",
+            "optionTitle": "전동시트(운전석)",
+            "optionTypeCd": "04",
+            "imagePath": "/mock/option.jpg",
+            "description": "버튼으로 시트 위치와 각도를 조절합니다.",
+            "location": "운전석 시트 옆면에서 확인할 수 있습니다."
+          }
+        ]
+      }
+    },
+    "GET /v1/readside/vehicles/truck/options/standard": {
+      "body": {
+        "options": [
+          {
+            "optionCd": "001",
+            "optionName": "리프트(파워게이트)",
+            "optionTitle": "리프트(파워게이트)",
+            "optionTypeCd": "01",
+            "imagePath": "/mock/option.jpg",
+            "description": "적재함 뒤쪽에 달린 승강 장치로 무거운 짐을 싣고 내릴 때 사용합니다.",
+            "location": "적재함 뒤쪽에서 확인할 수 있습니다."
+          },
+          {
+            "optionCd": "005",
+            "optionName": "내비게이션",
+            "optionTitle": "내비게이션",
+            "optionTypeCd": "05",
+            "imagePath": "/mock/option.jpg",
+            "description": "목적지까지의 경로를 안내합니다.",
+            "location": null
+          },
+          {
+            "optionCd": "014",
+            "optionName": "가죽시트",
+            "optionTitle": "가죽시트",
+            "optionTypeCd": "02",
+            "imagePath": "/mock/option.jpg",
+            "description": "시트 표면이 가죽 소재로 되어 있습니다.",
+            "location": null
+          },
+          {
+            "optionCd": "058",
+            "optionName": "후방 카메라",
+            "optionTitle": "후방 카메라",
+            "optionTypeCd": "03",
+            "imagePath": "/mock/option.jpg",
+            "description": "후진 시 차량 뒤쪽 영상을 화면으로 보여줍니다.",
+            "location": null
+          },
+          {
+            "optionCd": "023",
+            "optionName": "자동 에어컨",
+            "optionTitle": "자동 에어컨",
+            "optionTypeCd": "04",
+            "imagePath": "/mock/option.jpg",
+            "description": "설정한 온도에 맞춰 풍량과 온도를 자동으로 조절합니다.",
+            "location": null
+          }
+        ]
+      }
+    },
+    "IMAGE /images/mock/option.jpg": {
+      "label": "옵션 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "국산·수입차 옵션 설명",
+      "when": "차량상세 옵션 영역에서 옵션설명보기를 눌렀을 때 (기본으로 선루프 설명이 열림)"
+    },
+    {
+      "id": "select-option",
+      "title": "다른 옵션 선택",
+      "when": "목록에서 후방 카메라를 눌러 설명을 바꿨을 때",
+      "steps": [
+        {
+          "click": "text=후방 카메라"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "truck",
+      "title": "화물·특장·버스 옵션 설명",
+      "when": "화물·특장·버스 탭을 눌렀을 때 (기본으로 리프트(파워게이트) 설명이 열림)",
+      "query": {
+        "carType": "truck"
+      }
+    }
+  ]
+}

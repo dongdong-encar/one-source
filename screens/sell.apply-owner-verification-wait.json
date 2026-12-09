@@ -1,0 +1,122 @@
+{
+  "service": "sell",
+  "route": "/apply/owner-verification/wait",
+  "source": "services/sell/src/pages/apply/owner-verification/wait/index.tsx",
+  "title": "소유주 인증 · 타인 소유주 인증 대기",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "serviceType": "self",
+    "successUrl": "/apply/complete?temporaryId=T1&seqnum=1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "sellerInputOwnerName": "홍길동",
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "PENDING",
+        "remainingSeconds": 0,
+        "reason": "",
+        "phoneNumber": "010-0000-0000",
+        "expiredAt": "2026-12-02T10:00:00"
+      }
+    },
+    "GET /estimate/owner-auth/*/share-url": {
+      "body": {
+        "shareUrl": "https://example.com/owner-auth/mock"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "인증 대기 중",
+      "when": "비교견적 신청 중 실소유주에게 인증 요청(알림톡)을 보낸 직후, 인증을 기다리는 화면",
+      "note": "번호·만료 기한은 소유자 인증 상태 조회(GET /estimate/owner-auth/{seqnum}/status, packages/api/src/common/api-gateway/api-estimate.ts:2099 GetOwnerAuthStatusResponse)의 phoneNumber, expiredAt입니다. 번호의 표기 형식(하이픈 유무)은 확인하지 못했습니다."
+    },
+    {
+      "id": "pending",
+      "title": "모달 · 아직 인증 대기 중",
+      "when": "'인증 완료 확인하기'를 눌렀는데 소유주가 아직 인증하지 않았을 때",
+      "steps": [
+        {
+          "click": "text=인증 완료 확인하기"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "mismatch",
+      "title": "모달 · 소유주명 불일치",
+      "when": "'인증 완료 확인하기'를 눌렀는데 인증한 사람과 입력한 소유주명이 다를 때",
+      "note": "status가 FAILED, reason이 VERIFY_NAME_MISMATCHED일 때입니다(페이지 파일 200~202행). 이름은 임시저장 신청정보의 소유자명입니다.",
+      "steps": [
+        {
+          "mock": {
+            "GET /estimate/owner-auth/*/status": {
+              "body": {
+                "status": "FAILED",
+                "remainingSeconds": 0,
+                "reason": "VERIFY_NAME_MISMATCHED",
+                "phoneNumber": "010-0000-0000",
+                "expiredAt": "2026-12-02T10:00:00"
+              }
+            }
+          }
+        },
+        {
+          "click": "text=인증 완료 확인하기"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "expired",
+      "title": "모달 · 인증 유효시간 만료",
+      "when": "'인증 완료 확인하기'를 눌렀는데 인증 유효시간이 지났을 때 (확인을 누르면 번호 재입력 화면으로 이동)",
+      "steps": [
+        {
+          "mock": {
+            "GET /estimate/owner-auth/*/status": {
+              "body": {
+                "status": "EXPIRED",
+                "remainingSeconds": 0,
+                "reason": "",
+                "phoneNumber": "010-0000-0000",
+                "expiredAt": "2026-12-02T10:00:00"
+              }
+            }
+          }
+        },
+        {
+          "click": "text=인증 완료 확인하기"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

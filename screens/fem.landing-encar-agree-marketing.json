@@ -1,0 +1,39 @@
+{
+	"service": "fem",
+	"route": "/landing/encar-agree-marketing",
+	"source": "services/fem/src/pages/landing/MarketingAgreementsPage/index.js",
+	"title": "마케팅 수신동의 이벤트 (커피 쿠폰)",
+	"mocks": {
+		"GET /report/events/live": {
+			"body": { "startTime": "2026-12-01T00:00:00", "endTime": "2026-12-31T23:59:59", "alive": true }
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "이벤트 진행 중 첫 화면",
+			"when": "마케팅 수신동의 이벤트가 진행 중일 때 페이지에 들어온 상태. 참여기간과 \"이벤트 참여\" 버튼이 보인다",
+			"note": "GET /report/events/live(packages/api/src/common/api-gateway/api-report.ts:52, 응답 타입 없음)에서 startTime, endTime, alive만 읽음(statics/landing/MarketingAgreements/MarketingAgreements.js:59-71). 날짜 형식은 dayjs로 읽는 문자열로 가정. 로그인 없이도 화면은 보임(Layout checkAuth+isPassAuth)."
+		},
+		{
+			"id": "web-apply",
+			"title": "웹에서 참여 버튼 · 앱 참여 안내 얼럿",
+			"when": "모바일 웹(앱 아님)에서 \"이벤트 참여\" 버튼을 눌렀을 때 \"엔카 앱에서 참여해 주세요.\" 얼럿이 뜬다",
+			"alert": "show",
+			"note": "isApp이 아니면 얼럿 후 앱으로 보냄(MarketingAgreements.js:84-90). 얼럿 뒤 앱 이동은 찍지 않음.",
+			"steps": [{ "click": "img[alt=\"이벤트 참여\"]" }, { "wait": 500 }]
+		},
+		{
+			"id": "closed",
+			"title": "마감된 이벤트 얼럿",
+			"when": "이벤트가 끝난 뒤(alive=false) 페이지에 들어왔을 때 \"마감된 이벤트입니다.\" 얼럿이 뜬다",
+			"alert": "show",
+			"mocks": {
+				"GET /report/events/live": {
+					"body": { "startTime": "2026-11-01T00:00:00", "endTime": "2026-11-30T23:59:59", "alive": false }
+				}
+			},
+			"note": "alive=false면 얼럿 후 창 닫기/홈 이동(MarketingAgreements.js:64-68). 얼럿 뒤 배경은 로딩 표시."
+		}
+	]
+}

@@ -1,0 +1,109 @@
+{
+  "service": "sell",
+  "route": "/apply/owner-verification/self-register",
+  "source": "services/sell/src/pages/apply/owner-verification/self-register/index.tsx",
+  "title": "직거래 등록 · 소유주 인증 요청 (타인 소유 차량)",
+  "query": {
+    "carId": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /usedcar/direct-deal/inquiry/*": {
+      "body": {
+        "vehicle": {
+          "vehicleId": 1,
+          "vehicleNo": "12가3456"
+        },
+        "ownerName": "홍길동"
+      }
+    },
+    "POST /usedcar/users/owner-auth/biz/keys": {
+      "body": {
+        "status": "PENDING"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "번호 입력 전",
+      "when": "직거래 등록 중 차량 소유주가 본인이 아니어서, 실소유주가 인증 안내를 받을 휴대전화번호를 입력하는 화면에 처음 들어왔을 때 ('인증 요청' 비활성)",
+      "note": "차량번호는 직거래 신청정보 조회(GET /usedcar/direct-deal/inquiry/{carId}, packages/api/src/common/api-gateway/usedcar.ts:497 GetSelfRegisterInfoResponse)의 vehicle.vehicleNo입니다. 주소에 carId가 필요합니다(services/sell/src/utils/serverSideProps.ts validateCarId)."
+    },
+    {
+      "id": "typed",
+      "title": "번호 입력 완료",
+      "when": "휴대전화번호 11자리를 올바르게 입력했을 때 ('인증 요청' 활성)",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "h1"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "invalid",
+      "title": "번호 형식 오류",
+      "group": "오류·얼럿",
+      "when": "휴대전화 형식이 아닌 번호를 입력했을 때 (안내 문구 노출, '인증 요청' 비활성)",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "0101234"
+          ]
+        },
+        {
+          "click": "h1"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "title": "모달 · 재인증 요청 횟수 초과",
+      "when": "같은 번호로 하루 10회를 넘겨 인증 요청을 눌렀을 때",
+      "note": "인증 요청 응답(POST /usedcar/users/owner-auth/biz/keys)의 status가 ALARM_TALK_LIMIT일 때입니다(페이지 파일 59행).",
+      "mocks": {
+        "POST /usedcar/users/owner-auth/biz/keys": {
+          "body": {
+            "status": "ALARM_TALK_LIMIT"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:text-is(\"인증 요청\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

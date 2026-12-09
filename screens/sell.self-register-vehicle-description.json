@@ -1,0 +1,99 @@
+{
+  "service": "sell",
+  "route": "/self-register/vehicle-description",
+  "source": "services/sell/src/pages/self-register/vehicle-description/index.tsx",
+  "title": "직거래 믿고 · 차량 설명글 작성",
+  "query": {
+    "carId": "40000001",
+    "serviceType": "SELF",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        }
+      }
+    },
+    "GET /legacy/usedcar/sale/car/simple": {
+      "body": []
+    },
+    "PUT /usedcar/*/introduce": {
+      "body": []
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "설명글 가이드 · 입력 전",
+      "when": "직거래 믿고 셀프등록 중 차량 설명글 작성 화면에 처음 들어왔을 때 (저장 버튼 비활성)",
+      "note": "carId 쿼리 필수(utils/serverSideProps.ts validateCarId). 저장은 PUT /usedcar/{carId}/introduce(packages/api usedcar.ts putCarDescription), 응답 data는 금칙 연락처 문자열 배열."
+    },
+    {
+      "id": "manual",
+      "title": "직접 입력",
+      "when": "차량 설명 방법을 '직접 입력'으로 바꿨을 때",
+      "steps": [
+        {
+          "click": "label[for=\"desc-type-input\"]"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "change-confirm",
+      "title": "모달 · 설명 방법 변경 확인",
+      "when": "가이드에 내용을 쓴 뒤 '직접 입력'으로 바꾸려 할 때",
+      "steps": [
+        {
+          "fill": [
+            "textarea >> nth=0",
+            "사고 없이 관리 상태 양호합니다."
+          ]
+        },
+        {
+          "click": "label[for=\"desc-type-input\"]"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 설명글 저장 실패",
+      "when": "저장을 눌렀는데 설명글 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /usedcar/*/introduce": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "textarea >> nth=0",
+            "사고 없이 관리 상태 양호합니다."
+          ]
+        },
+        {
+          "click": "button:text-is(\"저장\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "service": "sell",
+  "route": "/apply/options/modify",
+  "source": "services/sell/src/pages/apply/options/modify/index.tsx",
+  "title": "믿고 신청(구버전) · 옵션 정보 수정",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          },
+          "modelGroup": {
+            "code": "101",
+            "value": "그랜저"
+          },
+          "model": {
+            "code": "1001",
+            "value": "그랜저 IG"
+          },
+          "badge": {
+            "code": "2001",
+            "value": "가솔린 2.4"
+          },
+          "year": "201803"
+        },
+        "vehicleOption": null
+      }
+    },
+    "GET /estimate/vehicle/v1/jato/option": {
+      "body": [
+        {
+          "optionCode": "010",
+          "optionName": "선루프",
+          "active": true
+        },
+        {
+          "optionCode": "029",
+          "optionName": "헤드램프(HID)",
+          "active": true
+        },
+        {
+          "optionCode": "024",
+          "optionName": "전동접이 사이드 미러",
+          "active": true
+        },
+        {
+          "optionCode": "032",
+          "optionName": "주차감지센서(후방)",
+          "active": true
+        },
+        {
+          "optionCode": "058",
+          "optionName": "후방 카메라",
+          "active": true
+        },
+        {
+          "optionCode": "023",
+          "optionName": "자동 에어컨",
+          "active": true
+        },
+        {
+          "optionCode": "057",
+          "optionName": "스마트키",
+          "active": true
+        },
+        {
+          "optionCode": "005",
+          "optionName": "내비게이션",
+          "active": true
+        },
+        {
+          "optionCode": "022",
+          "optionName": "열선시트(앞좌석)",
+          "active": true
+        },
+        {
+          "optionCode": "087",
+          "optionName": "360도 어라운드 뷰",
+          "active": false
+        }
+      ]
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "엔카가 찾은 옵션 체크됨",
+      "when": "옵션 확인 화면에서 '수정하기'를 눌러 들어왔을 때 (차량 제원으로 찾은 옵션이 체크된 목록)",
+      "note": "옵션 확인 화면(apply/options/index.tsx:154-166)의 수정하기 버튼으로 들어옵니다. 임시저장 vehicleOption이 null이면 GET /estimate/vehicle/v1/jato/option(packages/api/src/common/api-gateway/api-estimate.ts:922 ResponseVehicleJatoOptionsV1)의 active 옵션을 체크합니다(modify/index.tsx:200-269). 하위 항목이 있는 옵션은 '열선시트 (앞좌석)'처럼 고른 항목이 라벨에 붙습니다."
+    },
+    {
+      "id": "saved",
+      "title": "저장한 옵션 · 내비게이션 비순정",
+      "when": "옵션을 저장해 둔 신청건에서 수정 화면을 열었을 때 (저장한 옵션만 체크, 내비게이션 라벨에 '비순정' 표시)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456",
+              "manufacturer": {
+                "code": "001",
+                "value": "현대"
+              },
+              "modelGroup": {
+                "code": "101",
+                "value": "그랜저"
+              },
+              "model": {
+                "code": "1001",
+                "value": "그랜저 IG"
+              },
+              "badge": {
+                "code": "2001",
+                "value": "가솔린 2.4"
+              },
+              "year": "201803"
+            },
+            "vehicleOption": {
+              "list": [
+                {
+                  "code": "010",
+                  "value": "선루프"
+                },
+                {
+                  "code": "005",
+                  "value": "내비게이션"
+                },
+                {
+                  "code": "023",
+                  "value": "자동 에어컨"
+                },
+                {
+                  "code": "057",
+                  "value": "스마트키"
+                }
+              ],
+              "pureNavigation": false,
+              "additionalOption": "블랙박스 전후방 2채널 장착"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sub-option-layer",
+      "title": "레이어 · 하위 항목 선택(통풍시트)",
+      "when": "체크되지 않은 '통풍시트'처럼 하위 항목이 있는 옵션을 눌렀을 때 (운전석/동승석/뒷좌석을 고르는 레이어)",
+      "steps": [
+        {
+          "click": "text=통풍시트"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "selectType이 CHECKBOX이고 하위 항목이 하나도 체크되지 않았으면 OptionLayerMultipleType 레이어를 엽니다(modify/index.tsx:36-148, constants/options.ts 통풍시트)."
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 옵션 저장 실패",
+      "when": "다음을 눌렀는데 신청정보 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "실패 시 '옵션 저장 중 에러가 발생하였습니다.' 얼럿(modify/index.tsx:377-380)."
+    }
+  ]
+}

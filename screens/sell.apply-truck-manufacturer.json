@@ -1,0 +1,82 @@
+{
+  "service": "sell",
+  "route": "/apply/truck/manufacturer",
+  "source": "services/sell/src/pages/apply/truck/manufacturer/index.tsx",
+  "title": "믿고 신청 · 화물차 제조사 선택 (수기 입력)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /legacy/usedcar/code/truck/manufacturer": {
+      "body": [
+        {
+          "manufacturerCd": "T01",
+          "manufacturerNm": "현대"
+        },
+        {
+          "manufacturerCd": "T02",
+          "manufacturerNm": "기아(아시아)"
+        },
+        {
+          "manufacturerCd": "T03",
+          "manufacturerNm": "르노삼성"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "제조사 목록",
+      "when": "차량번호 조회로 차량을 찾지 못해 화물차를 직접 고르는 흐름에서 승용/화물 선택에서 화물을 고른 직후",
+      "note": "목록 값(이름·코드)은 예시입니다. 응답 모양은 pages/apply/truck/manufacturer/index.tsx가 읽는 필드 기준. 목록은 현대·기아(아시아)·르노삼성만 이 순서로 보여 줍니다(코드의 허용 목록)."
+    },
+    {
+      "id": "empty",
+      "title": "제조사 목록 없음",
+      "when": "제조사 목록 조회 결과가 비어 있을 때 (\"제조사 없음\" 한 줄만 노출)",
+      "note": "응답이 204이거나 빈 배열이면 \"제조사 없음\" 항목 하나를 대신 보여 줍니다(pages/apply/truck/manufacturer/index.tsx의 setDefaultList).",
+      "mocks": {
+        "GET /legacy/usedcar/code/truck/manufacturer": {
+          "body": []
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "얼럿 · 제조사 목록 조회 실패",
+      "when": "제조사 목록 조회 API가 실패했을 때 (확인을 누르면 빈 목록)",
+      "mocks": {
+        "GET /legacy/usedcar/code/truck/manufacturer": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      }
+    }
+  ]
+}

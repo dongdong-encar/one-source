@@ -1,0 +1,156 @@
+{
+  "service": "fem",
+  "route": "/my/info/type-change/form",
+  "entry": "/my/info/update",
+  "source": "services/fem/src/pages/my/info/MyInfoTypeChangeFormPage.js",
+  "title": "회원정보수정 · 반복/매매회원 전환 정보 입력",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "session": {
+    "my_info_access": {
+      "id": "bW9ja3VzZXI=",
+      "expired": "2099-01-01T00:00:00.000Z",
+      "platform": "ENCAR"
+    }
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "POST /user/sign/identity/encoding": {
+      "body": {
+        "encodedData": "mock-encoded-data"
+      }
+    },
+    "GET /estimate/read/third-party/inspect/encar-check/is-registration": {
+      "body": false
+    },
+    "GET /estimate/read/third-party/inspect/encar-check/ongoing/is-payment-done": {
+      "body": false
+    },
+    "GET /associations": {
+      "body": [
+        {
+          "code": "19",
+          "name": "가짜매매조합"
+        },
+        {
+          "code": "1",
+          "name": "가짜조합(직접입력)"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "매매회원 전환 정보 입력",
+      "when": "본인인증을 마친 개인회원이 매매회원 전환 안내에서 '확인'을 눌러 들어온 직후. 기본정보가 채워져 있고 아래로 수출사업·상사정보·매매사원증번호를 입력한다",
+      "note": "로그인 상태는 쿠키 X-Auth-Token-Encar(hook/common/useAuth.js)와 GET /site, GET /user/v2/me/details 응답으로 만든다. 회원확인을 통과한 상태는 sessionStorage my_info_access(hook/my/useMyInfoAccess.js handleSuccess가 남기는 값)로 만든다. 이 화면은 앞 화면이 sessionStorage type_change를 남겨야 열리므로(MyInfoTypeChangeFormPage.js 27행, 없으면 뒤로 감) 회원정보수정 → 전환 안내 → 확인 순서로 눌러 들어간다. 조합 목록(GET /associations)은 code·name만 읽으며(components/common/FirmInfoInput) 이름은 가짜 값이다.",
+      "steps": [
+        {
+          "click": "a[href=\"/my/info/type-change?type=dealer\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "dealer-firm",
+      "title": "매매회원 · 상사정보 입력 영역",
+      "when": "같은 화면을 아래로 내려 상사정보(조합명, 상호명, 사업자번호, 주소) 입력란이 보이는 상태",
+      "steps": [
+        {
+          "click": "a[href=\"/my/info/type-change?type=dealer\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "scroll": "#unionName"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "title": "반복회원 전환 정보 입력",
+      "when": "반복회원 전환 안내에서 '확인'을 눌러 들어온 경우. 상사정보 없이 기본정보와 수출사업 정보만 입력한다",
+      "steps": [
+        {
+          "click": "a[href=\"/my/info/type-change?type=repeat\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

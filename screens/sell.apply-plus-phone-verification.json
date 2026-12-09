@@ -1,0 +1,142 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/phone-verification",
+  "source": "services/sell/src/pages/apply/plus/phone-verification/index.tsx",
+  "title": "믿고+ 신청 · 연락처 확인",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "sellerInputOwnerName": "홍길동",
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/temporary/*/available-service": {
+      "body": {
+        "resultCode": {
+          "code": 200,
+          "httpStatus": "OK",
+          "message": "",
+          "name": "SUCCESS"
+        },
+        "meetGo": {
+          "resultCode": {
+            "code": 200,
+            "httpStatus": "OK",
+            "message": "",
+            "name": "SUCCESS"
+          },
+          "isPossible": true,
+          "reopenDate": ""
+        },
+        "plus": {
+          "resultCode": {
+            "code": 200,
+            "httpStatus": "OK",
+            "message": "",
+            "name": "SUCCESS"
+          },
+          "isPossible": true,
+          "reopenDate": ""
+        },
+        "self": {
+          "resultCode": {
+            "code": 200,
+            "httpStatus": "OK",
+            "message": "",
+            "name": "SUCCESS"
+          },
+          "isPossible": true,
+          "reopenDate": ""
+        }
+      }
+    },
+    "POST /legacy/user/enquiry/certifications": {
+      "body": {
+        "key": "CERT1"
+      }
+    },
+    "POST /legacy/user/enquiry/certifications/*": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "회원 번호 자동 입력",
+      "when": "로그인한 회원이 믿고+ 신청 마지막 단계에 들어왔을 때 (회원 정보의 휴대전화번호가 채워지고 '확인' 활성)",
+      "note": "좌우 여백 없이 회색 배경으로 찍히는 것은 캡처 오류가 아니라 master 코드 그대로의 모습입니다. 공용 템플릿(services/sell/src/template/apply/PhoneVerificationTemplate)의 여백·흰 배경이 .section 안쪽으로 옮겨졌는데 이 페이지는 .section을 쓰지 않습니다. 로그인 여부는 GET /user/v2/me/details와 GET /site 성공 여부로 정해집니다(services/sell/src/store/modules/auth/thunks.ts:25)."
+    },
+    {
+      "id": "guest",
+      "title": "비회원 · 입력 전",
+      "when": "로그인하지 않은 상태로 들어왔을 때 (이름·휴대전화번호 입력란 노출, '확인' 비활성)",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "status": 401
+        }
+      }
+    },
+    {
+      "id": "alert-sms-sent",
+      "title": "얼럿 · 인증번호 전송",
+      "when": "회원 정보와 다른 번호를 입력하고 '확인'을 눌러 인증번호 문자가 발송됐을 때",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01011112222"
+          ]
+        },
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "same-car",
+      "title": "모달 · 동일 차량 신청 중",
+      "when": "'확인'을 눌렀는데 같은 차량이 이미 비교견적 진행 중일 때",
+      "note": "신청 가능 여부 조회(GET /estimate/temporary/{temporaryId}/available-service)가 오류 코드 40028로 실패한 경우입니다(페이지 파일 135행).",
+      "mocks": {
+        "GET /estimate/temporary/*/available-service": {
+          "status": 400,
+          "body": {
+            "code": 40028
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "service": "sell",
+  "route": "/apply/manufacturer",
+  "source": "services/sell/src/pages/apply/manufacturer/index.tsx",
+  "title": "믿고 신청 · 제조사 선택 (수기 입력)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/common/code/car/manufacturer?domestic=true": {
+      "body": [
+        {
+          "domestic": true,
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "ordering": 1,
+          "popularOrdering": 1
+        },
+        {
+          "domestic": true,
+          "manufacturerCd": "007",
+          "manufacturerNm": "제네시스",
+          "ordering": 2,
+          "popularOrdering": 2
+        },
+        {
+          "domestic": true,
+          "manufacturerCd": "002",
+          "manufacturerNm": "기아",
+          "ordering": 3,
+          "popularOrdering": 3
+        },
+        {
+          "domestic": true,
+          "manufacturerCd": "003",
+          "manufacturerNm": "쉐보레(GM대우)",
+          "ordering": 4,
+          "popularOrdering": 4
+        },
+        {
+          "domestic": true,
+          "manufacturerCd": "005",
+          "manufacturerNm": "르노코리아(삼성)",
+          "ordering": 5,
+          "popularOrdering": 5
+        },
+        {
+          "domestic": true,
+          "manufacturerCd": "004",
+          "manufacturerNm": "KG모빌리티(쌍용)",
+          "ordering": 6,
+          "popularOrdering": 6
+        }
+      ]
+    },
+    "GET /estimate/common/code/car/manufacturer?domestic=false": {
+      "body": [
+        {
+          "domestic": false,
+          "manufacturerCd": "013",
+          "manufacturerNm": "벤츠",
+          "ordering": 1,
+          "popularOrdering": 1
+        },
+        {
+          "domestic": false,
+          "manufacturerCd": "012",
+          "manufacturerNm": "BMW",
+          "ordering": 2,
+          "popularOrdering": 2
+        },
+        {
+          "domestic": false,
+          "manufacturerCd": "011",
+          "manufacturerNm": "아우디",
+          "ordering": 3,
+          "popularOrdering": 3
+        },
+        {
+          "domestic": false,
+          "manufacturerCd": "014",
+          "manufacturerNm": "폭스바겐",
+          "ordering": 4,
+          "popularOrdering": 4
+        },
+        {
+          "domestic": false,
+          "manufacturerCd": "017",
+          "manufacturerNm": "볼보",
+          "ordering": 5,
+          "popularOrdering": 5
+        },
+        {
+          "domestic": false,
+          "manufacturerCd": "015",
+          "manufacturerNm": "포르쉐",
+          "ordering": 6,
+          "popularOrdering": 6
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "제조사 목록",
+      "when": "승용차를 고른 뒤 제조사 선택 화면에 들어왔을 때 (국산차·수입차 목록)"
+    },
+    {
+      "id": "empty",
+      "title": "제조사 없음",
+      "when": "국산·수입 제조사 목록 조회 결과가 모두 비어 있을 때",
+      "mocks": {
+        "GET /estimate/common/code/car/manufacturer?domestic=true": {
+          "body": []
+        },
+        "GET /estimate/common/code/car/manufacturer?domestic=false": {
+          "body": []
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

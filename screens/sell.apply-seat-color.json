@@ -1,0 +1,120 @@
+{
+  "service": "sell",
+  "route": "/apply/seat-color",
+  "source": "services/sell/src/pages/apply/seat-color/index.tsx",
+  "title": "믿고+ 신청 · 내장 시트 색상 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "from": "plus"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/read/common/v2/code": {
+      "body": {
+        "colors": [
+          {
+            "code": "WHITE",
+            "displayName": "흰색",
+            "hex": [
+              "#FFFFFF"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "BLACK",
+            "displayName": "검정색",
+            "hex": [
+              "#111111"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "SILVER",
+            "displayName": "은색",
+            "hex": [
+              "#C0C0C0"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "direct_input",
+            "displayName": "직접입력",
+            "hex": [],
+            "type": "COLOR"
+          }
+        ],
+        "seatColors": [
+          {
+            "code": "SEAT_BLACK",
+            "displayName": "블랙",
+            "hex": [
+              "#111111"
+            ],
+            "type": "SEAT_COLOR"
+          },
+          {
+            "code": "SEAT_BEIGE",
+            "displayName": "베이지",
+            "hex": [
+              "#D8C7A8"
+            ],
+            "type": "SEAT_COLOR"
+          }
+        ]
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "믿고+ 신청에서 외관 색상을 고른 뒤 내장 시트 색상 화면에 처음 들어왔을 때 (다음 버튼 비활성)",
+      "note": "이 화면으로 오는 길은 외관 색상 화면의 from=plus·retryFromKakao 분기(pages/apply/color/index.tsx:35-47)와 믿고+ 희망가 화면의 재견적 분기(pages/apply/plus/wish-price/index.tsx:89)다. 색상 목록은 공통 코드 응답의 seatColors(hooks/common/useColorCode.ts)."
+    },
+    {
+      "id": "selected",
+      "title": "색상 선택",
+      "when": "시트 색상(블랙)을 골랐을 때 (다음 버튼 활성)",
+      "steps": [
+        {
+          "click": "text=블랙"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ]
+}

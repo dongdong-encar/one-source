@@ -1,0 +1,95 @@
+{
+	"service": "fem",
+	"route": "/meetgo/walk-in/apply/end",
+	"source": "services/fem/src/pages/meetgo/reservation/WalkInReservationEndPage.js",
+	"title": "믿고 방문예약 · 신청 접수 완료",
+	"now": "2026-12-01T10:00:00+09:00",
+	"query": {
+		"carId": "10000001",
+		"reservationId": "2001",
+		"reservationType": "DEFAULT"
+	},
+	"mocks": {
+		"GET /reservation/sales-agent/reservation/*": {
+			"body": {
+				"salesAgentReservationId": 2001,
+				"salesAgentStatusType": "RESERVATION_REQUEST",
+				"vehicleId": 10000001,
+				"serviceAdvertisementId": 10000002,
+				"vehiclePhotoPath": "/mock/car-1.jpg",
+				"manufacturerName": "현대",
+				"modelName": "그랜저 IG",
+				"gradeDetailName": "프리미엄",
+				"modelYear": "2019",
+				"modelYearMonth": "2018-10",
+				"mileage": 68000,
+				"finalPrice": 1850,
+				"advertisementPrice": 1850,
+				"vehicleNo": "12가3456",
+				"customerName": "홍길동",
+				"customerMobilePhoneNumber": "01000000000",
+				"customerUserId": "mockuser",
+				"useDate": "2026-12-05",
+				"useStartTime": "14:00",
+				"useEndTime": "15:00",
+				"centerCode": "7001",
+				"centerName": "가짜수원믿고센터",
+				"centerAddress": "경기 수원시 권선구 가짜로 11",
+				"centerPhoneNumber": "031-000-0011",
+				"reservationRequestDatetime": "2026-12-01T09:30:00"
+			}
+		},
+		"GET /reservation/vehicle/*": {
+			"body": {
+				"manager": {
+					"employeeName": "김엔카",
+					"employeePhotoPath": "/mock/manager-1.jpg",
+					"vehicleSafetyPhoneNumber": "050-0000-0000"
+				},
+				"center": {
+					"centerName": "가짜수원믿고센터",
+					"centerAddress": "경기 수원시 권선구 가짜로 11",
+					"centerPhoneNumber": "031-000-0011"
+				}
+			}
+		},
+		"IMAGE /mock/manager-1.jpg": {
+			"label": "매니저"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "믿고 거래존 방문으로 신청했을 때",
+			"when": "방문 일시를 고르고 예약 신청을 마친 직후. 방문 일시와 담당 매니저 연락 안내, '예약정보'·'확인' 버튼이 보인다",
+			"note": "쿼리 carId, reservationId, reservationType으로 진입(components/meetgo/reservation/WalkInReservationEnd/WalkInReservationEnd.js:31). 로그인 검사 없음. 예약 상세의 useDate·useStartTime과 차량 거래 정보의 manager·center만 읽음(같은 파일 50-78). 전문가 동행이 아니면 말풍선은 동행 서비스 문의 유도 문구(같은 파일 131-140)."
+		},
+		{
+			"id": "expert",
+			"title": "전문가 동행으로 신청했을 때",
+			"when": "방문 방식에서 '전문가 동행 + 믿고 거래존 방문'을 골라 신청한 직후. 전문가 동행 결제 안내와 담당 매니저 이름이 보인다",
+			"note": "reservationType=SAFETY_ZONE_EXPERT(WalkInReservationEnd.js:71, 106-116, 141-155).",
+			"query": {
+				"reservationType": "SAFETY_ZONE_EXPERT"
+			}
+		},
+		{
+			"id": "no-manager",
+			"title": "담당 매니저가 아직 없을 때",
+			"when": "예약 차량에 담당 매니저가 배정되지 않은 경우. 매니저 이름 없이 안내한다",
+			"note": "차량 거래 정보의 manager가 없으면 일반 문구(WalkInReservationEnd.js:125-130).",
+			"mocks": {
+				"GET /reservation/vehicle/*": {
+					"body": {
+						"manager": null,
+						"center": {
+							"centerName": "가짜수원믿고센터",
+							"centerAddress": "경기 수원시 권선구 가짜로 11",
+							"centerPhoneNumber": "031-000-0011"
+						}
+					}
+				}
+			}
+		}
+	]
+}

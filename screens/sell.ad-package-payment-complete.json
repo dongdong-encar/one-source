@@ -1,0 +1,72 @@
+{
+  "service": "sell",
+  "route": "/ad-package/payment/complete",
+  "source": "services/sell/src/pages/ad-package/payment/complete/index.tsx",
+  "title": "이용권 · 결제 완료",
+  "query": {
+    "orderNo": "900001",
+    "carids": "40000001"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": { "body": { "id": "tester01", "name": "홍길동", "phone": "01000000000", "grade": "INDIVIDUAL" } },
+    "GET /site": { "body": { "siteUser": { "id": "tester01" } } },
+    "GET /v3/order/*": {
+      "body": {
+        "userId": "tester01",
+        "orderNo": 900001,
+        "amount": 142000,
+        "paymentMethod": "카드",
+        "paymentStatus": "결제완료",
+        "card": { "issuerName": "신한", "acquirerName": "신한", "number": "1234-****-****-5678", "installmentPlanMonths": null },
+        "discounts": [],
+        "document": { "receipt": "" }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "카드 결제 완료",
+      "when": "이용권을 신용카드로 결제하고 결제 완료 화면으로 돌아왔을 때",
+      "note": "주문 조회 GET /v3/order/{orderNo} (packages/api cannon-api-product.ts getV3Order, 응답 query/cannon-api-product/types.ts GetOrderResponse). 화면 분기는 PaymentCompleteForMobile.tsx: paymentMethod가 '가상계좌'/'휴대폰'/그 외/없음(포인트 전액). 카드 결제수단 문자열 '카드'와 금액은 자리 값."
+    },
+    {
+      "id": "virtual-account",
+      "title": "무통장 입금 요청 완료",
+      "when": "가상계좌(무통장 입금)로 결제를 요청했을 때 (입금 계좌·기한 안내)",
+      "mocks": {
+        "GET /v3/order/*": {
+          "body": {
+            "userId": "tester01",
+            "orderNo": 900001,
+            "amount": 142000,
+            "paymentMethod": "가상계좌",
+            "paymentStatus": "입금대기",
+            "virtualAccount": { "accountNumber": "000-0000-0000-00", "bankName": "국민은행", "customerName": "홍길동", "dueDate": "2026-12-14T23:59:59" },
+            "discounts": [],
+            "document": { "receipt": "" }
+          }
+        }
+      }
+    },
+    {
+      "id": "point-only",
+      "title": "포인트 전액 결제 완료",
+      "when": "결제 금액 전부를 포인트로 결제했을 때",
+      "mocks": {
+        "GET /v3/order/*": {
+          "body": {
+            "userId": "tester01",
+            "orderNo": 900001,
+            "amount": 0,
+            "paymentMethod": null,
+            "paymentStatus": "결제완료",
+            "discounts": [ { "type": "POINT", "discountAmount": 27000, "discountName": "포인트" } ],
+            "document": { "receipt": "" }
+          }
+        }
+      },
+      "note": "paymentMethod가 비어 있으면 포인트 결제 문구(PaymentCompleteForMobile.tsx 마지막 분기)."
+    }
+  ]
+}

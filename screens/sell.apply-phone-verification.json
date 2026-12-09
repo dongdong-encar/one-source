@@ -1,0 +1,660 @@
+{
+  "service": "sell",
+  "route": "/apply/phone-verification",
+  "source": "services/sell/src/pages/apply/phone-verification/index.tsx",
+  "title": "믿고 신청 · 신청자 정보",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        },
+        "session": {
+          "siteUser": {
+            "id": "tester01"
+          }
+        }
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "sellerInputOwnerName": "홍길동",
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          },
+          "model": {
+            "code": "101",
+            "value": "그랜저 IG"
+          },
+          "badge": {
+            "code": "201",
+            "value": "가솔린 2.4"
+          }
+        }
+      }
+    },
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "AUTHENTICATED",
+        "remainingSeconds": 0,
+        "reason": "",
+        "phoneNumber": "01012345678",
+        "expiredAt": ""
+      }
+    },
+    "POST /legacy/user/enquiry/certifications": {
+      "body": {
+        "key": "CERT1"
+      }
+    },
+    "POST /legacy/user/enquiry/certifications/*": {
+      "body": {}
+    },
+    "POST /estimate/inquiry/complete": {
+      "body": {}
+    },
+    "POST /estimate/owner-auth/*/auth-types/phone-auth/other": {
+      "body": {
+        "reason": ""
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "verified",
+      "title": "회원 번호 자동 입력",
+      "when": "회원 정보에 휴대전화번호가 있고 소유주 인증이 이미 끝난 경우 (번호 수정 불가 상태, '확인' 활성)"
+    },
+    {
+      "id": "owner-input",
+      "title": "소유주 번호 입력 전",
+      "when": "소유주 인증을 아직 하지 않은 경우 (소유주 휴대전화번호 영역 노출, '확인' 비활성)",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "NOT_REQUESTED",
+            "remainingSeconds": 0,
+            "reason": "",
+            "phoneNumber": "",
+            "expiredAt": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-same",
+      "title": "소유주 · 신청자 정보와 동일 체크",
+      "when": "'신청자 정보와 동일'을 체크했을 때 (소유주 번호 자동 입력·비활성, '확인' 활성)",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "NOT_REQUESTED",
+            "remainingSeconds": 0,
+            "reason": "",
+            "phoneNumber": "",
+            "expiredAt": ""
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "#sameAsApplicant"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "owner-filled",
+      "title": "소유주 번호 입력 완료",
+      "when": "소유주 번호를 직접 입력했을 때 ('확인' 활성)",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "NOT_REQUESTED",
+            "remainingSeconds": 0,
+            "reason": "",
+            "phoneNumber": "",
+            "expiredAt": ""
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#ownerPhoneNumber",
+            "01098765432"
+          ]
+        },
+        {
+          "click": "h1"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "owner-invalid",
+      "title": "소유주 번호 형식 오류",
+      "group": "오류·얼럿",
+      "when": "소유주 번호를 휴대전화 형식이 아니게 입력하고 입력창을 벗어났을 때",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "NOT_REQUESTED",
+            "remainingSeconds": 0,
+            "reason": "",
+            "phoneNumber": "",
+            "expiredAt": ""
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#ownerPhoneNumber",
+            "0101234"
+          ]
+        },
+        {
+          "click": "h1"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "owner-pending",
+      "title": "소유주 인증 대기 중",
+      "when": "소유주에게 인증 요청을 이미 보낸 경우 (요청한 번호가 채워지고 수정 불가)",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "PENDING",
+            "remainingSeconds": 0,
+            "reason": "",
+            "phoneNumber": "01098765432",
+            "expiredAt": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "phone-empty",
+      "title": "신청자 번호 입력 전",
+      "when": "'휴대전화번호 수정'을 눌렀거나 회원 정보에 유효한 번호가 없을 때 ('인증번호 요청'·'확인' 비활성)",
+      "steps": [
+        {
+          "click": "text=휴대전화번호 수정"
+        },
+        {
+          "wait": 200
+        }
+      ]
+    },
+    {
+      "id": "phone-typed",
+      "title": "신청자 번호 입력 완료",
+      "when": "번호 11자리를 입력했을 때 ('인증번호 요청' 활성)",
+      "steps": [
+        {
+          "click": "text=휴대전화번호 수정"
+        },
+        {
+          "wait": 200
+        },
+        {
+          "fill": [
+            "#phoneNumber",
+            "01012345678"
+          ]
+        },
+        {
+          "click": "h1"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "phone-invalid",
+      "title": "신청자 번호 형식 오류",
+      "group": "오류·얼럿",
+      "when": "휴대전화 형식이 아닌 번호를 입력하고 입력창을 벗어났을 때",
+      "steps": [
+        {
+          "click": "text=휴대전화번호 수정"
+        },
+        {
+          "wait": 200
+        },
+        {
+          "fill": [
+            "#phoneNumber",
+            "0101234"
+          ]
+        },
+        {
+          "click": "h1"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "alert-sms-sent",
+      "title": "얼럿 · 인증번호 전송",
+      "when": "'인증번호 요청'을 눌러 문자 발송에 성공했을 때",
+      "steps": [
+        {
+          "click": "text=휴대전화번호 수정"
+        },
+        {
+          "wait": 200
+        },
+        {
+          "fill": [
+            "#phoneNumber",
+            "01012345678"
+          ]
+        },
+        {
+          "click": "text=인증번호 요청"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "sheet-code",
+      "title": "바텀시트 · 인증번호 입력",
+      "when": "인증번호 전송 얼럿에서 '확인'을 눌렀을 때 (남은 시간 3분 카운트다운)",
+      "steps": [
+        {
+          "click": "text=휴대전화번호 수정"
+        },
+        {
+          "wait": 200
+        },
+        {
+          "fill": [
+            "#phoneNumber",
+            "01012345678"
+          ]
+        },
+        {
+          "click": "text=인증번호 요청"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "#layer button"
+        },
+        {
+          "wait": 900
+        }
+      ]
+    },
+    {
+      "id": "sheet-code-wrong",
+      "title": "바텀시트 · 인증번호 불일치",
+      "when": "인증번호 5자리를 입력했지만 확인 API가 실패했을 때",
+      "mocks": {
+        "POST /legacy/user/enquiry/certifications/*": {
+          "status": 400,
+          "body": {
+            "message": "인증번호가 일치하지 않습니다."
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=휴대전화번호 수정"
+        },
+        {
+          "wait": 200
+        },
+        {
+          "fill": [
+            "#phoneNumber",
+            "01012345678"
+          ]
+        },
+        {
+          "click": "text=인증번호 요청"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "#layer button"
+        },
+        {
+          "wait": 900
+        },
+        {
+          "fill": [
+            "#verificationNumber",
+            "12345"
+          ]
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "alert-reissued",
+      "title": "얼럿 · 인증번호 재발급",
+      "when": "인증번호 입력 바텀시트에서 '인증번호 재요청'을 눌렀을 때",
+      "steps": [
+        {
+          "click": "text=휴대전화번호 수정"
+        },
+        {
+          "wait": 200
+        },
+        {
+          "fill": [
+            "#phoneNumber",
+            "01012345678"
+          ]
+        },
+        {
+          "click": "text=인증번호 요청"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "#layer button"
+        },
+        {
+          "wait": 900
+        },
+        {
+          "click": "text=인증번호 재요청"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "note": "얼럿이 바텀시트의 어두운 배경 뒤에 깔려 어둡게 보이고, 캡처 도구로는 얼럿의 '확인'이 눌리지 않았습니다."
+    },
+    {
+      "id": "toast-verified",
+      "title": "토스트 · 번호 인증 완료",
+      "when": "인증번호가 맞아 인증이 끝났을 때 (바텀시트 닫힘, '수정이 완료되었습니다.' 토스트)",
+      "steps": [
+        {
+          "click": "text=휴대전화번호 수정"
+        },
+        {
+          "wait": 200
+        },
+        {
+          "fill": [
+            "#phoneNumber",
+            "01012345678"
+          ]
+        },
+        {
+          "click": "text=인증번호 요청"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "#layer button"
+        },
+        {
+          "wait": 900
+        },
+        {
+          "fill": [
+            "#verificationNumber",
+            "12345"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "토스트가 하단 '확인' 버튼 위에 겹쳐서 나옵니다."
+    },
+    {
+      "id": "sms-fail",
+      "title": "인증번호 요청 실패",
+      "group": "오류·얼럿",
+      "when": "'인증번호 요청'을 눌렀는데 문자 발송 API가 실패했을 때",
+      "mocks": {
+        "POST /legacy/user/enquiry/certifications": {
+          "status": 500
+        }
+      },
+      "steps": [
+        {
+          "click": "text=휴대전화번호 수정"
+        },
+        {
+          "wait": 200
+        },
+        {
+          "fill": [
+            "#phoneNumber",
+            "01012345678"
+          ]
+        },
+        {
+          "click": "text=인증번호 요청"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "note": "화면에 아무 안내도 나오지 않습니다. 얼럿·바텀시트·오류 문구 없이 입력 상태 그대로 남습니다."
+    },
+    {
+      "id": "modal-in-auction",
+      "title": "모달 · 이미 비교견적 진행 중",
+      "when": "'확인'을 눌렀는데 같은 차량이 경매 진행 중일 때 (신청완료 API 오류코드 40028)",
+      "mocks": {
+        "POST /estimate/inquiry/complete": {
+          "status": 400,
+          "body": {
+            "code": 40028,
+            "message": "경매 진행중인 차량입니다."
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\"):visible"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "modal-exceeded",
+      "title": "모달 · 신청 횟수 초과",
+      "when": "'확인'을 눌렀는데 신청 가능 횟수를 넘겼을 때 (신청완료 API 오류코드 40041, 41072)",
+      "mocks": {
+        "POST /estimate/inquiry/complete": {
+          "status": 400,
+          "body": {
+            "code": 40041,
+            "message": "신청 횟수를 초과했습니다."
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\"):visible"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "alert-invalid-access",
+      "title": "얼럿 · 잘못된 접근",
+      "when": "'확인'을 눌렀는데 이상 접근으로 판정됐을 때 (신청완료 API 오류코드 40046)",
+      "mocks": {
+        "POST /estimate/inquiry/complete": {
+          "status": 400,
+          "body": {
+            "code": 40046,
+            "message": "잘못된 접근입니다."
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\"):visible"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "alert-complete-fail",
+      "title": "얼럿 · 신청 완료 실패",
+      "when": "'확인'을 눌렀는데 신청완료 API가 그 밖의 400 오류를 돌려줬을 때",
+      "mocks": {
+        "POST /estimate/inquiry/complete": {
+          "status": 400,
+          "body": {
+            "code": 40000,
+            "message": "요청이 올바르지 않습니다."
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\"):visible"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "complete-server-error",
+      "title": "신청 완료 서버 오류",
+      "group": "오류·얼럿",
+      "when": "'확인'을 눌렀는데 신청완료 API가 500으로 실패했을 때",
+      "mocks": {
+        "POST /estimate/inquiry/complete": {
+          "status": 500
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\"):visible"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "화면에 아무 안내도 나오지 않습니다. 얼럿 없이 같은 화면에 머뭅니다."
+    },
+    {
+      "id": "alert-owner-limit",
+      "title": "얼럿 · 소유주 인증 요청 횟수 초과",
+      "when": "소유주 번호를 직접 입력하고 '확인'을 눌렀는데 같은 번호로 하루 10회를 넘겼을 때",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "NOT_REQUESTED",
+            "remainingSeconds": 0,
+            "reason": "",
+            "phoneNumber": "",
+            "expiredAt": ""
+          }
+        },
+        "POST /estimate/owner-auth/*/auth-types/phone-auth/other": {
+          "body": {
+            "reason": "OWNER_AUTH_DAILY_LIMIT_EXCEEDED"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#ownerPhoneNumber",
+            "01098765432"
+          ]
+        },
+        {
+          "click": "button:text-is(\"확인\"):visible"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "alert-owner-request-fail",
+      "title": "얼럿 · 소유주 인증 요청 오류",
+      "when": "소유주 번호를 직접 입력하고 '확인'을 눌렀는데 소유주 알림톡 발송 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "NOT_REQUESTED",
+            "remainingSeconds": 0,
+            "reason": "",
+            "phoneNumber": "",
+            "expiredAt": ""
+          }
+        },
+        "POST /estimate/owner-auth/*/auth-types/phone-auth/other": {
+          "status": 500
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#ownerPhoneNumber",
+            "01098765432"
+          ]
+        },
+        {
+          "click": "button:text-is(\"확인\"):visible"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

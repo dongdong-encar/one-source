@@ -1,0 +1,55 @@
+{
+  "service": "fem",
+  "route": "/usedcar-loan/counselor-inquiry",
+  "source": "services/fem/src/pages/usedCarLoan/UsedCarLoanCounselorInquiryPage.js",
+  "title": "금융 상담사 조회",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "검색어를 넣기 전 빈 조회 화면"
+    },
+    {
+      "id": "result",
+      "title": "이름으로 조회한 결과",
+      "when": "상담사 이름을 입력하고 검색했을 때 엔카닷컴 소속 상담사의 이름·연락처가 나온다",
+      "note": "components/usedCarLoan/CounselorInquiry/CounselorInquiry.js: 한글만이면 name=, 숫자 11자리면 phone= 으로 GET /loan/v2/staffs/masked?{query} (packages/api/src/common/api-gateway/encar-loan.ts:75). store/modules/loan/counselor.js 가 data.staffs 배열을 목록으로 쓰고 item.name, item.phone 만 읽는다. 마스킹 형식(홍*동, 010-****-0000)은 API 이름(masked)에서 짐작한 값이다.",
+      "mocks": {
+        "GET /loan/v2/staffs/masked": {
+          "body": { "staffs": [ { "name": "홍*동", "phone": "010-****-0000" } ] }
+        }
+      },
+      "steps": [
+        { "fill": ["#inquiryText", "홍길동"] },
+        { "press": "Enter" },
+        { "scroll": "dl" }
+      ]
+    },
+    {
+      "id": "empty",
+      "title": "조회 결과가 없을 때",
+      "when": "입력한 이름의 상담사가 없어 '검색결과가 없습니다'가 나온다",
+      "note": "data.staffs 가 빈 배열이면 CounselorInquiry.js 의 txt_empty 문구.",
+      "mocks": {
+        "GET /loan/v2/staffs/masked": { "body": { "staffs": [] } }
+      },
+      "steps": [
+        { "fill": ["#inquiryText", "홍길동"] },
+        { "press": "Enter" },
+        { "wait": 1000 }
+      ]
+    },
+    {
+      "id": "invalid",
+      "title": "입력값이 잘못됐을 때 안내 문구",
+      "when": "영문이나 한글+숫자 섞인 값, 11자리가 아닌 번호를 넣고 검색하면 입력 안내가 나온다",
+      "note": "CounselorInquiry.js handleSubmitMiddleware 의 정규식 검사 실패 시 isInValid.",
+      "steps": [
+        { "fill": ["#inquiryText", "0100000"] },
+        { "press": "Enter" },
+        { "wait": 500 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "service": "fem",
+  "route": "/estimate/pro/delivery/address",
+  "source": "services/fem/src/pages/estimate/ProDeliveryAddressPage/index.js",
+  "title": "비교견적 믿고 · 탁송 출발 주소 입력",
+  "query": {
+    "id": "U1",
+    "temporaryId": "T1"
+  },
+  "mocks": {
+    "GET /location/search/*": {
+      "body": [
+        {
+          "buildingCd": "B0000000001",
+          "postCd": "06236",
+          "address": "서울 강남구 테헤란로 000 (역삼동, 가나빌딩)",
+          "landAddress": "서울 강남구 역삼동 000-0",
+          "roadPart": "서울 강남구 테헤란로 000",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        },
+        {
+          "buildingCd": "B0000000002",
+          "postCd": "06237",
+          "address": "서울 강남구 테헤란로 001 (역삼동, 다라타워)",
+          "landAddress": "서울 강남구 역삼동 000-1",
+          "roadPart": "서울 강남구 테헤란로 001",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        },
+        {
+          "buildingCd": "B0000000003",
+          "postCd": "06238",
+          "address": "서울 강남구 테헤란로 002 (역삼동)",
+          "landAddress": "서울 강남구 역삼동 000-2",
+          "roadPart": "서울 강남구 테헤란로 002",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "주소 검색 전",
+      "when": "진행상황 화면의 탁송 예약에서 차량을 가져갈 주소 입력을 눌러 들어왔을 때",
+      "note": "진입: components/estimate/ProProgressConsignment/hooks/useConsignmentReservation.js:87. id·temporaryId 쿼리가 없으면 '잘못된 접근입니다.' 얼럿 후 /estimate 로 이동(ProDeliveryAddressContainer.js:39-44). 신청용 주소 화면과 달리 가능 지역 안내·지역 확인 호출이 없다(isApply 없음)."
+    },
+    {
+      "id": "search-result",
+      "title": "주소 검색 결과",
+      "when": "검색창에 주소를 입력해 결과 목록이 나왔을 때",
+      "note": "GET /location/search/{주소} (api/api-gateway/api-pay-env.js:13).",
+      "steps": [
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "detail-input",
+      "title": "상세주소 입력",
+      "when": "검색 결과에서 주소를 골랐을 때",
+      "steps": [
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "#addressList button >> nth=0"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

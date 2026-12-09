@@ -1,0 +1,21 @@
+{
+  "name": "one-source",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "apps": "node src/apps.mjs",
+    "capture": "node src/capture.mjs",
+    "mpm": "node src/mpm.mjs",
+    "history": "node src/history.mjs",
+    "map": "node src/map.mjs",
+    "baseline": "rm -rf data/baseline && mkdir -p data/baseline && cp -R dist/capture.json dist/shots data/baseline/",
+    "build": "node src/build.mjs",
+    "single": "node src/build.mjs --single",
+    "branch": "node src/branch.mjs",
+    "serve": "node src/server.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}

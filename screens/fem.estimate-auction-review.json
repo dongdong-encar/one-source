@@ -1,0 +1,189 @@
+{
+  "service": "fem",
+  "route": "/estimate/auction-review",
+  "source": "services/fem/src/pages/estimate/AuctionReviewPage/index.js",
+  "title": "비교견적 셀프 · 거래 후기 작성",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "id": "U1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /estimate/read/seller/bids/*/detail": {
+      "body": {
+        "isDisplayed": true,
+        "estimateId": 1,
+        "temporaryId": "T1",
+        "sellerId": null,
+        "sellerName": "홍길동",
+        "carNumber": "12가3456",
+        "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+        "carFrontImagePath": null,
+        "inquiryStatus": "DEAL_DONE",
+        "screenState": "DEAL_DONE",
+        "isRemakeInquiry": false,
+        "isRemakeInquirySource": false,
+        "displayAuctionId": 501,
+        "auctions": [
+          {
+            "auctionId": 501,
+            "isPossibleChoiceBid": false,
+            "dealerBids": [
+              {
+                "dealerId": "dealer01",
+                "dealerName": "김엔카",
+                "bidPrice": 1850,
+                "bidRank": 1,
+                "profileImagePath": null,
+                "dealCount": 124,
+                "isFalseBidding": false,
+                "isChoiceDealer": true
+              },
+              {
+                "dealerId": "dealer02",
+                "dealerName": "이엔카",
+                "bidPrice": 1820,
+                "bidRank": 2,
+                "profileImagePath": null,
+                "dealCount": 87,
+                "isFalseBidding": false,
+                "isChoiceDealer": false
+              }
+            ],
+            "startDtm": "2026-11-20T09:00:00",
+            "endDtm": "2026-11-21T09:00:00",
+            "bidChoiceEndDtm": "2026-11-25T09:00:00",
+            "periodExtendCount": 0,
+            "deal": {
+              "dealerSafeNumber": "05000000000",
+              "reductionPrice": 0,
+              "dealReductions": [],
+              "isDealFinish": true,
+              "isDealCancel": false,
+              "isWriteReview": false,
+              "isResponsiblePurchaseAgree": true,
+              "coordination": {
+                "dealCoordinationStateType": null,
+                "meetingDate": null,
+                "dealId": 9001
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "평가를 고르기 전",
+      "when": "거래가 끝난 뒤 신청 상세나 알림톡에서 후기 작성으로 들어온 직후",
+      "note": "진입 쿼리 id(판매자 고유 아이디), seqnum(신청 번호): containers/estimate/AuctionReviewContainer.js:13,20. 응답은 fem.estimate-auction-detail.json의 '거래 완료' 응답과 같은 모양이며, 이 화면이 읽는 것은 선택한 딜러(dealerBids[].isChoiceDealer)의 dealerName·dealerId·profileImagePath와 deal.isWriteReview뿐이다(components/estimate/AuctionReview/AuctionReview.js:36-41, libs/sellerBidsDetailConverter.js)."
+    },
+    {
+      "id": "emotion-selected",
+      "title": "'좋아요'를 골랐을 때",
+      "when": "세 가지 평가 중 '좋아요'를 눌러 상세 항목과 후기 입력란이 펼쳐진 경우",
+      "note": "AuctionReview.js:181-229. 항목 문구는 reviewCategory.js.",
+      "steps": [
+        {
+          "click": "button:has-text(\"좋아요\")"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "modal-unselected",
+      "title": "상세 후기 미선택 모달",
+      "when": "평가만 고르고 상세 항목을 하나도 고르지 않은 채 '등록'을 누른 경우",
+      "note": "AuctionReview.js:66-69, 232-240.",
+      "steps": [
+        {
+          "click": "button:has-text(\"좋아요\")"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "click": "button:has-text(\"등록\")"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "title": "후기 등록 완료",
+      "when": "후기를 이미 등록한 거래로 들어왔거나, 방금 등록을 마친 경우",
+      "note": "deal.isWriteReview가 true면 완료 화면(AuctionReview.js:117-135). 이때 헤더의 이전 버튼이 없다(AuctionReviewPage.js:38).",
+      "mocks": {
+        "GET /estimate/read/seller/bids/*/detail": {
+          "body": {
+            "isDisplayed": true,
+            "estimateId": 1,
+            "temporaryId": "T1",
+            "sellerId": null,
+            "sellerName": "홍길동",
+            "carNumber": "12가3456",
+            "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄",
+            "carFrontImagePath": null,
+            "inquiryStatus": "DEAL_DONE",
+            "screenState": "DEAL_DONE",
+            "isRemakeInquiry": false,
+            "isRemakeInquirySource": false,
+            "displayAuctionId": 501,
+            "auctions": [
+              {
+                "auctionId": 501,
+                "isPossibleChoiceBid": false,
+                "dealerBids": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerName": "김엔카",
+                    "bidPrice": 1850,
+                    "bidRank": 1,
+                    "profileImagePath": null,
+                    "dealCount": 124,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": true
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerName": "이엔카",
+                    "bidPrice": 1820,
+                    "bidRank": 2,
+                    "profileImagePath": null,
+                    "dealCount": 87,
+                    "isFalseBidding": false,
+                    "isChoiceDealer": false
+                  }
+                ],
+                "startDtm": "2026-11-20T09:00:00",
+                "endDtm": "2026-11-21T09:00:00",
+                "bidChoiceEndDtm": "2026-11-25T09:00:00",
+                "periodExtendCount": 0,
+                "deal": {
+                  "dealerSafeNumber": "05000000000",
+                  "reductionPrice": 0,
+                  "dealReductions": [],
+                  "isDealFinish": true,
+                  "isDealCancel": false,
+                  "isWriteReview": true,
+                  "isResponsiblePurchaseAgree": true,
+                  "coordination": {
+                    "dealCoordinationStateType": null,
+                    "meetingDate": null,
+                    "dealId": 9001
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

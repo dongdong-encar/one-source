@@ -1,0 +1,102 @@
+{
+  "service": "sell",
+  "route": "/apply/lease",
+  "source": "services/sell/src/pages/apply/lease/index.tsx",
+  "title": "믿고 신청 · 리스 상태 확인",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "vehicleOption": null
+      }
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "리스 상태 확인 화면에 처음 들어왔을 때 (일반 차량/리스 승계 차량 중 아무것도 선택되지 않아 저장 버튼 비활성)",
+      "note": "신청정보 요약·추가정보 입력 화면의 '리스 진행상태' 수정 링크로 들어옵니다(components/info-add-input/CarInfo/CarInfo.tsx:100, constants/apply-summary.ts:125). 임시저장 신청정보(GET /estimate/inquiry/temporary/{temporaryId})의 vehicleOption.leaseType.name이 NONE/PROGRESS면 해당 항목이 미리 선택됩니다(lease/index.tsx:76-86)."
+    },
+    {
+      "id": "saved-progress",
+      "title": "리스 승계 차량 선택됨",
+      "when": "이전에 '리스 승계 차량'으로 저장해 둔 신청건을 다시 열었을 때 (저장 버튼 활성)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "vehicleOption": {
+              "leaseType": {
+                "name": "PROGRESS"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 저장 실패",
+      "when": "항목을 고르고 저장을 눌렀는데 신청정보 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=일반 차량"
+        },
+        {
+          "click": "button:text-is(\"저장\")"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "저장은 PUT /estimate/inquiry/temporary 후 재조회합니다. 실패 시 commonErrorHandler가 '저장 중에 문제가 발생했습니다.' 얼럿을 띄웁니다(lease/index.tsx:70-73)."
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+	"service": "fem",
+	"route": "/meetgo/reservation/date",
+	"source": "services/fem/src/pages/meetgo/reservation/DateSelectPage.js",
+	"title": "믿고 방문예약 · 방문 일시 선택",
+	"now": "2026-12-01T10:00:00+09:00",
+	"query": {
+		"carId": "10000001",
+		"walkInType": "DEFAULT"
+	},
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser",
+				"name": "홍길동",
+				"phone": "010-0000-0000"
+			}
+		},
+		"GET /v1/readside/vehicle/*": {
+			"body": {
+				"vehicleId": 10000001,
+				"vehicleType": "CAR",
+				"vehicleNo": "12가3456",
+				"category": {
+					"domestic": true,
+					"importType": null,
+					"originPrice": 3112,
+					"warranty": null,
+					"manufacturerCd": "001",
+					"manufacturerName": "현대",
+					"manufacturerEnglishName": "Hyundai",
+					"modelGroupCd": "004",
+					"modelGroupName": "그랜저",
+					"modelGroupEnglishName": "Grandeur",
+					"modelCd": "106",
+					"modelName": "그랜저 IG",
+					"gradeCd": "001",
+					"gradeName": "가솔린 2.4",
+					"gradeDetailCd": "001",
+					"gradeDetailName": "프리미엄",
+					"formYear": "2019",
+					"yearMonth": "201810"
+				},
+				"spec": {
+					"mileage": 68000,
+					"fuelCd": "001",
+					"fuelName": "가솔린",
+					"transmissionName": "오토",
+					"colorName": "흰색",
+					"bodyName": "대형차",
+					"tradeType": null,
+					"tradeOwnerType": null,
+					"tradeCompanyName": null
+				},
+				"advertisement": {
+					"status": "ADVERTISE",
+					"salesStatus": null,
+					"advertisementType": "NORMAL",
+					"price": 1850,
+					"oneLineText": null,
+					"trust": [
+						"Meetgo"
+					],
+					"hotMark": [],
+					"encarCheck": false,
+					"directInspected": false,
+					"deemedExtendWarranty": false,
+					"verification": {
+						"reportExists": false,
+						"reportVersion": null
+					},
+					"innerPanorama": {
+						"available": false,
+						"thumbnail": null,
+						"photos": []
+					},
+					"underBodyPhotos": []
+				},
+				"contact": {
+					"userId": "dealer01",
+					"userType": "DEALER",
+					"contactType": null,
+					"no": "050-0000-0000",
+					"address": "경기 수원시 권선구 000",
+					"isVerifyOwner": false
+				},
+				"manage": {
+					"dummy": false,
+					"dummyVehicleId": null,
+					"firstAdvertisedDateTime": "2026-11-20T10:00:00"
+				},
+				"condition": {
+					"accident": {
+						"recordView": true,
+						"resumeView": false
+					},
+					"inspection": {
+						"formats": []
+					}
+				},
+				"options": {
+					"standard": [
+						"010",
+						"032",
+						"058",
+						"022",
+						"034",
+						"085"
+					],
+					"choice": [],
+					"tuning": []
+				},
+				"photos": [],
+				"partnership": {
+					"brand": false,
+					"certifiedBrand": null,
+					"rent": null,
+					"lease": null,
+					"testdrive": null,
+					"dealer": {
+						"visitReservation": false,
+						"firm": {
+							"diag2Partnered": true,
+							"meetgoCenters": [
+								{
+									"code": "7001",
+									"name": "가짜수원믿고센터",
+									"address": "경기 수원시 권선구 가짜로 11",
+									"major": true
+								}
+							]
+						}
+					}
+				},
+				"view": {
+					"encarDiagnosis": null,
+					"encarMeetGo": null
+				}
+			}
+		},
+		"GET /reservation/sales-agent/slot": {
+			"body": {
+				"dateSlotList": [
+					{
+						"date": "2026-12-01",
+						"availableReservation": false,
+						"unavailableReservationType": "UNAVAILABLE_RESERVATION_DATE",
+						"timeSlotList": [
+							{
+								"useStartTime": "10:00",
+								"useEndTime": "11:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "11:00",
+								"useEndTime": "12:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "13:00",
+								"useEndTime": "14:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "14:00",
+								"useEndTime": "15:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "15:00",
+								"useEndTime": "16:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "16:00",
+								"useEndTime": "17:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "17:00",
+								"useEndTime": "18:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							}
+						]
+					},
+					{
+						"date": "2026-12-02",
+						"availableReservation": true,
+						"unavailableReservationType": null,
+						"timeSlotList": [
+							{
+								"useStartTime": "10:00",
+								"useEndTime": "11:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "11:00",
+								"useEndTime": "12:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "13:00",
+								"useEndTime": "14:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "14:00",
+								"useEndTime": "15:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "15:00",
+								"useEndTime": "16:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "16:00",
+								"useEndTime": "17:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "17:00",
+								"useEndTime": "18:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							}
+						]
+					},
+					{
+						"date": "2026-12-03",
+						"availableReservation": true,
+						"unavailableReservationType": null,
+						"timeSlotList": [
+							{
+								"useStartTime": "10:00",
+								"useEndTime": "11:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "11:00",
+								"useEndTime": "12:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "13:00",
+								"useEndTime": "14:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "14:00",
+								"useEndTime": "15:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "15:00",
+								"useEndTime": "16:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "16:00",
+								"useEndTime": "17:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "17:00",
+								"useEndTime": "18:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							}
+						]
+					},
+					{
+						"date": "2026-12-04",
+						"availableReservation": true,
+						"unavailableReservationType": null,
+						"timeSlotList": [
+							{
+								"useStartTime": "10:00",
+								"useEndTime": "11:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "11:00",
+								"useEndTime": "12:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "13:00",
+								"useEndTime": "14:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "14:00",
+								"useEndTime": "15:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "15:00",
+								"useEndTime": "16:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "16:00",
+								"useEndTime": "17:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "17:00",
+								"useEndTime": "18:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							}
+						]
+					},
+					{
+						"date": "2026-12-05",
+						"availableReservation": true,
+						"unavailableReservationType": null,
+						"timeSlotList": [
+							{
+								"useStartTime": "10:00",
+								"useEndTime": "11:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "11:00",
+								"useEndTime": "12:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "13:00",
+								"useEndTime": "14:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "14:00",
+								"useEndTime": "15:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "15:00",
+								"useEndTime": "16:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "16:00",
+								"useEndTime": "17:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "17:00",
+								"useEndTime": "18:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							}
+						]
+					},
+					{
+						"date": "2026-12-06",
+						"availableReservation": false,
+						"unavailableReservationType": "UNAVAILABLE_RESERVATION_DATE",
+						"timeSlotList": [
+							{
+								"useStartTime": "10:00",
+								"useEndTime": "11:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "11:00",
+								"useEndTime": "12:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "13:00",
+								"useEndTime": "14:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "14:00",
+								"useEndTime": "15:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "15:00",
+								"useEndTime": "16:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "16:00",
+								"useEndTime": "17:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							},
+							{
+								"useStartTime": "17:00",
+								"useEndTime": "18:00",
+								"availableReservation": false,
+								"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+							}
+						]
+					},
+					{
+						"date": "2026-12-07",
+						"availableReservation": true,
+						"unavailableReservationType": null,
+						"timeSlotList": [
+							{
+								"useStartTime": "10:00",
+								"useEndTime": "11:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "11:00",
+								"useEndTime": "12:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "13:00",
+								"useEndTime": "14:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "14:00",
+								"useEndTime": "15:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "15:00",
+								"useEndTime": "16:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "16:00",
+								"useEndTime": "17:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							},
+							{
+								"useStartTime": "17:00",
+								"useEndTime": "18:00",
+								"availableReservation": true,
+								"unavailableReservationType": null
+							}
+						]
+					}
+				]
+			}
+		},
+		"GET /reservation/vehicle/*/sales-agent/purchase-proceed": {
+			"body": {
+				"salesCompleteStatus": false
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "방문 일정 선택(믿고 거래존 방문)",
+			"when": "로그인한 회원이 방문 방식에서 '믿고 거래존 방문'을 고르고 들어왔을 때. 예약 가능한 가장 빠른 날짜가 선택되어 있고, 시간은 아직 고르지 않아 신청 버튼이 눌리지 않는다",
+			"note": "로그인 필수(pages/meetgo/reservation/DateSelectPage.js:73-74). 쿼리 carId 필수, type이 없으면 방문예약, walkInType=SAFETY_ZONE_EXPERT이면 전문가 동행(hook/meetgo/useWalkInExpertMode.js). 일정은 GET /reservation/sales-agent/slot의 dateSlotList[].date·availableReservation·unavailableReservationType·timeSlotList[].useStartTime/useEndTime/availableReservation(hook/meetgo/useReservationDate.js:83-93, components/meetgo/reservation/DateList/DateList.js, TimeList/TimeList.js). 첫 날짜에 '오늘'이 붙으므로 시계를 2026-12-01로 고정하고 그날부터 7일을 넣음(일수는 임의). 찾아오시는 길은 차량 기본 정보의 대표 믿고센터 name·address(components/meetgo/reservation/WalkInReservation/WalkInReservation.js:97-99) — 지도(카카오맵)는 외부 스크립트 차단으로 빈 칸. 예약자 정보는 로그인 회원 정보의 name·phone(CustomerInfo.js). 계약 진행 여부는 GET /reservation/vehicle/*/sales-agent/purchase-proceed의 salesCompleteStatus(containers/meetgo/reservation/DateSelectContainer.js:87-99)."
+		},
+		{
+			"id": "time-selected",
+			"title": "시간까지 골랐을 때",
+			"when": "날짜와 시간을 모두 골라 '믿고 방문예약 신청' 버튼이 활성화된 상태",
+			"note": "신청 버튼은 누르지 않음(누르면 예약 신청 요청이 나감).",
+			"steps": [
+				{
+					"click": "label:has-text(\"14:00\")"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "expert",
+			"title": "전문가 동행으로 들어왔을 때",
+			"when": "방문 방식에서 '전문가 동행 + 믿고 거래존 방문'을 고르고 들어온 경우. 제목 문구가 바뀌고 오른쪽 위에 '전문가 동행 서비스란?'이 보인다",
+			"note": "walkInType=SAFETY_ZONE_EXPERT(DateSelectPage.js:36-38, components/meetgo/reservation/DateSelectWrap/DateSelectWrap.js:42-50).",
+			"query": {
+				"walkInType": "SAFETY_ZONE_EXPERT"
+			}
+		},
+		{
+			"id": "contract-closed",
+			"title": "모달 · 믿고 방문예약 신청 마감 안내",
+			"when": "이미 다른 고객과 계약이 진행 중인 차량으로 들어온 경우. 신청할 수 없다는 안내가 뜬다",
+			"note": "purchase-proceed의 salesCompleteStatus=true(DateSelectContainer.js:87-99, constants/meetgo.js:1117).",
+			"mocks": {
+				"GET /reservation/vehicle/*/sales-agent/purchase-proceed": {
+					"body": {
+						"salesCompleteStatus": true
+					}
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,1507 @@
+{
+  "service": "fem",
+  "route": "/car-verification/forms/exterior/[carId]",
+  "entry": "/car-verification/forms/exterior/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationForms/CarVerificationFormsExteriorPage.js",
+  "title": "차량검수 등록 · 외관",
+  "now": "2026-12-04T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동"
+      }
+    },
+    "GET /verification/*/completed": {
+      "body": {}
+    },
+    "GET /verification/*/conditions": {
+      "body": {
+        "carUpdateProgress": true,
+        "carSale": true,
+        "completedVerification": false
+      }
+    },
+    "GET /legacy/usedcar/sale/car/*/simple": {
+      "body": {
+        "id": "mockuser",
+        "manufacturerNm": "현대",
+        "modelNm": "그랜저 IG",
+        "badgeNm": "가솔린 2.4",
+        "carNo": "12가3456",
+        "year": "201810",
+        "mileage": 68000
+      }
+    },
+    "GET /verification/option": {
+      "body": [
+        {
+          "id": 129,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "전면유리",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 130,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "전면유리 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 131,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "전면유리 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 108,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "헤드램프 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 109,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "헤드램프 운전석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 110,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "헤드램프 운전석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 111,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "헤드램프 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 112,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "헤드램프 동승석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 113,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "헤드램프 동승석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 114,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "안개등 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 115,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "안개등 운전석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 116,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "안개등 운전석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 117,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "안개등 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 118,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "안개등 동승석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 119,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "안개등 동승석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 120,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "본네트",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 121,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "본네트 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 122,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "본네트 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 123,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "라지에이터그릴",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 124,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "라지에이터그릴 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 125,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "라지에이터그릴 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 126,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "앞범퍼",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 127,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "앞범퍼 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 128,
+          "category": "EXTERIOR",
+          "subCategory": "전면부",
+          "optionName": "앞범퍼 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 132,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "프론트휀더",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 133,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "프론트휀더 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 134,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "프론트휀더 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 135,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "사이드미러",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 136,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "사이드미러 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 137,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "사이드미러 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 153,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "측면유리",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 154,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "측면유리 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 155,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "측면유리 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 147,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "필러",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 148,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "필러 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 149,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "필러 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 138,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "앞문",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 139,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "앞문 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 140,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "앞문 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 159,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 시트",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 160,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 시트 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 161,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 시트 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 156,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 도어트림",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 157,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 도어트림 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 158,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 도어트림 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 141,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "뒷문",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 142,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "뒷문 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 143,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "뒷문 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 165,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 2열시트",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 166,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 2열시트 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 167,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 2열시트 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 162,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 2열도어시트",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 163,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 2열도어시트 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 164,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "운전석 2열도어시트 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 144,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "사이드스텝",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 145,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "사이드스텝 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 146,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "사이드스텝 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 150,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "쿼터패널",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 151,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "쿼터패널 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 152,
+          "category": "EXTERIOR",
+          "subCategory": "운전석 (도어트림, 시트 포함)",
+          "optionName": "쿼터패널 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 168,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "테일램프 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 169,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "테일램프 운전석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 170,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "테일램프 운전석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 171,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "테일램프 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 172,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "테일램프 동승석 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 173,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "테일램프 동승석 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 174,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "번호판등",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 175,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "번호판등 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 176,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "번호판등 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 177,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "유리",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 178,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "유리 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 179,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "유리 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 180,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "트렁크외부",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 181,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "트렁크외부 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 182,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "트렁크외부 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 183,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "트렁크내부",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 184,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "트렁크내부 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 185,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "트렁크내부 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 186,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "리페어장비",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "INCLUDE,NOT_INCLUDE"
+        },
+        {
+          "id": 187,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "리페어장비 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 188,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "리페어장비 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 189,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "소화기",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "INCLUDE,NOT_INCLUDE"
+        },
+        {
+          "id": 190,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "소화기 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 191,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "소화기 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 192,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "범퍼",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 193,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "범퍼 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 194,
+          "category": "EXTERIOR",
+          "subCategory": "후면부",
+          "optionName": "범퍼 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 213,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "쿼터패널",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 214,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "쿼터패널 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 215,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "쿼터패널 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 204,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "뒷문 도어캐치",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 205,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "뒷문 도어캐치 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 206,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "뒷문 도어캐치 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 228,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 2열 시트",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 229,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 2열 시트 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 230,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 2열 시트 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 225,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 2열도어트림",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 226,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 2열도어트림 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 227,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 2열도어트림 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 201,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "앞문 도어캐치",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 202,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "앞문 도어캐치 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 203,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "앞문 도어캐치 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 222,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 1열시트",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 223,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 1열시트 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 224,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 1열시트 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 219,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 1열도어트림",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 220,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 1열도어트림 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 221,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "동승석 1열도어트림 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 207,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "사이드스탭",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 208,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "사이드스탭 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 209,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "사이드스탭 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 210,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "필러",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 211,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "필러 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 212,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "필러 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 216,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "측면유리",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 217,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "측면유리 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 218,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "측면유리 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 198,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "사이드미러",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 199,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "사이드미러 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 200,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "사이드미러 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 195,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "프론트휀더",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 196,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "프론트휀더 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 197,
+          "category": "EXTERIOR",
+          "subCategory": "동승석 (도어트림, 시트 포함)",
+          "optionName": "프론트휀더 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 231,
+          "category": "EXTERIOR",
+          "subCategory": "천장 (루프)",
+          "optionName": "루프",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 232,
+          "category": "EXTERIOR",
+          "subCategory": "천장 (루프)",
+          "optionName": "루프 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 233,
+          "category": "EXTERIOR",
+          "subCategory": "천장 (루프)",
+          "optionName": "루프 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        }
+      ]
+    },
+    "GET /verification/*/exterior": {
+      "body": {
+        "carId": 10000001,
+        "car": null,
+        "verifier": {
+          "type": "CAM",
+          "userId": "inspector01",
+          "userName": "김검수"
+        },
+        "updatedAt": "2026-12-01T10:00:00",
+        "exterior": [
+          {
+            "option": {
+              "id": 129
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 108
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 111
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 114
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 117
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 120
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 123
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 126
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 132
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 135
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 153
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 147
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 138
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 159
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 156
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 141
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 165
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 162
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 144
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 150
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 168
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 171
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 174
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 177
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 180
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 183
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 186
+            },
+            "value": "INCLUDE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 189
+            },
+            "value": "INCLUDE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 192
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 213
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 204
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 228
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 225
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 201
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 222
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 219
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 207
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 210
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 216
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 198
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 195
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 231
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          }
+        ],
+        "itemPictures": []
+      }
+    },
+    "IMAGE /mock/verification/bumper.jpg": {
+      "label": "앞범퍼"
+    },
+    "IMAGE /mock/verification/bonnet.jpg": {
+      "label": "본네트"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "등록 화면 (항목 접힘)",
+      "when": "검수가 아직 완료되지 않은 차량의 검수 등록 화면에서 외관 탭을 처음 열었을 때. 항목 묶음이 모두 접혀 있다",
+      "note": "진입 조건: 로그인 쿠키 + GET /verification/*/conditions 의 carUpdateProgress·carSale이 true이고 completedVerification이 false면 등록 화면(임시저장/등록 버튼), true면 수정 화면(취소/수정 버튼)이다(hook/carVerification/useCarVerificationPage.js isVerifierFormPage·isVerifierUpdatePage, components/carVerification/BottomSection). 항목·값 가짜 응답은 같은 API를 쓰는 조회 화면 정의(fem.car-verification-details-exterior-carId.json)의 것을 그대로 썼다(GET /verification/option, GET /verification/*/exterior; store/modules/carVerification.js). 항목 이름(optionName)은 서버 값이라 실제 표기와 다를 수 있다. 값은 임시저장해 둔 내용이 내려오는 경우로 만들었다. 한 번도 저장하지 않은 차량에 이 API가 무엇을 돌려주는지는 프런트 코드에 없어 확인하지 못했다. 실제로는 검수 담당자가 진단앱(웹뷰)에서 /car-verification/redirect 를 거쳐 들어오는 경우(CAM)가 있는데, 캡처는 브라우저에 로그인한 판매자(SELLER) 진입이다. 진단앱에서는 상단 헤더가 없고 기본정보 탭 하단에 '검수 데이터 초기화' 버튼이 더 보인다. 선택 항목의 선택지는 옵션 응답의 expectedValue(쉼표 구분, 첫 값이 켜짐 쪽)에서 온다(hook/carVerification/useCarVerificationForm.js getOptions, components/carVerification/ToggleStatus). 값 목록은 서버 값이라 프런트 상수(constants/carVerificationType.js의 통과/알림, 있음/없음, 1~3개, 양호/알림)로 채웠고 순서는 추정이다. 항목별 필수 표시(required)와 결함 선택지(faultOption)도 서버 값인데 알 수 없어 넣지 않았다."
+    },
+    {
+      "id": "open",
+      "title": "첫 항목 묶음을 펼쳤을 때",
+      "when": "외관 탭에서 첫 번째 항목 묶음의 '자세히보기'를 눌러 입력 항목을 펼친 상태",
+      "steps": [
+        {
+          "click": "button:has-text(\"자세히보기\") >> nth=0"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "펼침은 components/carVerification/CarVerificationAccordion. 나머지 묶음도 같은 방식으로 펼친다."
+    },
+    {
+      "id": "update",
+      "title": "수정 화면 (하단 최종 수정 정보)",
+      "when": "검수가 완료된 차량의 외관 내용을 수정하러 들어와 화면 아래쪽을 볼 때. 최종 수정일·수정자가 보이고 하단 버튼이 취소/수정으로 바뀐다",
+      "steps": [
+        {
+          "scroll": "text=최종 수정일"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "mocks": {
+        "GET /verification/*/conditions": {
+          "body": {
+            "carUpdateProgress": true,
+            "carSale": true,
+            "completedVerification": true
+          }
+        }
+      },
+      "note": "completedVerification이 true인 경우(components/carVerification/BottomSection). 항목 묶음의 모양은 등록 화면과 같다. 알림 값이 있는 상태는 넣지 않았다: 알림을 고르면 나오는 '결함 항목' 선택지는 서버 옵션 응답의 faultOption에서 오는데 그 목록이 프런트 코드에 없다."
+    }
+  ]
+}

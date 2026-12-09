@@ -1,0 +1,699 @@
+{
+  "service": "fem",
+  "route": "/car-verification/v2/basic/[carId]",
+  "entry": "/car-verification/v2/basic/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationV2/CarVerificationV2BasicPage.js",
+  "title": "차량검수(새 버전) · 기본정보",
+  "now": "2026-12-04T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Diagnosis": "mock-token",
+    "viewerId": "mockcam"
+  },
+  "mocks": {
+    "GET /diagnosis/v2/user/login/info": {
+      "body": {
+        "id": "mockcam",
+        "name": "홍길동"
+      }
+    },
+    "GET /diagnosis/v2/input/status/*": {
+      "body": [
+        {
+          "step": "VEHICLE_VERIFICATION",
+          "status": "WAIT"
+        }
+      ]
+    },
+    "GET /verification/*/conditions": {
+      "body": {
+        "completedVerification": false,
+        "camActive": true,
+        "carUpdateProgress": true
+      }
+    },
+    "GET /legacy/usedcar/sale/car/*/simple": {
+      "body": {
+        "id": "mockuser",
+        "manufacturerNm": "현대",
+        "modelNm": "그랜저 IG",
+        "badgeNm": "가솔린 2.4",
+        "carNo": "12가3456",
+        "year": "201810",
+        "mileage": 68000
+      }
+    },
+    "GET /verification/option?category=BASIC_V2": {
+      "body": [
+        {
+          "id": 344,
+          "category": "BASIC_V2",
+          "required": true,
+          "faultOption": [
+            {
+              "faultOptionName": "DEFECTIVE"
+            },
+            {
+              "faultOptionName": "DEFECTIVE_BUTTON"
+            }
+          ]
+        },
+        {
+          "id": 345,
+          "category": "BASIC_V2",
+          "required": true,
+          "expectedValue": "1,2,3"
+        },
+        {
+          "id": 346,
+          "category": "BASIC_V2",
+          "required": true,
+          "minCount": 1
+        },
+        {
+          "id": 347,
+          "category": "BASIC_V2",
+          "required": true,
+          "faultOption": [
+            {
+              "faultOptionName": "SMOKE"
+            },
+            {
+              "faultOptionName": "ETC"
+            }
+          ]
+        },
+        {
+          "id": 349,
+          "category": "BASIC_V2",
+          "required": true,
+          "minCount": 1
+        },
+        {
+          "id": 351,
+          "category": "BASIC_V2",
+          "required": true,
+          "minCount": 1
+        },
+        {
+          "id": 352,
+          "category": "BASIC_V2",
+          "required": false
+        },
+        {
+          "id": 353,
+          "category": "BASIC_V2",
+          "required": false
+        },
+        {
+          "id": 355,
+          "category": "BASIC_V2",
+          "required": false
+        },
+        {
+          "id": 357,
+          "category": "BASIC_V2",
+          "required": false
+        },
+        {
+          "id": 358,
+          "category": "BASIC_V2",
+          "required": false
+        }
+      ]
+    },
+    "GET /verification/option?category=DETAIL_PICTURE": {
+      "body": [
+        {
+          "id": 360,
+          "category": "DETAIL_PICTURE",
+          "required": true,
+          "minCount": 3
+        },
+        {
+          "id": 361,
+          "category": "DETAIL_PICTURE",
+          "required": true,
+          "minCount": 3
+        },
+        {
+          "id": 368,
+          "category": "DETAIL_PICTURE",
+          "required": true,
+          "minCount": 3
+        },
+        {
+          "id": 369,
+          "category": "DETAIL_PICTURE",
+          "required": true,
+          "minCount": 3
+        },
+        {
+          "id": 362,
+          "category": "DETAIL_PICTURE",
+          "required": true,
+          "minCount": 3
+        },
+        {
+          "id": 370,
+          "category": "DETAIL_PICTURE",
+          "required": true,
+          "expectedValue": "FRONT,REAR"
+        },
+        {
+          "id": 374,
+          "category": "DETAIL_PICTURE",
+          "required": true,
+          "expectedValue": "FRONT,REAR"
+        },
+        {
+          "id": 378,
+          "category": "DETAIL_PICTURE",
+          "required": true,
+          "expectedValue": "FRONT,REAR"
+        },
+        {
+          "id": 382,
+          "category": "DETAIL_PICTURE",
+          "required": true,
+          "expectedValue": "FRONT,REAR"
+        }
+      ]
+    },
+    "GET /verification/option?category=DISCLOSURE_PICTURE": {
+      "body": [
+        {
+          "id": 363,
+          "category": "DISCLOSURE_PICTURE",
+          "required": false
+        },
+        {
+          "id": 364,
+          "category": "DISCLOSURE_PICTURE",
+          "required": false
+        },
+        {
+          "id": 365,
+          "category": "DISCLOSURE_PICTURE",
+          "required": false
+        },
+        {
+          "id": 366,
+          "category": "DISCLOSURE_PICTURE",
+          "required": false
+        },
+        {
+          "id": 367,
+          "category": "DISCLOSURE_PICTURE",
+          "required": false
+        }
+      ]
+    },
+    "GET /v2/verification/*/version": {
+      "body": {
+        "version": "V4"
+      }
+    },
+    "GET /v2/verification/*?category=BASIC_V2": {
+      "body": {
+        "verifier": {
+          "userName": "홍길동"
+        },
+        "items": [
+          {
+            "option": {
+              "id": 344
+            },
+            "value": "PASS",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 345
+            },
+            "value": "2",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 387
+            },
+            "value": "",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 347
+            },
+            "value": "FINE",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 348
+            },
+            "value": "",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 350
+            },
+            "value": "",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 352
+            },
+            "value": "30000",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 354
+            },
+            "value": "",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 356
+            },
+            "value": "",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 386
+            },
+            "value": "",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 358
+            },
+            "value": "",
+            "faultOptionValue": null
+          }
+        ],
+        "itemPictures": [
+          {
+            "optionId": 346,
+            "attachments": [
+              {
+                "key": "/mock/v2/key-1.jpg",
+                "name": "key-1.jpg",
+                "comment": null
+              }
+            ]
+          },
+          {
+            "optionId": 349,
+            "attachments": [
+              {
+                "key": "/mock/v2/registration-1.jpg",
+                "name": "registration-1.jpg",
+                "comment": null
+              }
+            ]
+          },
+          {
+            "optionId": 351,
+            "attachments": [
+              {
+                "key": "/mock/v2/record-1.jpg",
+                "name": "record-1.jpg",
+                "comment": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "GET /v2/verification/*?category=DETAIL_PICTURE": {
+      "body": {
+        "items": [
+          {
+            "option": {
+              "id": 370
+            },
+            "value": "FRONT",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 371
+            },
+            "value": "한국타이어",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 372
+            },
+            "value": "0124",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 373
+            },
+            "value": "7",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 374
+            },
+            "value": "REAR",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 375
+            },
+            "value": "한국타이어",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 376
+            },
+            "value": "0124",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 377
+            },
+            "value": "7",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 378
+            },
+            "value": "FRONT",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 379
+            },
+            "value": "한국타이어",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 380
+            },
+            "value": "0124",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 381
+            },
+            "value": "7",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 382
+            },
+            "value": "REAR",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 383
+            },
+            "value": "한국타이어",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 384
+            },
+            "value": "0124",
+            "faultOptionValue": null
+          },
+          {
+            "option": {
+              "id": 385
+            },
+            "value": "7",
+            "faultOptionValue": null
+          }
+        ],
+        "itemPictures": [
+          {
+            "optionId": 360,
+            "attachments": [
+              {
+                "key": "/mock/v2/front-1.jpg",
+                "name": "front-1.jpg",
+                "comment": null
+              },
+              {
+                "key": "/mock/v2/front-2.jpg",
+                "name": "front-2.jpg",
+                "comment": null
+              },
+              {
+                "key": "/mock/v2/front-3.jpg",
+                "name": "front-3.jpg",
+                "comment": null
+              }
+            ]
+          },
+          {
+            "optionId": 368,
+            "attachments": [
+              {
+                "key": "/mock/v2/left-1.jpg",
+                "name": "left-1.jpg",
+                "comment": null
+              },
+              {
+                "key": "/mock/v2/left-2.jpg",
+                "name": "left-2.jpg",
+                "comment": null
+              },
+              {
+                "key": "/mock/v2/left-3.jpg",
+                "name": "left-3.jpg",
+                "comment": null
+              }
+            ]
+          },
+          {
+            "optionId": 361,
+            "attachments": [
+              {
+                "key": "/mock/v2/rear-1.jpg",
+                "name": "rear-1.jpg",
+                "comment": null
+              },
+              {
+                "key": "/mock/v2/rear-2.jpg",
+                "name": "rear-2.jpg",
+                "comment": null
+              },
+              {
+                "key": "/mock/v2/rear-3.jpg",
+                "name": "rear-3.jpg",
+                "comment": null
+              }
+            ]
+          },
+          {
+            "optionId": 369,
+            "attachments": [
+              {
+                "key": "/mock/v2/right-1.jpg",
+                "name": "right-1.jpg",
+                "comment": null
+              },
+              {
+                "key": "/mock/v2/right-2.jpg",
+                "name": "right-2.jpg",
+                "comment": null
+              },
+              {
+                "key": "/mock/v2/right-3.jpg",
+                "name": "right-3.jpg",
+                "comment": null
+              }
+            ]
+          },
+          {
+            "optionId": 362,
+            "attachments": [
+              {
+                "key": "/mock/v2/interior-1.jpg",
+                "name": "interior-1.jpg",
+                "comment": null
+              },
+              {
+                "key": "/mock/v2/interior-2.jpg",
+                "name": "interior-2.jpg",
+                "comment": null
+              },
+              {
+                "key": "/mock/v2/interior-3.jpg",
+                "name": "interior-3.jpg",
+                "comment": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "GET /v2/verification/*?category=DISCLOSURE_PICTURE": {
+      "body": {
+        "items": [],
+        "itemPictures": [
+          {
+            "optionId": 363,
+            "attachments": [
+              {
+                "key": "/mock/v2/notice-front-1.jpg",
+                "name": "notice-front-1.jpg",
+                "comment": "앞 범퍼 하단 스크래치"
+              }
+            ]
+          },
+          {
+            "optionId": 364,
+            "attachments": [
+              {
+                "key": "/mock/v2/notice-left-1.jpg",
+                "name": "notice-left-1.jpg",
+                "comment": "운전석 도어 문콕"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "IMAGE /mock/v2/key-1.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/registration-1.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/record-1.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/front-1.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/front-2.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/front-3.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/left-1.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/left-2.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/left-3.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/rear-1.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/rear-2.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/rear-3.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/right-1.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/right-2.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/right-3.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/interior-1.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/interior-2.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/interior-3.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/notice-front-1.jpg": {
+      "label": "검수 사진"
+    },
+    "IMAGE /mock/v2/notice-left-1.jpg": {
+      "label": "검수 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "신규 등록 · 빈 화면",
+      "when": "검수 담당자가 진단앱에서 아직 검수를 시작하지 않은 차량의 검수 화면을 처음 열었을 때. 기본정보 탭이 비어 있고 하단에 임시저장/등록 버튼이 있다",
+      "note": "진입: 진단앱 로그인 쿠키(X-Auth-Token-Diagnosis, viewerId)가 있어야 한다. 탭 주소로 바로 열면 프로바이더가 /car-verification/redirect/{carId}?tab= 로 보내 담당자 정보·등록 상태·권한을 읽고 다시 이 탭으로 돌아온다(context/carVerification/CarVerificationV2Provider.js 341~345행, pages/carVerification/CarVerificationRedirectPage.js 87~185행). 실제로는 진단앱 웹뷰에서 열리며 캡처는 일반 브라우저다(메모·카메라 버튼은 앱에서만 동작). 등록 상태(GET /diagnosis/v2/input/status)는 코드가 'WAIT'인지 아닌지만 본다. 완료 케이스의 'DONE'은 'WAIT이 아닌 값'으로 넣은 임의 값이다. 필수/선택 표기와 선택지(차량 키 수량, 결함 항목, 타이어 위치)는 옵션 API(GET /verification/option?category=) 값으로 그려진다(CarVerificationV2/optionMeta.js). 실제 서버 값은 확인하지 못해, 코드의 필수 검증 규칙(validateV2.js)과 화면 문구('3장 필수' 등)에 맞춰 넣었다. 차량 키 수량 선택지(1,2,3)는 추정이다.",
+      "steps": [
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "required-modal",
+      "title": "모달 · 필수 항목을 입력해 주세요",
+      "when": "필수 항목을 채우지 않고 등록을 눌렀을 때. 가장 먼저 빠진 항목(차량 키)을 알려 준다",
+      "group": "오류·얼럿",
+      "steps": [
+        {
+          "wait": 800
+        },
+        {
+          "click": "button:text-is(\"등록\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "completed",
+      "title": "검수 완료 차량 · 수정 화면",
+      "when": "이미 검수 등록이 끝난 차량을 다시 열었을 때. 저장된 값과 사진이 채워져 있고, 내용을 바꾸기 전에는 하단 버튼이 없다",
+      "mocks": {
+        "GET /diagnosis/v2/input/status/*": {
+          "body": [
+            {
+              "step": "VEHICLE_VERIFICATION",
+              "status": "DONE"
+            }
+          ]
+        },
+        "GET /verification/*/conditions": {
+          "body": {
+            "completedVerification": true,
+            "camActive": true,
+            "carUpdateProgress": true
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 1200
+        }
+      ]
+    }
+  ]
+}

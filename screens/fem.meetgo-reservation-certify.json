@@ -1,0 +1,384 @@
+{
+	"service": "fem",
+	"route": "/meetgo/reservation/certify",
+	"source": "services/fem/src/pages/meetgo/reservation/MeetgoVideoCertifyPage.js",
+	"title": "믿고 예약 · 휴대전화번호 본인확인",
+	"now": "2026-12-01T10:00:00+09:00",
+	"query": {
+		"pageType": "confirm",
+		"returnUrl": "/meetgo/reservation/2001/detail/customer?userType=",
+		"status": "",
+		"userType": ""
+	},
+	"mocks": {
+		"GET /site": {
+			"status": 401,
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "비회원 예약 조회를 위한 본인확인",
+			"when": "로그인하지 않은 상태에서 비회원으로 신청한 믿고 예약의 진행 현황이나 예약 목록을 열려고 할 때 넘어오는 화면. 이름과 휴대전화번호를 인증하면 '조회'로 원래 화면에 돌아간다",
+			"note": "pageType=confirm, returnUrl 쿼리로 진입(hook/meetgo/useMeetgoAuth.js:83-93, containers/meetgo/reservation/MeetgoListContainer.js:40, hook/escrow-v2/useEscrowAuth.js:72). 로그인 없이 열림(pages/meetgo/reservation/MeetgoVideoCertifyPage.js:39-40 checkAuth+isPassAuth). 이 방식에서는 상담희망일시 영역이 없고 버튼이 '조회'(components/meetgo/reservation/MeetgoVideoCertify/MeetgoVideoCertify.js:54, 239-260, 300). 처음 부르는 API는 세션 확인(GET /site)뿐이고 비로그인이라 401로 둠(api/HttpClient.js:30-39, 실패해도 화면은 그대로 뜸 — MeetgoVideoCertify.js:209-228). 인증번호 발송·확인은 재현하지 않음."
+		},
+		{
+			"id": "video-apply",
+			"title": "화상상담 신청 · 상담일시를 고른 뒤",
+			"when": "로그인한 회원이 화상상담 일시를 고르고 넘어온 본인확인 화면. 상담희망일시와 회원 이름·휴대전화번호가 채워져 있고(수정 불가), 번호 인증 전이라 '화상상담 신청' 버튼은 눌리지 않는다",
+			"note": "실제 진입은 화상상담 일시 선택(/meetgo/reservation/date?type=video_call)에서 '다음'(components/meetgo/reservation/VideoReservation/VideoReservation.js:244-246)인데, 화면 정의의 entry가 하나뿐이라 ?carId= 로 바로 연 뒤 상담희망일시 버튼 → 레이어에서 날짜·시간 선택 → '선택'으로 같은 상태를 만듦(MeetgoVideoCertify.js:243-257, DateSelectLayer.js). fem·car 코드 안에서 type=video_call로 들어오는 링크는 찾지 못함(앱·알림톡 진입으로 추정). 일정은 GET /reservation/sales-agent/video/slot의 dateSlotList(VideoReservation.js:122-190) — 날짜·시간 값은 임의. 이름·번호는 로그인 회원 정보(MeetgoVideoCertify.js:214-218).",
+			"query": {
+				"pageType": "",
+				"returnUrl": "",
+				"carId": "10000001"
+			},
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-token",
+				"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+			},
+			"mocks": {
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "mockuser"
+						},
+						"encarApiStaticKey": "mock-key"
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "mockuser",
+						"name": "홍길동",
+						"phone": "010-0000-0000"
+					}
+				},
+				"GET /reservation/sales-agent/video/slot": {
+					"body": {
+						"dateSlotList": [
+							{
+								"date": "2026-12-01",
+								"availableReservation": true,
+								"unavailableReservationType": null,
+								"timeSlotList": [
+									{
+										"useStartTime": "10:00",
+										"useEndTime": "11:00",
+										"availableReservation": false,
+										"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+									},
+									{
+										"useStartTime": "11:00",
+										"useEndTime": "12:00",
+										"availableReservation": false,
+										"unavailableReservationType": "UNAVAILABLE_RESERVATION_TIME"
+									},
+									{
+										"useStartTime": "13:00",
+										"useEndTime": "14:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "14:00",
+										"useEndTime": "15:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "15:00",
+										"useEndTime": "16:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "16:00",
+										"useEndTime": "17:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									}
+								]
+							},
+							{
+								"date": "2026-12-02",
+								"availableReservation": true,
+								"unavailableReservationType": null,
+								"timeSlotList": [
+									{
+										"useStartTime": "10:00",
+										"useEndTime": "11:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "11:00",
+										"useEndTime": "12:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "13:00",
+										"useEndTime": "14:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "14:00",
+										"useEndTime": "15:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "15:00",
+										"useEndTime": "16:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "16:00",
+										"useEndTime": "17:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									}
+								]
+							},
+							{
+								"date": "2026-12-03",
+								"availableReservation": true,
+								"unavailableReservationType": null,
+								"timeSlotList": [
+									{
+										"useStartTime": "10:00",
+										"useEndTime": "11:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "11:00",
+										"useEndTime": "12:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "13:00",
+										"useEndTime": "14:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "14:00",
+										"useEndTime": "15:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "15:00",
+										"useEndTime": "16:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "16:00",
+										"useEndTime": "17:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									}
+								]
+							},
+							{
+								"date": "2026-12-04",
+								"availableReservation": true,
+								"unavailableReservationType": null,
+								"timeSlotList": [
+									{
+										"useStartTime": "10:00",
+										"useEndTime": "11:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "11:00",
+										"useEndTime": "12:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "13:00",
+										"useEndTime": "14:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "14:00",
+										"useEndTime": "15:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "15:00",
+										"useEndTime": "16:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									},
+									{
+										"useStartTime": "16:00",
+										"useEndTime": "17:00",
+										"availableReservation": true,
+										"unavailableReservationType": null
+									}
+								]
+							}
+						]
+					}
+				},
+				"GET /v1/readside/vehicle/*": {
+					"body": {
+						"vehicleId": 10000001,
+						"vehicleType": "CAR",
+						"vehicleNo": "12가3456",
+						"category": {
+							"domestic": true,
+							"importType": null,
+							"originPrice": 3112,
+							"warranty": null,
+							"manufacturerCd": "001",
+							"manufacturerName": "현대",
+							"manufacturerEnglishName": "Hyundai",
+							"modelGroupCd": "004",
+							"modelGroupName": "그랜저",
+							"modelGroupEnglishName": "Grandeur",
+							"modelCd": "106",
+							"modelName": "그랜저 IG",
+							"gradeCd": "001",
+							"gradeName": "가솔린 2.4",
+							"gradeDetailCd": "001",
+							"gradeDetailName": "프리미엄",
+							"formYear": "2019",
+							"yearMonth": "201810"
+						},
+						"spec": {
+							"mileage": 68000,
+							"fuelCd": "001",
+							"fuelName": "가솔린",
+							"transmissionName": "오토",
+							"colorName": "흰색",
+							"bodyName": "대형차",
+							"tradeType": null,
+							"tradeOwnerType": null,
+							"tradeCompanyName": null
+						},
+						"advertisement": {
+							"status": "ADVERTISE",
+							"salesStatus": null,
+							"advertisementType": "NORMAL",
+							"price": 1850,
+							"oneLineText": null,
+							"trust": [
+								"Meetgo"
+							],
+							"hotMark": [],
+							"encarCheck": false,
+							"directInspected": false,
+							"deemedExtendWarranty": false,
+							"verification": {
+								"reportExists": false,
+								"reportVersion": null
+							},
+							"innerPanorama": {
+								"available": false,
+								"thumbnail": null,
+								"photos": []
+							},
+							"underBodyPhotos": []
+						},
+						"contact": {
+							"userId": "dealer01",
+							"userType": "DEALER",
+							"contactType": null,
+							"no": "050-0000-0000",
+							"address": "경기 수원시 권선구 000",
+							"isVerifyOwner": false
+						},
+						"manage": {
+							"dummy": false,
+							"dummyVehicleId": null,
+							"firstAdvertisedDateTime": "2026-11-20T10:00:00"
+						},
+						"condition": {
+							"accident": {
+								"recordView": true,
+								"resumeView": false
+							},
+							"inspection": {
+								"formats": []
+							}
+						},
+						"options": {
+							"standard": [
+								"010",
+								"032",
+								"058",
+								"022",
+								"034",
+								"085"
+							],
+							"choice": [],
+							"tuning": []
+						},
+						"photos": [],
+						"partnership": {
+							"brand": false,
+							"certifiedBrand": null,
+							"rent": null,
+							"lease": null,
+							"testdrive": null,
+							"dealer": {
+								"visitReservation": false,
+								"firm": {
+									"diag2Partnered": false,
+									"meetgoCenters": [
+										{
+											"code": "7001",
+											"name": "가짜수원믿고센터",
+											"major": true
+										}
+									]
+								}
+							}
+						},
+						"view": {
+							"encarDiagnosis": null,
+							"encarMeetGo": null
+						}
+					}
+				}
+			},
+			"steps": [
+				{
+					"click": "button:has-text(\"선택안함\")"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"click": "#selectDate1"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"click": "#selectTime3"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"click": ":text-is(\"선택\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

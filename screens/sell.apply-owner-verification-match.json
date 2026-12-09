@@ -1,0 +1,106 @@
+{
+  "service": "sell",
+  "route": "/apply/owner-verification/match",
+  "source": "services/sell/src/pages/apply/owner-verification/match/index.tsx",
+  "title": "소유주 인증 · 본인인증 결과 확인",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "serviceType": "self",
+    "successUrl": "/apply/complete?temporaryId=T1&seqnum=1",
+    "selfAuthKey": "mock-auth-key"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        },
+        "session": {
+          "siteUser": {
+            "id": "tester01"
+          }
+        }
+      }
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "sellerInputOwnerName": "홍길동",
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "POST /estimate/owner-auth/*/auth-types/phone-auth/me": {
+      "body": {
+        "authenticated": true,
+        "reason": ""
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "모달 · 소유주 인증 완료",
+      "when": "본인인증을 마치고 돌아왔는데 인증한 사람이 차량 소유주와 일치할 때 (확인을 누르면 다음 단계로 이동)",
+      "steps": [
+        {
+          "wait": 1000
+        }
+      ],
+      "note": "소유주 본인 인증 수단 선택 화면이 본인인증 후 돌아올 주소로 이 화면을 넘깁니다(apply/identity-verification/index.tsx:35). selfAuthKey는 외부 본인인증이 붙여 주는 값이라 가짜 값을 넣었습니다. POST /estimate/owner-auth/{seqnum}/auth-types/phone-auth/me 응답의 authenticated·reason으로 모달을 고릅니다(match/index.tsx:40-159, packages/api/src/common/api-gateway/api-estimate.ts:2143, 응답 타입 선언 없음). 회원 신청건 확인(useApply 4번째 인자) 때문에 로그인 상태(GET /site siteUser)로 찍습니다."
+    },
+    {
+      "id": "name-mismatch",
+      "title": "모달 · 소유주명 불일치",
+      "when": "본인인증한 사람의 이름이 입력한 차량 소유주명과 다를 때 (확인을 누르면 인증 수단 선택 화면으로 돌아감)",
+      "mocks": {
+        "POST /estimate/owner-auth/*/auth-types/phone-auth/me": {
+          "body": {
+            "authenticated": false,
+            "reason": "VERIFY_NAME_MISMATCHED"
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "other-fail",
+      "title": "모달 · 소유주 인증 미완료",
+      "when": "본인인증은 했지만 다른 이유로 소유주 인증이 되지 않았을 때 (서버가 준 사유 코드가 제목에 그대로 노출)",
+      "mocks": {
+        "POST /estimate/owner-auth/*/auth-types/phone-auth/me": {
+          "body": {
+            "authenticated": false,
+            "reason": "VERIFY_FAILED"
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 1000
+        }
+      ],
+      "note": "제목이 '인증상태: {reason}'으로 서버 사유 코드를 그대로 보여 줍니다(match/index.tsx:123-130). VERIFY_FAILED는 예시로 넣은 값이며 실제 사유 코드 목록은 코드에서 확인하지 못했습니다."
+    }
+  ]
+}

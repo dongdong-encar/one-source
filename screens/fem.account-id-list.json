@@ -1,0 +1,93 @@
+{
+	"service": "fem",
+	"route": "/account/id/list",
+	"entry": "/account/find/id",
+	"source": "services/fem/src/pages/accountManagement/Id/IdList/index.js",
+	"title": "아이디 찾기 · 찾은 아이디 목록",
+	"mocks": {
+		"POST /user/help/id/EMAIL": {
+			"body": [
+				{
+					"id": "honggildong",
+					"socials": [],
+					"signUpAt": "2020-03-15T10:00:00"
+				},
+				{
+					"id": "hong_sns",
+					"socials": [
+						{
+							"socialSite": "KAKAO"
+						},
+						{
+							"socialSite": "NAVER"
+						}
+					],
+					"signUpAt": "2023-11-02T10:00:00"
+				}
+			]
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "일치하는 아이디가 여러 개일 때",
+			"when": "이메일 인증 화면에서 이름과 이메일을 입력하고 '확인'을 눌러, 일반 아이디와 소셜 연동 아이디가 함께 조회된 경우",
+			"steps": [
+				{
+					"fill": [
+						"#name",
+						"홍길동"
+					]
+				},
+				{
+					"fill": [
+						"#email",
+						"hong@example.com"
+					]
+				},
+				{
+					"click": "button:has-text(\"확인\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "single",
+			"title": "일치하는 아이디가 하나일 때",
+			"when": "이름과 이메일로 조회했더니 소셜 연동이 없는 아이디 하나만 나온 경우",
+			"mocks": {
+				"POST /user/help/id/EMAIL": {
+					"body": [
+						{
+							"id": "honggildong",
+							"socials": [],
+							"signUpAt": "2020-03-15T10:00:00"
+						}
+					]
+				}
+			},
+			"steps": [
+				{
+					"fill": [
+						"#name",
+						"홍길동"
+					]
+				},
+				{
+					"fill": [
+						"#email",
+						"hong@example.com"
+					]
+				},
+				{
+					"click": "button:has-text(\"확인\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

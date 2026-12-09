@@ -1,0 +1,258 @@
+{
+  "service": "fem",
+  "route": "/my/affiliate/usage",
+  "source": "services/fem/src/pages/my/affiliate/AffiliateUsagePage.js",
+  "title": "상사제휴 · 제휴상품 이용 내역(딜러별 청구)",
+  "now": "2026-12-15T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /legacy/user/admin/server/time": {
+      "body": "2026-12-15T10:00:00+09:00"
+    },
+    "GET /v2/partnership/calculate/maintenance": {
+      "body": {
+        "inMaintenance": false,
+        "nextStartDateTime": "2026-12-15T23:30:00",
+        "nextEndDateTime": "2026-12-16T00:30:00"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "name": "홍길동",
+        "grade": "DEALER"
+      }
+    },
+    "GET /legacy/user/info/encar/simple": {
+      "body": [
+        {
+          "firmCd": "F001",
+          "firmNm": "가짜모터스",
+          "affiliationType": "FIRM"
+        }
+      ]
+    },
+    "GET /legacy/cooperation/firm/bill/summary/*/*/dealer": {
+      "body": {
+        "isConfirmedDealerUsage": false,
+        "usageCarTypes": [
+          {
+            "carType": "CAR_DOMESTIC",
+            "usageCount": 2
+          }
+        ],
+        "usageProds": [
+          {
+            "prodCd": "P01",
+            "prodNm": "엔카진단 일반",
+            "paymentAmount": 110000,
+            "usageCount": 2
+          }
+        ],
+        "adjustmentCounts": [],
+        "noShowCount": 0,
+        "noShowAmount": 0
+      }
+    },
+    "GET /legacy/cooperation/firm/bill/targets/*/*/cars-grouping": {
+      "body": {
+        "list": [
+          {
+            "carId": 38000001,
+            "id": "mockuser",
+            "name": "홍길동",
+            "carType": "C",
+            "carNo": "12가3456",
+            "manufacturerNm": "현대",
+            "modelNm": "쏘나타 (DN8)",
+            "prodnm": "엔카진단 일반",
+            "carPrice": 24500000,
+            "payamt": 55000,
+            "webresStat": "신규",
+            "frstrgsdtString": "2026-12-03",
+            "issuedateString": "2026-12-03",
+            "status": null
+          },
+          {
+            "carId": 38000003,
+            "id": "mockuser",
+            "name": "홍길동",
+            "carType": "C",
+            "carNo": "56다7890",
+            "manufacturerNm": "제네시스",
+            "modelNm": "G80 (RG3)",
+            "prodnm": "엔카진단 일반",
+            "carPrice": 52000000,
+            "payamt": 55000,
+            "webresStat": "신규",
+            "frstrgsdtString": "2026-12-11",
+            "issuedateString": "2026-12-11",
+            "status": null
+          }
+        ]
+      }
+    },
+    "GET /v2/partnership/firm/*": {
+      "body": {
+        "diagnosis2PlusUseFlag": false
+      }
+    },
+    "GET /legacy/cooperation/adjustment/type/categories": {
+      "body": [
+        {
+          "categoryId": 1,
+          "categoryNm": "중복 등록",
+          "isActive": true
+        },
+        {
+          "categoryId": 2,
+          "categoryNm": "등록 취소",
+          "isActive": true
+        },
+        {
+          "categoryId": 9,
+          "categoryNm": "기타",
+          "isActive": true
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "이번 달 청구 내역 · 확인 전",
+      "when": "상사 제휴 딜러가 이번 달 제휴상품 이용 내역을 처음 열었을 때. 국산·수입·화물 등록대수 차트와 상품별 금액, 총 이용금액과 '확인' 버튼, 차량별 내역과 '조정신청' 버튼이 보인다",
+      "note": "상사 제휴 딜러 로그인 필요(pages/my/affiliate/AffiliateUsagePage.js checkAuth·unAuthToLogin). 년·월 쿼리가 없으면 서버 시각(GET /legacy/user/admin/server/time, 2026-12-15 고정)의 달로 주소를 바꾼다(containers/my/affiliate/UsageContainer.js). 상사 정보 GET /legacy/user/info/encar/simple의 [0].firmCd·firmNm·affiliationType, 딜러 통계 GET /legacy/cooperation/firm/bill/summary/{상사}/{년-월}/dealer(isConfirmedDealerUsage·usageCarTypes·usageProds·adjustmentCounts·noShowCount·noShowAmount), 차량 목록 …/targets/{상사}/{년-월}/cars-grouping?id=딜러(list[]), GET /v2/partnership/firm/{상사}(diagnosis2PlusUseFlag), 조정사유 GET /legacy/cooperation/adjustment/type/categories([].categoryId·categoryNm, components/my/affiliate/PaymentDealerDetailList). 응답 모양은 같은 API를 쓰는 services/partner/src/api/types/affiliate.ts(GetFirmBillSummaryDealerResponse·GetFirmBillTargetsByCarResponse·GetAdjustmentCategoriesResponse)를 따랐고, noShowCount·noShowAmount는 fem 코드가 읽는 필드라 추가했다. 차량 행 webresStat 값 '신규'와 조정사유 이름은 예시가 없어 지어 넣었다(추측). 점검 여부 GET /v2/partnership/calculate/maintenance(inMaintenance:false)."
+    },
+    {
+      "id": "adjust-layer",
+      "title": "레이어 · 금액조정 신청",
+      "when": "차량 행의 '조정신청'을 누른 직후. 조정사유를 고르는 레이어가 뜬다",
+      "note": "이번 달이고 확인 전일 때만 '조정신청' 버튼이 있다(components/my/affiliate/DealerUsage enableAdjustment).",
+      "steps": [
+        {
+          "click": "button:has-text(\"조정신청\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "adjusting",
+      "title": "조정 중인 차량이 있을 때",
+      "when": "금액조정을 신청해 컨설턴트가 처리 중인 차량이 있는 경우. 해당 차량에 '조정중'이 표시되고 '조정중 1대'가 집계되며 '확인' 버튼은 누를 수 없다",
+      "note": "차량 행 status READY → '조정중'(PaymentDealerDetailList statusText), 통계 adjustmentCounts의 status READY 건수로 확인 버튼 비활성(DealerUsage).",
+      "mocks": {
+        "GET /legacy/cooperation/firm/bill/summary/*/*/dealer": {
+          "body": {
+            "isConfirmedDealerUsage": false,
+            "usageCarTypes": [
+              {
+                "carType": "CAR_DOMESTIC",
+                "usageCount": 2
+              }
+            ],
+            "usageProds": [
+              {
+                "prodCd": "P01",
+                "prodNm": "엔카진단 일반",
+                "paymentAmount": 110000,
+                "usageCount": 2
+              }
+            ],
+            "adjustmentCounts": [
+              {
+                "status": "READY",
+                "usageCount": 1,
+                "adjustmentAmount": 0,
+                "discountedAmount": 0
+              }
+            ],
+            "noShowCount": 0,
+            "noShowAmount": 0
+          }
+        },
+        "GET /legacy/cooperation/firm/bill/targets/*/*/cars-grouping": {
+          "body": {
+            "list": [
+              {
+                "carId": 38000001,
+                "id": "mockuser",
+                "name": "홍길동",
+                "carType": "C",
+                "carNo": "12가3456",
+                "manufacturerNm": "현대",
+                "modelNm": "쏘나타 (DN8)",
+                "prodnm": "엔카진단 일반",
+                "carPrice": 24500000,
+                "payamt": 55000,
+                "webresStat": "신규",
+                "frstrgsdtString": "2026-12-03",
+                "issuedateString": "2026-12-03",
+                "status": "READY"
+              },
+              {
+                "carId": 38000003,
+                "id": "mockuser",
+                "name": "홍길동",
+                "carType": "C",
+                "carNo": "56다7890",
+                "manufacturerNm": "제네시스",
+                "modelNm": "G80 (RG3)",
+                "prodnm": "엔카진단 일반",
+                "carPrice": 52000000,
+                "payamt": 55000,
+                "webresStat": "신규",
+                "frstrgsdtString": "2026-12-11",
+                "issuedateString": "2026-12-11",
+                "status": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "confirmed",
+      "title": "이용금액 확인을 마친 달",
+      "when": "딜러가 이미 '확인'을 눌러 이용금액을 확정한 경우. 버튼 대신 '확인완료'가 보이고 조정신청 칸은 '-'로 바뀐다",
+      "note": "통계 isConfirmedDealerUsage가 true일 때(DealerUsage).",
+      "mocks": {
+        "GET /legacy/cooperation/firm/bill/summary/*/*/dealer": {
+          "body": {
+            "isConfirmedDealerUsage": true,
+            "usageCarTypes": [
+              {
+                "carType": "CAR_DOMESTIC",
+                "usageCount": 2
+              }
+            ],
+            "usageProds": [
+              {
+                "prodCd": "P01",
+                "prodNm": "엔카진단 일반",
+                "paymentAmount": 110000,
+                "usageCount": 2
+              }
+            ],
+            "adjustmentCounts": [],
+            "noShowCount": 0,
+            "noShowAmount": 0
+          }
+        }
+      }
+    }
+  ]
+}

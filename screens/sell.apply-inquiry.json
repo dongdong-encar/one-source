@@ -1,0 +1,75 @@
+{
+  "service": "sell",
+  "route": "/apply/inquiry",
+  "source": "services/sell/src/pages/apply/inquiry/index.tsx",
+  "title": "비회원 신청 조회 · 이름·휴대전화번호 입력",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "이름 입력 전",
+      "when": "비회원 신청 조회에 처음 들어왔을 때 (다음 버튼 비활성)"
+    },
+    {
+      "id": "name-typed",
+      "title": "이름 입력",
+      "when": "이름을 입력했을 때 (다음 버튼 활성)",
+      "steps": [
+        {
+          "fill": [
+            "#name",
+            "홍길동"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "title": "휴대전화번호 입력 전",
+      "when": "이름을 입력하고 다음을 눌렀을 때 (조회하기 버튼 비활성)",
+      "steps": [
+        {
+          "fill": [
+            "#name",
+            "홍길동"
+          ]
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "phone-typed",
+      "title": "휴대전화번호 입력",
+      "when": "휴대전화번호 11자리를 입력했을 때 (조회하기 버튼 활성)",
+      "steps": [
+        {
+          "fill": [
+            "#name",
+            "홍길동"
+          ]
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "fill": [
+            "#phone",
+            "01000000000"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ]
+}

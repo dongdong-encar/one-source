@@ -1,0 +1,21 @@
+{
+  "service": "sell",
+  "route": "/apply/re-estimate/complete",
+  "source": "services/sell/src/pages/apply/re-estimate/complete/index.tsx",
+  "title": "비교견적 재견적 · 신청 완료",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1",
+    "from": "retry"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "재견적 신청 완료",
+      "when": "비교견적 재견적 신청을 마쳤을 때. 확인을 누르면 신청 상세(믿고+·프로 재견적이면 진행현황)로, 닫기를 누르면 내차팔기 홈으로 이동",
+      "note": "API 호출 없는 정적 화면(re-estimate/complete/index.tsx). from 값(retry/retrySelfToPlus/retryPlusToPlus/retryProToPro)에 따라 확인 버튼의 이동 주소와 통계 screenname만 달라지고 화면은 같다. 여기서는 from=retry."
+    }
+  ]
+}

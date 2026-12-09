@@ -1,0 +1,141 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/method/create-account/type/[applicationId]",
+  "entry": "/encar-pay/method/identify/1001",
+  "source": "services/fem/src/pages/encarpay/method/EncarpayMethodCreateAccountTypePage.js",
+  "title": "홈서비스 최종 결제 · 잔금 입금 방법 선택",
+  "mocks": {
+    "POST /home/applications/*/payment-methods/possibility": {
+      "status": 400,
+      "body": {
+        "code": "ALREADY_EXIST_SELECTED_PAYMENT_METHOD"
+      }
+    },
+    "GET /home/applications/*/payments/completions/amounts": {
+      "body": {
+        "paymentCompleteAmount": 300000
+      }
+    },
+    "GET /home/applications/*": {
+      "body": {
+        "id": 1001,
+        "applicant": {
+          "nominees": [
+            {
+              "phone": "01000000000"
+            }
+          ]
+        },
+        "car": {
+          "carId": 10000001
+        },
+        "homeServiceCar": {
+          "car": {
+            "manufacturerNm": "현대",
+            "modelNm": "그랜저",
+            "badgeNm": "2.5 프리미엄"
+          }
+        },
+        "estimate": {
+          "carPrice": 20000000,
+          "transferCost": 1200000,
+          "sellingCost": 330000,
+          "transferAgencyFee": 33000,
+          "consignmentFee": 100000,
+          "fee": 300000
+        },
+        "encarPayLoan": {
+          "applicationId": 9001
+        },
+        "payment": {
+          "paymentV2": {
+            "transactionId": "mock-transaction-1"
+          },
+          "userPaymentMethod": "CASH"
+        }
+      }
+    },
+    "GET /v2/orders/transactions/*": {
+      "body": {
+        "payments": [
+          {
+            "paymentMethod": "VIRTUAL_ACCOUNT",
+            "status": "COMPLETE",
+            "amount": 300000,
+            "createdAt": "2026-11-20T10:00:00",
+            "account": {
+              "bank": "가짜은행",
+              "number": "000-000-000000"
+            }
+          }
+        ]
+      }
+    },
+    "GET /applications/*": {
+      "body": {
+        "application": {
+          "lastest_judgement": {
+            "amt": 2000,
+            "mons": 60,
+            "rate": 7.9,
+            "financialcorp": {
+              "nm": "가짜캐피탈"
+            }
+          }
+        }
+      }
+    },
+    "GET /installment-amount-per-month": {
+      "body": {
+        "instamtmons": 404570
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "현금 결제 선택 후 처음 들어왔을 때",
+      "when": "결제수단으로 현금을 고른 뒤 들어온 직후. 결제 필요 금액을 한 번에 입금할지 나눠서 입금할지 고른다",
+      "note": "주소를 직접 열면 본인확인 화면으로 돌려보내므로(hook/encarpay/useMethod.js initApplicationInfo) 본인확인 화면에서 번호를 입력하고 '다음'을 눌러 들어간다. 본인확인 응답 코드 ALREADY_EXIST_SELECTED_PAYMENT_METHOD + 신청서 userPaymentMethod=CASH + 계약금 외 발급 계좌 없음이면 이 화면으로 온다(EncarpayMethodIdentifyContainer.js handleIdentify). 결제수단 선택 화면에서 현금을 고르고 확정해도 같은 화면이다(EncarpayMethodPaymentContainer.js). 결제 필요 금액은 useMethod.js balanceAmount 계산값이며 신청서·금액은 가짜 값.",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "split-selected",
+      "title": "'나눠서 입금할게요'를 고른 상태",
+      "when": "입금 방법 중 '나눠서 입금할게요'를 눌러 '다음' 버튼이 켜진 상태",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:text-is(\"나눠서 입금할게요\")"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "service": "sell",
+  "route": "/apply/meetgo/consignment/done",
+  "source": "services/sell/src/pages/apply/meetgo/consignment/done/index.tsx",
+  "title": "믿고 · 탁송 신청 완료",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "id": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/inquiry/seller": {
+      "body": "U1"
+    },
+    "GET /estimate/read/front/seller/delivery/*": {
+      "body": {
+        "isCompleted": true,
+        "basicAddress": "서울 중구 통일로 16길",
+        "detailAddress": "A타워 18층",
+        "visitAt": "2026-12-10 13:00:00"
+      }
+    },
+    "GET /estimate/read/front/seller/progress/*/*": {
+      "body": {
+        "buyNowMetadata": {
+          "isReInquiry": false
+        },
+        "estimateProDetail": {
+          "plusInquiry": false
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "탁송 신청 완료",
+      "when": "믿고 진행 중 탁송지와 일정을 먼저 입력해 탁송 신청을 마쳤을 때 (탁송 일시와 명의자 정보 입력 안내 말풍선 노출)",
+      "note": "탁송 일시는 getInstantOfferDeliveryInfo 응답의 visitAt('YYYY-MM-DD HH:mm:ss')에서 월·일·시만 잘라 씁니다(meetgo/consignment/done/index.tsx). 진행상황 조회(getProAuctionDetail) 응답은 지표 전송에만 쓰여 화면에는 나타나지 않습니다."
+    },
+    {
+      "id": "bubble-closed",
+      "title": "말풍선 닫음",
+      "when": "명의자 정보 입력 안내 말풍선의 닫기를 눌렀을 때",
+      "steps": [
+        {
+          "click": "text=명의자 정보를 미리 입력하면 >> xpath=ancestor::*[.//button][1] >> button"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "no-date",
+      "title": "탁송 일시 조회 실패",
+      "when": "탁송 예약 정보 조회 API가 실패했을 때 (날짜·시간 없이 문구만 노출)",
+      "mocks": {
+        "GET /estimate/read/front/seller/delivery/*": {
+          "status": 500
+        }
+      }
+    },
+    {
+      "id": "no-temporary-id",
+      "title": "오류 화면 · 잘못된 접근",
+      "when": "주소에 temporaryId 없이 들어왔을 때",
+      "query": {
+        "temporaryId": ""
+      }
+    }
+  ]
+}

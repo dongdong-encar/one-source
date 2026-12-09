@@ -1,0 +1,116 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/reapply-intro",
+  "source": "services/fem/src/pages/encarpay/EncarpayReapplyIntroPage.js",
+  "title": "홈서비스 엔카페이 · 조회 전 안내",
+  "query": {
+    "carId": "10000001",
+    "customerLeadApplicationUuid": "mock-uuid-1",
+    "isCustomerLeadProcess": "Y",
+    "payment": "ENCAR_PAY"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "GET /home-service/applications/*/user-process": {
+      "body": {
+        "applicantUserId": "mockuser"
+      }
+    },
+    "GET /home-service/applications/*/estimates": {
+      "body": {
+        "carPrice": 20000000
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "엔카페이 · 지불 가능 여부 조회 안내",
+      "when": "홈서비스 진행 단계 화면(buy)에서 결제수단 엔카페이의 지불가능여부 조회를 시작하려고 들어온 직후. 조회 후 진행되는 4단계 절차와 '조회' 버튼이 보인다",
+      "note": "buy 진행 단계에서 들어오는 주소(isCustomerLeadProcess=Y, customerLeadApplicationUuid, carId, payment)로 연다. 로그인이 필요하고(hook/hs/useCustomerLead.js checkLogin) 신청자 확인 API GET /home-service/applications/{uuid}/user-process의 applicantUserId가 로그인 아이디와 같아야 한다(checkIsSameApplicant). 들어오면서 GET .../estimates로 견적을 저장하지만 이 화면은 그 값을 그리지 않아 carPrice만 넣었다(statics/encarpay/EncarpayReapplyIntro). 문구는 payment·loanVersion 값으로 고른다. 항목이 0.5초 간격으로 차례로 나타나(끝 3초) 다 나타날 때까지 기다린 뒤 찍는다.",
+      "steps": [
+        {
+          "wait": 3500
+        }
+      ]
+    },
+    {
+      "id": "encar-loan",
+      "title": "엔카 대출 · 한도 조회 안내",
+      "when": "결제수단이 엔카 대출(ENCAR_LOAN)일 때. 대출 한도와 금리 비교 절차를 안내한다",
+      "note": "엔카페이 한도 결과 화면에서 대출을 고르면 payment=ENCAR_LOAN으로 이 화면에 온다(containers/hs/HomeServiceEncarpayLimitResultContainer.js goToReapplyIntroByPayment).",
+      "query": {
+        "payment": "ENCAR_LOAN"
+      },
+      "steps": [
+        {
+          "wait": 3500
+        }
+      ]
+    },
+    {
+      "id": "free-interest",
+      "title": "무이자 할부 · 대출 한도 조회 안내",
+      "when": "엔카페이 6개월 무이자 할부(loanVersion=V2)를 고른 경우. 현대캐피탈 전용 상품이라는 안내가 붙는다",
+      "note": "payment=ENCAR_PAY + loanVersion=V2이면 무이자 문구(hook/encarpay/useApplyEncarpay.js isFreeInterestEncarPay).",
+      "query": {
+        "loanVersion": "V2"
+      },
+      "steps": [
+        {
+          "wait": 3500
+        }
+      ]
+    }
+  ]
+}

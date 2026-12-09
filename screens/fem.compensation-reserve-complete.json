@@ -1,0 +1,42 @@
+{
+	"service": "fem",
+	"route": "/compensation/reserve/complete",
+	"source": "services/fem/src/pages/compensation/CompensationReserveCompletePage.js",
+	"title": "헛걸음보상 · 방문예약 신청 완료",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "방문예약 신청이 완료됐을 때",
+			"when": "방문예약 신청 화면에서 '신청하기'를 눌러 예약이 접수된 직후",
+			"note": "API 없음. 신청 화면이 sessionStorage compensation_reserve_result에 {result, carId}를 저장하고 넘어온다(libs/compensationStorage.js, containers/compensation/CompensationReserveContainer.js handleSubmit). 신청 화면에서 눌러 들어오는 것과 같은 상태를 저장 값으로 만들었다. result가 SUCCESS면 체크 아이콘과 완료 문구(components/compensation/CompensationReserveComplete.js).",
+			"session": {
+				"compensation_reserve_result": {
+					"result": "SUCCESS",
+					"carId": "40000001"
+				}
+			}
+		},
+		{
+			"id": "duplicate",
+			"title": "이미 예약된 연락처일 때",
+			"when": "같은 휴대전화번호로 이미 방문예약이 신청되어 있어 중복으로 처리된 경우",
+			"note": "저장된 result가 DUPRES면 제목이 '이미 방문예약이 신청된 연락처예요'로 바뀌고 체크 아이콘이 없다(CompensationReserveComplete.js isSuccess).",
+			"group": "상태",
+			"session": {
+				"compensation_reserve_result": {
+					"result": "DUPRES",
+					"carId": "40000001"
+				}
+			}
+		},
+		{
+			"id": "invalid-access",
+			"title": "잘못된 접근 얼럿",
+			"when": "신청을 거치지 않고 주소를 직접 열었을 때 (저장된 예약 결과가 없음)",
+			"note": "저장 값이 없거나 SUCCESS·DUPRES가 아니면 '잘못된 접근입니다.' 얼럿 뒤 홈으로 보낸다(pages/compensation/CompensationReserveCompletePage.js:18).",
+			"group": "오류·얼럿",
+			"alert": "show"
+		}
+	]
+}

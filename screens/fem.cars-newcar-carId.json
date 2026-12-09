@@ -1,0 +1,405 @@
+{
+  "service": "fem",
+  "route": "/cars/newcar/[carId]",
+  "entry": "/cars/newcar/10000001",
+  "source": "services/fem/src/pages/cars/NewcarPage.js",
+  "title": "신차대비 가격",
+  "now": "2026-12-04T10:00:00+09:00",
+  "mocks": {
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [
+            "C01",
+            "C02"
+          ],
+          "tuning": []
+        },
+        "photos": [],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    },
+    "GET /v1/readside/vehicles/car/*/options/choice": {
+      "body": [
+        {
+          "optionCd": "C01",
+          "optionName": "파노라마 선루프",
+          "price": 110,
+          "description": "앞좌석과 뒷좌석 천장 전체가 유리로 된 선루프입니다."
+        },
+        {
+          "optionCd": "C02",
+          "optionName": "현대 스마트센스 II",
+          "price": 150,
+          "description": null
+        },
+        {
+          "optionCd": "C03",
+          "optionName": "헤드업 디스플레이",
+          "price": 100,
+          "description": null
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택옵션 포함 신차가 비교",
+      "when": "차량상세에서 신차대비 가격 보기를 눌렀을 때 (출고 시 선택옵션 2종이 등록된 매물)",
+      "steps": [
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "id": "no-choice",
+      "title": "선택옵션 미포함",
+      "when": "선택옵션이 등록되지 않은 매물일 때 (등급 기준 신차가만으로 비교)",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "vehicleType": "CAR",
+            "vehicleNo": "12가3456",
+            "category": {
+              "domestic": true,
+              "importType": null,
+              "originPrice": 3112,
+              "warranty": null,
+              "manufacturerCd": "001",
+              "manufacturerName": "현대",
+              "manufacturerEnglishName": "Hyundai",
+              "modelGroupCd": "004",
+              "modelGroupName": "그랜저",
+              "modelGroupEnglishName": "Grandeur",
+              "modelCd": "106",
+              "modelName": "그랜저 IG",
+              "gradeCd": "001",
+              "gradeName": "가솔린 2.4",
+              "gradeDetailCd": "001",
+              "gradeDetailName": "프리미엄",
+              "formYear": "2019",
+              "yearMonth": "201810"
+            },
+            "spec": {
+              "mileage": 68000,
+              "fuelCd": "001",
+              "fuelName": "가솔린",
+              "transmissionName": "오토",
+              "colorName": "흰색",
+              "bodyName": "대형차",
+              "tradeType": null,
+              "tradeOwnerType": null,
+              "tradeCompanyName": null
+            },
+            "advertisement": {
+              "status": "ADVERTISE",
+              "salesStatus": null,
+              "advertisementType": "NORMAL",
+              "price": 1850,
+              "oneLineText": null,
+              "trust": [],
+              "hotMark": [],
+              "encarCheck": false,
+              "directInspected": false,
+              "deemedExtendWarranty": false,
+              "verification": {
+                "reportExists": false,
+                "reportVersion": null
+              },
+              "innerPanorama": {
+                "available": false,
+                "thumbnail": null,
+                "photos": []
+              },
+              "underBodyPhotos": []
+            },
+            "contact": {
+              "userId": "dealer01",
+              "userType": "DEALER",
+              "contactType": null,
+              "no": "050-0000-0000",
+              "address": "경기 수원시 권선구 000",
+              "isVerifyOwner": false
+            },
+            "manage": {
+              "dummy": false,
+              "dummyVehicleId": null,
+              "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+            },
+            "condition": {
+              "accident": {
+                "recordView": false,
+                "resumeView": false
+              },
+              "inspection": {
+                "formats": []
+              }
+            },
+            "options": {
+              "standard": [
+                "010",
+                "032",
+                "058",
+                "022",
+                "034",
+                "085"
+              ],
+              "choice": [],
+              "tuning": []
+            },
+            "photos": [],
+            "partnership": {
+              "brand": false,
+              "certifiedBrand": null,
+              "rent": null,
+              "lease": null,
+              "testdrive": null,
+              "dealer": {
+                "visitReservation": false,
+                "firm": {
+                  "diag2Partnered": false,
+                  "meetgoCenters": []
+                }
+              }
+            },
+            "view": {
+              "encarDiagnosis": null,
+              "encarMeetGo": null
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "id": "no-price",
+      "title": "신차가 정보 없음",
+      "when": "신차 가격 정보가 없는 매물의 주소로 들어왔을 때",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "vehicleType": "CAR",
+            "vehicleNo": "12가3456",
+            "category": {
+              "domestic": true,
+              "importType": null,
+              "originPrice": 0,
+              "warranty": null,
+              "manufacturerCd": "001",
+              "manufacturerName": "현대",
+              "manufacturerEnglishName": "Hyundai",
+              "modelGroupCd": "004",
+              "modelGroupName": "그랜저",
+              "modelGroupEnglishName": "Grandeur",
+              "modelCd": "106",
+              "modelName": "그랜저 IG",
+              "gradeCd": "001",
+              "gradeName": "가솔린 2.4",
+              "gradeDetailCd": "001",
+              "gradeDetailName": "프리미엄",
+              "formYear": "2019",
+              "yearMonth": "201810"
+            },
+            "spec": {
+              "mileage": 68000,
+              "fuelCd": "001",
+              "fuelName": "가솔린",
+              "transmissionName": "오토",
+              "colorName": "흰색",
+              "bodyName": "대형차",
+              "tradeType": null,
+              "tradeOwnerType": null,
+              "tradeCompanyName": null
+            },
+            "advertisement": {
+              "status": "ADVERTISE",
+              "salesStatus": null,
+              "advertisementType": "NORMAL",
+              "price": 1850,
+              "oneLineText": null,
+              "trust": [],
+              "hotMark": [],
+              "encarCheck": false,
+              "directInspected": false,
+              "deemedExtendWarranty": false,
+              "verification": {
+                "reportExists": false,
+                "reportVersion": null
+              },
+              "innerPanorama": {
+                "available": false,
+                "thumbnail": null,
+                "photos": []
+              },
+              "underBodyPhotos": []
+            },
+            "contact": {
+              "userId": "dealer01",
+              "userType": "DEALER",
+              "contactType": null,
+              "no": "050-0000-0000",
+              "address": "경기 수원시 권선구 000",
+              "isVerifyOwner": false
+            },
+            "manage": {
+              "dummy": false,
+              "dummyVehicleId": null,
+              "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+            },
+            "condition": {
+              "accident": {
+                "recordView": false,
+                "resumeView": false
+              },
+              "inspection": {
+                "formats": []
+              }
+            },
+            "options": {
+              "standard": [
+                "010",
+                "032",
+                "058",
+                "022",
+                "034",
+                "085"
+              ],
+              "choice": [],
+              "tuning": []
+            },
+            "photos": [],
+            "partnership": {
+              "brand": false,
+              "certifiedBrand": null,
+              "rent": null,
+              "lease": null,
+              "testdrive": null,
+              "dealer": {
+                "visitReservation": false,
+                "firm": {
+                  "diag2Partnered": false,
+                  "meetgoCenters": []
+                }
+              }
+            },
+            "view": {
+              "encarDiagnosis": null,
+              "encarMeetGo": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}

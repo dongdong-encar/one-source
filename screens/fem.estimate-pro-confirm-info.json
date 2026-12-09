@@ -1,0 +1,213 @@
+{
+  "service": "fem",
+  "route": "/estimate/pro/confirm-info",
+  "source": "services/fem/src/pages/estimate/ProConfirmInfoPage/index.js",
+  "title": "비교견적 믿고 신청 · 진단 장소·일시·연락처 입력",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "estimateId": "1001",
+    "temporaryId": "T1",
+    "carNumber": "12가3456"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {}
+    },
+    "GET /legacy/user/admin/server/time": {
+      "body": "2026-12-04T10:00:00+09:00"
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "name": "홍길동",
+        "phone": "010-0000-0000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /estimate-pro/third-party/reservation/*/exists": {
+      "body": false
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "AUTHENTICATED",
+        "remainingSeconds": 0
+      }
+    },
+    "GET /location/search/*": {
+      "body": [
+        {
+          "buildingCd": "B0000000001",
+          "postCd": "06236",
+          "address": "서울 강남구 테헤란로 000 (역삼동, 가나빌딩)",
+          "landAddress": "서울 강남구 역삼동 000-0",
+          "roadPart": "서울 강남구 테헤란로 000",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        },
+        {
+          "buildingCd": "B0000000002",
+          "postCd": "06237",
+          "address": "서울 강남구 테헤란로 001 (역삼동, 다라타워)",
+          "landAddress": "서울 강남구 역삼동 000-1",
+          "roadPart": "서울 강남구 테헤란로 001",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        }
+      ]
+    },
+    "GET /estimate-pro/reservation/check-possible-inquiry/by-area": {
+      "body": {
+        "reservationCheckType": "CHECK_OK"
+      }
+    },
+    "GET /estimate/read/front/seller/reservation/v2/possible-time": {
+      "body": {
+        "result": {
+          "2026-12-05": [],
+          "2026-12-07": [
+            "10:00",
+            "11:00",
+            "14:00",
+            "15:00",
+            "16:00"
+          ],
+          "2026-12-08": [
+            "09:00",
+            "10:00",
+            "13:00",
+            "17:00"
+          ],
+          "2026-12-10": [
+            "11:00",
+            "15:00"
+          ]
+        }
+      }
+    },
+    "GET /estimate/read/front/seller/reservation/v2/check-availability": {
+      "body": true
+    },
+    "GET /estimate/dayoff": {
+      "body": []
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입력 전 (출장 진단 받기)",
+      "when": "로그인한 개인 회원이 믿고 신청 화면에 들어와 첫 안내 레이어를 닫은 직후. 아직 주소·일시를 고르지 않음",
+      "note": "진입 쿼리 estimateId·temporaryId·carNumber (ProConfirmInfoContainer.js:38). 처음 들어오면 안내 레이어가 먼저 뜨므로(intro 케이스) 확인을 눌러 닫은 상태를 대표로 찍었다. 로그인: 쿠키 X-Auth-Token-Encar + GET /user/v2/me/details(id,name,phone,grade — 같은 파일 862-878). 직거래 믿고 여부 GET /estimate-pro/third-party/reservation/{id}/exists=false, 재진입 가능 GET /estimate/{id}/registration-possibility=true (ProConfirmInfoPage.js:76-115). 소유주 인증 GET /estimate/owner-auth/{id}/status=AUTHENTICATED 라 소유주 번호 입력란 없음(packages/api/src/libs/checkOwnerVerification.ts:27-33). 비로그인도 이 화면을 볼 수 있으나(Layout isPassAuth) 찍지 않음.",
+      "steps": [
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "intro",
+      "title": "첫 진입 안내 레이어",
+      "when": "믿고 신청 화면에 처음 들어왔을 때 (주소를 아직 고르지 않은 상태면 항상 뜸)",
+      "group": "레이어·안내",
+      "note": "useEstimateIntroLayer initialOpen = 주소 미입력 && 탭 변경 전 (ProConfirmInfoContainer.js:113-120). type MEETGO."
+    },
+    {
+      "id": "filled",
+      "title": "주소·일시 선택 완료 (신청 버튼 활성)",
+      "when": "출장 주소와 방문 일시를 고르고 돌아왔을 때. 로그인 회원 정보의 이름·휴대전화번호가 채워져 신청 버튼이 켜짐",
+      "note": "주소 화면(/estimate/pro/apply/address)과 일시 화면(/estimate/pro/apply/visit-date)을 실제로 거쳐 돌아온 상태. 일시 응답: GET /estimate/read/front/seller/reservation/v2/possible-time 의 result{날짜:[시간]} (store/modules/estimate.js:301-313).",
+      "steps": [
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "button:has-text(\"지번, 도로명, 건물명으로 검색\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "#addressList button >> nth=0"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#detailPart",
+            "101호"
+          ]
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "button:has-text(\"날짜 입력\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"14:00\")"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "id": "already-apply",
+      "title": "이미 신청 완료 안내 레이어",
+      "when": "이미 믿고 신청을 마친 견적으로 이 화면에 다시 들어왔을 때",
+      "group": "오류·얼럿",
+      "note": "GET /estimate/{id}/registration-possibility 가 false → already_apply 레이어 (ProConfirmInfoPage.js:103-111). 확인을 누르면 /estimate 로 이동.",
+      "mocks": {
+        "GET /estimate/*/registration-possibility": {
+          "body": false
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"확인\") >> nth=-1"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ]
+}

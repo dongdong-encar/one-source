@@ -1,0 +1,138 @@
+{
+  "service": "fem",
+  "route": "/escrow/application/cars/[carId]/form",
+  "entry": "/escrow/application/cars/10000001/estimate",
+  "source": "services/fem/src/pages/escrow/application/EscrowApplicationFormPage.js",
+  "title": "홈서비스 방문 픽업 신청 · 신청주문서",
+  "now": "2026-12-07T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "phone": "01000000000",
+        "birth": "19900101"
+      }
+    },
+    "GET /legacy/usedcar/sale/car/*/simple": {
+      "body": {
+        "carId": 10000001,
+        "manufacturerNm": "현대",
+        "modelNm": "그랜저 IG",
+        "badgeNm": "가솔린 2.4",
+        "badgeDetailNm": "프리미엄",
+        "carNo": "12가3456",
+        "year": "201810",
+        "mileage": 68000,
+        "location": "경기",
+        "price": 1850,
+        "imported": false
+      }
+    },
+    "GET /escrow/cars/*/extended-warranties": {
+      "body": [
+        {
+          "code": "E03",
+          "month": 6,
+          "cost": 330000
+        },
+        {
+          "code": "E03",
+          "month": 3,
+          "cost": 200000
+        }
+      ]
+    },
+    "GET /escrow/cars/*/applications/conditions": {
+      "body": {
+        "apply": true,
+        "userApply": true,
+        "carApply": true,
+        "condition": true,
+        "homeServiceCarActive": true,
+        "onSale": true
+      }
+    },
+    "GET /escrow/cars/*/estimates": {
+      "body": {
+        "carPrice": 18500000,
+        "userFee": 92500,
+        "transferCost": 1200000,
+        "sellingCost": 330000,
+        "transferAgencyFee": 0,
+        "extendedWarrantyCost": 330000,
+        "downPayment": 1000000
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "전액현금으로 신청서를 쓸 때",
+      "when": "결제방법에서 전액현금을 고르고 다음을 눌러 들어온 신청주문서 첫 화면",
+      "steps": [
+        {
+          "click": "button:has-text(\"전액현금\")"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "empty-submit",
+      "title": "빈 칸으로 다음을 눌렀을 때",
+      "when": "필수 항목을 채우지 않고 맨 아래 '다음'을 눌렀을 때. 휴대번호 인증·이메일·이름 등 항목 아래 빨간 오류 문구가 보인다(위쪽 신청자 정보 부분)",
+      "steps": [
+        {
+          "click": "button:has-text(\"전액현금\")"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "scroll": "text=휴대번호 인증을 확인해주세요."
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "query": {
+    "extendedWarrantyMonth": "6"
+  },
+  "note": "결제방법(paymentMethods)이 redux에만 있어 주소로 바로 열면 '결제 방법이 선택되지 않았습니다' 얼럿 후 이탈(containers/escrow/application/EscrowApplicationFormContainer.js). 그래서 결제방법 선택 화면에서 전액현금→다음으로 앱 안 이동해 진입. 엔카페이는 /encar-pay/verification 외부 인증을 거쳐야 해 재현하지 않음. 가짜 응답은 결제방법 선택 화면과 동일."
+}

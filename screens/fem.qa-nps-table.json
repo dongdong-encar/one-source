@@ -1,0 +1,96 @@
+{
+  "service": "fem",
+  "route": "/qa/nps-table",
+  "source": "services/fem/src/pages/qa/NpsTablePage/index.js",
+  "title": "NPS 현황 테이블 (QA 전용)",
+  "note": "App.js에서 prod/staging 배포에는 라우트가 등록되지 않는 QA 전용 화면. 행은 GET /report/satisfaction/survey/admin/events(SatisfactionSurveyAdminEvent[] = packages/api/src/common/api-gateway/api-report.ts:185)에 코드 안 위키 표(npsSurveyTableData.js WIKI_SURVEY_OVERLAYS)를 개발 eventId로 합친다. 이벤트마다 GET /report/satisfaction/survey/events/{id}로 설문지 구조(pages 유무)를 보고 링크 종류를 정한다(useSurveyStructures.js). 이벤트 값(title·subject 등)은 화면 확인용 가짜 값이다.",
+  "mocks": {
+    "GET /report/satisfaction/survey/admin/events": {
+      "body": [
+        {
+          "id": 1,
+          "title": "엔카 구매문의 만족도 조사",
+          "subject": "inquirySatisfaction-instant",
+          "comment": "통화 10~30초",
+          "dataKey": "enquiry",
+          "eventName": "ENQUIRY_RECEIVED",
+          "eventType": "NPS",
+          "createdAt": 1727308800000
+        },
+        {
+          "id": 5,
+          "title": "엔카믿고 구매 만족도 조사",
+          "subject": "inquirySatisfaction-meetgo",
+          "comment": "배송 구매확정",
+          "dataKey": "meetgo",
+          "eventName": "MEETGO_DELIVERY_BUY",
+          "eventType": "NPS",
+          "createdAt": 1727308800000
+        },
+        {
+          "id": 22,
+          "title": "엔카믿고 신청 만족도 조사",
+          "subject": "inquirySatisfaction-meetgo-request",
+          "comment": "배송 신청 완료",
+          "dataKey": "meetgo",
+          "eventName": "MEETGO_DELIVERY_REQUEST",
+          "eventType": "NPS",
+          "createdAt": 1727308800000
+        },
+        {
+          "id": 99,
+          "title": "QA 시험용 설문",
+          "subject": "customerSatisfactionScore-qa",
+          "comment": "",
+          "dataKey": "qa",
+          "eventName": "QA_TEST",
+          "eventType": "CSAT",
+          "createdAt": 1764547200000
+        }
+      ]
+    },
+    "GET /report/satisfaction/survey/events/*": {
+      "body": {
+        "pages": [
+          {}
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "설문 상세 표",
+      "when": "개발·QA 환경에서 진행 중인 NPS·CSAT 설문 현황을 볼 때. API 이벤트 목록과 위키 내용을 합친 표가 나온다",
+      "note": "'04. 설문 상세' 위치로 스크롤. id 1·5·22는 위키와 짝이 맞는 'API+위키' 행, 99는 'API만' 행. 지금 위키 표에는 devEventIds가 빈 항목이 없어 '위키만' 행은 0건.",
+      "steps": [
+        {
+          "scroll": "h2:has-text(\"04. 설문 상세\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "api-error",
+      "title": "오류 · API 조회 실패",
+      "when": "이벤트 목록 API가 실패하면 'API 조회 실패 … 위키 데이터만 표시합니다' 안내가 나오고 표는 머리글만 남는다",
+      "note": "useNpsAdminEvents.js catch → error, NpsTablePage.js summary 문구. 행은 API 이벤트 기준이라 실패 시 위키 전용 행(devEventIds 빈 항목)만 남는데, 현재 위키 표에는 그런 항목이 없어 빈 표가 된다.",
+      "mocks": {
+        "GET /report/satisfaction/survey/admin/events": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "scroll": "h2:has-text(\"04. 설문 상세\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

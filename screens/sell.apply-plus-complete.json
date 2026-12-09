@@ -1,0 +1,48 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/complete",
+  "source": "services/sell/src/pages/apply/plus/complete/index.tsx",
+  "title": "믿고+ 신청 · 신청 완료",
+  "query": { "temporaryId": "T1", "seqnum": "1", "uniqueId": "U1" },
+  "mocks": {
+    "GET /user/v2/me/details": { "status": 401 },
+    "GET /site": { "body": {} },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": { "temporaryId": "T1", "estimateId": 1, "estimateCarInfo": { "plateNumber": "12가3456" }, "thirdEstimatePrice": 2350, "hopePrice": 2400, "plusEstimateAiAnalyze": { "resultType": "REVIEW" } }
+    },
+    "GET /estimate/owner-auth/*/status": { "body": { "status": "AUTHENTICATED" } }
+  },
+  "cases": [
+    { "id": "review", "title": "담당자 확인 후 경매", "when": "AI 심사 결과가 VALID가 아니고 소유주 인증이 끝난 경우" },
+    {
+      "id": "review-verify-wait",
+      "title": "담당자 확인 + 소유주 인증 대기",
+      "when": "AI 심사 결과가 VALID가 아니고 소유주 인증이 대기·만료·미요청인 경우",
+      "mocks": { "GET /estimate/owner-auth/*/status": { "body": { "status": "PENDING" } } }
+    },
+    {
+      "id": "valid",
+      "title": "즉시 경매 진행",
+      "when": "AI 심사 VALID, 소유주 인증 완료",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": { "temporaryId": "T1", "estimateId": 1, "estimateCarInfo": { "plateNumber": "12가3456" }, "thirdEstimatePrice": 2350, "hopePrice": 2400, "plusEstimateAiAnalyze": { "resultType": "VALID" } }
+        }
+      }
+    },
+    {
+      "id": "valid-verify-wait",
+      "title": "즉시 경매 + 소유주 인증 대기",
+      "when": "AI 심사 VALID, 소유주 인증이 대기·만료·미요청인 경우",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": { "temporaryId": "T1", "estimateId": 1, "estimateCarInfo": { "plateNumber": "12가3456" }, "thirdEstimatePrice": 2350, "hopePrice": 2400, "plusEstimateAiAnalyze": { "resultType": "VALID" } }
+        },
+        "GET /estimate/owner-auth/*/status": { "body": { "status": "PENDING" } }
+      }
+    },
+    { "id": "retry-from-kakao", "title": "알림톡 재진입 · 심사 요청 완료", "when": "알림톡에서 재심사 요청으로 들어온 경우 (from=retryFromKakao)", "query": { "from": "retryFromKakao" } },
+    { "id": "toast-verified", "title": "토스트 · 인증 완료", "when": "소유주 인증을 마치고 돌아온 경우 (openToast=true)", "query": { "openToast": "true" } },
+    { "id": "owner-auth-fail", "title": "얼럿 · 소유주인증 검증 오류", "when": "소유주 인증 상태 조회 API가 실패했을 때", "mocks": { "GET /estimate/owner-auth/*/status": { "status": 500 } } }
+  ]
+}

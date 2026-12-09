@@ -1,0 +1,217 @@
+{
+  "service": "sell",
+  "route": "/apply/truck/transmission",
+  "source": "services/sell/src/pages/apply/truck/transmission/index.tsx",
+  "title": "믿고 신청 · 화물차 변속기 선택 (수기 입력)",
+  "entry": "/apply/truck/manufacturer",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /legacy/usedcar/code/truck/manufacturer": {
+      "body": [
+        {
+          "manufacturerCd": "T01",
+          "manufacturerNm": "현대"
+        },
+        {
+          "manufacturerCd": "T02",
+          "manufacturerNm": "기아(아시아)"
+        },
+        {
+          "manufacturerCd": "T03",
+          "manufacturerNm": "르노삼성"
+        }
+      ]
+    },
+    "GET /legacy/usedcar/code/truck/model": {
+      "body": [
+        {
+          "manufacturerCd": "T01",
+          "manufacturerNm": "현대",
+          "modelCd": "M01",
+          "modelNm": "뉴포터",
+          "makeStartYearMonth": "199601",
+          "makeEndYearMonth": "200312"
+        },
+        {
+          "manufacturerCd": "T01",
+          "manufacturerNm": "현대",
+          "modelCd": "M02",
+          "modelNm": "포터 Ⅱ",
+          "makeStartYearMonth": "200401",
+          "makeEndYearMonth": "999912"
+        },
+        {
+          "manufacturerCd": "T01",
+          "manufacturerNm": "현대",
+          "modelCd": "M03",
+          "modelNm": "리베로",
+          "makeStartYearMonth": "200001",
+          "makeEndYearMonth": "200712"
+        }
+      ]
+    },
+    "GET /legacy/usedcar/code/truck/badge": {
+      "body": [
+        {
+          "badgeCd": "B01",
+          "badgeNm": "CRDi"
+        },
+        {
+          "badgeCd": "B02",
+          "badgeNm": "LPi"
+        }
+      ]
+    },
+    "GET /truck/form/by-all-condition": {
+      "body": [
+        {
+          "formCd": "F01",
+          "formNm": "카고(화물)트럭"
+        },
+        {
+          "formCd": "F02",
+          "formNm": "탑차"
+        },
+        {
+          "formCd": "F03",
+          "formNm": "윙바디"
+        }
+      ]
+    },
+    "GET /legacy/usedcar/code/truck/form-detail/by-all-condition": {
+      "body": [
+        {
+          "formDetailCd": "D01",
+          "formDetailNm": "일반카고"
+        },
+        {
+          "formDetailCd": "D02",
+          "formDetailNm": "더블캡"
+        }
+      ]
+    },
+    "GET /legacy/usedcar/code/truck/capacity/by-all-condition": {
+      "body": [
+        {
+          "capacityCd": "C01",
+          "capacityNm": "1톤"
+        },
+        {
+          "capacityCd": "C02",
+          "capacityNm": "1.2톤"
+        }
+      ]
+    },
+    "GET /legacy/usedcar/code/truck/capacity/standard": {
+      "body": [
+        {
+          "capacityStandardCd": "S01",
+          "capacityStandardNm": "초장축"
+        },
+        {
+          "capacityStandardCd": "S02",
+          "capacityStandardNm": "장축"
+        },
+        {
+          "capacityStandardCd": "S03",
+          "capacityStandardNm": "표준"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "변속기 목록",
+      "when": "차량번호 조회로 차량을 찾지 못해 화물차를 직접 고르는 흐름에서 적재규격·연식(2018년 03월)·모델연도(2018)를 고른 직후",
+      "steps": [
+        {
+          "click": "button[data-value=\"T01\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button[data-value=\"M02\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button[data-value=\"B01\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button[data-value=\"F01\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button[data-value=\"D01\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button[data-value=\"C01\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button[data-value=\"S01\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button[data-value=\"2018\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button[data-value=\"2018_03\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "body:has-text(\"모델연도\") button[data-value=\"2018\"]"
+        },
+        {
+          "wait": 2500
+        }
+      ],
+      "note": "선택지 3개(오토·수동·기타)는 코드에 고정된 값입니다. 앞 화면에서 고른 값이 브라우저 메모리에만 있어, 제조사 화면부터 차례로 눌러 진입합니다. 중간의 연식·모델연도 화면은 /apply/register-year, /apply/form-year를 거칩니다."
+    }
+  ]
+}

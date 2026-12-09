@@ -1,0 +1,96 @@
+{
+  "service": "sell",
+  "route": "/apply/ready-sell/picture",
+  "source": "services/sell/src/pages/apply/ready-sell/picture/index.tsx",
+  "title": "판매 준비하기 · 차량 사진 등록",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "from": "ready"
+  },
+  "mocks": {
+    "GET /estimate/picture/inquiry/*": {
+      "body": []
+    },
+    "GET /estimate/picture/inquiry/*/addition": {
+      "body": []
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "사진 등록 전",
+      "when": "판매 준비하기에서 '차량 사진'을 눌러 들어왔고, 저장된 사진이 없을 때 (등록 완료 비활성)",
+      "note": "진입: ready-sell/index.tsx:168-170(from=ready). 사진은 GET /estimate/picture/inquiry/{seqnum}(필수, imageType으로 순서)와 /addition(기타, displayOrder 순)을 합쳐 imagePath를 그대로 img 주소로 쓴다(containers/apply/ready-sell/PictureUploadContainer.tsx:27-41). 응답 모양은 sell.apply-picture.json과 같은 API라 그 값을 가져왔다."
+    },
+    {
+      "id": "five",
+      "title": "필수 사진 5장 등록됨",
+      "when": "전면·후면·좌측면·우측면·계기판 사진이 저장돼 있을 때 (등록 완료 활성)",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "body": [
+            {
+              "id": 101,
+              "imagePath": "/images/asset/car_front.jpg",
+              "imageType": "VEHICLE_FRONT",
+              "key": "estimate/sample/required-1.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 102,
+              "imagePath": "/images/asset/car_back.jpg",
+              "imageType": "VEHICLE_REAR",
+              "key": "estimate/sample/required-2.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 103,
+              "imagePath": "/images/asset/car_left.jpg",
+              "imageType": "VEHICLE_LEFT",
+              "key": "estimate/sample/required-3.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 104,
+              "imagePath": "/images/asset/car_right.jpg",
+              "imageType": "VEHICLE_RIGHT",
+              "key": "estimate/sample/required-4.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 105,
+              "imagePath": "/images/asset/car_centerFascia.jpg",
+              "imageType": "VEHICLE_DASHBOARD",
+              "key": "estimate/sample/required-5.jpg",
+              "created": 1764727200000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "back-confirm",
+      "title": "확인창 · 이전 단계로 이동하시겠어요?",
+      "when": "사진 등록 중 왼쪽 위 뒤로가기를 눌렀을 때 (이동하면 등록하지 않은 사진은 저장되지 않음)",
+      "steps": [
+        {
+          "click": "button:has-text(\"뒤로가기\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "images-fail",
+      "title": "얼럿 · 사진 조회 실패",
+      "when": "저장된 사진 조회 API가 실패했을 때 (사진 영역은 로딩 상태로 남음)",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "service": "car",
+  "route": "/static/event-mall2",
+  "source": "services/car/src/pages/static/event-mall2/index.tsx",
+  "title": "GADA 전용관 · 일용직 무심사 월렌트",
+  "note": "GADA(일용직 근로자 앱) 제휴 월렌트 특가 화면(containers/static/eventMall2Container). 위쪽 혜택 안내는 배경 이미지(글자는 숨김 텍스트), 아래 '월 렌트 특가 차량'은 월 렌트료 구간 탭과 차량 카드. 차량 목록은 GET /search/car/list/mobile(api/searchList getCarNormal, Promotion.21·MonthLeaseRentPrice 구간 조건, 50대씩) 한 번 조회이고 접속 허용 확인(POST /pass/user/verify, hooks/useUserPass)이 통과해야 조회. 응답 모양은 api/types/searchList.ts RyvussCar, 카드 변환은 utils/home.ts transferRyvussToReadside. 실제 대상 차량의 LeaseType 값('렌트'/'장기렌트' 둘 다 카드에 '렌트 · 월 ○만원 / ○개월'로 보임)과 MonthLeaseRest(월렌트라 1개월로 둠)는 확인하지 못해 가정한 값. 차종(포터·봉고 등)도 가짜.",
+  "query": {},
+  "mocks": {
+    "POST /pass/user/verify": {
+      "body": {
+        "status": "VERIFIED"
+      }
+    },
+    "GET /global-web/validate-request-ip": {
+      "body": {
+        "isKoreanIp": true
+      }
+    },
+    "IMAGE /carpicture/mock/*": {
+      "label": "차량 사진"
+    },
+    "GET /search/car/list/mobile": {
+      "body": {
+        "Count": 4,
+        "SearchResults": [
+          {
+            "Id": "90000401",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-90000401_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "포터",
+            "Model": "포터2",
+            "Badge": "슈퍼캡",
+            "BadgeDetail": "초장축 스마트",
+            "FuelType": "디젤",
+            "Transmission": "오토",
+            "Year": 202204,
+            "FormYear": "2022",
+            "Mileage": 61200,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1690,
+            "OfficeCityState": "서울",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL",
+            "LeaseType": "렌트",
+            "MonthLeasePrice": 45,
+            "MonthLeaseRest": 1
+          },
+          {
+            "Id": "90000402",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-90000402_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "기아",
+            "ModelGroup": "봉고3",
+            "Model": "더 뉴 봉고3",
+            "Badge": "킹캡",
+            "BadgeDetail": "초장축 GL",
+            "FuelType": "디젤",
+            "Transmission": "오토",
+            "Year": 202209,
+            "FormYear": "2022",
+            "Mileage": 48300,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1590,
+            "OfficeCityState": "경기",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL",
+            "LeaseType": "렌트",
+            "MonthLeasePrice": 48,
+            "MonthLeaseRest": 1
+          },
+          {
+            "Id": "90000403",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-90000403_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "스타리아",
+            "Model": "스타리아",
+            "Badge": "카고 3인승",
+            "BadgeDetail": "스마트",
+            "FuelType": "디젤",
+            "Transmission": "오토",
+            "Year": 202203,
+            "FormYear": "2022",
+            "Mileage": 55800,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 2290,
+            "OfficeCityState": "인천",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL",
+            "LeaseType": "렌트",
+            "MonthLeasePrice": 57,
+            "MonthLeaseRest": 1
+          },
+          {
+            "Id": "90000404",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-90000404_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "기아",
+            "ModelGroup": "레이",
+            "Model": "더 뉴 레이",
+            "Badge": "1.0",
+            "BadgeDetail": "프레스티지",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202305,
+            "FormYear": "2023",
+            "Mileage": 23100,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1250,
+            "OfficeCityState": "서울",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL",
+            "LeaseType": "렌트",
+            "MonthLeasePrice": 42,
+            "MonthLeaseRest": 1
+          }
+        ],
+        "iNav": {
+          "BreadCrumbs": [],
+          "Nodes": []
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "첫 화면 (혜택 안내)",
+      "when": "GADA 앱·배너 링크로 GADA x Encar 월렌트 전용관에 처음 들어왔을 때. 위에 무심사·무약정·무료탁송 혜택 안내 이미지가 나옴"
+    },
+    {
+      "id": "list",
+      "title": "월 렌트 특가 차량 목록",
+      "when": "화면을 내려 월 렌트료 구간 탭과 특가 차량 카드가 보일 때",
+      "steps": [
+        {
+          "scroll": "text=월 렌트 특가 차량"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "title": "대상 차량 없음",
+      "when": "월 렌트료 구간 탭(예: 80만원 이상)을 골랐는데 해당 차량이 없을 때",
+      "query": {
+        "page": "1",
+        "passTab": "5"
+      },
+      "mocks": {
+        "GET /search/car/list/mobile": {
+          "body": {
+            "Count": 0,
+            "SearchResults": [],
+            "iNav": {
+              "BreadCrumbs": [],
+              "Nodes": []
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "scroll": "text=이벤트 대상 차량이 존재하지 않습니다."
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ]
+}

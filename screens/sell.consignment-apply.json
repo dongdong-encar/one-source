@@ -1,0 +1,142 @@
+{
+  "service": "sell",
+  "route": "/consignment/apply",
+  "source": "services/sell/src/pages/consignment/apply/index.tsx",
+  "title": "ENCAR STUDIO 위탁판매 신청",
+  "query": {
+    "bizId": "1",
+    "bizIdType": "ESTIMATE_INQUIRY_ID",
+    "routeType": "ESTIMATE"
+  },
+  "now": "2026-12-01T10:00:00+09:00",
+  "session": {
+    "carNumber": "12가3456"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /public-consignment/inquiry/eligible-check": {
+      "body": {
+        "eligibleType": "OK"
+      }
+    },
+    "POST /public-consignment/inquiry/temporary-with-complete-by-biz-id": {
+      "body": {
+        "bizId": "1",
+        "bizIdType": "ESTIMATE_INQUIRY_ID",
+        "carNo": "12가3456",
+        "consignmentInquiryId": "C1",
+        "status": "TEMPORARY",
+        "temporaryId": "CT1",
+        "createId": "tester01"
+      }
+    },
+    "PUT /public-consignment/inquiry/temporary/*/real-complete": {
+      "body": {
+        "bizId": "1",
+        "bizIdType": "ESTIMATE_INQUIRY_ID",
+        "carNo": "12가3456",
+        "consignmentInquiryId": "C1",
+        "status": "COMPLETE",
+        "temporaryId": "CT1",
+        "createId": "tester01"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "서비스 소개 첫 화면",
+      "when": "견적 진행 중 ENCAR STUDIO 위탁판매 안내 링크로 들어왔을 때",
+      "note": "주소에 bizId·bizIdType·routeType이 모두 있어야 합니다(consignment/apply/index.tsx:28-48). 자격 확인 API(GET /public-consignment/inquiry/eligible-check, packages/api/src/common/api-gateway/public-consignment.ts:20-41)는 통계 전송에만 쓰여 화면에는 영향이 없습니다. 배경 영상(cloudfront HLS, SalesAgentIntro.tsx:12-14)은 실제 영상이 재생된 채 찍혀 찍을 때마다 장면이 달라집니다(영상 주소를 막으면 'The media could not be loaded' 오류 문구가 떠서 막지 않음). '지금 N명이 보는 중'은 난수, 남은 시간은 현재 시각 기준이라 now를 고정했습니다."
+    },
+    {
+      "id": "agree-drawer",
+      "title": "바텀시트 · 서비스 이용 동의",
+      "when": "하단 'ENCAR STUDIO 보내기'를 눌러 동의 바텀시트가 열렸을 때",
+      "steps": [
+        {
+          "click": "#studioApplyBtn_A"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "time-over",
+      "title": "모달 · 오늘 신청 마감 임박",
+      "when": "오후 4시 이후에 동의하고 내 차 보내기를 눌렀을 때 (ApplyForm.tsx timeOverCheck)",
+      "now": "2026-12-01T17:00:00+09:00",
+      "steps": [
+        {
+          "click": "#studioApplyBtn_A"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "#studioSubmitBtn_A"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "complete",
+      "title": "신청 완료",
+      "when": "동의하고 내 차 보내기를 눌러 신청이 완료됐을 때",
+      "note": "완료 화면의 차량번호는 sessionStorage carNumber를 읽습니다(Complete/Complete.tsx:20). 이 값은 위탁판매 문의 화면(consignment/inquiry/index.tsx:73)에서 저장합니다.",
+      "steps": [
+        {
+          "click": "#studioApplyBtn_A"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "#studioSubmitBtn_A"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "already-applied",
+      "title": "얼럿 · 이미 신청 완료",
+      "when": "이미 위탁판매를 신청한 견적으로 다시 신청했을 때 (확인을 누르면 내차팔기 홈으로 이동)",
+      "mocks": {
+        "POST /public-consignment/inquiry/temporary-with-complete-by-biz-id": {
+          "status": 400,
+          "body": {
+            "exceptionType": "INQUIRY_EXISTS"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "#studioApplyBtn_A"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "#studioSubmitBtn_A"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ]
+}

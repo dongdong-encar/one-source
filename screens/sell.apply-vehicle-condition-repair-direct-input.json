@@ -1,0 +1,122 @@
+{
+  "service": "sell",
+  "route": "/apply/vehicle-condition/repair-direct-input",
+  "source": "services/sell/src/pages/apply/vehicle-condition/repair-direct-input/index.tsx",
+  "title": "비교견적 · 정비·수리 필요 내용 입력",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입력 전",
+      "when": "필요한 정비·수리 내용을 적는 화면에 처음 들어왔을 때 (저장 버튼 비활성)",
+      "steps": [
+        {
+          "wait": 500
+        }
+      ],
+      "note": "주소에 temporaryId가 있어야 열립니다(validateTempId). 입력값 초기값은 임시저장 신청정보의 additionalRepairNeededPart(repair-direct-input/index.tsx:84-88). 10자 미만이면 저장 버튼 비활성."
+    },
+    {
+      "id": "typed",
+      "title": "입력 완료",
+      "when": "정비·수리 내용을 10자 이상 입력해 저장 버튼이 활성화됐을 때",
+      "steps": [
+        {
+          "fill": [
+            "#etc",
+            "후방카메라가 고장나서 수리가 필요해요"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "prefilled",
+      "title": "이전 입력 내용 표시",
+      "when": "이전에 정비·수리 내용을 적어 둔 상태로 다시 들어왔을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "additionalRepairNeededPart": "헤드램프 커버가 파손되었어요",
+            "additionalRepairNeededPartFlag": "YES"
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 저장 실패",
+      "when": "내용을 입력하고 저장을 눌렀는데 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#etc",
+            "후방카메라가 고장나서 수리가 필요해요"
+          ]
+        },
+        {
+          "click": "button:text-is(\"저장\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

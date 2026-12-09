@@ -1,0 +1,364 @@
+{
+  "service": "car",
+  "route": "/static/event-mall3",
+  "source": "services/car/src/pages/static/event-mall3/index.tsx",
+  "title": "중고 장기렌터카 특가전 (롯데렌터카·무심사)",
+  "note": "중고 장기렌터카 특가 화면(containers/static/eventMall3Container). 상단 탭 '롯데렌터카'(mainTab=0, Promotion.82)와 '무심사 렌터카'(mainTab=1, Promotion.81)에 따라 안내 영역과 월 렌트료 구간 탭이 바뀜. 차량 목록은 GET /search/car/list/mobile(api/searchList getCarNormal, MonthLeaseRentPrice 구간 조건, 200대씩) 한 번 조회이고 접속 허용 확인(POST /pass/user/verify)이 통과해야 조회. 응답 모양은 api/types/searchList.ts RyvussCar, 카드 변환은 utils/home.ts transferRyvussToReadside. LeaseType('장기렌트')과 MonthLeaseRest(롯데 36개월, 무심사 24개월)는 실제 값을 확인하지 못한 가정. 차종은 가짜.",
+  "query": {},
+  "mocks": {
+    "POST /pass/user/verify": {
+      "body": {
+        "status": "VERIFIED"
+      }
+    },
+    "GET /global-web/validate-request-ip": {
+      "body": {
+        "isKoreanIp": true
+      }
+    },
+    "IMAGE /carpicture/mock/*": {
+      "label": "차량 사진"
+    },
+    "GET /search/car/list/mobile": {
+      "body": {
+        "Count": 4,
+        "SearchResults": [
+          {
+            "Id": "90000501",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-90000501_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "모던",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202303,
+            "FormYear": "2023",
+            "Mileage": 21800,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1950,
+            "OfficeCityState": "서울",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL",
+            "LeaseType": "장기렌트",
+            "MonthLeasePrice": 38,
+            "MonthLeaseRest": 36
+          },
+          {
+            "Id": "90000502",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-90000502_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "기아",
+            "ModelGroup": "K5",
+            "Model": "K5 3세대",
+            "Badge": "2.0",
+            "BadgeDetail": "노블레스",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202302,
+            "FormYear": "2023",
+            "Mileage": 26400,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 2390,
+            "OfficeCityState": "경기",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL",
+            "LeaseType": "장기렌트",
+            "MonthLeasePrice": 45,
+            "MonthLeaseRest": 36
+          },
+          {
+            "Id": "90000503",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-90000503_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "투싼",
+            "Model": "투싼 (NX4)",
+            "Badge": "1.6 터보",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202305,
+            "FormYear": "2023",
+            "Mileage": 19900,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 2790,
+            "OfficeCityState": "부산",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL",
+            "LeaseType": "장기렌트",
+            "MonthLeasePrice": 53,
+            "MonthLeaseRest": 36
+          },
+          {
+            "Id": "90000504",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-90000504_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "기아",
+            "ModelGroup": "카니발",
+            "Model": "카니발 4세대",
+            "Badge": "9인승",
+            "BadgeDetail": "프레스티지",
+            "FuelType": "디젤",
+            "Transmission": "오토",
+            "Year": 202304,
+            "FormYear": "2023",
+            "Mileage": 24700,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 3450,
+            "OfficeCityState": "대구",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL",
+            "LeaseType": "장기렌트",
+            "MonthLeasePrice": 68,
+            "MonthLeaseRest": 36
+          }
+        ],
+        "iNav": {
+          "BreadCrumbs": [],
+          "Nodes": []
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "롯데렌터카 탭 (첫 화면)",
+      "when": "배너·링크로 중고 장기렌터카 특가전에 처음 들어왔을 때. 롯데렌터카 탭이 선택되어 계약 조건과 롯데렌터카 혜택 안내가 나옴"
+    },
+    {
+      "id": "list",
+      "title": "인기 렌트 차량 목록 (롯데렌터카)",
+      "when": "롯데렌터카 탭에서 화면을 내려 월 렌트료 구간 탭과 차량 카드가 보일 때",
+      "steps": [
+        {
+          "scroll": "text=인기 렌트 차량"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "no-review",
+      "title": "무심사 렌터카 탭",
+      "when": "상단의 '무심사 렌터카' 탭을 눌렀을 때. 신용심사 없는 장기렌트 혜택과 유의사항이 나옴",
+      "query": {
+        "mainTab": "1"
+      },
+      "mocks": {
+        "GET /search/car/list/mobile": {
+          "body": {
+            "Count": 3,
+            "SearchResults": [
+              {
+                "Id": "90000511",
+                "Separation": [
+                  "B"
+                ],
+                "Trust": [],
+                "Condition": [],
+                "Photo": "",
+                "Photos": [
+                  {
+                    "type": "001",
+                    "location": "/mock/car-90000511_001.jpg",
+                    "updatedDate": "2026-11-30T01:00:00Z",
+                    "ordering": 1
+                  }
+                ],
+                "Manufacturer": "기아",
+                "ModelGroup": "모닝",
+                "Model": "더 뉴 모닝 (JA)",
+                "Badge": "1.0",
+                "BadgeDetail": "프레스티지",
+                "FuelType": "가솔린",
+                "Transmission": "오토",
+                "Year": 202207,
+                "FormYear": "2022",
+                "Mileage": 33100,
+                "AdType": [],
+                "MobileAdWords": "",
+                "Hotmark": "",
+                "Price": 1090,
+                "OfficeCityState": "서울",
+                "ServiceMark": [],
+                "ServiceCopyCar": "ORIGINAL",
+                "LeaseType": "장기렌트",
+                "MonthLeasePrice": 41,
+                "MonthLeaseRest": 24
+              },
+              {
+                "Id": "90000512",
+                "Separation": [
+                  "B"
+                ],
+                "Trust": [],
+                "Condition": [],
+                "Photo": "",
+                "Photos": [
+                  {
+                    "type": "001",
+                    "location": "/mock/car-90000512_001.jpg",
+                    "updatedDate": "2026-11-30T01:00:00Z",
+                    "ordering": 1
+                  }
+                ],
+                "Manufacturer": "현대",
+                "ModelGroup": "쏘나타",
+                "Model": "쏘나타 (DN8)",
+                "Badge": "2.0",
+                "BadgeDetail": "프리미엄",
+                "FuelType": "가솔린",
+                "Transmission": "오토",
+                "Year": 202206,
+                "FormYear": "2022",
+                "Mileage": 41200,
+                "AdType": [],
+                "MobileAdWords": "",
+                "Hotmark": "",
+                "Price": 2050,
+                "OfficeCityState": "경기",
+                "ServiceMark": [],
+                "ServiceCopyCar": "ORIGINAL",
+                "LeaseType": "장기렌트",
+                "MonthLeasePrice": 54,
+                "MonthLeaseRest": 24
+              },
+              {
+                "Id": "90000513",
+                "Separation": [
+                  "B"
+                ],
+                "Trust": [],
+                "Condition": [],
+                "Photo": "",
+                "Photos": [
+                  {
+                    "type": "001",
+                    "location": "/mock/car-90000513_001.jpg",
+                    "updatedDate": "2026-11-30T01:00:00Z",
+                    "ordering": 1
+                  }
+                ],
+                "Manufacturer": "기아",
+                "ModelGroup": "쏘렌토",
+                "Model": "쏘렌토 4세대",
+                "Badge": "2.2 디젤",
+                "BadgeDetail": "노블레스",
+                "FuelType": "디젤",
+                "Transmission": "오토",
+                "Year": 202205,
+                "FormYear": "2022",
+                "Mileage": 45600,
+                "AdType": [],
+                "MobileAdWords": "",
+                "Hotmark": "",
+                "Price": 2890,
+                "OfficeCityState": "인천",
+                "ServiceMark": [],
+                "ServiceCopyCar": "ORIGINAL",
+                "LeaseType": "장기렌트",
+                "MonthLeasePrice": 66,
+                "MonthLeaseRest": 24
+              }
+            ],
+            "iNav": {
+              "BreadCrumbs": [],
+              "Nodes": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "empty",
+      "title": "대상 차량 없음",
+      "when": "월 렌트료 구간 탭(예: 80만원 이상)을 골랐는데 해당 차량이 없을 때",
+      "query": {
+        "mainTab": "0",
+        "page": "1",
+        "passTab": "7"
+      },
+      "mocks": {
+        "GET /search/car/list/mobile": {
+          "body": {
+            "Count": 0,
+            "SearchResults": [],
+            "iNav": {
+              "BreadCrumbs": [],
+              "Nodes": []
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "scroll": "text=이벤트 대상 차량이 존재하지 않습니다."
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ]
+}

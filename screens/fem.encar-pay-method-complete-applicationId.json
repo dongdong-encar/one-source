@@ -1,0 +1,275 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/method/complete/[applicationId]",
+  "entry": "/encar-pay/method/identify/1001",
+  "source": "services/fem/src/pages/encarpay/method/EncarpayMethodCompletePage.js",
+  "title": "홈서비스 최종 결제 · 결제요청 결과",
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {
+    "POST /home/applications/*/payment-methods/possibility": {
+      "status": 400,
+      "body": {
+        "code": "ALREADY_EXIST_SELECTED_PAYMENT_METHOD"
+      }
+    },
+    "GET /home/applications/*/payments/completions/amounts": {
+      "body": {
+        "paymentCompleteAmount": 300000
+      }
+    },
+    "GET /home/applications/*": {
+      "body": {
+        "id": 1001,
+        "applicant": {
+          "nominees": [
+            {
+              "phone": "01000000000"
+            }
+          ]
+        },
+        "car": {
+          "carId": 10000001
+        },
+        "homeServiceCar": {
+          "car": {
+            "manufacturerNm": "현대",
+            "modelNm": "그랜저",
+            "badgeNm": "2.5 프리미엄"
+          }
+        },
+        "estimate": {
+          "carPrice": 20000000,
+          "transferCost": 1200000,
+          "sellingCost": 330000,
+          "transferAgencyFee": 33000,
+          "consignmentFee": 100000,
+          "fee": 300000
+        },
+        "encarPayLoan": {
+          "applicationId": 9001
+        },
+        "payment": {
+          "paymentV2": {
+            "transactionId": "mock-transaction-1"
+          },
+          "userPaymentMethod": "ENCAR_PAY"
+        }
+      }
+    },
+    "GET /v2/orders/transactions/*": {
+      "body": {
+        "payments": [
+          {
+            "paymentMethod": "VIRTUAL_ACCOUNT",
+            "status": "COMPLETE",
+            "amount": 300000,
+            "createdAt": "2026-11-20T10:00:00",
+            "account": {
+              "bank": "가짜은행",
+              "number": "000-000-000000"
+            }
+          },
+          {
+            "paymentMethod": "VIRTUAL_ACCOUNT",
+            "status": "WAIT",
+            "amount": 1663000,
+            "createdAt": "2026-12-05T10:00:00",
+            "account": {
+              "bank": "가짜은행",
+              "number": "000-000-000001"
+            },
+            "deadline": "2026-12-10T18:00:00"
+          }
+        ]
+      }
+    },
+    "GET /applications/*": {
+      "body": {
+        "application": {
+          "lastest_judgement": {
+            "amt": 2000,
+            "mons": 60,
+            "rate": 7.9,
+            "financialcorp": {
+              "nm": "가짜캐피탈"
+            }
+          }
+        }
+      }
+    },
+    "GET /installment-amount-per-month": {
+      "body": {
+        "instamtmons": 404570
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "엔카페이 선택 · 부대비용 입금 대기",
+      "when": "엔카페이를 선택하고 입금 계좌를 발급받은 뒤의 화면. 엔카페이로 결제되는 차량가격을 뺀 부대비용·이용료·배송비를 발급된 계좌로 입금하라고 안내한다",
+      "note": "주소를 직접 열면 본인확인 화면으로 돌려보내므로 본인확인 화면에서 번호를 입력하고 '다음'을 눌러 들어간다. 본인확인 응답 코드에 따라 이 화면으로 넘어온다(EncarpayMethodIdentifyContainer.js handleIdentify). 남은 금액은 신청서 견적·결제 완료 금액·대출 금액으로 계산하고(useMethod.js balanceAmount), 계좌 목록은 GET /v2/orders/transactions/{id}의 payments에서 가장 먼저 완료된 계약금 계좌를 뺀 것이다(libs/homeservice.js). 금액·은행·계좌번호는 가짜 값이다. 이 케이스는 이미 결제수단을 고르고 계좌를 발급받은 사람이 링크로 다시 들어온 경로(코드 ALREADY_EXIST_SELECTED_PAYMENT_METHOD + 대기 중 계좌)로 연다. 계좌 발급 직후에도 같은 화면이다.",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "cash-unissued",
+      "title": "현금 선택 · 잔금 계좌 미발급",
+      "when": "현금 결제를 선택해 금액을 나눠 입금하는 중, 일부 금액의 계좌만 발급받은 경우. 남은 잔금의 계좌를 발급받으라고 안내한다",
+      "note": "userPaymentMethod가 CASH이고 대기 중 계좌 합계가 남은 금액보다 적을 때(EncarpayMethodCompleteContainer.js unIssuedAmount).",
+      "mocks": {
+        "GET /home/applications/*": {
+          "body": {
+            "id": 1001,
+            "applicant": {
+              "nominees": [
+                {
+                  "phone": "01000000000"
+                }
+              ]
+            },
+            "car": {
+              "carId": 10000001
+            },
+            "homeServiceCar": {
+              "car": {
+                "manufacturerNm": "현대",
+                "modelNm": "그랜저",
+                "badgeNm": "2.5 프리미엄"
+              }
+            },
+            "estimate": {
+              "carPrice": 20000000,
+              "transferCost": 1200000,
+              "sellingCost": 330000,
+              "transferAgencyFee": 33000,
+              "consignmentFee": 100000,
+              "fee": 300000
+            },
+            "encarPayLoan": {
+              "applicationId": 9001
+            },
+            "payment": {
+              "paymentV2": {
+                "transactionId": "mock-transaction-1"
+              },
+              "userPaymentMethod": "CASH"
+            }
+          }
+        },
+        "GET /v2/orders/transactions/*": {
+          "body": {
+            "payments": [
+              {
+                "paymentMethod": "VIRTUAL_ACCOUNT",
+                "status": "COMPLETE",
+                "amount": 300000,
+                "createdAt": "2026-11-20T10:00:00",
+                "account": {
+                  "bank": "가짜은행",
+                  "number": "000-000-000000"
+                }
+              },
+              {
+                "paymentMethod": "VIRTUAL_ACCOUNT",
+                "status": "WAIT",
+                "amount": 10000000,
+                "createdAt": "2026-12-05T10:00:00",
+                "account": {
+                  "bank": "가짜은행",
+                  "number": "000-000-000001"
+                },
+                "deadline": "2026-12-10T18:00:00"
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "completed",
+      "title": "엔카페이 결제 완료",
+      "when": "남은 금액을 모두 입금한 뒤 결제 안내 링크로 다시 들어온 경우. 결제가 완료되었다는 안내와 입금 완료 내역을 보여 준다",
+      "note": "본인확인 응답 코드가 COMPLETED_PAYMENT이고 남은 금액이 0일 때.",
+      "mocks": {
+        "POST /home/applications/*/payment-methods/possibility": {
+          "status": 400,
+          "body": {
+            "code": "COMPLETED_PAYMENT"
+          }
+        },
+        "GET /home/applications/*/payments/completions/amounts": {
+          "body": {
+            "paymentCompleteAmount": 1963000
+          }
+        },
+        "GET /v2/orders/transactions/*": {
+          "body": {
+            "payments": [
+              {
+                "paymentMethod": "VIRTUAL_ACCOUNT",
+                "status": "COMPLETE",
+                "amount": 300000,
+                "createdAt": "2026-11-20T10:00:00",
+                "account": {
+                  "bank": "가짜은행",
+                  "number": "000-000-000000"
+                }
+              },
+              {
+                "paymentMethod": "VIRTUAL_ACCOUNT",
+                "status": "COMPLETE",
+                "amount": 1663000,
+                "createdAt": "2026-12-05T10:00:00",
+                "account": {
+                  "bank": "가짜은행",
+                  "number": "000-000-000001"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ]
+}

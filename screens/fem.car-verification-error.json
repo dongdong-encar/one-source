@@ -1,0 +1,52 @@
+{
+  "service": "fem",
+  "route": "/car-verification/error",
+  "entry": "/car-verification/report/record/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationErrorPage.js",
+  "title": "차량검수 조회 불가 안내",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "조회 기간 만료",
+      "when": "홈서비스 구매자가 성능점검기록부 이미지를 열었는데 조회 기간(구매확정일 포함 7일)이 지난 경우 넘어오는 안내 화면",
+      "note": "안내 문구는 앞 화면이 history state로 넘긴다(CarVerificationErrorContainer.js 7행). 그래서 성능점검기록부 화면(/car-verification/report/record/:carId)으로 들어가 GET /verification/*/pictures/inspection이 code EXPIRED_VERIFICATION으로 실패하게 해 진입한다(CarVerificationPerformanceRecordContainer.js 29~43행). 오류 응답은 code 필드만 읽는다. 상태 코드 400은 추정.",
+      "mocks": {
+        "GET /verification/*/pictures/inspection": {
+          "status": 400,
+          "body": {
+            "code": "EXPIRED_VERIFICATION"
+          }
+        }
+      }
+    },
+    {
+      "id": "cancel",
+      "title": "홈서비스 접수취소",
+      "when": "홈서비스 접수가 취소·환불된 뒤 성능점검기록부 이미지를 열었을 때 넘어오는 안내 화면",
+      "note": "code가 INVALID_HOME_SERVICE_APPLICATION 또는 CANCEL_HOME_SERVICE_APPLICATION일 때(CarVerificationPerformanceRecordContainer.js 35~38행).",
+      "mocks": {
+        "GET /verification/*/pictures/inspection": {
+          "status": 400,
+          "body": {
+            "code": "CANCEL_HOME_SERVICE_APPLICATION"
+          }
+        }
+      }
+    },
+    {
+      "id": "no-message",
+      "title": "사유 문구 없이 안내만",
+      "when": "그 밖의 이유로 이미지 조회가 실패한 경우. 사유 문구 없이 담당자 문의 안내와 확인 버튼만 나온다",
+      "note": "위 두 code가 아니면 문구(state)가 비어 넘어온다(CarVerificationPerformanceRecordContainer.js 20, 40~43행).",
+      "mocks": {
+        "GET /verification/*/pictures/inspection": {
+          "status": 500,
+          "body": {
+            "code": "UNKNOWN"
+          }
+        }
+      }
+    }
+  ]
+}

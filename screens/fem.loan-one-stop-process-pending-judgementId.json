@@ -1,0 +1,30 @@
+{
+  "service": "fem",
+  "route": "/loan/one-stop-process/pending/[judgementId]",
+  "source": "services/fem/src/statics/lo/OneStop/OneStopLoanPending.js",
+  "entry": "/loan/one-stop-process/pending/8001",
+  "title": "원스톱 대출 - 우대금리 적용 처리 중",
+  "query": {},
+  "mocks": {
+    "GET /loan/v2/hyundai-capital/one-stop/judgements/*/vehicles/credit-limit": {
+      "status": 500,
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "limit-error",
+      "title": "추가 확인 필요 안내",
+      "when": "원스톱 우대금리 적용 한도조회가 실패해, '추가로 확인할 사항이 필요해요 · 상담원이 곧 전화 드리겠습니다' 안내 창이 뜬 상태",
+      "steps": [
+        {
+          "scroll": "text=추가로 확인할 사항이 필요해요"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "경유 화면: GET /loan/v2/hyundai-capital/one-stop/judgements/{id}/vehicles/credit-limit(packages/api/src/common/api-gateway/encar-loan.ts:81) 성공 시 바로 /loan/one-stop-process/form/{id}로 replace(OneStopLoanPending.js init)하므로 머무는 상태인 실패 모달만 찍음. 실패 응답 모양은 코드가 읽지 않음(catch에서 모달만 엶)."
+    }
+  ]
+}

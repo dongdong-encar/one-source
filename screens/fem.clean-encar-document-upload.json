@@ -1,0 +1,116 @@
+{
+  "service": "fem",
+  "route": "/clean-encar/document/upload",
+  "source": "services/fem/src/pages/cleanEncar/PrivacyDocumentPage.js",
+  "title": "서류 등록 요청",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "GET /clean/document/submissions/verify": {
+      "body": true
+    }
+  },
+  "query": {
+    "token": "mock-token"
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때 (업무 선택)",
+      "when": "알림톡으로 받은 링크를 눌러 들어온 직후. 요청할 업무를 고르는 1단계",
+      "note": "로그인 필수(Layout checkAuth+unAuthToLogin). 쿼리 token(알림톡 링크의 JWT)이 있어야 하고 GET /clean/document/submissions/verify가 로그인 회원과 맞는지 확인한다(containers/cleanEncar/PrivacyDocumentContainer.js). 응답 본문은 true/false 값 그대로이며 false면 접근 불가 모달."
+    },
+    {
+      "id": "upload-step",
+      "title": "서류 등록 단계",
+      "when": "업무로 '차량정보수정'을 고르고 '다음'을 눌러 서류를 올리는 2단계에 온 상태. 필수 서류(차량등록증)와 선택 서류 등록 영역이 보인다",
+      "group": "상태",
+      "note": "단계는 쿼리 step=upload로 표현되지만 업무 선택 값이 있어야 열려 클릭으로 진입한다. 실제 파일 업로드 이후 단계(분석 결과 확인, 완료)는 파일 선택이 필요해 만들지 않았다.",
+      "steps": [
+        {
+          "click": "label[for=privacyDocumentTask_CAR_INFO_UPDATE]"
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "token-expired",
+      "title": "페이지 만료 모달",
+      "when": "알림톡 링크의 유효 기간이 지난 뒤 들어온 경우",
+      "note": "verify가 오류 응답 + errorCode TOKEN_EXPIRED 를 주는 경우(DocumentUploadStep.js 주석: 401 + errorCode).",
+      "mocks": {
+        "GET /clean/document/submissions/verify": {
+          "status": 401,
+          "body": {
+            "errorCode": "TOKEN_EXPIRED"
+          }
+        }
+      }
+    },
+    {
+      "id": "token-invalid",
+      "title": "접근할 수 없는 페이지 모달",
+      "when": "알림톡을 받은 전화번호의 회원과 지금 로그인한 회원이 다른 경우",
+      "note": "verify가 200 + false 를 주는 경우.",
+      "mocks": {
+        "GET /clean/document/submissions/verify": {
+          "body": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "service": "sell",
+  "route": "/apply/car-info/badge-detail",
+  "source": "services/sell/src/pages/apply/car-info/badge-detail/index.tsx",
+  "title": "믿고 신청 · 세부등급 선택",
+  "entry": "/apply/auto-begins",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "sellerInputOwnerName": "홍길동"
+      }
+    },
+    "PUT /estimate/inquiry/temporary/base-spec": {
+      "body": {}
+    },
+    "POST /estimate/vehicle/v1/ts/detail": {
+      "body": {
+        "vehicleInquiryId": 101
+      }
+    },
+    "POST /estimate/vehicle/v1/integrated-module/detail": {
+      "body": {
+        "vehicleInquiryId": 202,
+        "tryCount": 1
+      }
+    },
+    "GET /estimate/vehicle/v1/ts/detail": {
+      "body": {
+        "inquiryResultType": "OK",
+        "vehicleName": "그랜저",
+        "vehicleType": "승용",
+        "responseType": "OK"
+      }
+    },
+    "GET /estimate/vehicle/v1/infotech/detail": {
+      "body": {
+        "externalApiResultType": "OK",
+        "infoTechTradeHistoryDtoList": [
+          {
+            "region": "서울",
+            "registerDate": "2019-03-15",
+            "state": "신규등록"
+          }
+        ],
+        "infoTechInspectHistoryDtoList": [],
+        "infoTechMileageRenewalHistoryDtoList": [],
+        "infoTechResurrectionHistoryDtoList": [],
+        "vehicle": {
+          "vehicleNo": "12가3456",
+          "ownerName": "홍길동",
+          "vehicleName": "그랜저",
+          "vehicleType": "승용",
+          "purpose": "자가용",
+          "year": "2019",
+          "firstRegDate": "2019-03-15",
+          "mileage": "46000",
+          "expungeRegDate": null
+        }
+      }
+    },
+    "PUT /estimate/inquiry/external-api/result": {
+      "body": {}
+    },
+    "GET /estimate/common/code/car/manufacturer": {
+      "body": [
+        {
+          "domestic": true,
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "ordering": 1,
+          "popularOrdering": 1
+        }
+      ]
+    },
+    "GET /estimate/common/code/car/model-group": {
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "101",
+          "modelGroupNm": "그랜저",
+          "ordering": 1,
+          "popularOrdering": 1
+        }
+      ]
+    },
+    "GET /estimate/common/code/car/model": {
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "101",
+          "modelGroupNm": "그랜저",
+          "modelCd": "1001",
+          "modelNm": "그랜저 IG",
+          "makeStartYearMonth": "201611",
+          "makeEndYearMonth": "201910",
+          "ordering": 1,
+          "popularOrdering": 1
+        },
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "101",
+          "modelGroupNm": "그랜저",
+          "modelCd": "1002",
+          "modelNm": "더 뉴 그랜저 IG",
+          "makeStartYearMonth": "201911",
+          "makeEndYearMonth": "202210",
+          "ordering": 2,
+          "popularOrdering": 2
+        }
+      ]
+    },
+    "GET /estimate/common/code/car/badge": {
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "modelCd": "1001",
+          "badgeCd": "2001",
+          "badgeNm": "2.4 가솔린"
+        },
+        {
+          "manufacturerCd": "001",
+          "modelCd": "1001",
+          "badgeCd": "2002",
+          "badgeNm": "3.0 가솔린"
+        }
+      ]
+    },
+    "GET /estimate/common/code/car/badge/detail": {
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "modelCd": "1001",
+          "badgeCd": "2001",
+          "badgeNm": "2.4 가솔린",
+          "badgeDetailCd": "3001",
+          "badgeDetailNm": "모던"
+        },
+        {
+          "manufacturerCd": "001",
+          "modelCd": "1001",
+          "badgeCd": "2001",
+          "badgeNm": "2.4 가솔린",
+          "badgeDetailCd": "3002",
+          "badgeDetailNm": "프리미엄"
+        },
+        {
+          "manufacturerCd": "001",
+          "modelCd": "1001",
+          "badgeCd": "2001",
+          "badgeNm": "2.4 가솔린",
+          "badgeDetailCd": "3003",
+          "badgeDetailNm": "프리미엄 스페셜"
+        }
+      ]
+    },
+    "GET /estimate/vehicle/v1/autobegins/detail": {
+      "body": {
+        "externalApiResultType": "OK",
+        "autoBeginsVehicleResponses": [
+          {
+            "vehicleNo": "12가3456",
+            "vehicleType": "승용",
+            "capacity": "5",
+            "firstRegDate": "2019-03-15",
+            "encarManufacturerName": "현대",
+            "encarModelGroupName": "그랜저",
+            "encarModelName": "그랜저 IG",
+            "encarGradeName": "2.4 가솔린",
+            "encarGradeDetailName": "프리미엄",
+            "encarFuelCd": "001",
+            "transmission": "오토",
+            "newVehiclePrice": 33550000
+          },
+          {
+            "vehicleNo": "12가3456",
+            "vehicleType": "승용",
+            "capacity": "5",
+            "firstRegDate": "2019-03-15",
+            "encarManufacturerName": "현대",
+            "encarModelGroupName": "그랜저",
+            "encarModelName": "그랜저 IG",
+            "encarGradeName": "3.0 가솔린",
+            "encarGradeDetailName": "프리미엄 스페셜",
+            "encarFuelCd": "001",
+            "transmission": "오토",
+            "newVehiclePrice": 33550000
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "세부등급 후보 선택 (선택 전)",
+      "when": "등급 선택 화면에서 등급을 고른 뒤 그 등급의 세부등급이 2개 이상일 때 (항목을 누르면 바로 다음 단계로 이동)",
+      "steps": [
+        {
+          "wait": 10000
+        },
+        {
+          "scroll": "text=등급을 선택해주세요."
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "button:text-is(\"2.4 가솔린\")"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "scroll": "text=세부 등급을 선택해주세요."
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "이전 단계(차량정보 확인 중)에서 고른 값이 메모리(redux)에만 있어 주소로 바로 열면 소유자명 입력으로 돌아갑니다. 그래서 /apply/auto-begins에서 시작해 등급 선택 화면에서 등급을 눌러 진입합니다(세부등급은 등급이 정해지면 자동으로 채워지므로 등급 선택을 거쳐야 이 화면이 나옴). 선택지는 세부등급 코드 API 응답 목록입니다. 앞의 10초 대기는 붐비는 개발 서버에서 페이지 준비 시간을 벌기 위한 것입니다."
+    },
+    {
+      "id": "preselected",
+      "title": "조회 결과 세부등급이 미리 선택됨",
+      "when": "차량번호 조회 결과의 세부등급이 하나로 나와 그 항목이 미리 선택되어 있을 때 ('다음'을 바로 누를 수 있음)",
+      "mocks": {
+        "GET /estimate/vehicle/v1/autobegins/detail": {
+          "body": {
+            "externalApiResultType": "OK",
+            "autoBeginsVehicleResponses": [
+              {
+                "vehicleNo": "12가3456",
+                "vehicleType": "승용",
+                "capacity": "5",
+                "firstRegDate": "2019-03-15",
+                "encarManufacturerName": "현대",
+                "encarModelGroupName": "그랜저",
+                "encarModelName": "그랜저 IG",
+                "encarGradeName": "2.4 가솔린",
+                "encarGradeDetailName": "프리미엄",
+                "encarFuelCd": "001",
+                "transmission": "오토",
+                "newVehiclePrice": 33550000
+              },
+              {
+                "vehicleNo": "12가3456",
+                "vehicleType": "승용",
+                "capacity": "5",
+                "firstRegDate": "2019-03-15",
+                "encarManufacturerName": "현대",
+                "encarModelGroupName": "그랜저",
+                "encarModelName": "그랜저 IG",
+                "encarGradeName": "3.0 가솔린",
+                "encarGradeDetailName": "프리미엄",
+                "encarFuelCd": "001",
+                "transmission": "오토",
+                "newVehiclePrice": 33550000
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 10000
+        },
+        {
+          "scroll": "text=등급을 선택해주세요."
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "button:text-is(\"2.4 가솔린\")"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "scroll": "text=세부 등급을 선택해주세요."
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "오토비긴즈 응답의 세부등급이 하나면 그 값이 처음 선택값이 됩니다(auto-begins/index.tsx userSelectData의 value → MissingDataSelector의 currentValue)."
+    }
+  ]
+}

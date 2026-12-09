@@ -1,0 +1,228 @@
+{
+  "service": "car",
+  "route": "/static/event-free-interest",
+  "source": "services/car/src/pages/static/event-free-interest/index.tsx",
+  "title": "믿고 배송 6개월 무이자 전용관",
+  "note": "현대캐피탈 6개월 무이자 할부 대상(믿고 배송) 차량을 모아 보여 주는 이벤트 화면(containers/static/eventFreeInterestContainer). 차량 목록은 GET /search/car/list/mobile(api/searchList getCarNormal, Promotion.61·BuyType.Delivery 조건) 한 번 조회이고, 접속 허용 확인(POST /pass/user/verify)이 통과해야 조회합니다. 응답 모양은 api/types/searchList.ts RyvussCarRawDto. 탭(제조사)은 주소의 passTab 값. 차량·가격은 가짜 값입니다.",
+  "query": {},
+  "mocks": {
+    "POST /pass/user/verify": {
+      "body": {
+        "status": "VERIFIED"
+      }
+    },
+    "GET /global-web/validate-request-ip": {
+      "body": {
+        "isKoreanIp": true
+      }
+    },
+    "IMAGE /carpicture/mock/*": {
+      "label": "차량 사진"
+    },
+    "GET /search/car/list/mobile": {
+      "body": {
+        "Count": 4,
+        "SearchResults": [
+          {
+            "Id": "90000201",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-201_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "그랜저",
+            "Model": "디 올 뉴 그랜저",
+            "Badge": "2.5",
+            "BadgeDetail": "익스클루시브",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202304,
+            "FormYear": "2023",
+            "Mileage": 21500,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 3690,
+            "OfficeCityState": "서울",
+            "ServiceMark": [
+              "EncarMeetgo"
+            ],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000202",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-202_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "기아",
+            "ModelGroup": "쏘렌토",
+            "Model": "쏘렌토 4세대",
+            "Badge": "2.5 가솔린 터보 2WD",
+            "BadgeDetail": "시그니처",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202208,
+            "FormYear": "2022",
+            "Mileage": 38900,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 3150,
+            "OfficeCityState": "경기",
+            "ServiceMark": [
+              "EncarMeetgo",
+              "EncarDiagnosisP1"
+            ],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000203",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-203_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "제네시스",
+            "ModelGroup": "G80",
+            "Model": "G80 (RG3)",
+            "Badge": "가솔린 2.5 터보 AWD",
+            "BadgeDetail": "",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202110,
+            "FormYear": "2021",
+            "Mileage": 45200,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 4250,
+            "OfficeCityState": "부산",
+            "ServiceMark": [
+              "EncarMeetgo"
+            ],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000204",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-204_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202203,
+            "FormYear": "2022",
+            "Mileage": 32800,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1890,
+            "OfficeCityState": "대구",
+            "ServiceMark": [
+              "EncarMeetgo"
+            ],
+            "ServiceCopyCar": "ORIGINAL"
+          }
+        ],
+        "iNav": {
+          "BreadCrumbs": [],
+          "Nodes": []
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "전체 탭 차량 목록",
+      "when": "배너·링크로 무이자 전용관에 처음 들어왔을 때. 위에 무이자 혜택 안내와 유의사항, 아래에 제조사 탭과 대상 차량 목록이 나옴"
+    },
+    {
+      "id": "list",
+      "title": "차량 목록 영역",
+      "when": "화면을 내려 제조사 탭과 대상 차량 카드가 보일 때",
+      "steps": [
+        {
+          "scroll": "[class*=tab_area]"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "title": "대상 차량 없음",
+      "when": "선택한 제조사 탭에 무이자 대상 차량이 없을 때",
+      "query": {
+        "page": "1",
+        "passTab": "5"
+      },
+      "mocks": {
+        "GET /search/car/list/mobile": {
+          "body": {
+            "Count": 0,
+            "SearchResults": [],
+            "iNav": {
+              "BreadCrumbs": [],
+              "Nodes": []
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "scroll": "text=이벤트 대상 차량이 존재하지 않습니다."
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ]
+}

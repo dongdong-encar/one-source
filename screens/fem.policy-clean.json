@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/policy/clean",
+  "source": "services/fem/src/pages/policy/CleanEncarPage.js",
+  "title": "약관·정책 · 클린엔카 규정 안내",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "약관 본문",
+      "when": "클린엔카 규정 안내 화면을 연 상태. 허위매물 광고 제한과 이용 정지 기준이 보인다",
+      "note": "statics/policy/TermsComm의 CleanEncarTerms 고정 문구. API 호출 없음."
+    }
+  ]
+}

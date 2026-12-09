@@ -1,0 +1,472 @@
+{
+	"service": "fem",
+	"route": "/landing/nps-survey-v3/[eventId]",
+	"source": "services/fem/src/pages/landing/NpsSurveyV3Page/index.js",
+	"title": "차량 탐색 편의성 설문 (v3 카드형)",
+	"entry": "/landing/nps-survey-v3/38",
+	"mocks": {
+		"GET /report/satisfaction/survey/events/answers/valid": {
+			"body": {
+				"expired": false,
+				"alreadyAnswered": false
+			}
+		},
+		"GET /report/satisfaction/survey/events/*": {
+			"body": {
+				"id": 38,
+				"title": "CES_플랫폼_차량리스트",
+				"subject": "customerEffortScore-1",
+				"comment": "고객만족도 조사 - 차량리스트",
+				"eventName": "ces-platform-car-list",
+				"eventType": "CES_PLATFORM_CAR_LIST",
+				"createdAt": 1786089576124,
+				"meta": {
+					"scaleMinLabel": "전혀 찾을 수 없었다",
+					"scaleMaxLabel": "한눈에 쉽게 찾았다",
+					"terms": "INTERVIEW",
+					"scaleLabel": "선택해주세요",
+					"pageExist": "TRUE",
+					"cooldownDay": "9999",
+					"scaleMax": "10",
+					"scaleMin": "0"
+				},
+				"pages": [
+					{
+						"id": 15,
+						"pageId": 1,
+						"questions": [
+							{
+								"id": 52,
+								"isEntry": true,
+								"question": "어제 차량을 탐색하실 때 원하는 조건의 차량을 찾기가 얼마나 쉬웠나요?",
+								"questionType": "OBJECTIVE",
+								"pageId": 1,
+								"imagePath": "/common/report/ces/38_survey_list.png",
+								"conditions": [
+									{
+										"id": "7e4d9a06",
+										"answerType": "SCORE_CHOICE",
+										"hasScale": true,
+										"score": [
+											0,
+											1,
+											2,
+											3,
+											4,
+											5,
+											6,
+											7
+										],
+										"hasOption": true,
+										"options": [
+											{
+												"id": 118,
+												"title": " ",
+												"sort": 1,
+												"noteActive": false,
+												"nextQuestionId": 53
+											}
+										]
+									},
+									{
+										"id": "c5b1f3e8",
+										"answerType": "SCORE_CHOICE",
+										"hasScale": true,
+										"score": [
+											8,
+											9,
+											10
+										],
+										"hasOption": true,
+										"options": [
+											{
+												"id": 119,
+												"title": " ",
+												"sort": 1,
+												"noteActive": false,
+												"nextQuestionId": 55
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"id": 16,
+						"pageId": 2,
+						"questions": [
+							{
+								"id": 53,
+								"isEntry": false,
+								"question": "원하는 차량을 찾는 데 어떤 점이 아쉬웠는지 알려주세요",
+								"questionType": "OBJECTIVE",
+								"pageId": 2,
+								"imagePath": "/common/report/ces/38_survey_detail.png",
+								"category": "차량정보",
+								"note": "해당하는 항목을 모두 선택해 주세요.",
+								"conditions": [
+									{
+										"id": "2d8a7c4f",
+										"answerType": "MULTIPLE_CHOICE",
+										"hasScale": false,
+										"hasOption": true,
+										"options": [
+											{
+												"id": 120,
+												"title": "시세 대비 가격 판단이 어려웠다",
+												"sort": 1,
+												"noteActive": false,
+												"nextQuestionId": 54
+											},
+											{
+												"id": 121,
+												"title": "주요 옵션, 사양 정보 등의 파악이 어려웠다",
+												"sort": 2,
+												"noteActive": false,
+												"nextQuestionId": 54
+											},
+											{
+												"id": 122,
+												"title": "연식, 주행거리 대비 차량 상태 판단이 어려웠다",
+												"sort": 3,
+												"noteActive": false,
+												"nextQuestionId": 54
+											},
+											{
+												"id": 123,
+												"title": "광고, 스폰서 매물이 섞여 있어 차량 탐색이 어려웠다",
+												"sort": 4,
+												"noteActive": false,
+												"nextQuestionId": 54
+											},
+											{
+												"id": 124,
+												"title": "기타 (직접입력)",
+												"sort": 5,
+												"noteActive": true,
+												"nextQuestionId": 54,
+												"notePlaceholder": "예)차량 사진이나 색상 등 외관 정보가 부족했다"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"id": 17,
+						"pageId": 3,
+						"questions": [
+							{
+								"id": 54,
+								"isEntry": false,
+								"question": "차량 탐색을 위한 필터/정렬 기능에서 어떤 점이 아쉬웠는지 알려주세요",
+								"questionType": "OBJECTIVE",
+								"pageId": 3,
+								"imagePath": "/common/report/ces/38_survey_filter.png",
+								"category": "필터/정렬",
+								"note": "해당하는 항목을 모두 선택해 주세요.",
+								"conditions": [
+									{
+										"id": "f6c3d80a",
+										"answerType": "MULTIPLE_CHOICE",
+										"hasScale": false,
+										"hasOption": true,
+										"options": [
+											{
+												"id": 125,
+												"title": "원하는 필터가 없어 원하는 조건으로 차량 탐색이 어려웠다",
+												"sort": 1,
+												"noteActive": false
+											},
+											{
+												"id": 126,
+												"title": "필터가 어디 있는지 찾기가 어려웠다",
+												"sort": 2,
+												"noteActive": false
+											},
+											{
+												"id": 127,
+												"title": "원하는 리스트 정렬 조건이 없어 원하는 순서로 정렬할 수 없었다",
+												"sort": 3,
+												"noteActive": false
+											},
+											{
+												"id": 128,
+												"title": "리스트 정렬 기능을 찾기가 어렵거나 있는지 몰랐다",
+												"sort": 4,
+												"noteActive": false
+											},
+											{
+												"id": 129,
+												"title": "기타 (직접 입력)",
+												"sort": 5,
+												"noteActive": true
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"id": 18,
+						"pageId": 4,
+						"questions": [
+							{
+								"id": 55,
+								"isEntry": false,
+								"question": "차량 선택에 도움이 된 정보는 무엇인가요?",
+								"questionType": "OBJECTIVE",
+								"pageId": 4,
+								"imagePath": "/common/report/ces/38_survey_detail.png",
+								"category": "차량정보",
+								"note": "해당하는 항목을 모두 선택해 주세요.",
+								"conditions": [
+									{
+										"id": "1e5b8f2c",
+										"answerType": "MULTIPLE_CHOICE",
+										"hasScale": false,
+										"hasOption": true,
+										"options": [
+											{
+												"id": 130,
+												"title": "차량 가격(3,200만원)이 한눈에 보였다",
+												"sort": 1,
+												"noteActive": false,
+												"nextQuestionId": 56
+											},
+											{
+												"id": 131,
+												"title": "연식, 주행거리 등 차량의 기본 정보를 바로 확인하기 쉬웠다",
+												"sort": 2,
+												"noteActive": false,
+												"nextQuestionId": 56
+											},
+											{
+												"id": 132,
+												"title": "진단 등급 정보(엔카진단++)로 차량 상태를 확인할 수 있었다",
+												"sort": 3,
+												"noteActive": false,
+												"nextQuestionId": 56
+											},
+											{
+												"id": 133,
+												"title": "주요 옵션과 차량 특징(배터리 PASS, 집앞배송 등)이 키워드로 확인하기 쉽게 표시되어 있었다",
+												"sort": 4,
+												"noteActive": false,
+												"nextQuestionId": 56
+											},
+											{
+												"id": 134,
+												"title": "기타 (직접 입력)",
+												"sort": 5,
+												"noteActive": true,
+												"nextQuestionId": 56,
+												"notePlaceholder": "예)차량 사진이나 색상 등 외관 정보가 정확했다"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"id": 19,
+						"pageId": 5,
+						"questions": [
+							{
+								"id": 56,
+								"isEntry": false,
+								"question": "원하는 차량을 찾을 때 필터/정렬에서 편리했던 점은 무엇인가요?",
+								"questionType": "OBJECTIVE",
+								"pageId": 5,
+								"imagePath": "/common/report/ces/38_survey_filter.png",
+								"category": "필터/정렬",
+								"note": "해당하는 항목을 모두 선택해 주세요.",
+								"conditions": [
+									{
+										"id": "4a7d3e91",
+										"answerType": "MULTIPLE_CHOICE",
+										"hasScale": false,
+										"hasOption": true,
+										"options": [
+											{
+												"id": 135,
+												"title": "필터를 통해 원하는 조건(연식, 주행거리 등)으로 매물을 좁힐 수 있었다",
+												"sort": 1,
+												"noteActive": false
+											},
+											{
+												"id": 136,
+												"title": "필터 버튼의 위치를 찾기 쉬웠다",
+												"sort": 2,
+												"noteActive": false
+											},
+											{
+												"id": 137,
+												"title": "리스트 정렬 기능을 통해 원하는 순서(가격순, 연식순 등)으로 정렬할 수 있었다",
+												"sort": 3,
+												"noteActive": false
+											},
+											{
+												"id": 138,
+												"title": "리스트 정렬 버튼의 위치를 찾기 쉬웠다",
+												"sort": 4,
+												"noteActive": false
+											},
+											{
+												"id": 139,
+												"title": "기타 (직접 입력)",
+												"sort": 5,
+												"noteActive": true
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				],
+				"templateViewType": "CARD"
+			}
+		},
+		"IMAGE /common/report/ces/38_survey_detail.png": {
+			"label": "설문 설명 이미지"
+		},
+		"IMAGE /common/report/ces/38_survey_filter.png": {
+			"label": "설문 설명 이미지"
+		},
+		"IMAGE /common/report/ces/38_survey_list.png": {
+			"label": "설문 설명 이미지"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "설문 첫 질문",
+			"when": "차량 리스트 이용 다음 날 알림톡으로 받은 '차량 탐색 편의성' 설문을 열었을 때. 짧은 설문 안내, 설명 이미지, 0~10점 슬라이더가 보인다",
+			"note": "eventId 38(CES, 카드형). 리포 devMock.js가 확인 경로로 /landing/nps-survey-v3/38 을 적어 둠. 설문 본문은 리포 mockData/npsSurvey.js CES_MOCK_DATA(meta.terms=INTERVIEW, scaleMinLabel 등). 설명 이미지는 REACT_APP_URL_STATIC + imagePath(SurveyPageItem/SurveyQuestionItem.js:47-54) → 자리 그림. API: answers/valid(deliveryKey) → events/38.",
+			"query": {
+				"deliveryKey": "mock-delivery-key"
+			}
+		},
+		{
+			"id": "next-card",
+			"title": "낮은 점수 후 다음 질문 · 아쉬운 점 고르기",
+			"when": "첫 질문에 3점을 주고 '다음'을 눌러 '원하는 차량을 찾는 데 어떤 점이 아쉬웠는지' 여러 개 고르는 질문으로 넘어간 상태",
+			"note": "SCORE_CHOICE: 0~7점이면 옵션 118의 nextQuestionId 53으로 이동(libs/npsSurvey.js, hooks/useSurveyTypeCard.js).",
+			"group": "입력",
+			"query": {
+				"deliveryKey": "mock-delivery-key"
+			},
+			"steps": [
+				{
+					"click": ".rc-slider-mark-text >> text=\"3\""
+				},
+				{
+					"wait": 300
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "csat-layer",
+			"title": "서비스 안 레이어 설문 (CSAT)",
+			"when": "엔카 화면을 쓰는 중 위에 뜨는 짧은 만족도 설문 레이어(mode=layer). 알림톡 키 없이 PC 식별값으로 응답한다",
+			"note": "deliveryKey 없으면 CSAT 유형: 쿠키 PCID + events/score/{eventId}/answers/valid 로 검사(hooks/useNpsSurveyData.js:15-23,108-111, api-report.ts:62). mode=layer면 헤더 숨김(NpsSurveyV3Page.js:27). 설문 본문은 리포 mockData/npsSurvey.js BE_RESPONSE(eventId 29) 그대로.",
+			"group": "레이어",
+			"entry": "/landing/nps-survey-v3/29",
+			"query": {
+				"mode": "layer"
+			},
+			"cookies": {
+				"PCID": "mock-pcid"
+			},
+			"mocks": {
+				"GET /report/satisfaction/survey/events/score/*/answers/valid": {
+					"body": {
+						"expired": false,
+						"alreadyAnswered": false
+					}
+				},
+				"GET /report/satisfaction/survey/events/*": {
+					"body": {
+						"id": 29,
+						"title": "CSAT_플랫폼_전시_검색",
+						"subject": "customerSatisfactionScore-1",
+						"comment": "[플랫폼] 전시-검색(필터/키워드)경험 만족도",
+						"eventName": "platform-display-search",
+						"eventType": "CSAT_PLATFORM_DISPLAY_SEARCH",
+						"createdAt": 1772786010000,
+						"meta": {
+							"scaleMin": "0",
+							"scaleMax": "5",
+							"pageExist": "TRUE",
+							"cooldownDay": "90"
+						},
+						"pages": [
+							{
+								"id": 1,
+								"pageId": 1,
+								"questions": [
+									{
+										"id": 27,
+										"question": "이번 검색으로 원하는 차량을 찾는 데 도움이 되었나요?",
+										"questionType": "OBJECTIVE",
+										"pageId": 1,
+										"conditions": [
+											{
+												"id": "170b5083",
+												"answerType": "SHORT_TEXT",
+												"hasScale": true,
+												"score": [
+													0,
+													1,
+													2,
+													3,
+													4,
+													5
+												],
+												"hasOption": false
+											}
+										]
+									}
+								]
+							}
+						],
+						"templateViewType": "CARD"
+					}
+				}
+			}
+		},
+		{
+			"id": "layer-already-answered",
+			"title": "이미 응답한 레이어 설문",
+			"when": "이미 응답한 CSAT 설문 레이어를 다시 열었을 때 '이미 응답한 설문입니다.' 안내와 확인 버튼이 보이는 상태",
+			"note": "alreadyAnswered=true + mode≠page → NpsSurveyErrorView(hooks/useNpsSurveyData.js:56-59,130-133).",
+			"group": "오류·얼럿",
+			"entry": "/landing/nps-survey-v3/29",
+			"query": {
+				"mode": "layer"
+			},
+			"cookies": {
+				"PCID": "mock-pcid"
+			},
+			"mocks": {
+				"GET /report/satisfaction/survey/events/score/*/answers/valid": {
+					"body": {
+						"expired": false,
+						"alreadyAnswered": true
+					}
+				}
+			}
+		}
+	]
+}

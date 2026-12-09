@@ -1,0 +1,245 @@
+{
+  "service": "sell",
+  "route": "/apply/options",
+  "source": "services/sell/src/pages/apply/options/index.tsx",
+  "title": "믿고 신청(구버전) · 옵션 정보 확인",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          },
+          "modelGroup": {
+            "code": "101",
+            "value": "그랜저"
+          },
+          "model": {
+            "code": "1001",
+            "value": "그랜저 IG"
+          },
+          "badge": {
+            "code": "2001",
+            "value": "가솔린 2.4"
+          },
+          "year": "201803"
+        },
+        "vehicleOption": null
+      }
+    },
+    "GET /estimate/vehicle/v1/jato/option": {
+      "body": [
+        {
+          "optionCode": "010",
+          "optionName": "선루프",
+          "active": true
+        },
+        {
+          "optionCode": "029",
+          "optionName": "헤드램프(HID)",
+          "active": true
+        },
+        {
+          "optionCode": "024",
+          "optionName": "전동접이 사이드 미러",
+          "active": true
+        },
+        {
+          "optionCode": "032",
+          "optionName": "주차감지센서(후방)",
+          "active": true
+        },
+        {
+          "optionCode": "058",
+          "optionName": "후방 카메라",
+          "active": true
+        },
+        {
+          "optionCode": "023",
+          "optionName": "자동 에어컨",
+          "active": true
+        },
+        {
+          "optionCode": "057",
+          "optionName": "스마트키",
+          "active": true
+        },
+        {
+          "optionCode": "005",
+          "optionName": "내비게이션",
+          "active": true
+        },
+        {
+          "optionCode": "022",
+          "optionName": "열선시트(앞좌석)",
+          "active": true
+        },
+        {
+          "optionCode": "087",
+          "optionName": "360도 어라운드 뷰",
+          "active": false
+        }
+      ]
+    },
+    "GET /estimate/vehicle/selected-options": {
+      "body": {
+        "autoBeginsOptionDtoList": [
+          {
+            "optionName": "파노라마 선루프",
+            "optionMemo": "",
+            "optionPrice": 1100000
+          },
+          {
+            "optionName": "하이테크 패키지",
+            "optionMemo": "전방 충돌방지 보조, 차로 이탈방지 보조 포함",
+            "optionPrice": 1500000
+          }
+        ]
+      }
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "엔카가 찾은 옵션 자동 입력",
+      "when": "옵션을 처음 확인하러 들어왔을 때 (차량 제원으로 찾은 기본옵션이 체크되고, 출고 선택옵션과 가격이 함께 노출)",
+      "steps": [
+        {
+          "wait": 2500
+        }
+      ],
+      "note": "임시저장 신청정보의 vehicleOption이 null이면 제조사·모델·등급·연식으로 GET /estimate/vehicle/v1/jato/option을 불러 active인 옵션을 체크하고 '엔카가 찾은 옵션을 자동으로 입력했습니다.' 토스트(1.4초 뒤 사라짐)를 띄웁니다(options/index.tsx:55-115). 선택옵션은 GET /estimate/vehicle/selected-options(packages/api/src/common/api-gateway/api-estimate.ts:946 AutoBeginsOption). 토스트가 사라진 뒤를 찍습니다. 이 화면으로 오는 링크는 모노레포 안에서 찾지 못했습니다(구버전 흐름)."
+    },
+    {
+      "id": "saved",
+      "title": "저장한 옵션·추가옵션 메모",
+      "when": "옵션을 저장해 둔 신청건을 다시 열었을 때 (저장한 옵션만 체크, 내비게이션 비순정, 기타 추가옵션 메모 노출)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456",
+              "manufacturer": {
+                "code": "001",
+                "value": "현대"
+              },
+              "modelGroup": {
+                "code": "101",
+                "value": "그랜저"
+              },
+              "model": {
+                "code": "1001",
+                "value": "그랜저 IG"
+              },
+              "badge": {
+                "code": "2001",
+                "value": "가솔린 2.4"
+              },
+              "year": "201803"
+            },
+            "vehicleOption": {
+              "list": [
+                {
+                  "code": "010",
+                  "value": "선루프"
+                },
+                {
+                  "code": "005",
+                  "value": "내비게이션"
+                },
+                {
+                  "code": "023",
+                  "value": "자동 에어컨"
+                },
+                {
+                  "code": "057",
+                  "value": "스마트키"
+                }
+              ],
+              "pureNavigation": false,
+              "additionalOption": "블랙박스 전후방 2채널 장착"
+            }
+          }
+        }
+      },
+      "note": "vehicleOption.list가 체크 기준이고, pureNavigation=false + 005면 비순정으로 봅니다(options/index.tsx:78-91)."
+    },
+    {
+      "id": "truck",
+      "title": "화물차 · 기타 추가옵션만",
+      "when": "화물차 신청건일 때 (기본옵션·선택옵션 없이 기타 추가옵션 입력만 노출)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456",
+              "carType": "truck",
+              "manufacturer": {
+                "code": "001",
+                "value": "현대"
+              },
+              "model": {
+                "code": "1101",
+                "value": "포터2"
+              },
+              "badge": {
+                "code": "2101",
+                "value": "슈퍼캡 초장축"
+              },
+              "year": "202001"
+            },
+            "vehicleOption": null
+          }
+        }
+      },
+      "note": "estimateCarInfo.carType이 truck이면 기본옵션·선택옵션 조회를 건너뜁니다(options/index.tsx:37-43, 136-139)."
+    },
+    {
+      "id": "jato-fail",
+      "title": "얼럿 · 옵션 불러오기 실패",
+      "when": "처음 들어왔는데 차량 제원 옵션 조회 API가 실패했을 때 (확인을 누르면 이전 화면으로 이동)",
+      "mocks": {
+        "GET /estimate/vehicle/v1/jato/option": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "commonErrorHandler가 '옵션을 불러오지 못했습니다.' 얼럿을 띄웁니다(options/index.tsx:116-120). 얼럿 뒤에 router.back()이 불리며 그 전까지 로딩 화면 위에 얼럿이 뜹니다."
+    }
+  ]
+}

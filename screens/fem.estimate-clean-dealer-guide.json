@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/estimate/clean-dealer/guide",
+  "source": "services/fem/src/pages/estimate/CleanDealerGuidePage/index.js",
+  "title": "비교견적 제휴딜러 · 엔카 감가보상딜러 제도 안내",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "감가보상딜러 자세히보기",
+      "when": "제휴딜러가 엔카 감가보상딜러 제도(선정 기준·혜택·운영) 안내를 열었을 때",
+      "note": "이미지와 글로 된 정적 안내(statics/estimate/CleanDealerGuide/CleanDealerGuide.js). API 호출 없음, 로그인 확인 없음."
+    }
+  ]
+}

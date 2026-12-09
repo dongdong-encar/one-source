@@ -1,0 +1,41 @@
+{
+	"service": "fem",
+	"route": "/company/encar-news/[item]",
+	"entry": "/company/encar-news/2001",
+	"source": "services/fem/src/pages/company/EncarNewsViewPage.js",
+	"title": "회사소개 - 엔카소식 상세",
+	"mocks": {
+		"GET /legacy/user/company/news/*": {
+			"body": {
+				"regid": 2001,
+				"title": "엔카닷컴, 겨울철 차량 관리 캠페인 진행",
+				"reportDate": "2026-12-01T09:00:00",
+				"articleImg": "/mock/news-1.jpg",
+				"content": "<p>엔카닷컴이 겨울철을 맞아 차량 관리 캠페인을 진행한다고 밝혔다.</p><p><br></p><p>이번 캠페인은 12월 한 달간 진행되며, 겨울철 안전 운행을 위한 점검 항목을 안내한다.</p><p><br></p><p>엔카닷컴 관계자는 \"고객이 안심하고 차량을 이용할 수 있도록 다양한 정보를 제공하겠다\"고 말했다.</p>"
+			}
+		},
+		"IMAGE /mock/news-*.jpg": {
+			"label": "소식 사진"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "소식 본문",
+			"when": "엔카소식 목록에서 글 하나를 눌러 들어온 상태. 제목·날짜·사진·본문과 '목록' 버튼이 보인다",
+			"note": "api.getCompanyNewsView(api/api-gateway/legacy-user.js:32). 읽는 필드는 title, reportDate, articleImg, content(HTML), originNm(있으면 '기사원문' 링크)(components/company/BoardView/BoardView.js)."
+		},
+		{
+			"id": "not-found",
+			"title": "없는 글",
+			"when": "삭제됐거나 없는 글 주소로 들어왔을 때. '데이터가 없습니다'와 '목록' 버튼만 보인다",
+			"note": "조회가 404면 viewData가 null로 남아 BoardView의 none 문구가 나온다(containers/company/EncarNewsViewContainer.js, BoardView.js).",
+			"mocks": {
+				"GET /legacy/user/company/news/*": {
+					"status": 404,
+					"body": {}
+				}
+			}
+		}
+	]
+}

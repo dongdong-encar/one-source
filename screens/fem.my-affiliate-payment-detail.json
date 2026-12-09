@@ -1,0 +1,191 @@
+{
+  "service": "fem",
+  "route": "/my/affiliate/payment/detail",
+  "source": "services/fem/src/pages/my/affiliate/payment/AffiliatePaymentDetailPage.js",
+  "title": "상사제휴 · 딜러별 이용내역",
+  "query": {
+    "id": "dealer02",
+    "name": "김딜러",
+    "firmCode": "F001",
+    "yearMonth": "2026-12"
+  },
+  "now": "2026-12-15T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /legacy/user/admin/server/time": {
+      "body": "2026-12-15T10:00:00+09:00"
+    },
+    "GET /v2/partnership/calculate/maintenance": {
+      "body": {
+        "inMaintenance": false,
+        "nextStartDateTime": "2026-12-15T23:30:00",
+        "nextEndDateTime": "2026-12-16T00:30:00"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "name": "홍길동",
+        "grade": "DEALER"
+      }
+    },
+    "GET /legacy/cooperation/firm/bill/targets/*/*/cars-grouping": {
+      "body": {
+        "list": [
+          {
+            "carId": 38000002,
+            "id": "dealer02",
+            "name": "김딜러",
+            "carType": "C",
+            "carNo": "34나5678",
+            "manufacturerNm": "기아",
+            "modelNm": "K5 3세대",
+            "prodnm": "엔카진단 일반",
+            "carPrice": 21000000,
+            "payamt": 55000,
+            "webresStat": "신규",
+            "frstrgsdtString": "2026-12-08",
+            "issuedateString": "2026-12-08",
+            "status": null
+          },
+          {
+            "carId": 38000004,
+            "id": "dealer02",
+            "name": "김딜러",
+            "carType": "C",
+            "carNo": "90마1234",
+            "manufacturerNm": "르노코리아(삼성)",
+            "modelNm": "QM6",
+            "prodnm": "엔카진단 일반",
+            "carPrice": 18500000,
+            "payamt": 55000,
+            "webresStat": "신규",
+            "frstrgsdtString": "2026-12-12",
+            "issuedateString": "2026-12-08",
+            "status": null
+          }
+        ]
+      }
+    },
+    "GET /legacy/cooperation/firm/bill/summary/*/*/dealer": {
+      "body": {
+        "isConfirmedDealerUsage": false,
+        "noShowCount": 0,
+        "noShowAmount": 0
+      }
+    },
+    "GET /legacy/cooperation/adjustment/type/categories": {
+      "body": [
+        {
+          "categoryId": 1,
+          "categoryNm": "중복 등록",
+          "isActive": true
+        },
+        {
+          "categoryId": 2,
+          "categoryNm": "등록 취소",
+          "isActive": true
+        },
+        {
+          "categoryId": 9,
+          "categoryNm": "기타",
+          "isActive": true
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "딜러가 아직 이용금액을 확인하지 않았을 때",
+      "when": "상사 대표가 결제 관리 화면에서 소속 딜러의 '자세히보기'를 누른 직후. 딜러의 차량별 이용내역과 '조정신청' 버튼, 딜러를 대신해 확정하는 '전결' 버튼이 보인다",
+      "note": "상사 대표가 제휴상품결제 관리(/my/affiliate/payment/status)의 딜러별 이용내역에서 '자세히보기'를 누르면 id·name·firmCode·yearMonth 쿼리를 붙여 들어온다(components/my/affiliate/PaymentDealerDetail). 로그인 필요(pages/my/affiliate/payment/AffiliatePaymentDetailPage.js checkAuth·unAuthToLogin). GET /legacy/cooperation/firm/bill/targets/{상사}/{년-월}/cars-grouping?id=딜러(list[]), …/summary/{상사}/{년-월}/dealer(isConfirmedDealerUsage·noShowCount·noShowAmount), 조정사유 GET /legacy/cooperation/adjustment/type/categories를 부른다(containers/my/affiliate/PaymentDetailContainer.js). 응답 모양은 services/partner/src/api/types/affiliate.ts(GetFirmBillTargetsByCarResponse·GetFirmBillSummaryDealerResponse·GetAdjustmentCategoriesResponse)를 따랐다. webresStat 값 '신규'와 조정사유 이름은 예시가 없어 지어 넣었다(추측). 서버 시각 2026-12-15 고정이라 조회 달(2026-12)이 이번 달이면 조정신청이 가능하다."
+    },
+    {
+      "id": "arbitrary-confirm",
+      "title": "레이어 · 전결 확인",
+      "when": "'전결'을 누른 직후. 담당 딜러를 대신해 이용금액을 최종 확인할지 묻는다",
+      "note": "조정 중인 차량이 없을 때만 레이어가 뜬다(PaymentDetailContainer.js handleConfirm).",
+      "steps": [
+        {
+          "click": "button:has-text(\"전결\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "adjusting",
+      "title": "조정 중인 차량이 있을 때",
+      "when": "금액조정 신청 건을 컨설턴트가 처리 중인 경우. 차량에 '조정중'이 표시되고 '전결' 버튼을 누를 수 없다",
+      "note": "차량 행 status READY가 하나라도 있으면 전결 비활성(PaymentDetailContainer.js hasAdjustmentInProgress).",
+      "mocks": {
+        "GET /legacy/cooperation/firm/bill/targets/*/*/cars-grouping": {
+          "body": {
+            "list": [
+              {
+                "carId": 38000002,
+                "id": "dealer02",
+                "name": "김딜러",
+                "carType": "C",
+                "carNo": "34나5678",
+                "manufacturerNm": "기아",
+                "modelNm": "K5 3세대",
+                "prodnm": "엔카진단 일반",
+                "carPrice": 21000000,
+                "payamt": 55000,
+                "webresStat": "신규",
+                "frstrgsdtString": "2026-12-08",
+                "issuedateString": "2026-12-08",
+                "status": "READY"
+              },
+              {
+                "carId": 38000004,
+                "id": "dealer02",
+                "name": "김딜러",
+                "carType": "C",
+                "carNo": "90마1234",
+                "manufacturerNm": "르노코리아(삼성)",
+                "modelNm": "QM6",
+                "prodnm": "엔카진단 일반",
+                "carPrice": 18500000,
+                "payamt": 55000,
+                "webresStat": "신규",
+                "frstrgsdtString": "2026-12-12",
+                "issuedateString": "2026-12-08",
+                "status": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "confirmed",
+      "title": "딜러가 이용금액을 확인한 뒤",
+      "when": "딜러가 이미 이용금액을 확인(또는 전결)한 경우. '전결' 버튼이 사라지고 조정신청 칸은 '-'로 바뀐다",
+      "note": "통계 isConfirmedDealerUsage가 true일 때(components/my/affiliate/PaymentDetail).",
+      "mocks": {
+        "GET /legacy/cooperation/firm/bill/summary/*/*/dealer": {
+          "body": {
+            "isConfirmedDealerUsage": true,
+            "noShowCount": 0,
+            "noShowAmount": 0
+          }
+        }
+      }
+    }
+  ]
+}

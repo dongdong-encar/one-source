@@ -1,0 +1,16 @@
+{
+  "service": "car",
+  "route": "/static/event-skrent",
+  "source": "services/car/src/pages/static/event-skrent/index.tsx",
+  "title": "SK렌터카 신차 특가 (Encar X SK 렌터카)",
+  "note": "SK렌터카 제휴 정적 화면(containers/static/eventSkrentContainer). API 호출이 없고, 상단 배너 1장(배너가 1장이라 자동 넘김 없음)과 상품 카드 4개(신차 장기렌트·1년렌트·타고PAY+·월렌트)를 누르면 SK렌터카 사이트가 새 창(앱은 외부 브라우저)으로 열림.",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "배너·링크로 Encar X SK 렌터카 신차 특가 화면에 들어왔을 때"
+    }
+  ]
+}

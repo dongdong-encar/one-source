@@ -1,0 +1,10 @@
+{
+  "service": "fem",
+  "route": "/extended-warranty/domestic/agree",
+  "source": "services/fem/src/pages/ew/domestic/DomesticAgreementPage.js",
+  "title": "엔카종합보증 개인정보 수집/이용 동의",
+  "mocks": {},
+  "cases": [
+    { "id": "default", "title": "동의 안내문", "when": "엔카종합보증 개인정보 수집/이용 동의 내용을 열었을 때" }
+  ]
+}

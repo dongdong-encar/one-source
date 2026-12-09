@@ -1,0 +1,65 @@
+{
+  "service": "sell",
+  "route": "/apply/temp-save",
+  "source": "services/sell/src/pages/apply/temp-save/index.tsx",
+  "title": "믿고 신청 · 로그인 계정 연결(경유)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "PUT /estimate/by-seller/init/inquiry/owner/*/*": {
+      "body": {}
+    },
+    "PUT /estimate/by-seller/init/inquiry/auction/NORMAL/*/*": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 계정 연결 실패",
+      "when": "신청 건에 로그인 계정을 연결하는 API가 실패했을 때",
+      "note": "이 화면은 로딩만 보여 주고, 로그인 상태면 계정 연결 후 외관 색상 화면으로, 비로그인이면 로그인 화면으로 넘기는 경유 화면입니다(temp-save/index.tsx:24-90). 화면에 머무는 상태는 얼럿과 오류 화면뿐입니다.",
+      "mocks": {
+        "PUT /estimate/by-seller/init/inquiry/owner/*/*": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

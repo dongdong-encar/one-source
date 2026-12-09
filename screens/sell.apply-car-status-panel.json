@@ -1,0 +1,115 @@
+{
+  "service": "sell",
+  "route": "/apply/car-status/panel",
+  "source": "services/sell/src/pages/apply/car-status/panel/index.tsx",
+  "title": "믿고 신청 · 외부 패널 교환/판금 부위 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "exchangeType": "YES"
+      }
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "차량 상태에서 '차체 교환/판금이 있어요'를 고른 뒤 외부 패널 부위 선택 화면에 처음 들어왔을 때 (다음을 누르면 프레임 교환/판금 선택 화면으로 이동)"
+    },
+    {
+      "id": "saved",
+      "title": "교환·판금 부위가 표시됨",
+      "when": "이전에 일부 부위를 교환·판금으로 저장해 둔 신청 건으로 다시 들어왔을 때 (선택한 부위는 빨간 테두리, 점 색으로 교환(빨강)·판금(회색) 구분)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "exchangeType": "YES",
+            "panel": {
+              "bonnet": "EXCHANGE",
+              "frontDoorLeft": "SHEETING",
+              "rearDoorRight": "SHEETING"
+            }
+          }
+        }
+      },
+      "note": "임시저장 응답의 panel.<부위> 값(EXCHANGE/SHEETING)으로 버튼 색을 정합니다(store/modules/apply/converter.tsx, AccidentButton.tsx checkAccidentType). 값 종류는 AccidentSelect/constants.ts ACCIDENT_TYPE."
+    },
+    {
+      "id": "select-layer",
+      "title": "바텀시트 · 교환/판금 여부 선택",
+      "when": "'본넷' 부위를 눌러 교환/판금 중 하나를 고르는 창이 열렸을 때",
+      "steps": [
+        {
+          "click": "button:text-is(\"본넷\")"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "click": "button:text-is(\"본넷\")"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "부위 값이 비어 있으면(null) 첫 번째 누름은 값을 NO로만 바꾸고, NO 상태에서 누를 때 바텀시트가 열립니다(AccidentButton.tsx handlePanelClick/handleFrameClick). 그래서 두 번 누릅니다. 실제 서버가 처음부터 NO를 주는지는 확인하지 못했습니다."
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 저장 실패",
+      "when": "다음을 눌렀는데 신청정보 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

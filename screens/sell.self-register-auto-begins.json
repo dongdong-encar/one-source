@@ -1,0 +1,206 @@
+{
+  "service": "sell",
+  "route": "/self-register/auto-begins",
+  "source": "services/sell/src/pages/self-register/auto-begins/index.tsx",
+  "title": "셀프등록 · 차량정보 조회 중(경유)",
+  "entry": "/self-register",
+  "query": {},
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        },
+        "session": {
+          "siteUser": {
+            "id": "tester01"
+          }
+        }
+      }
+    },
+    "GET /usedcar/v1/users/possibility": {
+      "body": {
+        "possibility": true
+      }
+    },
+    "GET /legacy/usedcar/sale/car/simple": {
+      "body": []
+    },
+    "GET /usedcar/v1/vehicles/latest": {
+      "status": 404,
+      "body": {}
+    },
+    "GET /report/display-event/wait-car/user": {
+      "body": {
+        "alive": false
+      }
+    },
+    "GET /usedcar/v1/external-vehicles/simple": {
+      "body": {
+        "vehicleNo": "12가3456",
+        "modelYear": "2020",
+        "modelGroupName": "그랜저",
+        "vehicleInquiryId": "mock-inquiry-1"
+      }
+    },
+    "GET /usedcar/v1/external-vehicles/detail": {
+      "status": 400,
+      "body": {
+        "errorCode": "92001",
+        "failCount": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "owner-fail-1",
+      "title": "얼럿 · 소유자명 확인 실패 1회차",
+      "when": "입력한 소유자명이 등록 정보와 달라 처음 실패했을 때 (확인을 누르면 소유자명 입력으로 돌아감)",
+      "note": "이 화면은 조회 중 문구만 보여 주고 성공하면 바로 소유 확인 화면으로 넘어가는 경유 화면입니다. 화면에 머무는 상태는 아래 얼럿·모달뿐입니다. 앞 단계 입력값이 메모리에만 있어 차량번호 → 소유자명을 입력해 들어옵니다(scroll 단계는 조회 중 화면이 뜰 때까지 기다리는 용도). 오류 응답은 errorCode, failCount를 읽습니다(페이지 파일 fetchData).",
+      "steps": [
+        {
+          "fill": [
+            "#inputCarNumber",
+            "12가3456"
+          ]
+        },
+        {
+          "fill": [
+            "input[placeholder=\"김엔카\"]",
+            "홍길동"
+          ]
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "scroll": "text=차량 정보를 찾고 있어요."
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "unstable": "image"
+    },
+    {
+      "id": "owner-guide",
+      "title": "모달 · 소유자명 확인 안내",
+      "when": "소유자명 확인 실패가 2~3회째일 때",
+      "mocks": {
+        "GET /usedcar/v1/external-vehicles/detail": {
+          "status": 400,
+          "body": {
+            "errorCode": "92001",
+            "failCount": 2
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#inputCarNumber",
+            "12가3456"
+          ]
+        },
+        {
+          "fill": [
+            "input[placeholder=\"김엔카\"]",
+            "홍길동"
+          ]
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "scroll": "text=차량 정보를 찾고 있어요."
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "unstable": "image"
+    },
+    {
+      "id": "owner-limit",
+      "title": "얼럿 · 소유자명 조회 제한",
+      "when": "소유자명 조회 횟수를 모두 써 조회가 제한됐을 때 (오류 코드 92002, 누르면 차량번호 입력으로)",
+      "mocks": {
+        "GET /usedcar/v1/external-vehicles/detail": {
+          "status": 400,
+          "body": {
+            "errorCode": "92002"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#inputCarNumber",
+            "12가3456"
+          ]
+        },
+        {
+          "fill": [
+            "input[placeholder=\"김엔카\"]",
+            "홍길동"
+          ]
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "scroll": "text=차량 정보를 찾고 있어요."
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "unstable": "image"
+    },
+    {
+      "id": "server-error",
+      "title": "얼럿 · 불러오기 실패",
+      "when": "외부 조회 서버 오류로 차량정보를 불러오지 못했을 때 (오류 코드 93001~93003)",
+      "mocks": {
+        "GET /usedcar/v1/external-vehicles/detail": {
+          "status": 500,
+          "body": {
+            "errorCode": "93001"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#inputCarNumber",
+            "12가3456"
+          ]
+        },
+        {
+          "fill": [
+            "input[placeholder=\"김엔카\"]",
+            "홍길동"
+          ]
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "scroll": "text=차량 정보를 찾고 있어요."
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "unstable": "image"
+    }
+  ]
+}

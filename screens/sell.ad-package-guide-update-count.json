@@ -1,0 +1,16 @@
+{
+  "service": "sell",
+  "route": "/ad-package/guide/update-count",
+  "source": "services/sell/src/pages/ad-package/guide/update-count.tsx",
+  "title": "이용권 · 업데이트 횟수 안내",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "업데이트 횟수 안내표",
+      "when": "이용권 선택 화면에서 업데이트 횟수 안내를 열었을 때 (차량등록만 했을 때와 프리미엄광고를 함께 쓸 때의 업데이트 횟수 비교)",
+      "note": "API 호출 없는 정적 안내 화면. 문구는 components/ad-package/_guide/UpdateCountGuide/UpdateCountGuide.tsx."
+    }
+  ]
+}

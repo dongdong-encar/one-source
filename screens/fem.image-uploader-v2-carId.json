@@ -1,0 +1,87 @@
+{
+	"service": "fem",
+	"route": "/image-uploader/v2/[carId]",
+	"entry": "/image-uploader/v2/10000001",
+	"source": "services/fem/src/components/ImageUploader/uploader-v2/context/ModalProvider.js",
+	"title": "엔카등록 · 차량 사진 등록",
+	"query": {
+		"mode": "regist"
+	},
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				}
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser",
+				"name": "홍길동",
+				"phone": "010-0000-0000"
+			}
+		},
+		"GET /car/sale/photo/*": {
+			"body": {
+				"userId": "mockuser",
+				"photos": []
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "엔카등록 중 · 아직 올린 사진이 없을 때",
+			"when": "내 차 직접 등록(엔카등록) 과정에서 사진 등록 단계에 처음 들어와, 예시 그림이 있는 빈 칸 10개와 추가 버튼이 보일 때",
+			"note": "실제 화면 파일은 pages/imageUploader/ImageUploaderV2Page.js(라우트: pages/imageUploader/ImageUploaderPage.js:24-36). 로그인 필수(Layout checkAuth, 쿠키 X-Auth-Token-Encar → GET /site 의 siteUser.id, store/modules/auth.js:38-41). 사진 목록 GET /car/sale/photo/{carId} 의 userId가 로그인 아이디와 다르면 \"잘못된 접근입니다\" 얼럿 후 홈으로 나간다(containers/imageUploader/ImageUploaderV2Container.js:27-34). mode=regist 이면 헤더가 뒤로가기, 아래 버튼이 \"다음\"; 없으면(마이페이지 사진수정) 닫기(X)·\"저장\"(ImageUploaderV2Page.js:84-85, Main.js:702). 이미 올린 사진이 있는 상태는 만들지 못했다: 사진을 axios(xhr)로 blob으로 받아 오는데(Main.js:430-447) 캡처 도구의 IMAGE 자리 그림은 img 태그 요청에만 응답한다."
+		},
+		{
+			"id": "guide-sheet",
+			"title": "바텀시트 · 차량사진 안내",
+			"when": "\"차량 사진\" 옆 물음표(차량사진안내)를 눌렀을 때",
+			"group": "레이어·안내",
+			"note": "Main.js:663-674, uploader-v2/ImageExplainBottomSheet.",
+			"steps": [
+				{
+					"click": "button:has-text(\"차량사진안내\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "exit-modal",
+			"title": "확인창 · 엔카등록을 종료할까요?",
+			"when": "엔카등록 중 헤더의 뒤로가기를 눌렀을 때",
+			"group": "오류·얼럿",
+			"note": "ImageUploaderV2Page.js:52-70. \"마이페이지\"를 누르면 엔카 마이페이지(등록대기 차량)로 나간다.",
+			"steps": [
+				{
+					"click": "text=이전 페이지"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "load-fail",
+			"title": "사진 목록을 불러오지 못했을 때",
+			"when": "사진 목록 조회가 실패해 안내 문구만 보일 때",
+			"group": "오류·얼럿",
+			"note": "GET /car/sale/photo/{carId} 실패 시(ImageUploaderV2Container.js:45-51,57-66).",
+			"mocks": {
+				"GET /car/sale/photo/*": {
+					"status": 500,
+					"body": {}
+				}
+			}
+		}
+	]
+}

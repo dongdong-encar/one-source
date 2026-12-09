@@ -1,0 +1,97 @@
+{
+  "monorepo": "/Volumes/DATA/p_work/frontencar-mobile",
+  "mapOnly": ["estimate", "비교견적"],
+  "funnels": [
+    {
+      "name": "믿고 신청",
+      "screens": [
+        "sell.apply-owner",
+        "sell.apply-auto-begins",
+        "sell:/apply/car-info",
+        { "id": "sell:/apply/promotion", "evidence": { "file": "services/sell/src/pages/apply/car-info/index.tsx", "text": "const pathname = '/apply/promotion';" } },
+        { "id": "sell:/apply/save-garage", "evidence": { "file": "services/sell/src/pages/apply/promotion/index.tsx", "text": "const pathname = '/apply/save-garage';" } },
+        "sell.apply-picture",
+        "sell.apply-self-info-all",
+        "sell.apply-phone-verification",
+        {
+          "id": "sell.apply-complete",
+          "evidence": {
+            "file": "services/sell/src/hooks/apply/useApplyRouting.ts",
+            "text": "`${ENCAR_FEM_SELL}/apply/complete?"
+          }
+        }
+      ]
+    },
+    {
+      "name": "믿고+ 신청",
+      "screens": [
+        "sell.apply-plus-upload-img",
+        { "id": "sell.apply-plus-price", "from": "sell.apply-plus-upload-img", "note": "재견적으로 들어온 경우", "evidence": { "file": "services/sell/src/pages/apply/plus/upload-img/index.tsx", "text": "if (isFrom.retryPlusToPlus) return '/apply/plus/price';" } },
+        { "id": "sell.apply-plus-info-all", "evidence": { "file": "services/sell/src/pages/apply/plus/upload-img/index.tsx", "text": "return '/apply/plus/info-all';" } },
+        "sell.apply-phone-verification",
+        { "id": "sell.apply-plus-complete", "evidence": { "file": "services/sell/src/hooks/apply/useApplyRouting.ts", "text": "serviceType === 'instant_offer' ? INSTANT_COMPLETE : PLUS_COMPLETE" } }
+      ]
+    },
+    {
+      "name": "인스턴트오퍼 (플신인)",
+      "screens": [
+        "sell.apply-plus-upload-img",
+        { "id": "sell.apply-plus-instant-proposal", "evidence": { "file": "services/sell/src/pages/apply/plus/upload-img/index.tsx", "text": "return `/apply/plus/instant/proposal`;" } },
+        { "id": "sell.apply-plus-instant-info-all", "evidence": { "file": "services/sell/src/components/plus/InstantOffer/DealProposal/DealProposal.tsx", "text": "router.push(ableNextPath);" } },
+        { "id": "sell.apply-plus-instant-car-delivery", "from": "sell.apply-plus-instant-info-all" },
+        { "id": "sell.apply-plus-instant-address", "from": "sell.apply-plus-instant-car-delivery" },
+        { "id": "sell.apply-plus-instant-visit-date", "from": "sell.apply-plus-instant-car-delivery" },
+        { "id": "sell.apply-plus-instant-business-lookup", "from": "sell.apply-plus-instant-info-all" },
+        "sell.apply-phone-verification",
+        { "id": "sell.apply-plus-instant-complete", "evidence": { "file": "services/sell/src/hooks/apply/useApplyRouting.ts", "text": "serviceType === 'instant_offer' ? INSTANT_COMPLETE : PLUS_COMPLETE" } }
+      ]
+    }
+  ],
+  "services": {
+    "sell": {
+      "baseUrl": "http://localhost:3009",
+      "src": "services/sell/src",
+      "dev": ["workspace", "@encar/sell", "exec", "env-cmd", "-e", "local", "next", "dev", "--webpack"]
+    },
+    "car": {
+      "src": "services/car/src",
+      "baseUrl": "http://localhost:3999",
+      "dev": ["workspace", "@encar/car", "exec", "env-cmd", "-e", "local", "next", "dev", "--webpack"]
+    },
+    "fem": {
+      "src": "services/fem/src",
+      "router": "react-router",
+      "entry": "shared/App.js",
+      "baseUrl": "http://localhost:3002",
+      "dev": ["workspace", "@encar/fem", "exec", "env-cmd", "-e", "local", "vite"]
+    }
+  },
+  "hosts": {
+    "NEXT_PUBLIC_ENCAR_FEM": "fem",
+    "NEXT_PUBLIC_ENCAR_FEM_SELL": "sell",
+    "NEXT_PUBLIC_ENCAR_FEM_CAR": "car",
+    "NEXT_PUBLIC_ENCAR_FEM_CHECK": "check",
+    "NEXT_PUBLIC_ENCAR_PC": "pc",
+    "NEXT_PUBLIC_ENCAR_MOBILE": "mobile",
+    "NEXT_PUBLIC_ENCAR_FEM_BUY": "buy",
+    "NEXT_PUBLIC_ENCAR_GLOBAL": "global",
+    "REACT_APP_ENCAR_FEM": "fem",
+    "REACT_APP_ENCAR_FEM_SELL": "sell",
+    "REACT_APP_ENCAR_FEM_CAR": "car",
+    "REACT_APP_ENCAR_FEM_BUY": "buy",
+    "REACT_APP_ENCAR_FEM_CHECK": "check",
+    "REACT_APP_ENCAR_PC": "pc",
+    "REACT_APP_ENCAR_MOBILE": "mobile",
+    "REACT_APP_ENCAR_FEM_GLOBAL": "global"
+  },
+  "hostNames": {
+    "ENCAR_PC": "pc",
+    "ENCAR_MOBILE": "mobile",
+    "ENCAR_FEM": "fem",
+    "ENCAR_FEM_SELL": "sell",
+    "ENCAR_FEM_CAR": "car",
+    "ENCAR_FEM_BUY": "buy",
+    "ENCAR_FEM_CHECK": "check",
+    "ENCAR_GLOBAL": "global"
+  }
+}

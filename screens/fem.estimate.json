@@ -1,0 +1,109 @@
+{
+  "service": "fem",
+  "route": "/estimate",
+  "source": "services/fem/src/pages/estimate/EstimateIntroPage/index.js",
+  "title": "비교견적 홈 · 차량번호 입력 (딜러 회원)",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {},
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /adstream_sx.ads/m.encar.com/*": {
+      "body": ""
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "name": "홍길동",
+        "phone": "010-0000-0000",
+        "grade": "DEALER"
+      }
+    },
+    "GET /legacy/user/admin/server/time": {
+      "body": "2026-12-04T10:00:00+09:00"
+    },
+    "GET /estimate/by-seller/init/inquiry/recent/temporary-history": {
+      "status": 404,
+      "body": {}
+    },
+    "GET /estimate/vehicle/*/try-count": {
+      "body": {
+        "tryCount": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "차량번호 입력 전",
+      "when": "개인 회원이 아닌 회원(딜러 등)이 로그인한 채로 비교견적 홈에 들어온 경우. 임시 저장한 신청이 없음",
+      "note": "비로그인·개인 회원(grade=INDIVIDUAL)은 이 화면을 보지 못하고 내차고(car 서비스 /cloned?tab=sell)로 바로 넘어간다(containers/estimate/EstimateIntroContainer.js:117-134). 화면이 그려지는 것은 로그인 + grade가 INDIVIDUAL이 아닐 때뿐이라 그 상태로 찍었다. grade 값 'DEALER'의 근거: components/ImageUploader/Main/MainMobile.js:110. 로그인 판단: hook/common/useAuth.js(쿠키 X-Auth-Token-Encar, GET /site, GET /user/v2/me/details). 임시저장 없음은 404(EstimateIntroContainer.js:31). '이미 견적서가 있다면?' 배너는 2024-04-05 이후 숨김(EstimateSearchBanner.js:66)."
+    },
+    {
+      "id": "temp-saved",
+      "title": "이어서 입력하기 배너가 있을 때",
+      "when": "이전에 신청하다 만 차량이 있어 '이어서 입력하기'가 보이는 경우",
+      "note": "GET /estimate/by-seller/init/inquiry/recent/temporary-history 응답에서 읽는 필드: carnum, vehicleTitle, seqnum, temporaryId (EstimateSearchBanner.js:57,86-95).",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/recent/temporary-history": {
+          "body": {
+            "seqnum": 1,
+            "temporaryId": "T1",
+            "carnum": "12가3456",
+            "vehicleTitle": "현대 그랜저 IG 2.4 프리미엄"
+          }
+        }
+      }
+    },
+    {
+      "id": "alert-form",
+      "title": "차량번호 형식 오류 얼럿",
+      "when": "형식에 맞지 않는 차량번호를 넣고 '다음'을 누른 경우",
+      "note": "EstimateSearch.js:67-71 (testCarNumber 실패 → FORM).",
+      "steps": [
+        {
+          "fill": [
+            "input",
+            "1234"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "alert-same",
+      "title": "동일 차량 경매 진행 중 얼럿",
+      "when": "입력한 차량번호가 이미 경매 진행 중이라 신청이 거절된 경우",
+      "note": "신청 생성 API가 code 40028로 실패하면 SAME 얼럿(EstimateSearch.js:128-132). 번호 형식이 맞으면 0.3초 뒤 자동 조회된다(EstimateSearch.js:201-210).",
+      "mocks": {
+        "POST /estimate/by-seller/v2/init/inquiry/id": {
+          "status": 400,
+          "body": {
+            "code": 40028
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "input",
+            "12가3456"
+          ]
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    }
+  ]
+}

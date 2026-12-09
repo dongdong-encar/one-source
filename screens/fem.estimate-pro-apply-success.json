@@ -1,0 +1,46 @@
+{
+	"service": "fem",
+	"route": "/estimate/pro/apply-success",
+	"source": "services/fem/src/pages/estimate/ProApplySuccessPage/index.js",
+	"title": "비교견적 믿고 · 신청 완료",
+	"query": {
+		"id": "U1",
+		"temporaryId": "T1",
+		"seqnum": "1"
+	},
+	"mocks": {
+		"GET /estimate/owner-auth/*/status": {
+			"body": {
+				"status": "AUTHENTICATED",
+				"remainingSeconds": 0
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "믿고 신청 완료 · 진행 순서 안내",
+			"when": "믿고 신청 정보 확인 화면에서 신청을 마치고 실소유주 인증까지 끝난 뒤 돌아왔을 때",
+			"note": "진입 쿼리 id·temporaryId·seqnum은 containers/estimate/ProConfirmInfoContainer.js:574-581에서 만듦. 실소유주 인증 상태(hook/estimate/useOwnerAuthStatus.js, status/remainingSeconds)가 AUTHENTICATED가 아니면 sell의 /apply/complete-wait/meetgo로 넘어가므로(pages/estimate/ProApplySuccessPage/ProApplySuccessPage.js:51-60) 인증 완료로 응답. 바로 진입이라 redux applyCommon.estimateId가 비어 CSAT 설문은 뜨지 않음."
+		},
+		{
+			"id": "dealer-only",
+			"title": "상사간 안심거래 신청 완료",
+			"when": "딜러 회원이 상사간 안심거래(바로구매)로 신청을 마쳤을 때",
+			"note": "isDealerOnlySellType=true 쿼리(ProConfirmInfoContainer.js:578)면 진행 순서 문구가 바뀌고 '더 자세히 보기' 링크가 빠짐(components/estimate/ProApplySuccess/ProApplySuccess.js:13-45).",
+			"query": {
+				"isDealerOnlySellType": "true"
+			}
+		},
+		{
+			"id": "invalid-access",
+			"title": "얼럿 · 잘못된 접근",
+			"when": "신청 정보(temporaryId) 없이 주소로 직접 들어왔을 때",
+			"note": "containers/estimate/ProApplySuccessContainer.js:16-21. 얼럿 뒤 /estimate로 이동.",
+			"query": {
+				"temporaryId": ""
+			},
+			"alert": "show"
+		}
+	]
+}

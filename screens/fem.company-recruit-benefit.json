@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/company/recruit-benefit",
+	"source": "services/fem/src/pages/company/RecruitBenefitPage.js",
+	"title": "회사소개 - 우리의 혜택",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "회사소개 채용 메뉴의 '우리의 혜택'. 복리후생을 소개하는 고정 내용 화면",
+			"note": "API 없음. 내용은 statics/company/RecruitBenefitStatic.js. 라우트 pages/company/CompanyPage.js."
+		}
+	]
+}

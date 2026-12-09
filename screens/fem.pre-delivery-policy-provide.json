@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/pre-delivery/policy/provide",
+  "source": "services/fem/src/pages/preDelivery/policy/PrivacyProvideTermsPage.js",
+  "title": "엔카부름 개인정보 위탁 동의",
+  "note": "정적 약관(app/statics/preDelivery/preDeliveryTerms). API 호출 없음.",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "개인정보 위탁 동의 약관",
+      "when": "엔카부름 예약 신청 화면에서 개인정보처리 위탁 동의의 \"약관보기\"를 눌렀을 때"
+    }
+  ]
+}

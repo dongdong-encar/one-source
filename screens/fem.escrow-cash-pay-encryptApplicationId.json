@@ -1,0 +1,83 @@
+{
+  "service": "fem",
+  "route": "/escrow/cash-pay/[encryptApplicationId]",
+  "entry": "/escrow/cash-pay/mockEncId",
+  "source": "services/fem/src/pages/escrow/cashpay/EscrowCashPayPage.js",
+  "title": "홈서비스 방문픽업 결제 · 구매 방법 안내",
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {
+    "GET /escrow/applications/*/payment/cash/possibility": {
+      "body": {}
+    },
+    "GET /escrow/v1/applications/*": {
+      "body": {
+        "id": 3001,
+        "car": {
+          "carId": 10000001,
+          "plate": "12가3456"
+        },
+        "applicant": {
+          "userId": "mockuser",
+          "name": "홍길동",
+          "phone": "01000000000",
+          "email": "mock@example.com"
+        },
+        "estimate": {
+          "carPrice": 18500000,
+          "userFee": 92500,
+          "transferCost": 1200000,
+          "sellingCost": 330000,
+          "transferAgencyFee": 0,
+          "extendedWarrantyCost": 0
+        },
+        "extendedWarranty": {
+          "type": "A",
+          "code": "E01"
+        },
+        "payment": {
+          "paymentV2": {
+            "orderId": null,
+            "transactionId": null
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "현금 결제 구매 방법 안내",
+      "when": "현금 결제 고객이 카카오톡 등으로 받은 결제 링크를 처음 열었을 때. 차량 확인 → 구매 신청 → 구매 완료 3단계 안내와 '구매 신청' 버튼이 보인다"
+    },
+    {
+      "id": "encarpay",
+      "title": "엔카페이 고객용 안내",
+      "when": "엔카페이로 결제하는 고객이 받은 링크(type=encarpay)로 들어왔을 때. 2단계가 '계약서 작성'으로 바뀌고 버튼이 '확인'이다",
+      "query": {
+        "type": "encarpay"
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"계약서 작성\")"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "purchase-done-tab",
+      "title": "'구매 완료' 단계를 눌렀을 때",
+      "when": "안내의 3번 '구매 완료' 탭을 눌러 보험 증명서 전송·7일 이용 후 구매확정 안내를 보는 상태",
+      "steps": [
+        {
+          "click": "button:has-text(\"구매 완료\")"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "note": "라우트 services/fem/src/pages/escrow/index.js /escrow/cash-pay/:encryptApplicationId (EscrowCashPayProvider). Provider(context/escrow/EscrowCashPayProvider.js)가 /escrow/applications/{id}/payment/cash/possibility(실패 코드별로 complete 화면으로 이동) → /escrow/v1/applications/{id}(api/api-gateway/biz-transaction.js getEscrowEncryptApplication) 조회. payment.paymentV2.orderId/transactionId가 있으면 주문을 불러오고, 이 화면은 거래가 있으면 account-list로 바꿔 이동하므로 기본은 둘 다 null. 응답 필드는 hook/escrow/useCashPay.js(estimate.*)와 EscrowCashPayCreateAccountContainer.js(id, car, applicant, extendedWarranty)가 읽는 것만 채움(타입 파일 없음). 로그인 검사 없음."
+}

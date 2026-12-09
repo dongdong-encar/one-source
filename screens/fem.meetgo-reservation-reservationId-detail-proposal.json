@@ -1,0 +1,196 @@
+{
+	"service": "fem",
+	"route": "/meetgo/reservation/[reservationId]/detail/proposal",
+	"entry": "/meetgo/reservation/2001/detail/seller",
+	"source": "services/fem/src/pages/meetgo/reservation/ProposalPage.js",
+	"title": "믿고 할인 금액 조정 입력(판매 딜러)",
+	"now": "2026-12-01T10:00:00+09:00",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser"
+			}
+		},
+		"IMAGE /mock/car-1.jpg": {
+			"label": "차량 사진"
+		},
+		"GET /reservation/sales-agent/reservation/*": {
+			"body": {
+				"salesAgentReservationId": 2001,
+				"salesAgentStatusType": "VISIT_COMPLETE",
+				"vehicleId": 10000001,
+				"serviceAdvertisementId": 10000002,
+				"vehiclePhotoPath": "/mock/car-1.jpg",
+				"manufacturerName": "현대",
+				"modelName": "그랜저 IG",
+				"gradeDetailName": "프리미엄",
+				"modelYear": "2019",
+				"modelYearMonth": "2018-10",
+				"mileage": 68000,
+				"finalPrice": 1850,
+				"advertisementPrice": 1850,
+				"vehicleNo": "12가3456",
+				"customerName": "홍길동",
+				"customerMobilePhoneNumber": "01000000000",
+				"customerUserId": "mockcustomer",
+				"useDate": "2026-11-30",
+				"useStartTime": "14:00",
+				"useEndTime": "15:00",
+				"centerCode": "7001",
+				"centerName": "가짜수원믿고센터",
+				"centerAddress": "경기 수원시 권선구 가짜로 11",
+				"centerPhoneNumber": "031-000-0011",
+				"reservationRequestDatetime": "2026-12-01T09:30:00",
+				"salesAgentOfferStatusType": "PRICE_OFFER",
+				"priceOffer": [
+					{
+						"salesAgentPriceOfferId": 3001,
+						"offerType": "OFFER",
+						"offerPrice": 1750,
+						"offerReason": "타이어 교체가 필요해 보여 할인을 요청드려요",
+						"offerDatetime": "2026-11-30T15:00:00"
+					}
+				],
+				"statusHistoryList": [
+					{
+						"salesAgentStatusType": "VISIT_COMPLETE",
+						"statusChangeDatetime": "2026-11-30 14:30"
+					}
+				],
+				"vehicleStatusHistoryList": [
+					{
+						"salesAgentVehicleStatusType": "RECEIVING_VEHICLE",
+						"statusChangeDatetime": "2026-11-30 13:30"
+					}
+				],
+				"dealerId": "mockuser",
+				"dealerName": "김딜러",
+				"dealerMobilePhoneNumber": "01000000000"
+			}
+		},
+		"GET /reservation/vehicle/*": {
+			"body": {
+				"manager": null,
+				"center": {
+					"centerName": "가짜수원믿고센터",
+					"centerAddress": "경기 수원시 권선구 가짜로 11",
+					"centerPhoneNumber": "031-000-0011"
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "할인된 차량 판매 가격 입력",
+			"when": "고객의 할인 요청 바텀시트에서 판매 딜러가 '요청한 금액 중 일부조정 후 판매할게요'를 고르고 '다음'을 눌렀을 때. 고객 요청 가격, 희망 차량가격 입력칸, 전달 메시지 입력칸, '확인' 버튼(비활성)이 보인다",
+			"note": "이 주소는 판매 딜러 화면의 바텀시트에서 history.push('proposal')로만 들어옴(components/meetgo/reservation/Detail/Seller/SellerDetail.js:86-90). 주소로 바로 열면 MeetgoProvider가 구매자 기준 로그인 검사를 해(hook/meetgo/useMeetgoAuth.js:147-176) 딜러는 마이페이지로 보내지므로 entry는 seller 화면이고 단계로 넘어옴. 제목은 salesAgentAdjustmentStatusType이 없을 때 VISIT_COMPLETE 문구(constants/meetgo.js:498-516, components/meetgo/reservation/Proposal/ReservationProposal.js:51-60). 확인 버튼은 사유 5~300자·가격 입력 시 활성(ReservationProposal.js:113-120).",
+			"steps": [
+				{
+					"click": "text=요청한 금액 중 일부조정 후 판매할게요"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "text=할인된 차량 판매 가격"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "confirm-layer",
+			"title": "레이어 · 이 금액으로 판매하시겠나요?",
+			"when": "희망 차량가격과 5자 이상의 전달 메시지를 입력하고 '확인'을 눌렀을 때",
+			"note": "ReservationProposal.js:124-143.",
+			"steps": [
+				{
+					"click": "text=요청한 금액 중 일부조정 후 판매할게요"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "text=할인된 차량 판매 가격"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"fill": [
+						"#price",
+						"1800"
+					]
+				},
+				{
+					"fill": [
+						"textarea[name=reason]",
+						"타이어 상태를 고려해 일부 조정해드려요"
+					]
+				},
+				{
+					"click": "button:has-text(\"확인\")"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "invalid-price-alert",
+			"title": "얼럿 · 잘못된 가격을 입력하였습니다",
+			"when": "광고 가격(1,850만원) 이상의 금액을 입력하고 판매를 눌렀을 때",
+			"note": "입력 가격이 advertisementPrice 이상이면 얼럿(ReservationProposal.js:38-41).",
+			"alert": "show",
+			"steps": [
+				{
+					"click": "text=요청한 금액 중 일부조정 후 판매할게요"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "text=할인된 차량 판매 가격"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"fill": [
+						"#price",
+						"1900"
+					]
+				},
+				{
+					"fill": [
+						"textarea[name=reason]",
+						"타이어 상태를 고려해 일부 조정해드려요"
+					]
+				},
+				{
+					"click": "button:has-text(\"확인\")"
+				},
+				{
+					"click": "button:text-is(\"판매\")"
+				},
+				{
+					"wait": 500
+				}
+			]
+		}
+	]
+}

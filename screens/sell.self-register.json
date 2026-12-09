@@ -1,0 +1,126 @@
+{
+  "service": "sell",
+  "route": "/self-register",
+  "source": "services/sell/src/pages/self-register/index.tsx",
+  "title": "셀프등록 · 차량번호 입력",
+  "query": {},
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        },
+        "session": {
+          "siteUser": {
+            "id": "tester01"
+          }
+        }
+      }
+    },
+    "GET /usedcar/v1/users/possibility": {
+      "body": {
+        "possibility": true
+      }
+    },
+    "GET /legacy/usedcar/sale/car/simple": {
+      "body": []
+    },
+    "GET /usedcar/v1/vehicles/latest": {
+      "status": 404,
+      "body": {}
+    },
+    "GET /report/display-event/wait-car/user": {
+      "body": {
+        "alive": false
+      }
+    },
+    "GET /usedcar/v1/external-vehicles/simple": {
+      "body": {
+        "vehicleNo": "12가3456",
+        "modelYear": "2020",
+        "modelGroupName": "그랜저",
+        "vehicleInquiryId": "mock-inquiry-1"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입력 전",
+      "when": "로그인한 개인회원이 셀프등록 첫 화면에 들어왔을 때 (저장된 차량 없음)",
+      "note": "로그인은 GET /user/v2/me/details, 등록 가능 여부는 GET /usedcar/v1/users/possibility로 판단합니다(hooks/self-register/useSelfRegisterApply.ts). 저장된 차량 조회가 404면 \"이어서 등록\" 영역이 없습니다. 올바른 차량번호를 다 치면 자동 조회 후 소유자명 화면으로 넘어갑니다."
+    },
+    {
+      "id": "latest-vehicle",
+      "title": "입력하던 차량 있음",
+      "when": "이전에 입력하다 저장된 차량이 있을 때 (누르면 한 페이지 입력 화면으로 이동)",
+      "mocks": {
+        "GET /usedcar/v1/vehicles/latest": {
+          "body": {
+            "vehicleId": "40000001",
+            "vehicleNo": "12가3456",
+            "modelGroupNm": "그랜저"
+          }
+        }
+      }
+    },
+    {
+      "id": "unidentified-car",
+      "title": "모달 · 미확인 차량",
+      "when": "입력한 차량번호가 미확인 차량일 때 (오류 코드 91011·93002·91018)",
+      "mocks": {
+        "GET /usedcar/v1/external-vehicles/simple": {
+          "status": 400,
+          "body": {
+            "errorCode": "91011",
+            "description": ""
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#inputCarNumber",
+            "12가3456"
+          ]
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "check-car-number",
+      "title": "레이어 · 차량번호 확인 요청",
+      "when": "입력한 차량번호로 차량을 찾지 못했을 때 (오류 코드 91013)",
+      "mocks": {
+        "GET /usedcar/v1/external-vehicles/simple": {
+          "status": 400,
+          "body": {
+            "errorCode": "91013",
+            "description": ""
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#inputCarNumber",
+            "12가3456"
+          ]
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

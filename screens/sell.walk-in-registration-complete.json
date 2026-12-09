@@ -1,0 +1,69 @@
+{
+  "service": "sell",
+  "route": "/walk-in-registration/complete",
+  "source": "services/sell/src/pages/walk-in-registration/complete/index.tsx",
+  "title": "현장접수 · 동의 완료",
+  "query": {
+    "estimateId": "1",
+    "temporaryId": "T1",
+    "isDealer": "false"
+  },
+  "mocks": {
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "AUTHENTICATED"
+      }
+    },
+    "GET /estimate/read/front/seller/onsite-reception/detail": {
+      "body": {
+        "registerDate": "2026-12-01 09:00:00",
+        "plateNumber": "12가3456",
+        "requestPhoneNumber": "01000000000",
+        "sellerUniqueId": "S1",
+        "isReservationCompleted": true
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "동의 완료 (소유주 인증 완료)",
+      "when": "현장접수 동의와 소유주 인증을 마친 개인 회원 (평가 가능 여부 확인 중 안내)",
+      "note": "소유주 인증 상태 GetOwnerAuthStatusResponse(packages/api/src/common/api-gateway/api-estimate.ts:2099), 접수 정보 api-estimate-read.ts:744. PENDING·EXPIRED·NOT_REQUESTED면 인증 대기 상태."
+    },
+    {
+      "id": "verify-wait",
+      "title": "동의 완료 (소유주 인증 대기)",
+      "when": "소유주 인증을 아직 하지 않았을 때 (10일 이내 인증 안내, '차량 소유주 인증하기' 버튼)",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "PENDING"
+          }
+        }
+      }
+    },
+    {
+      "id": "dealer",
+      "title": "동의 완료 (딜러)",
+      "when": "딜러가 상사 간 안심거래로 현장접수 동의를 마쳤을 때 (구매자 찾기·판매 철회 불가 안내)",
+      "note": "isDealer=true 쿼리로 진행 단계 문구가 바뀜.",
+      "query": {
+        "estimateId": "1",
+        "temporaryId": "T1",
+        "isDealer": "true"
+      }
+    },
+    {
+      "id": "owner-auth-error",
+      "title": "소유주 인증 확인 오류 모달",
+      "when": "소유주 인증 상태 조회가 실패했을 때",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    }
+  ]
+}

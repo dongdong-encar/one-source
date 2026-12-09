@@ -1,0 +1,19 @@
+{
+	"service": "fem",
+	"route": "/landing/design-v2",
+	"source": "services/fem/src/pages/landing/DesignGuidePage/index.js",
+	"title": "디자인 가이드 V2 (개발·QA 환경 전용)",
+	"mocks": {
+		"GET /adstream_sx.ads/m.encar.com/*": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "디자인 가이드 첫 화면",
+			"when": "개발·QA 환경에서 공용 디자인 컴포넌트(헤더, 스낵바, 버튼 등) 모음 페이지를 연 상태. 운영 환경에는 없는 경로",
+			"note": "REACT_APP_DEPLOY_ENV !== 'prod'일 때만 라우트 등록(pages/landing/LandingPage.js:35-40). 컴포넌트 견본 페이지라 겹쳐 보이는 스낵바·말풍선도 코드 그대로의 모습. 광고 호출(RealMedia all@Top3)은 빈 응답으로 막음."
+		}
+	]
+}

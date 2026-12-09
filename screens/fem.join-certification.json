@@ -1,0 +1,63 @@
+{
+	"service": "fem",
+	"route": "/join/certification",
+	"entry": "/join/terms",
+	"query": {
+		"type": "dealer"
+	},
+	"source": "services/fem/src/pages/join/JoinIdentifyPage.js",
+	"title": "회원가입 · 본인인증",
+	"mocks": {
+		"POST /user/sign/identity/encoding": {
+			"body": {
+				"encodedData": "mock-encoded"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "본인인증 방법을 고를 때",
+			"when": "매매회원 가입 중 약관에 모두 동의하고 '다음'을 눌러 아이핀/휴대폰 인증을 고르는 화면",
+			"steps": [
+				{
+					"click": "label:has-text(\"전체 동의하기\")"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "button:has-text(\"휴대폰 인증\")"
+				},
+				{
+					"wait": 600
+				}
+			],
+			"note": "진입: 약관동의(/join/terms?type=dealer)에서 전체 동의 후 '다음' → /join/certification?type=dealer (containers/join/JoinTermsContainer.js:129-131). 화면이 뜨면 아이핀·휴대폰 인증용 암호화 값을 POST /user/sign/identity/encoding 두 번으로 받아 둠(hook/identify/useIdentify.js:42-60, encodedData만 읽음). 인증 버튼은 외부 본인인증 창을 여는 것이라 누르지 않음."
+		},
+		{
+			"id": "init-fail",
+			"title": "본인인증 준비 실패 얼럿",
+			"when": "본인인증 화면에 들어왔는데 인증 준비 정보를 받지 못해 '본인인증 정보 초기화에 실패했습니다.' 얼럿이 뜬 경우",
+			"note": "hook/identify/useIdentify.js:55-57",
+			"alert": "show",
+			"mocks": {
+				"POST /user/sign/identity/encoding": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"steps": [
+				{
+					"click": "label:has-text(\"전체 동의하기\")"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"wait": 1500
+				}
+			]
+		}
+	]
+}

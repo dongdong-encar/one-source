@@ -1,0 +1,446 @@
+{
+	"service": "fem",
+	"route": "/contracts/request",
+	"entry": "/contracts/certify",
+	"source": "services/fem/src/pages/contracts/ContractRequestPage.js",
+	"title": "전자계약서 · 정보입력 (4단계)",
+	"query": {
+		"key": "CK0001",
+		"dkey": "DK0001",
+		"targetType": "MAIN_APPLICANT_NOMINEE"
+	},
+	"session": {
+		"identify_temp_data": {
+			"name": "홍길동",
+			"phoneNumber": "01000000000"
+		}
+	},
+	"mocks": {
+		"GET /biz/contracts": {
+			"body": {
+				"lastProgress": "IN_PROGRESS_CONTRACT",
+				"bizType": "MEETGO",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000"
+					}
+				],
+				"lastDocument": {
+					"key": "DK0001",
+					"useInspection": false,
+					"signatures": [
+						{
+							"id": 1,
+							"signature": null
+						}
+					]
+				}
+			}
+		},
+		"GET /biz/contracts/form/nominees": {
+			"body": {
+				"carNm": "현대 그랜저 IG 가솔린 2.4 프리미엄",
+				"plate": "12가3456",
+				"namePlate": {
+					"url": "/mock/name-plate.jpg"
+				},
+				"inspectSheetMobileUrl": null,
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000",
+						"applicantType": "PERSONAL",
+						"certifiedBuildingCd": null,
+						"postalBuildingCd": null,
+						"certifiedDetail": "",
+						"postalDetail": "",
+						"ownershipRate": null,
+						"benefits": [],
+						"invoiceType": "CASH_RECEIPT",
+						"invoiceIssueRequest": false
+					}
+				]
+			}
+		},
+		"POST /user/sign/identity/encoding": {
+			"body": {
+				"encodedData": "mock-encoded-data"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "정보입력 처음 화면",
+			"when": "주의사항·약관동의·성능점검기록부 확인을 마치고 정보입력 단계에 들어온 직후. 단독 명의, 개인 구매자. 주민번호·주소를 아직 입력하지 않아 '다음' 버튼이 회색",
+			"steps": [
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=checkNotice1]"
+				},
+				{
+					"click": "label[for=checkNotice2]"
+				},
+				{
+					"click": "label[for=checkNotice3]"
+				},
+				{
+					"click": "label[for=checkNotice4]"
+				},
+				{
+					"click": "label[for=checkNotice5]"
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=contractCheck]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=privacyCheck]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=refundCheck]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "joint",
+			"title": "공동명의 계약일 때",
+			"when": "명의자가 2명(대표 명의 홍길동 60%, 공동명의자 김철수 40%)인 계약을 대표 명의자가 작성하는 경우. 지분율 입력칸과 공동명의자 정보가 함께 나온다",
+			"mocks": {
+				"GET /biz/contracts": {
+					"body": {
+						"lastProgress": "IN_PROGRESS_CONTRACT",
+						"bizType": "MEETGO",
+						"nominees": [
+							{
+								"name": "홍길동",
+								"phone": "01000000000"
+							},
+							{
+								"name": "김철수",
+								"phone": "01000000001"
+							}
+						],
+						"lastDocument": {
+							"key": "DK0001",
+							"useInspection": false,
+							"signatures": [
+								{
+									"id": 1,
+									"signature": null
+								},
+								{
+									"id": 2,
+									"signature": null
+								}
+							]
+						}
+					}
+				},
+				"GET /biz/contracts/form/nominees": {
+					"body": {
+						"carNm": "현대 그랜저 IG 가솔린 2.4 프리미엄",
+						"plate": "12가3456",
+						"namePlate": {
+							"url": "/mock/name-plate.jpg"
+						},
+						"inspectSheetMobileUrl": null,
+						"nominees": [
+							{
+								"name": "홍길동",
+								"phone": "01000000000",
+								"applicantType": "PERSONAL",
+								"certifiedBuildingCd": null,
+								"postalBuildingCd": null,
+								"certifiedDetail": "",
+								"postalDetail": "",
+								"ownershipRate": 60,
+								"benefits": [],
+								"invoiceType": "CASH_RECEIPT",
+								"invoiceIssueRequest": false
+							},
+							{
+								"name": "김철수",
+								"phone": "01000000001",
+								"applicantType": "PERSONAL",
+								"certifiedBuildingCd": null,
+								"postalBuildingCd": null,
+								"certifiedDetail": "",
+								"postalDetail": "",
+								"ownershipRate": 40,
+								"benefits": [],
+								"invoiceType": null,
+								"invoiceIssueRequest": false
+							}
+						]
+					}
+				}
+			},
+			"steps": [
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=checkNotice1]"
+				},
+				{
+					"click": "label[for=checkNotice2]"
+				},
+				{
+					"click": "label[for=checkNotice3]"
+				},
+				{
+					"click": "label[for=checkNotice4]"
+				},
+				{
+					"click": "label[for=checkNotice5]"
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=contractCheck]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=privacyCheck]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=refundCheck]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"scroll": "text=공동명의자"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "alert-resident-no",
+			"title": "주민등록번호 미입력 얼럿",
+			"when": "아무것도 입력하지 않고 맨 아래 '다음'을 누른 경우",
+			"alert": "show",
+			"steps": [
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=checkNotice1]"
+				},
+				{
+					"click": "label[for=checkNotice2]"
+				},
+				{
+					"click": "label[for=checkNotice3]"
+				},
+				{
+					"click": "label[for=checkNotice4]"
+				},
+				{
+					"click": "label[for=checkNotice5]"
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=contractCheck]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=privacyCheck]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "label[for=refundCheck]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"press": "End"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"동의\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"click": "a:has-text(\"내용을 확인했습니다.\")"
+				},
+				{
+					"wait": 1000
+				},
+				{
+					"click": "a:has-text(\"다음\")"
+				}
+			]
+		}
+	],
+	"note": "계약 담당자가 보낸 링크(/contracts/certify?key&dkey&targetType)로 들어와 휴대폰 본인인증(외부 사이트)을 마친 뒤의 흐름. targetInfo는 redux에만 있어 바로 열면 '잘못된 접근' 얼럿 후 홈으로 감(ContractRequestPage.js:29-34). 본인인증 결과는 sessionStorage identify_temp_data로 재현(useIdentify.js:64-72 → CertifyContainer.js:22-43, 이름·전화가 nominees[0]과 같아야 통과) → 주의사항(/contracts/notice) 5개 체크 → 약관동의. GET /biz/contracts: CertifyPage.js:56-83, CertifyContainer.js:24-39(lastProgress, bizType, nominees[].name/phone, lastDocument.key/signatures[].id/signature). GET /biz/contracts/form/nominees: store/modules/contracts.js:76-92, NoticeContainer.js:29-56, InfoRequest.js. buildingCd가 null이면 GET /location/* 호출 없음. bizType MEETGO(믿고) 기준 — 약관 전문 내용이 bizType에 따라 다름(useTerms.js:16-28). 약관 '동의' 버튼은 끝까지 스크롤해야 활성(TermsPageContainer.js:12-24)이라 End 키로 내림. 약관동의 → 성능점검기록부(/contracts/inspect, lastDocument.useInspection=false라 iframe 대신 안내문) → 정보입력. 차명·차량번호·명의자 이름·전화는 읽기 전용, 주민번호·주소는 사용자가 입력(ContractRequestContainer.js, InfoRequest.js)."
+}

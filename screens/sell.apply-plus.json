@@ -1,0 +1,166 @@
+{
+  "service": "sell",
+  "route": "/apply/plus",
+  "source": "services/sell/src/pages/apply/plus/index.tsx",
+  "title": "믿고+ 신청 · 판매 방식 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "sellerInputOwnerName": "홍길동",
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "PUT /estimate/by-seller/init/inquiry/auction/*/reset": {
+      "body": {}
+    },
+    "GET /estimate/temporary/*/available-service": {
+      "body": {
+        "resultCode": {
+          "code": 200,
+          "httpStatus": "OK",
+          "message": "",
+          "name": "SUCCESS"
+        },
+        "meetGo": {
+          "resultCode": {
+            "code": 200,
+            "httpStatus": "OK",
+            "message": "",
+            "name": "SUCCESS"
+          },
+          "isPossible": true,
+          "reopenDate": ""
+        },
+        "plus": {
+          "resultCode": {
+            "code": 200,
+            "httpStatus": "OK",
+            "message": "",
+            "name": "SUCCESS"
+          },
+          "isPossible": true,
+          "reopenDate": ""
+        },
+        "self": {
+          "resultCode": {
+            "code": 200,
+            "httpStatus": "OK",
+            "message": "",
+            "name": "SUCCESS"
+          },
+          "isPossible": true,
+          "reopenDate": ""
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "판매 방식 선택 · 믿고 선택됨",
+      "when": "믿고+ 신청 주소로 들어왔을 때 뜨는 판매 방식 선택 바텀시트 (세 방식 모두 신청 가능, 기본 선택은 믿고)",
+      "note": "신청 가능 여부는 GET /estimate/temporary/{temporaryId}/available-service(api-estimate.ts:1848 GetServiceAvailableResponse)의 meetGo/plus/self.isPossible입니다. 바텀시트는 packages/design/src/components/estimate/EstimateLeadPanel입니다. 선택된 카드의 그림은 움직이는 GIF라 캡처할 때마다 그림의 장면이 다를 수 있습니다(글자는 같음)."
+    },
+    {
+      "id": "plus-selected",
+      "title": "판매 방식 선택 · 믿고+ 선택",
+      "when": "바텀시트에서 믿고+를 골랐을 때",
+      "steps": [
+        {
+          "click": "text=믿고+"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "meetgo-unavailable",
+      "title": "판매 방식 선택 · 믿고 신청 횟수 초과",
+      "group": "오류·얼럿",
+      "when": "믿고 신청 횟수를 모두 써서 신청할 수 없는데 믿고를 눌렀을 때 (안내 말풍선 노출, '시작하기' 비활성)",
+      "note": "meetGo.isPossible이 false이고 meetGo.resultCode.name이 EXCEEDED_ESTIMATE_COUNT일 때입니다. 처음 열릴 때는 가능한 다음 방식(믿고+)이 자동으로 선택됩니다.",
+      "mocks": {
+        "GET /estimate/temporary/*/available-service": {
+          "body": {
+            "resultCode": {
+              "code": 200,
+              "httpStatus": "OK",
+              "message": "",
+              "name": "SUCCESS"
+            },
+            "meetGo": {
+              "resultCode": {
+                "code": 200,
+                "httpStatus": "OK",
+                "message": "",
+                "name": "EXCEEDED_ESTIMATE_COUNT"
+              },
+              "isPossible": false,
+              "reopenDate": ""
+            },
+            "plus": {
+              "resultCode": {
+                "code": 200,
+                "httpStatus": "OK",
+                "message": "",
+                "name": "SUCCESS"
+              },
+              "isPossible": true,
+              "reopenDate": ""
+            },
+            "self": {
+              "resultCode": {
+                "code": 200,
+                "httpStatus": "OK",
+                "message": "",
+                "name": "SUCCESS"
+              },
+              "isPossible": true,
+              "reopenDate": ""
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=\"믿고\""
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

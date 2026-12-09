@@ -1,0 +1,375 @@
+{
+  "service": "car",
+  "route": "/car-report/cushion/[carId]",
+  "source": "services/car/src/pages/car-report/cushion/[carId]/index.tsx",
+  "title": "차량리포트 미리보기(쿠션)",
+  "note": "차량 상세의 '차량 관리 상태 확인'에서 들어오는 화면입니다. 열람권을 사기 전이라 시세·주행거리 분석, 앞 타이어, 사진 일부, 진단 매니저 코멘트가 가려져 보입니다. 주소의 inflow=CAR_DETAIL 이 진입 경로를 정합니다.",
+  "entry": "/car-report/cushion/90000001",
+  "query": {
+    "inflow": "CAR_DETAIL"
+  },
+  "mocks": {
+    "GET /verification/*/report-version": {
+      "body": {
+        "reportVersion": "2.0"
+      }
+    },
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 90000001,
+        "vehicleNo": "12가3456",
+        "category": {
+          "manufacturerName": "현대",
+          "modelName": "더 뉴 그랜저 IG",
+          "gradeName": "2.5 익스클루시브",
+          "yearMonth": "202203",
+          "formYear": "2022"
+        },
+        "spec": {
+          "mileage": 38200,
+          "fuelName": "가솔린"
+        },
+        "photos": [
+          {
+            "type": "OUTER",
+            "code": "001",
+            "path": "/mock/car-1.jpg"
+          },
+          {
+            "type": "OUTER",
+            "code": "002",
+            "path": "/mock/car-2.jpg"
+          },
+          {
+            "type": "INNER",
+            "code": "007",
+            "path": "/mock/car-3.jpg"
+          }
+        ],
+        "advertisement": {
+          "status": "ADVERTISE",
+          "trust": [
+            "Meetgo"
+          ]
+        }
+      }
+    },
+    "GET /v2/verification/*/unified-report/lite": {
+      "body": {
+        "reportVersion": "2.0",
+        "verificationReport": {
+          "verificationVersion": "V4",
+          "centerCode": "MOCK01",
+          "blurred": true,
+          "detailPhoto": [
+            {
+              "optionId": 360,
+              "subCategory": "FRONT",
+              "photoCount": 5,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-front-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-front-2.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 368,
+              "subCategory": "LEFT_SIDE",
+              "photoCount": 4,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-left-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-left-2.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 361,
+              "subCategory": "REAR",
+              "photoCount": 4,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-rear-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-rear-2.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 369,
+              "subCategory": "RIGHT_SIDE",
+              "photoCount": 4,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-right-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-right-2.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 362,
+              "subCategory": "INTERIOR_ALL",
+              "photoCount": 5,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-interior-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-interior-2.jpg"
+                }
+              ]
+            }
+          ],
+          "managementState": {
+            "carKey": {
+              "optionId": 344,
+              "count": {
+                "optionId": 345,
+                "name": "CAR_KEY_COUNT",
+                "value": "2"
+              },
+              "photoCount": 1,
+              "photos": [
+                {
+                  "key": "/mock/report/key-1.jpg"
+                }
+              ]
+            },
+            "interiorSmell": {
+              "optionId": 347,
+              "state": "FAULT",
+              "faultOption": "SMOKE",
+              "note": {
+                "optionId": 348,
+                "name": "INTERIOR_SMELL_NOTE"
+              }
+            },
+            "tires": [
+              {
+                "groupId": 1,
+                "subCategory": "LEFT_SIDE",
+                "position": "FRONT",
+                "attributes": []
+              },
+              {
+                "groupId": 2,
+                "subCategory": "LEFT_SIDE",
+                "position": "REAR",
+                "state": "NORMAL",
+                "attributes": [
+                  {
+                    "optionId": 375,
+                    "value": "금호타이어"
+                  },
+                  {
+                    "optionId": 376,
+                    "value": "3224"
+                  },
+                  {
+                    "optionId": 377,
+                    "value": "4"
+                  }
+                ]
+              },
+              {
+                "groupId": 3,
+                "subCategory": "RIGHT_SIDE",
+                "position": "FRONT",
+                "attributes": []
+              },
+              {
+                "groupId": 4,
+                "subCategory": "RIGHT_SIDE",
+                "position": "REAR",
+                "state": "NEEDS_CHECK",
+                "attributes": [
+                  {
+                    "optionId": 383,
+                    "value": "한국타이어"
+                  },
+                  {
+                    "optionId": 384,
+                    "value": "0000"
+                  },
+                  {
+                    "optionId": 385,
+                    "value": "1.5"
+                  }
+                ]
+              }
+            ]
+          },
+          "requiredDocuments": [
+            {
+              "optionId": 351,
+              "exists": true,
+              "photoCount": 3,
+              "photos": [
+                {
+                  "key": "/mock/report/doc-inspection-1.jpg"
+                },
+                {
+                  "key": "/mock/report/doc-inspection-2.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 353,
+              "exists": true,
+              "photoCount": 1,
+              "photos": [
+                {
+                  "key": "/mock/report/doc-maintenance-1.jpg"
+                }
+              ]
+            }
+          ],
+          "checkPoint": [
+            {
+              "optionId": 363,
+              "subCategory": "FRONT",
+              "photoCount": 3,
+              "photos": [
+                {
+                  "key": "/mock/report/check-front-1.jpg",
+                  "available": true
+                },
+                {
+                  "key": "/mock/report/check-front-2.jpg",
+                  "available": true
+                }
+              ]
+            },
+            {
+              "optionId": 367,
+              "subCategory": "INTERIOR_ALL",
+              "photoCount": 1,
+              "photos": [
+                {
+                  "key": "/mock/report/check-interior-1.jpg",
+                  "available": true
+                }
+              ]
+            }
+          ]
+        },
+        "aiReport": {
+          "summary": {
+            "performance": {
+              "available": true,
+              "accidentHistory": false,
+              "repairHistory": true,
+              "oilLeakCount": 0,
+              "minorOilLeakCount": 1
+            },
+            "insuranceHistory": {
+              "available": true,
+              "ownerChangedCount": 1,
+              "usageChanged": false,
+              "myAccidentCount": 1,
+              "myAccidentCost": 850000
+            },
+            "options": {
+              "hasChoiceOptions": true,
+              "choiceOptionTotalPrice": 3200000
+            }
+          },
+          "marketPrice": {
+            "carId": 90000001,
+            "available": true,
+            "blurred": true
+          },
+          "mileageInfo": {
+            "carId": 90000001,
+            "available": true,
+            "blurred": true
+          }
+        }
+      }
+    },
+    "GET /legacy/user/branches/*": {
+      "body": {
+        "code": "MOCK01",
+        "centerName": "엔카 진단센터 테스트점",
+        "roadAddress": "서울특별시 가상구 테스트로 1"
+      }
+    },
+    "GET /reservation/vehicle/*/sales-agent/purchase-proceed": {
+      "body": {
+        "salesCompleteStatus": false
+      }
+    },
+    "IMAGE /carpicture/mock/car-*": {
+      "label": "차량 사진"
+    },
+    "IMAGE /mock/report/detail-*": {
+      "label": "상세사진"
+    },
+    "IMAGE /mock/report/check-*": {
+      "label": "체크포인트 사진"
+    },
+    "IMAGE /mock/report/doc-*": {
+      "label": "서류 사진"
+    },
+    "IMAGE /mock/report/key-*": {
+      "label": "차량 키 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "차량 상세에서 차량리포트를 열었을 때(열람권 없음, 비로그인)"
+    },
+    {
+      "id": "ai-summary",
+      "title": "차량분석 (시세·주행거리 잠금)",
+      "when": "아래로 내려 AI 차량분석 영역을 볼 때. 성능점검·보험이력·옵션 요약은 보이고 매물경쟁력·주행거리 게이지는 가려져 있음",
+      "steps": [
+        {
+          "scroll": "text=매물경쟁력"
+        },
+        {
+          "wait": 2800
+        }
+      ]
+    },
+    {
+      "id": "management-locked",
+      "title": "관리상태 (실내 냄새·앞 타이어 잠금)",
+      "when": "관리상태 영역을 볼 때. 실내 냄새 코멘트와 앞 타이어 정보는 가려지고 뒤 타이어만 보임",
+      "steps": [
+        {
+          "scroll": "text=\"타이어 상태\""
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "tire-help",
+      "title": "타이어 상태 안내 바텀시트",
+      "when": "관리상태의 타이어 상태 옆 물음표를 눌렀을 때",
+      "steps": [
+        {
+          "scroll": "[aria-label=\"타이어 상태 안내\"]"
+        },
+        {
+          "click": "[aria-label=\"타이어 상태 안내\"]"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ]
+}

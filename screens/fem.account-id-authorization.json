@@ -1,0 +1,20 @@
+{
+	"service": "fem",
+	"route": "/account/id/authorization",
+	"source": "services/fem/src/pages/accountManagement/Id/UserAuthorization/index.js",
+	"title": "아이디 찾기 · 본인인증 방법 선택",
+	"mocks": {
+		"POST /user/sign/identity/encoding": {
+			"body": {
+				"encodedData": "mock-encoded-data"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "로그인 화면에서 '아이디 찾기'를 눌러 들어온 직후. 휴대폰·아이핀·이메일 중 인증 방법을 고르는 화면"
+		}
+	]
+}

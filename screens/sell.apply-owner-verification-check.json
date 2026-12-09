@@ -1,0 +1,58 @@
+{
+  "service": "sell",
+  "route": "/apply/owner-verification/check",
+  "source": "services/sell/src/pages/apply/owner-verification/check/index.tsx",
+  "title": "소유주 인증 · 인증 상태 확인(경유)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "serviceType": "self",
+    "successUrl": "/apply/complete?temporaryId=T1&seqnum=1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "verify-error",
+      "title": "얼럿 · 소유주인증 검증 오류",
+      "when": "소유주 인증 상태 조회 API가 실패했을 때 (확인을 누르면 내차고로 이동)",
+      "note": "이 화면은 로딩만 보여 주고 인증 상태에 따라 다른 화면으로 넘기는 경유 화면입니다. 화면에 머무는 상태는 이 얼럿뿐입니다.",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "no-temporary-id",
+      "title": "오류 화면 · 잘못된 접근",
+      "when": "주소에 temporaryId 없이 들어왔을 때",
+      "query": {
+        "temporaryId": ""
+      }
+    }
+  ]
+}

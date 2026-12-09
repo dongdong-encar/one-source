@@ -1,0 +1,125 @@
+{
+	"service": "fem",
+	"route": "/my/affiliate/complex/usage/adjusted-list",
+	"entry": "/my/affiliate/complex/usage/adjusted-list?selectedComplex=S001&yearMonth=2026-12",
+	"source": "services/fem/src/pages/my/affiliate/AffiliateComplexUsagePage.js",
+	"title": "단지제휴 이용내역 정산 · 조정내역",
+	"now": "2026-12-01T10:00:00+09:00",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser"
+			}
+		},
+		"GET /legacy/user/admin/server/time": {
+			"body": "2026-12-01T10:00:00+09:00"
+		},
+		"GET /v2/partnership/calculate/maintenance": {
+			"body": {
+				"inMaintenance": false,
+				"nextStartDateTime": "2026-12-01T23:30:00",
+				"nextEndDateTime": "2026-12-02T00:30:00"
+			}
+		},
+		"GET /legacy/cooperation/dealership/settle/members": {
+			"body": {
+				"list": [
+					{
+						"dealershipCd": "S001",
+						"dealershipNm": "가짜오토단지"
+					}
+				]
+			}
+		},
+		"GET /v1/partnership/calculate/exists-specification": {
+			"body": {
+				"existsSpecificationFlag": "Y"
+			}
+		},
+		"GET /v1/partnership/calculate/target-firms": {
+			"body": [
+				{
+					"firmCode": "F001",
+					"firmName": "가짜모터스"
+				},
+				{
+					"firmCode": "F002",
+					"firmName": "새봄상사"
+				}
+			]
+		},
+		"POST /legacy/cooperation/dealership/stats/log": {
+			"body": {}
+		},
+		"GET /v1/partnership/calculate/adjustments": {
+			"body": {
+				"partnershipAdjustmentReadResponses": [
+					{
+						"vehicleId": 30000004,
+						"orderNumber": "ORD0004",
+						"yearMonth": "2026-12",
+						"shipCode": "S001",
+						"firmCode": "F001",
+						"firmName": "가짜모터스",
+						"dealerId": "dealer01",
+						"dealerName": "김딜러",
+						"issueDate": "2026-11-14",
+						"advertisementRegistrationDate": null,
+						"vehicleNumber": "78라1234",
+						"vehicleType": "CAR_DOMESTIC",
+						"manufacturerName": "쉐보레",
+						"modelName": "트레일블레이저",
+						"productName": "엔카진단 일반",
+						"noShowFlag": "Y",
+						"promotionFlag": "N",
+						"noShowEvaluationDate": "2026-11-08",
+						"adjustmentStatus": "ACCEPT"
+					}
+				],
+				"partnershipCalculatePageResponse": {
+					"totalElements": 1,
+					"noShowTotalElements": 1,
+					"dualAdvertisementTotalElements": 0
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "조정내역 · 승인된 조정 차량",
+			"when": "이용내역 정산에서 '조정내역' 탭을 눌렀을 때. 조정이 승인된 차량의 결제일·상사·딜러·차량번호·구분과 조정완료 표시가 보인다",
+			"note": "딜러 로그인 필요(pages/my/affiliate/AffiliateComplexUsagePage.js:10-17 checkAuth·unAuthToLogin). 세 주소가 같은 페이지·컨테이너를 쓰고 주소로 요약/상세/조정내역을 나눔(pages/my/affiliate/AffiliatePage.js:26, containers/my/affiliate/ComplexUsageContainer.js:214-216). 관리 단지 목록 GET /legacy/cooperation/dealership/settle/members의 list[].dealershipCd·dealershipNm(ComplexUsageContainer.js:88-114), 상사 목록 GET /v1/partnership/calculate/target-firms의 [].firmCode·firmName(같은 파일:144-166), 정산 확정 여부 GET /v1/partnership/calculate/exists-specification의 existsSpecificationFlag('N'이면 확정완료, 같은 파일:120-138), 점검 여부 GET /v2/partnership/calculate/maintenance의 inMaintenance(hook/my/affiliate/useMaintenanceCheck.js), 서버 시각 GET /legacy/user/admin/server/time(hook/common/useNow.js). 조회 기록 POST /legacy/cooperation/dealership/stats/log는 응답을 쓰지 않음. '조정내역' 탭은 요약 화면의 검색 쿼리를 그대로 붙여 이동하므로(components/my/affiliate/ComplexUsageListTop/ComplexUsageListTop.js:17-36) entry에 단지·정산월 쿼리를 넣음. 목록 GET /v1/partnership/calculate/adjustments의 partnershipAdjustmentReadResponses·partnershipCalculatePageResponse(containers/my/affiliate/ComplexAdjustListContainer.js:28-45, 83), 행 필드는 같은 파일:135-212 열 정의 기준."
+		},
+		{
+			"id": "empty",
+			"title": "조회 내역이 없습니다",
+			"when": "그 달에 승인된 조정 건이 없을 때",
+			"note": "목록이 비면 표에 안내 문구(components/my/affiliate/ComplexUsageList/ComplexUsageList.js:64-73).",
+			"mocks": {
+				"GET /v1/partnership/calculate/adjustments": {
+					"body": {
+						"partnershipAdjustmentReadResponses": [],
+						"partnershipCalculatePageResponse": {
+							"totalElements": 0,
+							"noShowTotalElements": 0,
+							"dualAdvertisementTotalElements": 0
+						}
+					}
+				}
+			}
+		}
+	]
+}

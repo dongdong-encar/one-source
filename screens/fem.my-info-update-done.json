@@ -1,0 +1,67 @@
+{
+  "service": "fem",
+  "route": "/my/info/update/done",
+  "source": "services/fem/src/pages/my/info/MyInfoUpdateDonePage.js",
+  "title": "회원정보수정 완료",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "수정 완료",
+      "when": "회원정보수정 화면에서 '수정'을 눌러 저장에 성공한 직후. 광고성 정보 수신동의 내역(동의일시, 이메일·SMS 수신 여부)을 함께 보여 준다",
+      "note": "로그인 상태는 쿠키 X-Auth-Token-Encar(hook/common/useAuth.js)와 GET /site, GET /user/v2/me/details 응답으로 만든다. 동의일시는 lastModifiedAt, 수신 여부는 terms의 EMAIL·SMS 항목(MyInfoUpdateDoneContainer.js)."
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "service": "fem",
+  "route": "/car-verification/report/sample/[carId]",
+  "entry": "/car-verification/report/sample/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationReport/CarVerificationReportSamplePage.js",
+  "title": "차량리포트 샘플",
+  "now": "2026-12-04T10:00:00+09:00",
+  "mocks": {
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [
+            "HomeService"
+          ],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [],
+          "tuning": []
+        },
+        "photos": [],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    },
+    "GET /escrow/v2/cars/*/applications/conditions": {
+      "body": {
+        "apply": true
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "샘플 리포트 · 엔카믿고(배송) 차량",
+      "when": "차량리포트 구매 안내에서 '샘플보기'를 눌렀을 때. 로그인·열람권 없이 예시 데이터로 유료 리포트 화면을 보여 주고, 보던 차량이 엔카믿고(홈서비스) 차량이라 하단에 '엔카믿고 신청하기' 버튼이 뜬다",
+      "note": "본문은 전부 코드에 든 예시 데이터(libs/carVerification/sampleReport). 하단 버튼 노출만 실제 차량 정보로 정한다: containers/carVerification/views/SampleView/SampleView.js 52~60행 (advertisement.status, trust, GET /escrow/v2/cars/{id}/applications/conditions 의 apply)."
+    },
+    {
+      "id": "no-cta",
+      "title": "샘플 리포트 · 일반 차량 (하단 버튼 없음)",
+      "when": "엔카믿고 대상이 아닌 일반 딜러 매물에서 샘플보기를 눌렀을 때. 하단 신청 버튼이 없다",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "vehicleType": "CAR",
+            "vehicleNo": "12가3456",
+            "category": {
+              "domestic": true,
+              "importType": null,
+              "originPrice": 3112,
+              "warranty": null,
+              "manufacturerCd": "001",
+              "manufacturerName": "현대",
+              "manufacturerEnglishName": "Hyundai",
+              "modelGroupCd": "004",
+              "modelGroupName": "그랜저",
+              "modelGroupEnglishName": "Grandeur",
+              "modelCd": "106",
+              "modelName": "그랜저 IG",
+              "gradeCd": "001",
+              "gradeName": "가솔린 2.4",
+              "gradeDetailCd": "001",
+              "gradeDetailName": "프리미엄",
+              "formYear": "2019",
+              "yearMonth": "201810"
+            },
+            "spec": {
+              "mileage": 68000,
+              "fuelCd": "001",
+              "fuelName": "가솔린",
+              "transmissionName": "오토",
+              "colorName": "흰색",
+              "bodyName": "대형차",
+              "tradeType": null,
+              "tradeOwnerType": null,
+              "tradeCompanyName": null
+            },
+            "advertisement": {
+              "status": "ADVERTISE",
+              "salesStatus": null,
+              "advertisementType": "NORMAL",
+              "price": 1850,
+              "oneLineText": null,
+              "trust": [],
+              "hotMark": [],
+              "encarCheck": false,
+              "directInspected": false,
+              "deemedExtendWarranty": false,
+              "verification": {
+                "reportExists": false,
+                "reportVersion": null
+              },
+              "innerPanorama": {
+                "available": false,
+                "thumbnail": null,
+                "photos": []
+              },
+              "underBodyPhotos": []
+            },
+            "contact": {
+              "userId": "dealer01",
+              "userType": "DEALER",
+              "contactType": null,
+              "no": "050-0000-0000",
+              "address": "경기 수원시 권선구 000",
+              "isVerifyOwner": false
+            },
+            "manage": {
+              "dummy": false,
+              "dummyVehicleId": null,
+              "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+            },
+            "condition": {
+              "accident": {
+                "recordView": false,
+                "resumeView": false
+              },
+              "inspection": {
+                "formats": []
+              }
+            },
+            "options": {
+              "standard": [
+                "010",
+                "032",
+                "058",
+                "022",
+                "034",
+                "085"
+              ],
+              "choice": [],
+              "tuning": []
+            },
+            "photos": [],
+            "partnership": {
+              "brand": false,
+              "certifiedBrand": null,
+              "rent": null,
+              "lease": null,
+              "testdrive": null,
+              "dealer": {
+                "visitReservation": false,
+                "firm": {
+                  "diag2Partnered": false,
+                  "meetgoCenters": []
+                }
+              }
+            },
+            "view": {
+              "encarDiagnosis": null,
+              "encarMeetGo": null
+            }
+          }
+        },
+        "GET /escrow/v2/cars/*/applications/conditions": {
+          "body": {
+            "apply": false
+          }
+        }
+      }
+    },
+    {
+      "id": "toast",
+      "title": "토스트 · 예시 리포트에서는 상세분석 정보가 제한돼요",
+      "when": "샘플 리포트 본문의 항목(예: 차량분석의 보험이력)을 눌렀을 때. 샘플에서는 상세 화면으로 넘어가지 않고 안내만 뜬다",
+      "group": "레이어·안내",
+      "steps": [
+        {
+          "scroll": "button[aria-label=\"보험이력 자세히 보기\"]"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "click": "button[aria-label=\"보험이력 자세히 보기\"]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "service": "fem",
+  "route": "/escrow/application/cars/[carId]/estimate",
+  "entry": "/escrow/application/cars/10000001/estimate",
+  "source": "services/fem/src/pages/escrow/application/EscrowApplicationEstimatePage.js",
+  "title": "홈서비스 방문 픽업 신청 · 결제방법 선택",
+  "now": "2026-12-07T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "phone": "01000000000",
+        "birth": "19900101"
+      }
+    },
+    "GET /legacy/usedcar/sale/car/*/simple": {
+      "body": {
+        "carId": 10000001,
+        "manufacturerNm": "현대",
+        "modelNm": "그랜저 IG",
+        "badgeNm": "가솔린 2.4",
+        "badgeDetailNm": "프리미엄",
+        "carNo": "12가3456",
+        "year": "201810",
+        "mileage": 68000,
+        "location": "경기",
+        "price": 1850,
+        "imported": false
+      }
+    },
+    "GET /escrow/cars/*/extended-warranties": {
+      "body": [
+        {
+          "code": "E03",
+          "month": 6,
+          "cost": 330000
+        },
+        {
+          "code": "E03",
+          "month": 3,
+          "cost": 200000
+        }
+      ]
+    },
+    "GET /escrow/cars/*/applications/conditions": {
+      "body": {
+        "apply": true,
+        "userApply": true,
+        "carApply": true,
+        "condition": true,
+        "homeServiceCarActive": true,
+        "onSale": true
+      }
+    },
+    "GET /escrow/cars/*/estimates": {
+      "body": {
+        "carPrice": 18500000,
+        "userFee": 92500,
+        "transferCost": 1200000,
+        "sellingCost": 330000,
+        "transferAgencyFee": 0,
+        "extendedWarrantyCost": 330000,
+        "downPayment": 1000000
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "엔카페이가 기본 선택된 상태",
+      "when": "차량정보 확인에서 '빠르게 신청하기'를 누른 직후. 엔카페이가 기본 선택되어 선결제 계약금과 구매 확정 시 필요 금액(6개월 보증 포함)이 보인다"
+    },
+    {
+      "id": "cash",
+      "title": "전액현금을 골랐을 때",
+      "when": "결제방법에서 전액현금을 고른 상태. 계약금 영역이 사라지고 결제 예상 금액 상세만 보인다",
+      "steps": [
+        {
+          "click": "button:has-text(\"전액현금\")"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "already-applied-car",
+      "title": "모달 · 다른 분이 먼저 신청한 차량",
+      "when": "화면에 들어올 때 신청 가능 여부를 확인했는데 다른 사람이 이미 이 차량을 신청한 경우",
+      "mocks": {
+        "GET /escrow/cars/*/applications/conditions": {
+          "body": {
+            "apply": false,
+            "userApply": true,
+            "carApply": false,
+            "condition": true,
+            "homeServiceCarActive": true,
+            "onSale": true
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "already-applied-user",
+      "title": "모달 · 이미 다른 차량을 신청 중",
+      "when": "이 회원이 다른 차량으로 신청한 건이 진행 중이라 한 번에 한 건만 신청할 수 있다고 안내할 때",
+      "mocks": {
+        "GET /escrow/cars/*/applications/conditions": {
+          "body": {
+            "apply": false,
+            "userApply": false,
+            "carApply": true,
+            "condition": true,
+            "homeServiceCarActive": true,
+            "onSale": true
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ],
+  "query": {
+    "extendedWarrantyMonth": "6"
+  },
+  "note": "컨테이너 containers/escrow/application/EscrowApplicationEstimateContainer.js. 견적은 /escrow/cars/{id}/estimates (api/api-gateway/biz-transaction.js:61) 응답을 그대로 estimateInfo로 저장(store/modules/escrow/car.js), useEscrowEstimateCost가 carPrice·userFee·transferCost·sellingCost·transferAgencyFee·extendedWarrantyCost·downPayment를 읽음. downPayment가 이 응답에 실리는지는 코드로 확인 못 함(추측). 신청 가능 여부는 /escrow/cars/{id}/applications/conditions (biz-transaction.js:67), 필드 apply·userApply·carApply·condition·homeServiceCarActive·onSale은 context/hs/IsAvailableToApplyProvider.js. 회원 등급 INDIVIDUAL이어야 통과. 보증 목록은 /escrow/cars/{id}/extended-warranties 배열 {code,month,cost}."
+}

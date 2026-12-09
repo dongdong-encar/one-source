@@ -1,0 +1,69 @@
+{
+	"service": "fem",
+	"route": "/estimate/report/canceled",
+	"source": "services/fem/src/pages/estimate/CanceledTradeManagementPage/index.js",
+	"title": "거래취소 불편신고 · 딜러 신고 내용 확인",
+	"query": {
+		"dealCancelId": "1001"
+	},
+	"mocks": {
+		"GET /estimate/deal/cancel/*/inconvenience/report": {
+			"body": {
+				"carNumber": "12가3456",
+				"isVisitScheduleRegistration": true,
+				"siteVisitDt": "2026-12-01",
+				"choiceBidPrice": 1850,
+				"finalSuggestPrice": 1720,
+				"reductionPrice": 130,
+				"tireChange": 2,
+				"outerPanel": 1,
+				"nowDoNotWantSell": true,
+				"isVisitScheduleCancelByCustomer": false
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "현장 방문 후 거래취소 · 감가 사유 신고",
+			"when": "딜러가 현장 방문 뒤 감가를 이유로 거래를 취소해, 판매자가 알림 링크로 딜러 신고 내용을 확인할 때",
+			"note": "진입은 알림 링크의 dealCancelId 쿼리(pages/estimate/CanceledTradeManagementPage/CanceledTradeManagementPage.js:13). 응답은 타입 파일이 없어 containers/estimate/CanceledTradeManagementContainer.js:254-284가 읽는 평평한 키만 채움. 사유 값의 형식은 렌더 코드(Form/ReasonCheck.js changeValueTxt: 타이어·외판은 개수 숫자, 그 외 문자열이면 그대로, 불리언이면 제목만)에 맞춤. siteVisitDt는 문자열을 그대로 찍으므로 날짜 형식은 추정."
+		},
+		{
+			"id": "no-visit",
+			"title": "방문 전 거래취소 · 타사 판매 사유",
+			"when": "현장 방문 일정 없이 딜러가 '타사판매 완료 또는 예정'을 사유로 거래를 취소했을 때",
+			"note": "isVisitScheduleRegistration=false이면 현장 방문일·매입가격 항목이 빠짐(components/estimate/CanceledTradeManagement/CanceledTradeManagement.js:58). 사유가 하나면 '거래취소 사유' 뒤 번호가 붙지 않음.",
+			"mocks": {
+				"GET /estimate/deal/cancel/*/inconvenience/report": {
+					"body": {
+						"carNumber": "12가3456",
+						"isVisitScheduleRegistration": false,
+						"otherCompanySell": true
+					}
+				}
+			}
+		},
+		{
+			"id": "submit-confirm",
+			"title": "확인창 · 제출 전 확인",
+			"when": "신고 내용 중 하나에 '불일치'를 체크하고 '제출하기'를 눌렀을 때",
+			"note": "LayerComm 확인창(CanceledTradeManagementContainer.js:354). '제출'은 누르지 않음.",
+			"steps": [
+				{ "click": "label[for=\"tireChange\"]" },
+				{ "click": "button:has-text(\"제출하기\")" },
+				{ "wait": 500 }
+			]
+		},
+		{
+			"id": "invalid-access",
+			"title": "얼럿 · 잘못된 접속",
+			"when": "dealCancelId 없이 주소로 직접 들어왔을 때",
+			"note": "CanceledTradeManagementPage.js:16-25. 얼럿 뒤 window.close()로 창을 닫으려 함.",
+			"query": {
+				"dealCancelId": ""
+			},
+			"alert": "show"
+		}
+	]
+}

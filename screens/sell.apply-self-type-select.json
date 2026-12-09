@@ -1,0 +1,61 @@
+{
+  "service": "sell",
+  "route": "/apply/self-type/select",
+  "source": "services/sell/src/pages/apply/self-type/select/index.tsx",
+  "title": "믿고 신청 · 차량 상태 인지 여부 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "\"네, 직접 입력할게요\" 선택 (기본)",
+      "when": "차량 상태를 알고 있는지 묻는 화면에 처음 들어왔을 때 (직접 입력이 기본 선택, 입력할 차량 상태 항목 안내)"
+    },
+    {
+      "id": "not-know",
+      "title": "\"아니요, 잘 모르겠어요\" 선택",
+      "when": "차량 상태를 잘 모른다고 골랐을 때 (문제 없는 기준으로 최고가 견적을 받고 딜러와 조율한다는 안내)",
+      "steps": [
+        {
+          "click": "text=아니요, 잘 모르겠어요"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ]
+}

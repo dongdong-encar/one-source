@@ -1,0 +1,16 @@
+{
+  "service": "car",
+  "route": "/ev/battery-pass/compensation",
+  "source": "services/car/src/pages/ev/battery-pass/compensation/index.tsx",
+  "title": "배터리 보상 기준과 범위",
+  "note": "전기차 배터리PASS 진단의 위로금 기준을 안내하는 정적 화면입니다. API 호출이 없습니다.",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "배터리 보상 기준과 범위 안내를 열었을 때"
+    }
+  ]
+}

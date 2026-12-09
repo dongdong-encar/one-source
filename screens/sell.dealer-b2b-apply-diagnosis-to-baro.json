@@ -1,0 +1,77 @@
+{
+  "service": "sell",
+  "route": "/dealer/b2b/apply/diagnosis-to-baro",
+  "source": "services/sell/src/pages/dealer/b2b/apply/diagnosis-to-baro/index.tsx",
+  "title": "상사 간 안심거래 · 판매 정보 입력",
+  "query": {
+    "carId": "1001"
+  },
+  "mocks": {
+    "GET /estimate/read/car/trade/*/prefill": {
+      "body": {
+        "firmName": null,
+        "hasOwnerName": true,
+        "mortgageCount": 0,
+        "plateNumber": "12가3456",
+        "seizureCount": 0,
+        "tradeBrokerageType": null,
+        "tradeType": "DIRECT_SALE"
+      }
+    },
+    "POST /estimate/car/trade/diagnosis/*": {
+      "body": {
+        "estimateId": "1",
+        "temporaryId": "T1",
+        "sellerUniqueId": "U1"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입력 전",
+      "when": "서비스 소개에서 '희망 판매가 입력'을 눌러 들어왔을 때 (매매유형·압류·저당은 저장된 값으로 채워지고, 희망 판매가가 비어 신청 버튼 비활성)",
+      "note": "주소의 carId로 GET /estimate/read/car/trade/{carId}/prefill을 불러 매매유형·압류·저당을 미리 채웁니다(diagnosis-to-baro/index.tsx:486-524, 응답 타입 packages/api/src/common/api-gateway/api-estimate-read.ts:456-465 GetCarTradePrefillResponse). 희망 판매가는 항상 빈 값에서 시작합니다. prefill 값(직접매도, 압류 0·저당 0)은 예시값입니다."
+    },
+    {
+      "id": "terms-sheet",
+      "title": "바텀시트 · 판매 의무 사항 동의",
+      "when": "희망 판매가를 입력하고 '상사 간 안심거래 신청'을 눌렀을 때",
+      "steps": [
+        { "fill": ["#price", "1500"] },
+        { "click": "button:has-text(\"상사 간 안심거래 신청\")" },
+        { "wait": 800 }
+      ]
+    },
+    {
+      "id": "submit-fail",
+      "title": "모달 · 신청 실패",
+      "when": "동의 바텀시트에서 '동의하고 신청 완료'를 눌렀는데 신청 API가 실패했을 때",
+      "note": "신청 API는 POST /estimate/car/trade/diagnosis/{carId}(packages/api/src/common/api-gateway/api-estimate.ts:2062-2085). 성공하면 신청 완료 화면으로 이동합니다.",
+      "mocks": {
+        "POST /estimate/car/trade/diagnosis/*": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        { "fill": ["#price", "1500"] },
+        { "click": "button:has-text(\"상사 간 안심거래 신청\")" },
+        { "wait": 800 },
+        { "click": "button:has-text(\"동의하고 신청 완료\")" },
+        { "wait": 1000 }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "차량의 기존 신청정보(prefill) 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/read/car/trade/*/prefill": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    }
+  ]
+}

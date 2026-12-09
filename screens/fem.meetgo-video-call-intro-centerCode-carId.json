@@ -1,0 +1,54 @@
+{
+	"service": "fem",
+	"route": "/meetgo/video-call/intro/[centerCode]/[carId]",
+	"entry": "/meetgo/video-call/intro/7001/10000001",
+	"source": "services/fem/src/pages/meetgo/reservation/VideoReservationIntroPage.js",
+	"title": "믿고 화상상담 서비스 안내",
+	"now": "2026-12-01T10:00:00+09:00",
+	"mocks": {
+		"GET /reservation/center/*": {
+			"body": {
+				"centerName": "가짜수원믿고센터",
+				"centerAddress": "경기 수원시 권선구 가짜로 11",
+				"centerPhoneNumber": "031-000-0011",
+				"todayCenterCustomerSupport": {
+					"active": true,
+					"businessStartTime": "09:30",
+					"businessEndTime": "18:30"
+				},
+				"nextCenterCustomerSupport": {
+					"businessDate": "2026-12-02",
+					"businessStartTime": "09:30"
+				}
+			}
+		},
+		"POST /indicator/call": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "화상상담 서비스 소개",
+			"when": "화상예약 본인확인 화면 오른쪽 위 '엔카믿고 화상상담 이란?'을 눌러 들어왔을 때. 서비스 소개, 진행 순서, 유의사항이 보인다",
+			"note": "로그인 불필요. 내용은 고정 문구(statics/meetgo/reservation/VideoReservationIntro/VideoReservationIntro.js). API는 센터 조회 1개이고 바텀시트에서만 쓰임(같은 파일 23-32)."
+		},
+		{
+			"id": "center-sheet",
+			"title": "바텀시트 · 엔카믿고센터 연락처",
+			"when": "유의사항의 '엔카믿고센터'를 눌렀을 때. 센터 이름, 주소, 문의번호, 문의가능 시간이 보인다",
+			"note": "센터 조회 응답의 centerName, centerAddress, centerPhoneNumber, todayCenterCustomerSupport.businessStartTime/EndTime(VideoReservationIntro.js:93-131).",
+			"steps": [
+				{
+					"scroll": "button:has-text(\"엔카믿고센터\")"
+				},
+				{
+					"click": "button:has-text(\"엔카믿고센터\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

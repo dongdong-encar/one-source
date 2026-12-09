@@ -1,0 +1,109 @@
+{
+	"service": "fem",
+	"route": "/landing/office-relocation",
+	"source": "services/fem/src/pages/landing/OfficeRelocationPage/index.js",
+	"title": "본사 사무실 이전 안내 (제휴 딜러)",
+	"now": "2026-12-07T10:00:00+09:00",
+	"query": {
+		"hit": "officerelocation"
+	},
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser",
+				"grade": "INDIVIDUAL",
+				"identified": true,
+				"name": "홍길동",
+				"email": "hong@example.com",
+				"birth": "1990-01-01",
+				"gender": "MALE",
+				"phone": "01000000000",
+				"contact": "",
+				"address": {},
+				"openSellerInformation": true,
+				"hasPassword": true,
+				"socials": [],
+				"hasMarketingV2": true,
+				"agreements": [
+					{
+						"agreementType": "MARKETING_COLLECTION_INFORMATION",
+						"agreed": true
+					}
+				],
+				"terms": [
+					{
+						"termsType": "SMS",
+						"agreed": true
+					},
+					{
+						"termsType": "EMAIL",
+						"agreed": false
+					},
+					{
+						"termsType": "APP-PUSH",
+						"agreed": false
+					}
+				],
+				"lastModifiedAt": "2026-12-01T10:00:00"
+			}
+		},
+		"GET /v2/partnership/dealer/*/agreement-target": {
+			"body": {
+				"targetFlag": true,
+				"agreementFlag": false
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "이전 안내 확인 화면",
+			"when": "로그인한 제휴 딜러가 안내 링크로 들어왔을 때. 이전일·새 주소·문의처와 '확인' 버튼이 보인다",
+			"note": "로그인 필수: 비로그인이면 '로그인이 필요합니다.' 얼럿 후 로그인 이동(OfficeRelocationPage.js:16-25). 로그인은 쿠키 X-Auth-Token-Encar + /user/v2/me/details(fem.account-password-change-long.json과 같은 가짜 응답, 컨테이너는 userInfo.id만 읽음). 노출 기간 2026-08-27~2027-08-27 밖이면 '잘못된 접근입니다.'(libs/officeRelocation.js:7-11) → now 고정. 대상자 조회 GET /v2/partnership/dealer/{id}/agreement-target(packages/api/src/common/api-gateway/partnership.ts:66-75): 코드가 읽는 targetFlag·agreementFlag만 채움(containers/landing/OfficeRelocationContainer.js:74-84). 문구는 components/landing/OfficeRelocation/OfficeRelocation.js 상수."
+		},
+		{
+			"id": "already-confirmed",
+			"title": "이미 확인한 딜러",
+			"when": "이미 이전 안내에 동의(확인)한 딜러가 다시 들어왔을 때 '이미 확인하셨습니다.' 얼럿이 뜬다(확인 후 홈으로 이동)",
+			"note": "agreementFlag=true → alert 후 홈(OfficeRelocationContainer.js:73-78).",
+			"group": "오류·얼럿",
+			"alert": "show",
+			"mocks": {
+				"GET /v2/partnership/dealer/*/agreement-target": {
+					"body": {
+						"targetFlag": false,
+						"agreementFlag": true
+					}
+				}
+			}
+		},
+		{
+			"id": "not-target",
+			"title": "안내 대상이 아닌 회원",
+			"when": "제휴 딜러로 등록되지 않은 회원이 들어왔을 때 '대상이 아닙니다.' 얼럿이 뜬다",
+			"note": "404(NOT_FOUND_DATA) → '대상이 아닙니다.'(OfficeRelocationContainer.js:86-91). targetFlag=false 도 같은 얼럿(79-83).",
+			"group": "오류·얼럿",
+			"alert": "show",
+			"mocks": {
+				"GET /v2/partnership/dealer/*/agreement-target": {
+					"status": 404,
+					"body": {
+						"code": "NOT_FOUND_DATA"
+					}
+				}
+			}
+		}
+	]
+}

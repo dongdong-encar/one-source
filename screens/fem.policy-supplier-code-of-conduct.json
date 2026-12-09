@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/policy/supplier-code-of-conduct",
+  "source": "services/fem/src/pages/policy/ScocPage.js",
+  "title": "약관·정책 · 책임있는 조달(공급업체 행동강령)",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "약관 본문",
+      "when": "책임있는 조달(공급업체 행동강령) 화면을 연 상태",
+      "note": "statics/policy/Scoc/Scoc_1 고정 문구. Layout checkAuth+isPassAuth라 로그인 없이도 열린다(pages/policy/ScocPage.js). API 호출 없음."
+    }
+  ]
+}

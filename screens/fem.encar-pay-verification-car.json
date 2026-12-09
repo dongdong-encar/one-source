@@ -1,0 +1,69 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/verification/car",
+  "source": "services/fem/src/pages/encarpay/verification/EncarpayVerificationCarPage.js",
+  "title": "엔카페이 한도조회 안내 (차량 상세에서 진입)",
+  "query": {
+    "carId": "10000001",
+    "login": "N",
+    "inflow": "MOBILE_ENCAR_PAY",
+    "encarpay": "Y"
+  },
+  "mocks": {
+    "GET /encar-pay/financials": {
+      "body": [
+        {
+          "inflowType": "MOBILE_ENCAR_PAY",
+          "financialCompany": "HYUNDAICAPITAL"
+        }
+      ]
+    },
+    "GET /v1/readside/vehicles": {
+      "body": [
+        {
+          "vehicleId": 10000001,
+          "vehicleNo": "12가3456",
+          "category": {
+            "modelName": "그랜저"
+          }
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때 · 현대캐피탈",
+      "when": "차량 상세에서 엔카페이 한도조회를 눌러 들어온 직후. 금융사 로고, 차종 이름과 혜택 3가지, '시작하기' 버튼이 보인다",
+      "note": "진입 링크: context/carDetail/LeadProvider.js 467행, statics/usedcarLoan/UsedCarNoticeStatic.js 110행(carId, login, inflow=MOBILE_ENCAR_PAY). carId·inflow가 없으면 '잘못된 접근입니다' 얼럿. GET /encar-pay/financials(api/api-gateway/encar-loan.js getEncarpayActivatedFinancial)는 [{inflowType, financialCompany}] 배열이며 inflow와 같은 항목의 금융사로 화면을 그린다(EncarpayVerificationCarPage.js). 차량은 GET /v1/readside/vehicles의 data[0].vehicleNo가 있어야 한다(hook/encarpay/useEncarpayLimitGate.js). Layout checkAuth+isPassAuth라 비로그인도 열린다."
+    },
+    {
+      "id": "terms-layer",
+      "title": "레이어 · 엔카금융 약관 동의",
+      "when": "'시작하기'를 눌렀을 때 올라오는 약관 동의 창",
+      "steps": [
+        {
+          "click": "button:has-text(\"시작하기\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "jb",
+      "title": "JB우리캐피탈로 조회할 때",
+      "when": "엔카페이 한도조회 금융사가 JB우리캐피탈로 설정된 경우. 로고와 아래 상품 안내가 금융사에 맞게 바뀐다",
+      "mocks": {
+        "GET /encar-pay/financials": {
+          "body": [
+            {
+              "inflowType": "MOBILE_ENCAR_PAY",
+              "financialCompany": "JBCAPITAL"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+	"service": "fem",
+	"route": "/join/simple/type",
+	"source": "services/fem/src/pages/join/JoinMemberTypePage.js",
+	"title": "간편가입 · 회원유형선택",
+	"session": {
+		"join_data": {
+			"social": {
+				"platform": "KAKAO",
+				"token": "mock-sns-token"
+			},
+			"form": {
+				"name": "홍길동",
+				"email": "hong@example.com"
+			}
+		}
+	},
+	"mocks": {
+		"GET /user/socials/*/me": {
+			"body": {
+				"site": "KAKAO",
+				"name": "홍길동",
+				"email": "hong@example.com"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "회원 유형을 고르는 첫 화면",
+			"when": "카카오 등 SNS 계정으로 처음 로그인해 엔카 간편가입을 시작할 때, 개인회원·반복회원·매매회원 중 하나를 고르는 1단계 화면",
+			"note": "진입: 간편가입은 SNS 로그인 뒤 가입 대상일 때 sessionStorage join_data.social{platform,token}·form을 남기고 들어오는 흐름(hook/login/useLogin.js:122, containers/join/JoinSnsConnectContainer.js:89)이라 이 저장 값을 미리 넣어 재현. /join/simple/* 은 join_data.social이 없으면 /login으로 보냄(pages/join/JoinPage.js:41-43, hook/join/useJoin.js:58-60). SNS 토큰 확인 GET /user/socials/{platform}/me(packages/api/src/common/api-gateway/api-user.ts:130-133)는 성공 여부만 봄(hook/join/useJoin.js:40-62). 응답 필드 site·name·email은 SNS 콜백에서 읽는 값(hook/login/useLogin.js:111-125). 유형 카드는 /join/simple/terms로 연결(components/join/JoinAccountType/JoinAccountType.js:9). 앱에서는 /join/simple/connect의 '다음'으로도 들어옴(pages/join/JoinSimpleConnectPage.js:41)."
+		},
+		{
+			"id": "session-expired",
+			"title": "SNS 인증이 만료됐을 때 얼럿",
+			"when": "간편가입 화면을 열었는데 SNS 로그인 정보가 만료되어 '세션이 만료되었습니다.' 얼럿이 뜬 상태 (확인을 누르면 로그인 화면으로 이동)",
+			"group": "오류·얼럿",
+			"alert": "show",
+			"mocks": {
+				"GET /user/socials/*/me": {
+					"status": 401,
+					"body": {}
+				}
+			},
+			"note": "SNS 토큰 확인 GET /user/socials/{platform}/me가 실패하면 얼럿 후 /login으로 이동(hook/join/useJoin.js:50-52). /join/simple/ 아래 정보입력·약관 화면도 같은 검사를 거침(pages/join/JoinPage.js:41-43)."
+		}
+	]
+}

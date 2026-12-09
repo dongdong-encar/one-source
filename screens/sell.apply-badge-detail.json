@@ -1,0 +1,102 @@
+{
+  "service": "sell",
+  "route": "/apply/badge-detail",
+  "source": "services/sell/src/pages/apply/badge-detail/index.tsx",
+  "title": "믿고 신청 · 세부등급 선택(직접 입력)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          },
+          "model": {
+            "code": "001",
+            "value": "그랜저 IG"
+          },
+          "badge": {
+            "code": "001",
+            "value": "2.4 가솔린"
+          }
+        }
+      }
+    },
+    "GET /estimate/common/code/car/badge/detail": {
+      "body": [
+        {
+          "badgeDetailCd": "001",
+          "badgeDetailNm": "모던"
+        },
+        {
+          "badgeDetailCd": "002",
+          "badgeDetailNm": "프리미엄"
+        },
+        {
+          "badgeDetailCd": "003",
+          "badgeDetailNm": "프리미엄 스페셜"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "세부등급 목록",
+      "when": "차량 정보를 직접 입력하는 중, 등급을 고른 뒤 세부등급 선택 화면에 들어왔을 때"
+    },
+    {
+      "id": "empty",
+      "title": "세부등급 없음",
+      "when": "선택한 등급에 등록된 세부등급이 없을 때 ('세부등급 없음' 한 항목만 노출)",
+      "mocks": {
+        "GET /estimate/common/code/car/badge/detail": {
+          "body": []
+        }
+      }
+    },
+    {
+      "id": "list-fail",
+      "title": "얼럿 · 세부등급 목록 조회 실패",
+      "when": "세부등급 목록 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/common/code/car/badge/detail": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

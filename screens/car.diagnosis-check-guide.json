@@ -1,0 +1,29 @@
+{
+  "service": "car",
+  "route": "/diagnosis/check-guide",
+  "source": "services/car/src/pages/diagnosis/check-guide/index.tsx",
+  "title": "엔카진단 차량 확인 방법",
+  "note": "엔카진단 등급 표시와 진단 차량 조회 방법을 그림으로 안내하는 정적 화면입니다. 로그인·조회가 없습니다. 위 탭을 누르면 해당 구역으로 내려갑니다(components/diagnosis/DiagnosisCheckGuide/DiagnosisCheckGuideMobile.tsx).",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본 (엔카진단 등급)",
+      "when": "엔카진단 차량 확인 방법 화면을 열었을 때"
+    },
+    {
+      "id": "tab-search",
+      "title": "진단 차량 조회 방법 탭",
+      "when": "위의 '진단 차량 조회 방법' 탭을 눌러 그 구역으로 내려갔을 때",
+      "steps": [
+        {
+          "click": "text=진단 차량 조회 방법 >> nth=0"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ]
+}

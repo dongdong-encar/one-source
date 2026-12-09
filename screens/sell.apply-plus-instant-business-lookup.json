@@ -1,0 +1,215 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/instant/business-lookup",
+  "source": "services/sell/src/pages/apply/plus/instant/business-lookup/index.tsx",
+  "title": "인스턴트오퍼 · 명의자 정보 입력",
+  "query": {
+    "temporaryId": "T1",
+    "estimateId": "1",
+    "id": "U1",
+    "instantOfferPrice": "2450"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        },
+        "session": {
+          "siteUser": {
+            "id": "tester01"
+          }
+        }
+      }
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "thirdEstimatePrice": 2350,
+        "hopePrice": 2400,
+        "hasHopePriceInput": true,
+        "drivenDistance": "46000",
+        "vehicleOption": {
+          "color": "흰색",
+          "seatColorCode": "SEAT_BLACK"
+        },
+        "sidoName": "서울특별시",
+        "sigunguName": "강남구",
+        "sidoCode": "SD001",
+        "sigunguCode": "SG001",
+        "instantOfferPrice": 2450
+      }
+    },
+    "GET /estimate/vehicle/*/detail": {
+      "body": {
+        "mileage": 45200,
+        "mileageCheckDate": "2026-09-14"
+      }
+    },
+    "GET /estimate/read/common/v2/code": {
+      "body": {
+        "colors": [
+          {
+            "code": "WHITE",
+            "displayName": "흰색",
+            "hex": [
+              "#FFFFFF"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "BLACK",
+            "displayName": "검정색",
+            "hex": [
+              "#111111"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "SILVER",
+            "displayName": "은색",
+            "hex": [
+              "#C0C0C0"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "direct_input",
+            "displayName": "직접입력",
+            "hex": [],
+            "type": "COLOR"
+          }
+        ],
+        "seatColors": [
+          {
+            "code": "SEAT_BLACK",
+            "displayName": "블랙",
+            "hex": [
+              "#111111"
+            ],
+            "type": "SEAT_COLOR"
+          },
+          {
+            "code": "SEAT_BEIGE",
+            "displayName": "베이지",
+            "hex": [
+              "#D8C7A8"
+            ],
+            "type": "SEAT_COLOR"
+          }
+        ]
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/instant-offer/availability": {
+      "body": {
+        "isInstantOfferAvailable": true,
+        "instantOfferPrice": 2450
+      }
+    },
+    "GET /estimate/inquiry/seller": {
+      "body": "U1"
+    },
+    "GET /estimate/read/front/seller/delivery/*": {
+      "body": {
+        "isCompleted": true,
+        "basicAddress": "서울 중구 통일로 16길",
+        "detailAddress": "A타워 18층",
+        "dealerAddress": "서울 중구 통일로 16길 A타워 18층",
+        "visitAt": "2026-12-10 13:00:00",
+        "accountHolder": "홍길동",
+        "bankName": "국민은행",
+        "accountNumber": "12345678901234",
+        "sidoCode": "SD008"
+      }
+    },
+    "GET /estimate/by-seller/vehicle/is-corporate/*": {
+      "body": "FALSE"
+    },
+    "GET /estimate-pro/ownership/*/business-status/": {
+      "body": {
+        "ownershipBusinessType": {
+          "hometaxBusinessTypeList": [],
+          "representativeBusinessType": ""
+        }
+      }
+    },
+    "GET /estimate-pro/banks": {
+      "body": [
+        {
+          "bankCode": "004",
+          "bankFullName": "국민은행"
+        },
+        {
+          "bankCode": "088",
+          "bankFullName": "신한은행"
+        }
+      ]
+    },
+    "GET /estimate/by-seller/vehicle/owner-names/*": {
+      "body": {
+        "ownerNames": [
+          "홍길동"
+        ]
+      }
+    },
+    "POST /estimate-pro/keypad/token": {
+      "body": "mock-keypad-token"
+    },
+    "POST /estimate-pro/keypad/rsa-public-key": {
+      "body": "mock-public-key"
+    }
+  },
+  "cases": [
+    {
+      "id": "single",
+      "title": "명의자 1명",
+      "when": "차량 명의자가 1명일 때",
+      "note": "주민등록번호 뒷자리는 보안 키패드 입력이라 '조회하기' 이후 단계는 캡처하지 않았습니다."
+    },
+    {
+      "id": "co-owners",
+      "title": "공동명의",
+      "when": "차량 명의자가 2명일 때",
+      "mocks": {
+        "GET /estimate/by-seller/vehicle/owner-names/*": {
+          "body": {
+            "ownerNames": [
+              "홍길동",
+              "김영희"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-names-fail",
+      "title": "명의자 이름 조회 실패",
+      "when": "명의자 이름 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/by-seller/vehicle/owner-names/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

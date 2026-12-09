@@ -1,0 +1,26 @@
+{
+	"service": "fem",
+	"route": "/buyinquiry/privacy",
+	"source": "services/fem/src/pages/buyinquiry/BuyInquiryPrivacyPage.js",
+	"title": "구매 문의 개인정보 약관 보기",
+	"query": {
+		"type": "personal"
+	},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "개인정보 수집 및 이용 동의",
+			"when": "구매 문의 약관 동의 창에서 '개인정보 수집 및 이용에 대한 동의' 보기를 눌렀을 때",
+			"note": "쿼리 type 필수(없으면 BuyInquiryPrivacyPage.js:15 에서 오류). 본문은 정적 문구라 API 호출 없음. 링크 근거: components/buyInquiry/LayerTerms/LayerTerms.js:88,96. type=thirdPartyConsentOption 분기(TermsPrivacy.js:14)는 들어오는 링크를 찾지 못해 넣지 않았다."
+		},
+		{
+			"id": "third-party",
+			"title": "개인정보 제3자 제공 동의",
+			"when": "구매 문의 약관 동의 창에서 '개인정보 제3자 제공에 대한 동의' 보기를 눌렀을 때",
+			"query": {
+				"type": "thirdPartyConsent"
+			}
+		}
+	]
+}

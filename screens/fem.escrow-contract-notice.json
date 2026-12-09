@@ -1,0 +1,118 @@
+{
+	"service": "fem",
+	"route": "/escrow/contract/notice",
+	"entry": "/escrow/contract/certify",
+	"source": "services/fem/src/pages/escrow/contract/NoticePage.js",
+	"title": "안전거래 전자계약 · 계약시 주의사항 (1단계)",
+	"query": {
+		"key": "mock-contract-key",
+		"dkey": "mock-document-key",
+		"targetType": "MAIN_APPLICANT_NOMINEE"
+	},
+	"session": {
+		"identify_temp_data": {
+			"name": "홍길동",
+			"phoneNumber": "01000000000"
+		}
+	},
+	"mocks": {
+		"GET /escrow/contracts": {
+			"body": {
+				"lastProgress": "IN_PROGRESS_CONTRACT",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000"
+					}
+				],
+				"lastDocument": {
+					"key": "mock-document-key",
+					"useInspection": false,
+					"signatures": [
+						{
+							"id": 1,
+							"signature": null
+						}
+					],
+					"notifications": []
+				}
+			}
+		},
+		"GET /escrow/contracts/form/nominees": {
+			"body": {
+				"carNm": "현대 그랜저 IG 2.4 프리미엄",
+				"plate": "12가3456",
+				"namePlate": null,
+				"inspectSheetMobileUrl": "",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000",
+						"applicantType": "PERSONAL",
+						"benefits": [],
+						"certifiedBuildingCd": "mock-building-1",
+						"certifiedDetail": "101동 101호",
+						"postalBuildingCd": "mock-building-1",
+						"postalDetail": "101동 101호",
+						"invoiceType": "CASH_RECEIPT",
+						"invoiceIssueRequest": false
+					}
+				]
+			}
+		},
+		"POST /user/sign/identity/encoding": {
+			"body": {
+				"encodedData": "mock-encoded-data"
+			}
+		},
+		"GET /location/*": {
+			"body": {
+				"address": "서울 중구 세종대로 1",
+				"postCd": "04500"
+			}
+		}
+	},
+	"note": "직접 열면 '잘못된 접근입니다.' 얼럿 뒤 홈으로 간다(pages/escrow/contract/NoticePage.js:12, 본인인증 성공 때 redux에만 넣는 targetInfo가 필요). 그래서 본인인증 화면(entry /escrow/contract/certify)을 본인인증 결과가 저장된 상태(sessionStorage identify_temp_data, hook/identify/useIdentify.js initIdentifyKey)로 열어, 이름·번호가 명의자와 일치해 주의사항으로 넘어오는 실제 흐름(containers/escrow/contract/CertifyContainer.js:22-40)을 탄 뒤 눌러 들어온다. GET /escrow/contracts?key=(api/api-gateway/biz-transaction.js:100): lastProgress·nominees[].name/phone·lastDocument.key/useInspection/signatures[].id/signature. GET /escrow/contracts/form/nominees(같은 파일:102, store/modules/escrow/contracts.js GET_CONTRACT_FORM): carNm·plate·namePlate·inspectSheetMobileUrl·nominees[]. 명의자 주소 GET /location/{buildingCd}(address·postCd, containers/escrow/contract/NoticeContainer.js initPage). 응답 타입 정의가 없어 코드가 읽는 필드만 채웠다. 단독 명의 기준.",
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "본인인증을 마치고 전자계약 작성 1단계(주의사항)에 들어온 직후. 다섯 항목을 모두 체크해야 다음으로 갈 수 있어 하단 버튼이 회색",
+			"steps": [
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "all-checked",
+			"title": "다섯 항목을 모두 체크했을 때",
+			"group": "상태",
+			"when": "주의사항 다섯 항목을 모두 체크해 '내용을 확인했습니다.' 버튼이 활성(빨강)으로 바뀐 상태",
+			"steps": [
+				{
+					"wait": 800
+				},
+				{
+					"click": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice2\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice3\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice4\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice5\"]"
+				},
+				{
+					"wait": 300
+				}
+			],
+			"note": "하나라도 빠지면 버튼이 회색이고 눌러도 넘어가지 않는다(containers/escrow/contract/NoticeContainer.js checkDisable)."
+		}
+	]
+}

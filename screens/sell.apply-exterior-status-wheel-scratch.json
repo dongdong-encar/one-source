@@ -1,0 +1,109 @@
+{
+  "service": "sell",
+  "route": "/apply/exterior-status/wheel-scratch",
+  "source": "services/sell/src/pages/apply/exterior-status/wheel-scratch/index.tsx",
+  "title": "믿고 신청 · 휠 스크래치 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "외관 상태 입력 단계로 들어왔을 때 (항목을 누르면 저장 후 타이어 교체 화면으로 이동)"
+    },
+    {
+      "id": "saved",
+      "title": "저장된 값이 선택됨",
+      "when": "이전에 '2개 휠에 있어요'를 선택해 둔 신청 건으로 다시 들어왔을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "wheelScratchCount": "TWO"
+          }
+        }
+      },
+      "note": "임시저장 응답의 wheelScratchCount 값으로 선택을 복원합니다(hooks/exterior-status/useExteriorStatus.ts)."
+    },
+    {
+      "id": "from-legacy",
+      "title": "수정 모드 · 저장 버튼",
+      "when": "신청 완료 후 정보 수정으로 들어왔을 때 (from=legacy, 항목을 눌러도 바로 넘어가지 않고 저장 버튼 노출)",
+      "query": {
+        "from": "legacy"
+      },
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "wheelScratchCount": "TWO"
+          }
+        }
+      }
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 저장 실패",
+      "when": "'2개 휠에 있어요'를 눌렀는데 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "label:has-text(\"2개 휠에 있어요\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

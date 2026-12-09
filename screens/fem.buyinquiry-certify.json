@@ -1,0 +1,65 @@
+{
+	"service": "fem",
+	"route": "/buyinquiry/certify",
+	"source": "services/fem/src/pages/buyinquiry/BuyInquiryPhoneCertifyPage.js",
+	"title": "구매문의 · 휴대전화번호 인증",
+	"mocks": {
+		"POST /legacy/user/enquiry/certifications": {
+			"body": {
+				"key": "mock-certification-key",
+				"phone": "01000000000"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "앱에서 채팅 문의를 처음 쓰려 할 때 열리는 휴대전화번호 인증 화면. 아직 아무것도 입력하지 않은 상태",
+			"note": "화면은 components/buyInquiry/PhoneCertify/PhoneCertify.js + components/common/InputPhoneCertification. 인증 후 '동의 후 문의 남기기'는 앱 브리지(deviceDataUpdate)를 부르므로 앱 웹뷰 전용 화면이다."
+		},
+		{
+			"id": "code-requested",
+			"title": "인증번호를 요청한 뒤",
+			"when": "휴대전화번호를 입력하고 '인증번호 요청'을 눌러 문자가 발송된 상태. 버튼이 '인증번호 재요청'으로 바뀌고 남은 시간이 표시된다",
+			"note": "POST /legacy/user/enquiry/certifications(api/api-gateway/legacy-user.js:71), 응답은 key만 쓰인다(hook/common/usePhoneCertification.js). 발송 직후 '휴대전화번호로 인증번호가 전송되었습니다.' 브라우저 얼럿이 뜨지만 화면에는 남지 않는다. 남은 시간은 3분에서 줄어드는데 now로 시계를 고정해 03:00으로 찍힌다.",
+			"group": "상태",
+			"steps": [
+				{
+					"fill": [
+						"#cellphone",
+						"01000000000"
+					]
+				},
+				{
+					"click": "button:has-text(\"인증번호 요청\")"
+				},
+				{
+					"wait": 900
+				}
+			]
+		},
+		{
+			"id": "invalid-phone",
+			"title": "휴대전화번호 형식이 틀렸을 때",
+			"when": "번호를 잘못 입력하고 입력란을 벗어나 안내 문구가 나온 상태",
+			"note": "입력란을 벗어날 때 검증한다(InputPhoneCertification.js handlePhoneValidation, 문구는 libs/inputValidation getPhoneInvalidMessage).",
+			"group": "오류·얼럿",
+			"steps": [
+				{
+					"fill": [
+						"#cellphone",
+						"0100000"
+					]
+				},
+				{
+					"click": "#code"
+				},
+				{
+					"wait": 300
+				}
+			]
+		}
+	],
+	"now": "2026-12-01T10:00:00+09:00"
+}

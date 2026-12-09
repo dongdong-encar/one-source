@@ -1,0 +1,48 @@
+{
+  "service": "car",
+  "route": "/car-report/guide",
+  "source": "services/car/src/pages/car-report/guide/index.tsx",
+  "title": "엔카 차량리포트 소개",
+  "note": "차량리포트가 무엇인지 소개하는 공개 정적 화면입니다. 로그인·조회가 없습니다.",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "차량리포트 소개 화면을 열었을 때"
+    },
+    {
+      "id": "feature-photo",
+      "title": "주요 제공 정보 · 실사촬영 선택",
+      "when": "주요 제공 정보에서 '실사촬영' 칩을 눌렀을 때 아래 그림과 설명이 바뀜",
+      "steps": [
+        {
+          "scroll": "text=주요 제공 정보"
+        },
+        {
+          "click": "button:has-text(\"실사촬영\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "faq-open",
+      "title": "자주 묻는 질문 펼침",
+      "when": "자주 묻는 질문의 첫 질문을 눌러 답변을 펼쳤을 때",
+      "steps": [
+        {
+          "scroll": "text=자주 묻는 질문"
+        },
+        {
+          "click": "button[aria-expanded] >> nth=0"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ]
+}

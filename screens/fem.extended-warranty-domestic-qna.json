@@ -1,0 +1,10 @@
+{
+  "service": "fem",
+  "route": "/extended-warranty/domestic/qna",
+  "source": "services/fem/src/pages/ew/domestic/DomesticQnaPage.js",
+  "title": "엔카종합보증 Q&A",
+  "mocks": {},
+  "cases": [
+    { "id": "default", "title": "자주 묻는 질문 목록", "when": "엔카종합보증 Q&A를 열었을 때" }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "service": "car",
+  "route": "/car-report/sample/[carId]",
+  "source": "services/car/src/pages/car-report/sample/[carId]/index.tsx",
+  "title": "차량리포트 예시(샘플)",
+  "note": "쿠션 리포트의 샘플보기로 들어오는 화면입니다. 유료 리포트와 같은 모양을 코드에 든 예시 데이터(libs/carReport/sample/sampleReport.ts)로 그리고, 본문을 누르면 이동 대신 안내 토스트가 뜹니다(containers/carReport/SampleContainer). 실제로 부르는 것은 하단 엔카믿고 신청 버튼 판정용 차량 조회와 방문 신청 가능 조회뿐입니다(hooks/carReport/useMeetgoCta.ts). 차량 사진은 서비스에 든 예시 그림 그대로입니다. 본문을 눌렀을 때의 토스트(\"예시 리포트에서는 상세분석 정보가 제한돼요\")는 잠깐 떴다 사라져 찍을 때마다 달라지므로 케이스로 넣지 않았습니다.",
+  "entry": "/car-report/sample/90000001",
+  "query": {},
+  "mocks": {
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 90000001,
+        "vehicleNo": "12가3456",
+        "category": {
+          "manufacturerName": "현대",
+          "modelName": "더 뉴 그랜저 IG",
+          "gradeName": "2.5 익스클루시브",
+          "yearMonth": "202203",
+          "formYear": "2022"
+        },
+        "spec": {
+          "mileage": 38200,
+          "fuelName": "가솔린"
+        },
+        "photos": [
+          {
+            "type": "OUTER",
+            "code": "001",
+            "path": "/mock/car-1.jpg"
+          },
+          {
+            "type": "OUTER",
+            "code": "002",
+            "path": "/mock/car-2.jpg"
+          },
+          {
+            "type": "INNER",
+            "code": "007",
+            "path": "/mock/car-3.jpg"
+          }
+        ],
+        "advertisement": {
+          "status": "ADVERTISE",
+          "trust": [
+            "Meetgo"
+          ]
+        }
+      }
+    },
+    "GET /reservation/vehicle/*/sales-agent/purchase-proceed": {
+      "body": {
+        "salesCompleteStatus": false
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "엔카믿고 방문이 가능한 차량의 쿠션 리포트에서 샘플보기를 눌렀을 때. 하단에 엔카믿고 신청하기 버튼",
+      "steps": [
+        {
+          "wait": 3000
+        }
+      ],
+      "note": "차량분석 요약은 화면에 들어온 뒤 2초간 뼈대가 보이므로 값이 나타난 뒤 찍도록 기다립니다."
+    },
+    {
+      "id": "ai-summary",
+      "title": "차량분석 예시",
+      "when": "아래로 내려 AI 차량분석 예시를 볼 때",
+      "steps": [
+        {
+          "scroll": "text=매물경쟁력"
+        },
+        {
+          "wait": 4500
+        }
+      ],
+      "note": "연평균 주행거리 숫자는 0부터 올라가는 애니메이션(MileageGauge, react-countup)이라 끝 값이 1 작게 멈춰 찍히는 때가 있습니다(예: 8,500 → 8,499). 글자 변경 감지가 이 한 글자로 울릴 수 있습니다."
+    },
+    {
+      "id": "no-meetgo",
+      "title": "엔카믿고 불가 차량",
+      "when": "엔카믿고 대상이 아닌 차량에서 샘플보기를 눌렀을 때. 하단 신청 버튼이 없음",
+      "note": "차량 조회의 advertisement.trust 에 Meetgo·HomeService 가 없으면 버튼을 그리지 않습니다(useMeetgoCta).",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 90000001,
+            "vehicleNo": "12가3456",
+            "category": {
+              "manufacturerName": "현대",
+              "modelName": "더 뉴 그랜저 IG",
+              "gradeName": "2.5 익스클루시브",
+              "yearMonth": "202203",
+              "formYear": "2022"
+            },
+            "spec": {
+              "mileage": 38200,
+              "fuelName": "가솔린"
+            },
+            "photos": [
+              {
+                "type": "OUTER",
+                "code": "001",
+                "path": "/mock/car-1.jpg"
+              },
+              {
+                "type": "OUTER",
+                "code": "002",
+                "path": "/mock/car-2.jpg"
+              },
+              {
+                "type": "INNER",
+                "code": "007",
+                "path": "/mock/car-3.jpg"
+              }
+            ],
+            "advertisement": {
+              "status": "ADVERTISE",
+              "trust": []
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 3000
+        }
+      ]
+    }
+  ]
+}

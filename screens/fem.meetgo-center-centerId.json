@@ -1,0 +1,63 @@
+{
+	"service": "fem",
+	"route": "/meetgo/center/[centerId]",
+	"entry": "/meetgo/center/7001",
+	"source": "services/fem/src/pages/meetgo/MeetgoCenterPage.js",
+	"title": "믿고 센터 위치·연락처",
+	"now": "2026-12-01T20:00:00+09:00",
+	"mocks": {
+		"GET /reservation/center/*": {
+			"body": {
+				"centerName": "가짜수원믿고센터",
+				"centerAddress": "경기 수원시 권선구 가짜로 11",
+				"centerPhoneNumber": "031-000-0011",
+				"todayCenterCustomerSupport": {
+					"active": true,
+					"businessStartTime": "09:30",
+					"businessEndTime": "18:30"
+				},
+				"nextCenterCustomerSupport": {
+					"businessDate": "2026-12-02",
+					"businessStartTime": "09:30"
+				}
+			}
+		},
+		"POST /indicator/call": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "센터 주소·전화번호·문의 시간",
+			"when": "믿고 예약 화면 등에서 센터 위치 보기를 눌러 들어왔을 때. 센터 이름, 주소, 전화번호, 오늘 문의 가능 시간과 지도가 보인다",
+			"note": "지도(카카오맵)는 외부 스크립트가 차단되어 빈 칸으로 찍힘. API는 센터 조회 1개(containers/meetgo/MeetgoCenterContainer.js:17, api/api-gateway/cannon-reservation.js:17). 화면이 읽는 필드는 centerName, centerAddress, centerPhoneNumber, todayCenterCustomerSupport.businessStartTime/EndTime(components/meetgo/MeetgoCenterInfo/MeetgoCenterInfo.js:14, 64). 시계는 2026-12-01(화) 20:00으로 고정(문의 시간이 지난 저녁)."
+		},
+		{
+			"id": "not-inquiry-time",
+			"title": "레이어 · 지금은 문의 시간이 아닙니다",
+			"when": "문의 가능 시간(09:30~18:30)이 지난 저녁 8시에 전화번호를 누른 경우. 다음 문의 가능 일시를 알려 주는 레이어가 뜬다",
+			"note": "현재 시각이 오늘 문의 시간 밖이거나 todayCenterCustomerSupport.active가 false이면 nextCenterCustomerSupport.businessDate(월·일)와 businessStartTime으로 문구를 만듦(hook/meetgo/useCallInquiry.js:24-44). 문의 시간 안이면 레이어 없이 바로 전화 연결(tel:)됨. 누를 때 전화 시도 지표 API(POST .../indicator/call)를 함께 부름(hook/cars/useDetailPage.js:155-179).",
+			"steps": [
+				{
+					"click": "button:has-text(\"031-000-0011\")"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "load-fail",
+			"title": "오류 · 센터 정보를 못 불러왔을 때",
+			"when": "센터 조회가 실패한 경우. 얼럿 없이 머리글만 있는 빈 화면으로 남는다",
+			"note": "실패는 기록만 하고 아무것도 그리지 않음(MeetgoCenterContainer.js:27-33).",
+			"mocks": {
+				"GET /reservation/center/*": {
+					"status": 500,
+					"body": {}
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,76 @@
+{
+	"service": "fem",
+	"route": "/home-service/contract/meet-certify",
+	"source": "services/fem/src/pages/hs/contract/MeetCertifyPage.js",
+	"title": "홈서비스 전자계약 · SMS 본인인증",
+	"query": {
+		"key": "mock-contract-key",
+		"dkey": "mock-document-key",
+		"targetType": "MAIN_APPLICANT_NOMINEE"
+	},
+	"mocks": {
+		"GET /home/contracts": {
+			"body": {
+				"lastProgress": "IN_PROGRESS_CONTRACT",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000"
+					}
+				],
+				"lastDocument": {
+					"key": "mock-document-key",
+					"useInspection": false,
+					"signatures": [
+						{
+							"id": 1,
+							"signature": null
+						}
+					],
+					"notifications": []
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "홈서비스 담당자가 보낸 전자계약서 작성 링크(SMS 인증용)를 휴대폰에서 열었을 때. 명의자 휴대전화번호가 채워져 있고 인증번호를 요청해야 한다",
+			"note": "쿼리 key·dkey·targetType(pages/hs/contract/MeetCertifyPage.js:16). GET /home/contracts?key=(api/api-gateway/api-user.js:175)의 lastProgress가 IN_PROGRESS_CONTRACT, lastDocument.key가 dkey와 같고 서명이 하나라도 비어 있어야 이 화면(MeetCertifyPage.js:39-56). 번호는 nominees[0].phone(containers/hs/MeetCertifyContainer.js:24). 응답 타입 정의가 없어 코드가 읽는 필드만 채웠다. PC로 열면 '모바일에서만 계약서 작성이 가능합니다' 레이어."
+		},
+		{
+			"id": "alert-code-sent",
+			"title": "인증번호 전송 얼럿",
+			"when": "'인증번호 요청'을 눌러 명의자 휴대전화로 인증번호가 발송됐을 때",
+			"group": "오류·얼럿",
+			"alert": "show",
+			"mocks": {
+				"POST /home/certifications": {
+					"body": {
+						"key": "mock-certification-key"
+					}
+				}
+			},
+			"steps": [
+				{
+					"click": "button:has-text(\"인증번호 요청\")"
+				},
+				{
+					"wait": 500
+				}
+			],
+			"note": "POST /home/certifications(api-user.js:156) 성공 후 '휴대전화번호로 인증번호가 전송되었습니다.'(hook/common/usePhoneCertification.js:44). 응답은 이후 인증 확인에 key만 쓰인다(usePhoneCertification.js:64)."
+		},
+		{
+			"id": "layer-withdrawal",
+			"title": "회수·파기된 계약서 레이어",
+			"when": "계약서 내용이 바뀌어 예전 링크가 더 이상 유효하지 않을 때",
+			"group": "레이어·안내",
+			"query": {
+				"dkey": "mock-document-key-old"
+			},
+			"note": "쿼리 dkey가 최신 문서 키(lastDocument.key)와 다르면 회수/파기 문구(MeetCertifyPage.js:46, 문구 :87). lastProgress가 CANCEL일 때도 같다. 모든 서명이 끝난 계약서면 '계약이 완료된 계약서입니다' 레이어."
+		}
+	]
+}

@@ -1,0 +1,97 @@
+{
+  "service": "sell",
+  "route": "/apply/vehicle-condition/form",
+  "source": "services/sell/src/pages/apply/vehicle-condition/form/index.tsx",
+  "title": "비교견적 · 차량 상태 입력(보조키·타이어·스크래치)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "차량 상태 입력 화면에 처음 들어왔을 때 (보조키·타이어·휠·외판 스크래치 질문, 아무것도 고르지 않음)",
+      "note": "주소에 temporaryId가 있어야 열립니다(validateTempId). 선택값은 임시저장 신청정보의 smartKeyCount·badTireStatusType·wheelScratchCount·panelScratchCount(form/index.tsx:435-452), 선택지 값은 constants/new-options.ts:308-331. 항목을 고를 때마다 PUT /estimate/inquiry/temporary 후 다시 조회합니다."
+    },
+    {
+      "id": "filled",
+      "title": "모두 선택됨",
+      "when": "보조키 있음, 앞 타이어, 휠 1개, 외판 1-2판을 이미 고른 상태로 들어왔을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "smartKeyCount": "TWO",
+            "badTireStatusType": "FRONT",
+            "wheelScratchCount": "ONE",
+            "panelScratchCount": "ONE_TO_TWO"
+          }
+        }
+      }
+    },
+    {
+      "id": "required-toast",
+      "title": "토스트 · 필수 정보 입력 안내",
+      "when": "필수 항목을 고르지 않고 저장을 눌렀을 때 ('필수 정보를 입력해주세요.' 토스트, 첫 빈 항목으로 스크롤)",
+      "steps": [
+        {
+          "click": "button:text-is(\"저장\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "back-modal",
+      "title": "확인창 · 이전 단계 이동",
+      "when": "상단 뒤로가기를 눌렀을 때 ('이전 단계로 이동하시겠어요?' 확인창)",
+      "steps": [
+        {
+          "click": "[class*=\"btn_left\"]"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,912 @@
+{
+  "service": "sell",
+  "route": "/apply/picture",
+  "source": "services/sell/src/pages/apply/picture/index.tsx",
+  "title": "믿고 신청 · 사진 등록",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "mileageByAi": null
+      }
+    },
+    "GET /estimate/picture/inquiry/*": {
+      "body": []
+    },
+    "GET /estimate/picture/inquiry/*/addition": {
+      "body": []
+    }
+  },
+  "cases": [
+    {
+      "id": "intro",
+      "title": "첫 진입 · 비교견적 셀프 소개 바텀시트",
+      "when": "화면에 들어오면 항상 먼저 뜸",
+      "group": "레이어·안내"
+    },
+    {
+      "id": "empty",
+      "title": "사진 등록 전",
+      "when": "소개 바텀시트를 닫았고 저장된 사진이 없을 때 (등록 완료 비활성)",
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "tip-sheet",
+      "title": "바텀시트 · 사진 촬영 안내",
+      "when": "차량 사진 TIP 옆 물음표를 눌렀을 때",
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "button[title=\"차량 사진 TIP\"]"
+        }
+      ]
+    },
+    {
+      "id": "tip-sheet-bottom",
+      "title": "바텀시트 · 사진 촬영 안내 (아래쪽)",
+      "when": "같은 바텀시트를 끝까지 내렸을 때 (내부 사진·기타 사진 안내)",
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "button[title=\"차량 사진 TIP\"]"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scroll": "text=기타 사진은 최대 15장까지"
+        }
+      ]
+    },
+    {
+      "id": "under-five",
+      "title": "사진 5장 미만",
+      "when": "저장된 사진이 3장일 때 (등록 완료 비활성)",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "body": [
+            {
+              "id": 101,
+              "imagePath": "/images/asset/car_front.jpg",
+              "imageType": "VEHICLE_FRONT",
+              "key": "estimate/sample/required-1.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 102,
+              "imagePath": "/images/asset/car_back.jpg",
+              "imageType": "VEHICLE_REAR",
+              "key": "estimate/sample/required-2.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 103,
+              "imagePath": "/images/asset/car_left.jpg",
+              "imageType": "VEHICLE_LEFT",
+              "key": "estimate/sample/required-3.jpg",
+              "created": 1764727200000
+            }
+          ]
+        },
+        "GET /estimate/picture/inquiry/*/addition": {
+          "body": []
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "five",
+      "title": "필수 사진 5장 등록됨",
+      "when": "전면·후면·좌측면·우측면·계기판이 저장돼 있을 때 (등록 완료 활성)",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "body": [
+            {
+              "id": 101,
+              "imagePath": "/images/asset/car_front.jpg",
+              "imageType": "VEHICLE_FRONT",
+              "key": "estimate/sample/required-1.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 102,
+              "imagePath": "/images/asset/car_back.jpg",
+              "imageType": "VEHICLE_REAR",
+              "key": "estimate/sample/required-2.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 103,
+              "imagePath": "/images/asset/car_left.jpg",
+              "imageType": "VEHICLE_LEFT",
+              "key": "estimate/sample/required-3.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 104,
+              "imagePath": "/images/asset/car_right.jpg",
+              "imageType": "VEHICLE_RIGHT",
+              "key": "estimate/sample/required-4.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 105,
+              "imagePath": "/images/asset/car_centerFascia.jpg",
+              "imageType": "VEHICLE_DASHBOARD",
+              "key": "estimate/sample/required-5.jpg",
+              "created": 1764727200000
+            }
+          ]
+        },
+        "GET /estimate/picture/inquiry/*/addition": {
+          "body": []
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "with-etc",
+      "title": "기타 사진 포함",
+      "when": "필수 5장과 기타 사진 4장이 저장돼 있을 때",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "body": [
+            {
+              "id": 101,
+              "imagePath": "/images/asset/car_front.jpg",
+              "imageType": "VEHICLE_FRONT",
+              "key": "estimate/sample/required-1.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 102,
+              "imagePath": "/images/asset/car_back.jpg",
+              "imageType": "VEHICLE_REAR",
+              "key": "estimate/sample/required-2.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 103,
+              "imagePath": "/images/asset/car_left.jpg",
+              "imageType": "VEHICLE_LEFT",
+              "key": "estimate/sample/required-3.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 104,
+              "imagePath": "/images/asset/car_right.jpg",
+              "imageType": "VEHICLE_RIGHT",
+              "key": "estimate/sample/required-4.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 105,
+              "imagePath": "/images/asset/car_centerFascia.jpg",
+              "imageType": "VEHICLE_DASHBOARD",
+              "key": "estimate/sample/required-5.jpg",
+              "created": 1764727200000
+            }
+          ]
+        },
+        "GET /estimate/picture/inquiry/*/addition": {
+          "body": [
+            {
+              "id": 201,
+              "imagePath": "/images/asset/car_inside.png",
+              "key": "estimate/sample/etc-1.jpg",
+              "displayOrder": 1
+            },
+            {
+              "id": 202,
+              "imagePath": "/images/asset/car_front_badge.jpg",
+              "key": "estimate/sample/etc-2.jpg",
+              "displayOrder": 2
+            },
+            {
+              "id": 203,
+              "imagePath": "/images/asset/car_back_badge.jpg",
+              "key": "estimate/sample/etc-3.jpg",
+              "displayOrder": 3
+            },
+            {
+              "id": 204,
+              "imagePath": "/images/asset/car_left_badge.jpg",
+              "key": "estimate/sample/etc-4.jpg",
+              "displayOrder": 4
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "max",
+      "title": "사진 20장 (최대)",
+      "when": "필수 5장과 기타 15장이 저장돼 있을 때 (추가 버튼 비활성)",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "body": [
+            {
+              "id": 101,
+              "imagePath": "/images/asset/car_front.jpg",
+              "imageType": "VEHICLE_FRONT",
+              "key": "estimate/sample/required-1.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 102,
+              "imagePath": "/images/asset/car_back.jpg",
+              "imageType": "VEHICLE_REAR",
+              "key": "estimate/sample/required-2.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 103,
+              "imagePath": "/images/asset/car_left.jpg",
+              "imageType": "VEHICLE_LEFT",
+              "key": "estimate/sample/required-3.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 104,
+              "imagePath": "/images/asset/car_right.jpg",
+              "imageType": "VEHICLE_RIGHT",
+              "key": "estimate/sample/required-4.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 105,
+              "imagePath": "/images/asset/car_centerFascia.jpg",
+              "imageType": "VEHICLE_DASHBOARD",
+              "key": "estimate/sample/required-5.jpg",
+              "created": 1764727200000
+            }
+          ]
+        },
+        "GET /estimate/picture/inquiry/*/addition": {
+          "body": [
+            {
+              "id": 201,
+              "imagePath": "/images/asset/car_inside.png",
+              "key": "estimate/sample/etc-1.jpg",
+              "displayOrder": 1
+            },
+            {
+              "id": 202,
+              "imagePath": "/images/asset/car_front_badge.jpg",
+              "key": "estimate/sample/etc-2.jpg",
+              "displayOrder": 2
+            },
+            {
+              "id": 203,
+              "imagePath": "/images/asset/car_back_badge.jpg",
+              "key": "estimate/sample/etc-3.jpg",
+              "displayOrder": 3
+            },
+            {
+              "id": 204,
+              "imagePath": "/images/asset/car_left_badge.jpg",
+              "key": "estimate/sample/etc-4.jpg",
+              "displayOrder": 4
+            },
+            {
+              "id": 205,
+              "imagePath": "/images/asset/car_right_badge.jpg",
+              "key": "estimate/sample/etc-5.jpg",
+              "displayOrder": 5
+            },
+            {
+              "id": 206,
+              "imagePath": "/images/asset/car_inside.png",
+              "key": "estimate/sample/etc-6.jpg",
+              "displayOrder": 6
+            },
+            {
+              "id": 207,
+              "imagePath": "/images/asset/car_front_badge.jpg",
+              "key": "estimate/sample/etc-7.jpg",
+              "displayOrder": 7
+            },
+            {
+              "id": 208,
+              "imagePath": "/images/asset/car_back_badge.jpg",
+              "key": "estimate/sample/etc-8.jpg",
+              "displayOrder": 8
+            },
+            {
+              "id": 209,
+              "imagePath": "/images/asset/car_left_badge.jpg",
+              "key": "estimate/sample/etc-9.jpg",
+              "displayOrder": 9
+            },
+            {
+              "id": 210,
+              "imagePath": "/images/asset/car_right_badge.jpg",
+              "key": "estimate/sample/etc-10.jpg",
+              "displayOrder": 10
+            },
+            {
+              "id": 211,
+              "imagePath": "/images/asset/car_inside.png",
+              "key": "estimate/sample/etc-11.jpg",
+              "displayOrder": 11
+            },
+            {
+              "id": 212,
+              "imagePath": "/images/asset/car_front_badge.jpg",
+              "key": "estimate/sample/etc-12.jpg",
+              "displayOrder": 12
+            },
+            {
+              "id": 213,
+              "imagePath": "/images/asset/car_back_badge.jpg",
+              "key": "estimate/sample/etc-13.jpg",
+              "displayOrder": 13
+            },
+            {
+              "id": 214,
+              "imagePath": "/images/asset/car_left_badge.jpg",
+              "key": "estimate/sample/etc-14.jpg",
+              "displayOrder": 14
+            },
+            {
+              "id": 215,
+              "imagePath": "/images/asset/car_right_badge.jpg",
+              "key": "estimate/sample/etc-15.jpg",
+              "displayOrder": 15
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "back-confirm",
+      "title": "확인창 · 이전 단계로 이동하시겠어요?",
+      "when": "헤더의 뒤로가기를 눌렀을 때",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "body": [
+            {
+              "id": 101,
+              "imagePath": "/images/asset/car_front.jpg",
+              "imageType": "VEHICLE_FRONT",
+              "key": "estimate/sample/required-1.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 102,
+              "imagePath": "/images/asset/car_back.jpg",
+              "imageType": "VEHICLE_REAR",
+              "key": "estimate/sample/required-2.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 103,
+              "imagePath": "/images/asset/car_left.jpg",
+              "imageType": "VEHICLE_LEFT",
+              "key": "estimate/sample/required-3.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 104,
+              "imagePath": "/images/asset/car_right.jpg",
+              "imageType": "VEHICLE_RIGHT",
+              "key": "estimate/sample/required-4.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 105,
+              "imagePath": "/images/asset/car_centerFascia.jpg",
+              "imageType": "VEHICLE_DASHBOARD",
+              "key": "estimate/sample/required-5.jpg",
+              "created": 1764727200000
+            }
+          ]
+        },
+        "GET /estimate/picture/inquiry/*/addition": {
+          "body": []
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "header button"
+        }
+      ]
+    },
+    {
+      "id": "mileage-modal",
+      "title": "모달 · 계기판 주행거리가 차량 이력보다 짧음",
+      "when": "등록 완료를 눌렀는데 사진 분석 결과가 주행거리 불일치일 때",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "body": [
+            {
+              "id": 101,
+              "imagePath": "/images/asset/car_front.jpg",
+              "imageType": "VEHICLE_FRONT",
+              "key": "estimate/sample/required-1.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 102,
+              "imagePath": "/images/asset/car_back.jpg",
+              "imageType": "VEHICLE_REAR",
+              "key": "estimate/sample/required-2.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 103,
+              "imagePath": "/images/asset/car_left.jpg",
+              "imageType": "VEHICLE_LEFT",
+              "key": "estimate/sample/required-3.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 104,
+              "imagePath": "/images/asset/car_right.jpg",
+              "imageType": "VEHICLE_RIGHT",
+              "key": "estimate/sample/required-4.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 105,
+              "imagePath": "/images/asset/car_centerFascia.jpg",
+              "imageType": "VEHICLE_DASHBOARD",
+              "key": "estimate/sample/required-5.jpg",
+              "created": 1764727200000
+            }
+          ]
+        },
+        "GET /estimate/picture/inquiry/*/addition": {
+          "body": [
+            {
+              "id": 201,
+              "imagePath": "/images/asset/car_inside.png",
+              "key": "estimate/sample/etc-1.jpg",
+              "displayOrder": 1
+            },
+            {
+              "id": 202,
+              "imagePath": "/images/asset/car_front_badge.jpg",
+              "key": "estimate/sample/etc-2.jpg",
+              "displayOrder": 2
+            }
+          ]
+        },
+        "POST /estimate/picture/v2/inquiry/*/*": {
+          "body": {}
+        },
+        "POST /estimate/picture/v2/inquiry/*/*/addition": {
+          "body": {}
+        },
+        "PUT /estimate/inquiry/temporary/mileage-relation": {
+          "body": {}
+        },
+        "POST /estimate/by-seller/inquiry-picture/analyze/*": {
+          "body": {
+            "inquiryPictureAnalyzeResultTypes": [
+              "MILEAGE_NOT_OK"
+            ],
+            "mileageByAi": 41000
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=등록 완료"
+        }
+      ]
+    },
+    {
+      "id": "car-number-modal",
+      "title": "모달 · 등록된 차량번호와 동일한 차량이 맞나요?",
+      "when": "등록 완료를 눌렀는데 사진 분석 결과가 차량번호 불일치일 때",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "body": [
+            {
+              "id": 101,
+              "imagePath": "/images/asset/car_front.jpg",
+              "imageType": "VEHICLE_FRONT",
+              "key": "estimate/sample/required-1.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 102,
+              "imagePath": "/images/asset/car_back.jpg",
+              "imageType": "VEHICLE_REAR",
+              "key": "estimate/sample/required-2.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 103,
+              "imagePath": "/images/asset/car_left.jpg",
+              "imageType": "VEHICLE_LEFT",
+              "key": "estimate/sample/required-3.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 104,
+              "imagePath": "/images/asset/car_right.jpg",
+              "imageType": "VEHICLE_RIGHT",
+              "key": "estimate/sample/required-4.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 105,
+              "imagePath": "/images/asset/car_centerFascia.jpg",
+              "imageType": "VEHICLE_DASHBOARD",
+              "key": "estimate/sample/required-5.jpg",
+              "created": 1764727200000
+            }
+          ]
+        },
+        "GET /estimate/picture/inquiry/*/addition": {
+          "body": [
+            {
+              "id": 201,
+              "imagePath": "/images/asset/car_inside.png",
+              "key": "estimate/sample/etc-1.jpg",
+              "displayOrder": 1
+            },
+            {
+              "id": 202,
+              "imagePath": "/images/asset/car_front_badge.jpg",
+              "key": "estimate/sample/etc-2.jpg",
+              "displayOrder": 2
+            }
+          ]
+        },
+        "POST /estimate/picture/v2/inquiry/*/*": {
+          "body": {}
+        },
+        "POST /estimate/picture/v2/inquiry/*/*/addition": {
+          "body": {}
+        },
+        "PUT /estimate/inquiry/temporary/mileage-relation": {
+          "body": {}
+        },
+        "POST /estimate/by-seller/inquiry-picture/analyze/*": {
+          "body": {
+            "inquiryPictureAnalyzeResultTypes": [
+              "CAR_NUMBER_NOT_OK"
+            ],
+            "mileageByAi": 45980
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=등록 완료"
+        }
+      ]
+    },
+    {
+      "id": "both-modal",
+      "title": "모달 · 주행거리와 차량번호 모두 불일치",
+      "note": "모달 두 개가 겹쳐 뜨고 차량번호 확인 모달이 위에 보입니다.",
+      "when": "사진 분석 결과에 주행거리 불일치와 차량번호 불일치가 함께 올 때",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "body": [
+            {
+              "id": 101,
+              "imagePath": "/images/asset/car_front.jpg",
+              "imageType": "VEHICLE_FRONT",
+              "key": "estimate/sample/required-1.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 102,
+              "imagePath": "/images/asset/car_back.jpg",
+              "imageType": "VEHICLE_REAR",
+              "key": "estimate/sample/required-2.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 103,
+              "imagePath": "/images/asset/car_left.jpg",
+              "imageType": "VEHICLE_LEFT",
+              "key": "estimate/sample/required-3.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 104,
+              "imagePath": "/images/asset/car_right.jpg",
+              "imageType": "VEHICLE_RIGHT",
+              "key": "estimate/sample/required-4.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 105,
+              "imagePath": "/images/asset/car_centerFascia.jpg",
+              "imageType": "VEHICLE_DASHBOARD",
+              "key": "estimate/sample/required-5.jpg",
+              "created": 1764727200000
+            }
+          ]
+        },
+        "GET /estimate/picture/inquiry/*/addition": {
+          "body": [
+            {
+              "id": 201,
+              "imagePath": "/images/asset/car_inside.png",
+              "key": "estimate/sample/etc-1.jpg",
+              "displayOrder": 1
+            },
+            {
+              "id": 202,
+              "imagePath": "/images/asset/car_front_badge.jpg",
+              "key": "estimate/sample/etc-2.jpg",
+              "displayOrder": 2
+            }
+          ]
+        },
+        "POST /estimate/picture/v2/inquiry/*/*": {
+          "body": {}
+        },
+        "POST /estimate/picture/v2/inquiry/*/*/addition": {
+          "body": {}
+        },
+        "PUT /estimate/inquiry/temporary/mileage-relation": {
+          "body": {}
+        },
+        "POST /estimate/by-seller/inquiry-picture/analyze/*": {
+          "body": {
+            "inquiryPictureAnalyzeResultTypes": [
+              "MILEAGE_NOT_OK",
+              "CAR_NUMBER_NOT_OK"
+            ],
+            "mileageByAi": 41000
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=등록 완료"
+        }
+      ]
+    },
+    {
+      "id": "submit-fail",
+      "title": "얼럿 · 업로드 실패",
+      "when": "등록 완료를 눌렀는데 사진 저장 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "body": [
+            {
+              "id": 101,
+              "imagePath": "/images/asset/car_front.jpg",
+              "imageType": "VEHICLE_FRONT",
+              "key": "estimate/sample/required-1.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 102,
+              "imagePath": "/images/asset/car_back.jpg",
+              "imageType": "VEHICLE_REAR",
+              "key": "estimate/sample/required-2.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 103,
+              "imagePath": "/images/asset/car_left.jpg",
+              "imageType": "VEHICLE_LEFT",
+              "key": "estimate/sample/required-3.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 104,
+              "imagePath": "/images/asset/car_right.jpg",
+              "imageType": "VEHICLE_RIGHT",
+              "key": "estimate/sample/required-4.jpg",
+              "created": 1764727200000
+            },
+            {
+              "id": 105,
+              "imagePath": "/images/asset/car_centerFascia.jpg",
+              "imageType": "VEHICLE_DASHBOARD",
+              "key": "estimate/sample/required-5.jpg",
+              "created": 1764727200000
+            }
+          ]
+        },
+        "GET /estimate/picture/inquiry/*/addition": {
+          "body": [
+            {
+              "id": 201,
+              "imagePath": "/images/asset/car_inside.png",
+              "key": "estimate/sample/etc-1.jpg",
+              "displayOrder": 1
+            },
+            {
+              "id": 202,
+              "imagePath": "/images/asset/car_front_badge.jpg",
+              "key": "estimate/sample/etc-2.jpg",
+              "displayOrder": 2
+            }
+          ]
+        },
+        "POST /estimate/picture/v2/inquiry/*/*": {
+          "status": 500
+        },
+        "POST /estimate/picture/v2/inquiry/*/*/addition": {
+          "body": {}
+        },
+        "PUT /estimate/inquiry/temporary/mileage-relation": {
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=등록 완료"
+        }
+      ]
+    },
+    {
+      "id": "images-fail",
+      "title": "얼럿 · 사진 조회 실패",
+      "when": "저장된 사진 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/picture/inquiry/*": {
+          "status": 500
+        }
+      },
+      "note": "실제로 들어오면 소개 바텀시트가 이 얼럿을 가립니다. 얼럿을 보이려고 바텀시트를 닫고 찍었습니다. 얼럿을 닫아도 사진 영역은 로딩 상태로 남습니다.",
+      "steps": [
+        {
+          "click": "[class*=\"BottomSheet\"] button:text-is(\"확인\"), [class*=\"bottom\"] button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "link-account",
+      "title": "확인창 · 현재 로그인 계정에 연결하기",
+      "when": "비회원으로 신청한 건에 로그인한 상태로 들어왔을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+          "body": false
+        }
+      },
+      "note": "실제로 들어오면 소개 바텀시트와 함께 뜹니다. 확인창을 보이려고 바텀시트를 닫고 찍었습니다.",
+      "steps": [
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "already-applied",
+      "title": "얼럿 · 이미 신청 완료",
+      "when": "신청이 끝난 건으로 재진입했을 때 (신청 퍼널 공통)",
+      "mocks": {
+        "GET /estimate/*/registration-possibility": {
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "신청정보 조회 실패 · 로딩 유지",
+      "note": "오류 화면이나 얼럿 없이 로딩 표시가 계속됩니다.",
+      "group": "오류·얼럿",
+      "when": "신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      },
+      "unstable": "image"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+	"service": "fem",
+	"route": "/join/simple/done",
+	"source": "services/fem/src/pages/join/JoinDonePage.js",
+	"title": "간편가입 · 가입완료",
+	"session": {
+		"join_data": {
+			"social": {
+				"platform": "KAKAO",
+				"token": "mock-sns-token"
+			},
+			"agreements": [
+				{
+					"agreementType": "USE",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_COLLECTION_INFORMATION",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_RECEIVE_INFORMATION",
+					"agreed": true
+				}
+			]
+		}
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "honggildong"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"grade": "INDIVIDUAL",
+				"id": "honggildong",
+				"email": "hong@example.com",
+				"signUpAt": "2026-12-07T10:00:00",
+				"terms": [
+					{
+						"termsType": "EMAIL",
+						"agreed": true
+					},
+					{
+						"termsType": "SMS",
+						"agreed": true
+					}
+				]
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "가입이 끝났을 때",
+			"when": "카카오 등 SNS 계정으로 개인회원 간편가입을 마친 직후 보는 완료 화면",
+			"note": "정상 진입(웹)은 간편가입 마지막 단계에서 가입(POST /user/sign-up/...)과 SNS 로그인 성공 후 history.push('/join/simple/done')(containers/join/JoinSimpleFormMoreClientContainer.js:104-117) → 가입·로그인 성공을 클릭으로 재현하기 어려워 로그인 쿠키와 sessionStorage join_data.social을 넣고 바로 엶. 웹에서는 join_data.token이 없어 로그인 쿠키로 GET /user/v2/me/details를 조회(containers/join/JoinDoneContainer.js:52-62, api/api-gateway/api-user.js:81-84). grade·id·email·signUpAt·terms[termsType,agreed]만 읽음. 주의: 코드가 E-mail 줄에 SMS 동의값, SMS 줄에 EMAIL 동의값을 넣고 있어(JoinDoneContainer.js:127-128) 두 값을 같게(모두 동의) 둠. 회원가입(/join/done)과 같은 페이지 파일이며 제목만 '간편가입'. 로그인 쿠키가 있으면 공통 레이아웃이 GET /site(services/fem/src/api/HttpClient.js:30)로 로그인 상태를 확인해 siteUser만 읽음."
+		}
+	],
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	}
+}

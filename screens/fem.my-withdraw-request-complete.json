@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/my/withdraw/request-complete",
+  "source": "services/fem/src/pages/my/withdraw/MyWithdrawRequestCompletePage.js",
+  "title": "회원탈퇴 · 탈퇴 신청 완료 (7일 유예)",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "탈퇴 신청이 접수됐을 때",
+      "when": "본인인증 회원이 탈퇴 확인 모달에서 '탈퇴'를 눌러 신청이 접수된 직후. 7일 유예 기간과 신청 취소 방법을 안내한다",
+      "note": "탈퇴 신청이 성공하면 로그아웃되므로 로그인 확인 없이 열리는 화면이다(MyWithdrawRequestCompletePage.js). API 호출이 없는 고정 문구 화면. '홈으로 이동'은 앱에서는 앱 로그아웃 브리지를 부른다(containers/my/withdraw/MyWithdrawRequestCompleteContainer.js)."
+    }
+  ]
+}

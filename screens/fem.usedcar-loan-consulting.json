@@ -1,0 +1,203 @@
+{
+  "service": "fem",
+  "route": "/usedcar-loan/consulting",
+  "entry": "/usedcar-loan/consulting?carId=10000001&inflow=MOBILE_LOAN_APPLICATION_CLIENT&encarpay=Y&WT.hit=&loanAmount=",
+  "source": "services/fem/src/pages/usedCarLoan/UsedCarLoanConsultingPage.js",
+  "title": "중고차론 상담 신청",
+  "mocks": {
+    "GET /legacy/usedcar/home/cars/*/duplication": {
+      "status": 404,
+      "body": {}
+    },
+    "GET /legacy/usedcar/sale/car": {
+      "body": [
+        {
+          "carId": 10000001,
+          "manufacturerNm": "현대",
+          "modelNm": "그랜저 IG",
+          "price": 1850
+        }
+      ]
+    },
+    "POST /user/common/certifications": {
+      "body": {
+        "key": "mock-certification-key",
+        "createdAt": "2026-12-07T11:00:00",
+        "phone": "01000000000"
+      }
+    },
+    "POST /user/common/certifications/*": {
+      "body": {}
+    },
+    "POST /loan/v2/applications": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "차량 대출 안내에서 상담 신청으로 들어왔을 때",
+      "when": "중고차론 안내 화면에서 '상담 신청하기'를 눌러 들어온 비로그인 사용자. 구매 희망 차량과 대출 신청 금액(차량 가격)이 미리 채워져 있다",
+      "note": "entry 쿼리는 statics/usedcarLoan/UsedCarNoticeStatic.js nextUrlObj.consulting 과 같은 모양. containers/usedcarLoan/UsedCarLoanConsultingContainer.js: GET /legacy/usedcar/home/cars/{carId}/duplication(실패면 원래 carId 사용, 일반 차량이라 404로 둠) → GET /legacy/usedcar/sale/car?carIds=(packages/api/src/common/api-gateway/legacy-usedcar.ts:17, data[0]의 manufacturerNm·modelNm·price만 읽음). loanAmount 쿼리가 비면 price(만원)를 금액으로 쓴다. Layout checkAuth+isPassAuth라 비로그인도 열린다(로그인 시 이름·전화·생년월일이 채워지고 잠김)."
+    },
+    {
+      "id": "terms-bottom-sheet",
+      "title": "바텀시트 · 상담 신청 약관 동의",
+      "when": "이름·휴대전화 인증·생년월일을 채우고 '상담 신청하기'를 누르면 개인정보 수집·제3자 제공 동의 바텀시트가 열린다",
+      "note": "휴대전화 인증: POST /user/common/certifications(site=encarLoan, 응답 key·createdAt·phone = packages/design/src/components/common/InputPhoneCertification/type.ts) → 인증번호 5자리 입력 시 POST /user/common/certifications/{key}. 인증 완료 토스트(3초)가 지나도록 기다린다.",
+      "steps": [
+        {
+          "fill": [
+            "#name",
+            "홍길동"
+          ]
+        },
+        {
+          "fill": [
+            "#inputCertification",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"인증번호 요청\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#certificationNumber",
+            "12345"
+          ]
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "fill": [
+            "#birth",
+            "19900101"
+          ]
+        },
+        {
+          "click": "button:has-text(\"상담 신청하기\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "title": "상담 신청 접수 완료",
+      "when": "약관에 모두 동의하고 신청하면 '상담 신청이 접수되었어요' 결과가 나온다",
+      "note": "POST /loan/v2/applications(packages/api/src/common/server/loan.ts:35) 성공이면 응답 본문을 읽지 않고 UsedCarLoanConsultingResult SUCCESS.",
+      "steps": [
+        {
+          "fill": [
+            "#name",
+            "홍길동"
+          ]
+        },
+        {
+          "fill": [
+            "#inputCertification",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"인증번호 요청\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#certificationNumber",
+            "12345"
+          ]
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "fill": [
+            "#birth",
+            "19900101"
+          ]
+        },
+        {
+          "click": "button:has-text(\"상담 신청하기\")"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "button:has-text(\"모두 동의하고 진행\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "failed",
+      "title": "오류 · 상담 신청 접수 실패",
+      "when": "신청 API가 실패하면 '상담 신청 접수에 실패했어요'와 고객센터 번호가 나온다",
+      "note": "POST /loan/v2/applications 실패 시 applyStatus=FAILED (components/usedCarLoan/UsedCarLoanConsulting/UsedCarLoanConsulting.js handleTermsOk).",
+      "mocks": {
+        "POST /loan/v2/applications": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#name",
+            "홍길동"
+          ]
+        },
+        {
+          "fill": [
+            "#inputCertification",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"인증번호 요청\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#certificationNumber",
+            "12345"
+          ]
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "fill": [
+            "#birth",
+            "19900101"
+          ]
+        },
+        {
+          "click": "button:has-text(\"상담 신청하기\")"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "button:has-text(\"모두 동의하고 진행\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ]
+}

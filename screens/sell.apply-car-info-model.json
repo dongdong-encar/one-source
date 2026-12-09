@@ -1,0 +1,237 @@
+{
+  "service": "sell",
+  "route": "/apply/car-info/model",
+  "source": "services/sell/src/pages/apply/car-info/model/index.tsx",
+  "title": "믿고 신청 · 모델 선택 (조회 결과가 여러 개)",
+  "entry": "/apply/auto-begins",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "sellerInputOwnerName": "홍길동"
+      }
+    },
+    "PUT /estimate/inquiry/temporary/base-spec": {
+      "body": {}
+    },
+    "POST /estimate/vehicle/v1/ts/detail": {
+      "body": {
+        "vehicleInquiryId": 101
+      }
+    },
+    "POST /estimate/vehicle/v1/integrated-module/detail": {
+      "body": {
+        "vehicleInquiryId": 202,
+        "tryCount": 1
+      }
+    },
+    "GET /estimate/vehicle/v1/ts/detail": {
+      "body": {
+        "inquiryResultType": "OK",
+        "vehicleName": "그랜저",
+        "vehicleType": "승용",
+        "responseType": "OK"
+      }
+    },
+    "GET /estimate/vehicle/v1/infotech/detail": {
+      "body": {
+        "externalApiResultType": "OK",
+        "infoTechTradeHistoryDtoList": [
+          {
+            "region": "서울",
+            "registerDate": "2019-03-15",
+            "state": "신규등록"
+          }
+        ],
+        "infoTechInspectHistoryDtoList": [],
+        "infoTechMileageRenewalHistoryDtoList": [],
+        "infoTechResurrectionHistoryDtoList": [],
+        "vehicle": {
+          "vehicleNo": "12가3456",
+          "ownerName": "홍길동",
+          "vehicleName": "그랜저",
+          "vehicleType": "승용",
+          "purpose": "자가용",
+          "year": "2019",
+          "firstRegDate": "2019-03-15",
+          "mileage": "46000",
+          "expungeRegDate": null
+        }
+      }
+    },
+    "PUT /estimate/inquiry/external-api/result": {
+      "body": {}
+    },
+    "GET /estimate/common/code/car/manufacturer": {
+      "body": [
+        {
+          "domestic": true,
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "ordering": 1,
+          "popularOrdering": 1
+        }
+      ]
+    },
+    "GET /estimate/common/code/car/model-group": {
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "101",
+          "modelGroupNm": "그랜저",
+          "ordering": 1,
+          "popularOrdering": 1
+        }
+      ]
+    },
+    "GET /estimate/common/code/car/model": {
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "101",
+          "modelGroupNm": "그랜저",
+          "modelCd": "1001",
+          "modelNm": "그랜저 IG",
+          "makeStartYearMonth": "201611",
+          "makeEndYearMonth": "201910",
+          "ordering": 1,
+          "popularOrdering": 1
+        },
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "101",
+          "modelGroupNm": "그랜저",
+          "modelCd": "1002",
+          "modelNm": "더 뉴 그랜저 IG",
+          "makeStartYearMonth": "201911",
+          "makeEndYearMonth": "202210",
+          "ordering": 2,
+          "popularOrdering": 2
+        }
+      ]
+    },
+    "GET /estimate/common/code/car/badge": {
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "modelCd": "1001",
+          "badgeCd": "2001",
+          "badgeNm": "2.4 가솔린"
+        },
+        {
+          "manufacturerCd": "001",
+          "modelCd": "1001",
+          "badgeCd": "2002",
+          "badgeNm": "3.0 가솔린"
+        }
+      ]
+    },
+    "GET /estimate/common/code/car/badge/detail": {
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "modelCd": "1001",
+          "badgeCd": "2001",
+          "badgeNm": "2.4 가솔린",
+          "badgeDetailCd": "3001",
+          "badgeDetailNm": "모던"
+        },
+        {
+          "manufacturerCd": "001",
+          "modelCd": "1001",
+          "badgeCd": "2001",
+          "badgeNm": "2.4 가솔린",
+          "badgeDetailCd": "3002",
+          "badgeDetailNm": "프리미엄"
+        },
+        {
+          "manufacturerCd": "001",
+          "modelCd": "1001",
+          "badgeCd": "2001",
+          "badgeNm": "2.4 가솔린",
+          "badgeDetailCd": "3003",
+          "badgeDetailNm": "프리미엄 스페셜"
+        }
+      ]
+    },
+    "GET /estimate/vehicle/v1/autobegins/detail": {
+      "body": {
+        "externalApiResultType": "OK",
+        "autoBeginsVehicleResponses": [
+          {
+            "vehicleNo": "12가3456",
+            "vehicleType": "승용",
+            "capacity": "5",
+            "firstRegDate": "2019-03-15",
+            "encarManufacturerName": "현대",
+            "encarModelGroupName": "그랜저",
+            "encarModelName": "그랜저 IG",
+            "encarGradeName": "2.4 가솔린",
+            "encarGradeDetailName": "프리미엄",
+            "encarFuelCd": "001",
+            "transmission": "오토",
+            "newVehiclePrice": 33550000
+          },
+          {
+            "vehicleNo": "12가3456",
+            "vehicleType": "승용",
+            "capacity": "5",
+            "firstRegDate": "2019-03-15",
+            "encarManufacturerName": "현대",
+            "encarModelGroupName": "그랜저",
+            "encarModelName": "더 뉴 그랜저 IG",
+            "encarGradeName": "2.4 가솔린",
+            "encarGradeDetailName": "프리미엄",
+            "encarFuelCd": "001",
+            "transmission": "오토",
+            "newVehiclePrice": 33550000
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "모델 후보 선택",
+      "when": "차량번호 조회 결과 모델 후보가 2개 이상이라 사용자가 직접 골라야 할 때 (항목을 누르면 바로 다음 단계로 이동)",
+      "steps": [
+        {
+          "wait": 10000
+        },
+        {
+          "scroll": "text=모델을 선택해주세요."
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "이전 단계(차량정보 확인 중)에서 고른 값이 메모리(redux)에만 있어 주소로 바로 열면 소유자명 입력으로 돌아갑니다. 그래서 차량정보 확인 중(/apply/auto-begins)에서 시작해 외부 조회(오토비긴즈) 결과로 이 화면까지 자동 이동시킵니다. 오토비긴즈 응답 차량 2건의 encarModelName이 달라 모델이 정해지지 않은 상태입니다(converter.tsx getCarInfoByExternalApi: 후보가 2개 이상이면 null). 선택지는 오토비긴즈 응답의 모델명 목록입니다. 앞의 10초 대기는 붐비는 개발 서버에서 페이지 준비 시간을 벌기 위한 것입니다."
+    }
+  ]
+}

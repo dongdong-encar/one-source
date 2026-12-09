@@ -1,0 +1,25 @@
+{
+	"service": "fem",
+	"route": "/board/notice/[regId]",
+	"entry": "/board/notice/1001",
+	"source": "services/fem/src/pages/board/NoticeViewPage.js",
+	"title": "공지사항 상세",
+	"mocks": {
+		"GET /legacy/user/notice/v2/*": {
+			"body": {
+				"regId": 1001,
+				"title": "[안내] 시스템 점검 안내 (12/10)",
+				"regDate": "2026-12-01T10:00:00",
+				"content": "<p>안녕하세요. 엔카닷컴입니다.</p><p><br></p><p>보다 안정적인 서비스 제공을 위해 아래와 같이 시스템 점검을 진행합니다.</p><p><br></p><p>- 점검 일시: 2026년 12월 10일(목) 02:00 ~ 04:00</p><p>- 점검 내용: 서비스 안정화 작업</p><p><br></p><p>점검 시간 동안 일부 서비스 이용이 제한될 수 있습니다. 이용에 불편을 드려 죄송합니다.</p><p><br></p><p>감사합니다.</p>"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "공지 본문",
+			"when": "공지사항 목록에서 글 하나를 눌러 들어온 상태. 제목·등록일·본문과 '목록으로 가기'가 보인다",
+			"note": "api.getNoticeView(api/api-gateway/legacy-user.js:66). 읽는 필드는 title, regDate, content(HTML)뿐(components/board/NoticeView/NoticeView.js). 조회 실패 시에는 별도 화면 없이 제목·본문이 빈 채로 남는다."
+		}
+	]
+}

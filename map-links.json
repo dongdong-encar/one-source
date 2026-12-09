@@ -1,0 +1,10 @@
+[
+	{
+		"from": "car:/",
+		"to": "fem:/estimate",
+		"via": "사이드 메뉴 › 내차팔기 탭 › 비교견적 판매",
+		"file": "packages/design/src/components/layout/AsideMenu/AsideMenu.tsx",
+		"line": 372,
+		"raw": "href={`${ENCAR_FEM}/estimate`}"
+	}
+]

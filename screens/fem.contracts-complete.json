@@ -1,0 +1,30 @@
+{
+	"service": "fem",
+	"route": "/contracts/complete",
+	"source": "services/fem/src/pages/contracts/ContractCompletePage.js",
+	"title": "전자계약서 · 계약완료",
+	"query": {
+		"key": "mock-contract-key",
+		"dkey": "mock-document-key",
+		"targetType": "MAIN_APPLICANT_NOMINEE"
+	},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "계약서 작성이 완료됐을 때",
+			"when": "계약내용 미리보기에서 서명 후 '작성완료'를 눌러 계약서가 접수된 직후",
+			"note": "API 없음. 미리보기 화면이 저장 성공 후 window.location.href로 이 주소를 연다(containers/contracts/PreviewContainer.js:134) — 새로 여는 것이라 직접 열어도 같은 화면이다. 쿼리 targetComplete가 fail이 아니면 완료 문구(pages/contracts/ContractCompletePage.js:49)."
+		},
+		{
+			"id": "fail",
+			"title": "계약서 생성 실패",
+			"when": "'작성완료'를 눌렀는데 최종 계약서 저장이 실패했을 때",
+			"group": "오류·얼럿",
+			"query": {
+				"targetComplete": "fail"
+			},
+			"note": "저장 API(POST /biz/contracts/form)가 실패하면 targetComplete=fail로 넘어온다(PreviewContainer.js:138). 제목과 안내 문구가 실패용으로 바뀐다(ContractCompletePage.js:38)."
+		}
+	]
+}

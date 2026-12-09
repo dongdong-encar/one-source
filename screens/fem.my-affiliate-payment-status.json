@@ -1,0 +1,300 @@
+{
+  "service": "fem",
+  "route": "/my/affiliate/payment/status",
+  "source": "services/fem/src/pages/my/affiliate/payment/AffiliatePaymentStatusPage.js",
+  "title": "상사제휴 · 제휴상품결제 관리",
+  "now": "2026-12-03T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /legacy/user/admin/server/time": {
+      "body": "2026-12-03T10:00:00+09:00"
+    },
+    "GET /v2/partnership/calculate/maintenance": {
+      "body": {
+        "inMaintenance": false,
+        "nextStartDateTime": "2026-12-03T23:30:00",
+        "nextEndDateTime": "2026-12-04T00:30:00"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "name": "홍길동",
+        "grade": "DEALER"
+      }
+    },
+    "GET /legacy/user/info/encar/simple": {
+      "body": [
+        {
+          "firmCd": "F001",
+          "firmNm": "가짜모터스",
+          "affiliationType": "FIRM"
+        }
+      ]
+    },
+    "GET /v2/partnership/firm-bills/payment-summary": {
+      "body": {
+        "billSeq": 5001,
+        "firmCode": "F001",
+        "yearMonth": "202612",
+        "billStatus": "READY",
+        "totalAmount": 1265000,
+        "truncatedTotalAmount": 1265000,
+        "occupiedAmount": 0,
+        "virtualAccountPendingAmount": 0,
+        "remainingAmount": 1265000,
+        "userPayable": true,
+        "userNotPayableReason": null,
+        "earliestUnpaidYearMonth": "202612",
+        "adminPayable": true,
+        "adminNotPayableReason": null,
+        "orderPayments": []
+      }
+    },
+    "GET /legacy/cooperation/firm/bill/summary/*/*": {
+      "body": {
+        "billSeq": 5001,
+        "mainuserid": "mockuser",
+        "firmcd": "F001",
+        "firmnm": "가짜모터스",
+        "billStatus": "READY",
+        "exactCalculationTypeCd": "MONTH",
+        "contractAmount": 1100000,
+        "contractCnt": 20,
+        "extraAmount": 165000,
+        "carAdjustmentAmount": 0,
+        "monthCarryingForwardAmount": 0,
+        "totalAmount": 1265000,
+        "noShowCount": 0,
+        "noShowAmount": 0
+      }
+    },
+    "GET /legacy/cooperation/firm/bill/usage/*/*/prods": {
+      "body": [
+        {
+          "prodNm": "엔카진단 일반",
+          "usageCount": 4,
+          "paymentAmount": 220000
+        }
+      ]
+    },
+    "GET /legacy/cooperation/firm/bill/usage/*/*/dealers": {
+      "body": [
+        {
+          "id": "mockuser",
+          "mainUser": true,
+          "name": "홍길동",
+          "usageCount": 2,
+          "paymentAmount": 110000,
+          "status": "COMPLETE"
+        },
+        {
+          "id": "dealer02",
+          "mainUser": false,
+          "name": "김딜러",
+          "usageCount": 1,
+          "paymentAmount": 55000,
+          "status": "COMPLETE"
+        },
+        {
+          "id": "dealer03",
+          "mainUser": false,
+          "name": "이딜러",
+          "usageCount": 1,
+          "paymentAmount": 55000,
+          "status": "COMPLETE"
+        }
+      ]
+    },
+    "GET /legacy/cooperation/firm/bill/targets/*/*/cars-grouping": {
+      "body": {
+        "list": [
+          {
+            "carId": 38000001,
+            "id": "mockuser",
+            "name": "홍길동",
+            "carType": "C",
+            "carNo": "12가3456",
+            "manufacturerNm": "현대",
+            "modelNm": "쏘나타 (DN8)",
+            "prodnm": "엔카진단 일반",
+            "carPrice": 24500000,
+            "payamt": 55000,
+            "webresStat": "신규",
+            "frstrgsdtString": "2026-12-03",
+            "issuedateString": "2026-12-03",
+            "status": null
+          },
+          {
+            "carId": 38000002,
+            "id": "dealer02",
+            "name": "김딜러",
+            "carType": "C",
+            "carNo": "34나5678",
+            "manufacturerNm": "기아",
+            "modelNm": "K5 3세대",
+            "prodnm": "엔카진단 일반",
+            "carPrice": 21000000,
+            "payamt": 55000,
+            "webresStat": "신규",
+            "frstrgsdtString": "2026-12-08",
+            "issuedateString": "2026-12-08",
+            "status": null
+          },
+          {
+            "carId": 38000003,
+            "id": "mockuser",
+            "name": "홍길동",
+            "carType": "C",
+            "carNo": "56다7890",
+            "manufacturerNm": "제네시스",
+            "modelNm": "G80 (RG3)",
+            "prodnm": "엔카진단 일반",
+            "carPrice": 52000000,
+            "payamt": 55000,
+            "webresStat": "신규",
+            "frstrgsdtString": "2026-12-11",
+            "issuedateString": "2026-12-11",
+            "status": null
+          }
+        ]
+      }
+    },
+    "GET /legacy/cooperation/firm/bill/adjustment/*/*": {
+      "body": {
+        "firmBillAdjustment": null
+      }
+    },
+    "GET /v2/partnership/firm/*": {
+      "body": {
+        "diagnosis2PlusUseFlag": false
+      }
+    },
+    "GET /legacy/cooperation/firm/bill/settle/*": {
+      "body": []
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "이번 달 청구서 · 결제 가능",
+      "when": "상사 대표가 결제기간(매월 1~5일)에 제휴상품결제 관리를 열었을 때. 선납금액·초과상품 금액·총 결제금액과 '결제하기' 버튼, 상품별·차량별 조정·딜러별 이용내역이 보인다",
+      "note": "상사 대표 로그인 필요(pages/my/affiliate/payment/AffiliatePaymentStatusPage.js checkAuth·unAuthToLogin). 년·월 쿼리 없이 들어오면 결제현황 GET /v2/partnership/firm-bills/payment-summary의 earliestUnpaidYearMonth(없으면 서버 시각의 달)로 주소를 바꾼다(containers/my/affiliate/PaymentContainer.js). 서버 시각 GET /legacy/user/admin/server/time은 결제기간(1~5일) 안인 2026-12-03으로 고정해 '결제기간 경과' 알림이 뜨지 않게 했다. 조회 API: 상사 GET /legacy/user/info/encar/simple([0].firmCd·firmNm·affiliationType), 청구 요약 …/firm/bill/summary/{상사}/{년-월}(같은 경로를 hasAcceptedAdjustment=true로 한 번 더 부름), 상품별 …/usage/…/prods, 딜러별 …/usage/…/dealers, 차량별 …/targets/…/cars-grouping, 컨설턴트 조정 …/firm/bill/adjustment/{상사}/{년-월}(firmBillAdjustment), 제휴 상사 GET /v2/partnership/firm/{상사}, 납부내역 …/firm/bill/settle/{billSeq}. 결제현황 응답은 packages/api/src/common/api-gateway/partnership.ts FirmBillPaymentSummary, 나머지 legacy 응답은 services/partner/src/api/types/affiliate.ts(GetFirmBillSummaryResponse·GetFirmUsageProductionsResponse·GetFirmUsageDealerResponse·GetFirmBillTargetsByCarResponse·GetBillAdjustmentResponse·GetFirmBillSettleResponse)를 따랐다. exactCalculationTypeCd는 코드가 'QUARTER'만 비교해 월정산 값으로 'MONTH'를 넣었다(추측). 결제 버튼 노출·비활성은 userNotPayableReason 하나로 판정한다."
+    },
+    {
+      "id": "pay-layer",
+      "title": "레이어 · 상사제휴 결제",
+      "when": "'결제하기'를 누른 직후. 선납금액·초과상품 금액·총 구매비용을 한 번 더 보여 주고 결제를 진행할지 묻는다",
+      "note": "결제하기를 누르면 점검 여부와 결제현황을 다시 조회해 userPayable이 true면 이 레이어를 연다(PaymentContainer.js handlePayment). 레이어의 '결제하기'는 외부 결제창으로 넘어가므로 누르지 않았다. 컨설턴트 조정이 없으면(firmBillAdjustment null) 레이어에 '컨설턴트 조정 금액 0원' 줄이 함께 나온다(PaymentChargeLayer의 Number(undefined) !== 0 조건, 실제 동작 그대로).",
+      "steps": [
+        {
+          "click": "button:has-text(\"결제하기\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "paid",
+      "title": "결제를 마친 달",
+      "when": "이번 달 청구 금액을 이미 납부한 경우. 결제하기 버튼 대신 '결제완료(결제내역조회)'가 보인다",
+      "note": "userNotPayableReason이 ALREADY_SETTLED·FIRM_BILL_END·NOTHING_TO_PAY면 결제완료로 표시(PaymentContainer.js PAID_REASONS). 결제가 끝나 earliestUnpaidYearMonth는 null.",
+      "mocks": {
+        "GET /v2/partnership/firm-bills/payment-summary": {
+          "body": {
+            "billSeq": 5001,
+            "firmCode": "F001",
+            "yearMonth": "202612",
+            "billStatus": "END",
+            "totalAmount": 1265000,
+            "truncatedTotalAmount": 1265000,
+            "occupiedAmount": 1265000,
+            "virtualAccountPendingAmount": 0,
+            "remainingAmount": 0,
+            "userPayable": false,
+            "userNotPayableReason": "ALREADY_SETTLED",
+            "earliestUnpaidYearMonth": null,
+            "adminPayable": true,
+            "adminNotPayableReason": null,
+            "orderPayments": []
+          }
+        }
+      }
+    },
+    {
+      "id": "dealer-unconfirmed",
+      "title": "안내 · 미확인 딜러가 있어 결제할 수 없을 때",
+      "when": "이용금액을 확인하지 않았거나 조정 중인 딜러가 있는데 '결제하기'를 누른 경우. '금액 조정 중이거나 미확인 딜러가 있습니다. 확인 후 결제해 주세요.' 안내가 뜬다",
+      "note": "결제현황 userNotPayableReason DEALER_USAGE_NOT_CONFIRMED일 때의 문구(PaymentContainer.js getNotPayableMessage). 딜러별 이용내역에 조정중·미확인(전결) 딜러가 보인다.",
+      "mocks": {
+        "GET /v2/partnership/firm-bills/payment-summary": {
+          "body": {
+            "billSeq": 5001,
+            "firmCode": "F001",
+            "yearMonth": "202612",
+            "billStatus": "READY",
+            "totalAmount": 1265000,
+            "truncatedTotalAmount": 1265000,
+            "occupiedAmount": 0,
+            "virtualAccountPendingAmount": 0,
+            "remainingAmount": 1265000,
+            "userPayable": false,
+            "userNotPayableReason": "DEALER_USAGE_NOT_CONFIRMED",
+            "earliestUnpaidYearMonth": "202612",
+            "adminPayable": true,
+            "adminNotPayableReason": null,
+            "orderPayments": []
+          }
+        },
+        "GET /legacy/cooperation/firm/bill/usage/*/*/dealers": {
+          "body": [
+            {
+              "id": "mockuser",
+              "mainUser": true,
+              "name": "홍길동",
+              "usageCount": 2,
+              "paymentAmount": 110000,
+              "status": "COMPLETE"
+            },
+            {
+              "id": "dealer02",
+              "mainUser": false,
+              "name": "김딜러",
+              "usageCount": 1,
+              "paymentAmount": 55000,
+              "status": "READY"
+            },
+            {
+              "id": "dealer03",
+              "mainUser": false,
+              "name": "이딜러",
+              "usageCount": 1,
+              "paymentAmount": 55000,
+              "status": "UNCONFIRM"
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"결제하기\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

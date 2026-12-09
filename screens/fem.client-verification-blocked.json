@@ -1,0 +1,19 @@
+{
+  "service": "fem",
+  "route": "/client-verification/blocked",
+  "source": "services/fem/src/pages/client-verification/ClientVerificationBlockedPage.js",
+  "title": "접속 제한 안내",
+  "query": {
+    "returnUrl": "/",
+    "homeUrl": "/"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "접속이 제한되었을 때",
+      "when": "비정상적인 트래픽으로 판단되어 접속이 막힌 사용자가 넘겨지는 안내 화면. 로봇이 아님을 확인(reCAPTCHA)하면 원래 가려던 주소로 돌아간다",
+      "note": "쿼리 returnUrl(확인 성공 후 돌아갈 주소), homeUrl('홈으로' 버튼 주소). reCAPTCHA는 외부 스크립트라 캡처에서는 빈 칸으로 찍힌다. 확인 성공 시 POST 호출(postUserPassStatus) 후 바로 returnUrl로 이동하므로 다른 상태는 없다."
+    }
+  ]
+}

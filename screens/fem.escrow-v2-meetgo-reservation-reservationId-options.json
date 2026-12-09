@@ -1,0 +1,124 @@
+{
+  "service": "fem",
+  "route": "/escrow-v2/meetgo/reservation/[reservationId]/options",
+  "entry": "/escrow-v2/meetgo/reservation/2001/options",
+  "source": "services/fem/src/pages/escrow-v2/EscrowMeetgoOptionsPage.js",
+  "title": "엔카믿고 구매 신청 · 결제 수단 선택",
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser"
+      }
+    },
+    "GET /reservation/sales-agent/reservation/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleNo": "12가3456",
+        "modelName": "그랜저 IG",
+        "advertisementPrice": 1850,
+        "customerName": "홍길동",
+        "customerMobilePhoneNumber": "01000000000",
+        "customerUserId": "mockuser",
+        "salesAgentStatusType": "VISIT_COMPLETE",
+        "finalPrice": 1850
+      }
+    },
+    "GET /legacy/usedcar/extend-warrant/product/amount/meetgo/*": {
+      "body": [
+        {
+          "code": "E03",
+          "month": 6,
+          "cost": 330000,
+          "type": "A"
+        },
+        {
+          "code": "E03",
+          "month": 12,
+          "cost": 550000,
+          "type": "A"
+        }
+      ]
+    },
+    "GET /escrow/v2/cars/*/estimates": {
+      "body": {
+        "carPrice": 18500000,
+        "userFee": 330000,
+        "transferCost": 1200000,
+        "sellingCost": 330000,
+        "inspectionInsuranceFee": 30000,
+        "extendedWarrantyCost": 550000,
+        "downPayment": 1000000
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "엔카페이가 선택된 기본 상태",
+      "when": "로그인한 회원이 믿고 방문 상담을 마친 뒤 구매 신청으로 들어온 직후. 엔카페이가 기본 선택되어 믿고 계약금과 총 결제 금액(12개월 종합 보증 포함)이 보인다"
+    },
+    {
+      "id": "cash",
+      "title": "전액 현금을 골랐을 때",
+      "when": "결제수단에서 '전액 현금'을 고른 상태. 계약금 영역이 사라지고 합계가 전체 금액으로 바뀐다",
+      "steps": [
+        {
+          "click": "text=전액 현금"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "loan-terms",
+      "title": "레이어 · 엔카금융 약관 동의",
+      "when": "'현금+대출(할부)'를 고르고 '다음'을 눌렀을 때 아래에서 올라오는 약관 동의 창",
+      "steps": [
+        {
+          "click": "text=현금+대출(할부)"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "warranty-terms",
+      "title": "레이어 · 엔카종합보증 약관 동의",
+      "when": "종합 보증(12개월)을 포함한 채 '전액 현금'을 고르고 '다음'을 눌렀을 때 뜨는 보증 약관 동의 창",
+      "steps": [
+        {
+          "click": "text=전액 현금"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ],
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  }
+}

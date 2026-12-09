@@ -1,0 +1,149 @@
+{
+  "service": "sell",
+  "route": "/apply/option-select-etc",
+  "source": "services/sell/src/pages/apply/option-select-etc/index.tsx",
+  "title": "믿고 신청 · 기타 옵션 입력",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          },
+          "modelGroup": {
+            "code": "101",
+            "value": "그랜저"
+          },
+          "model": {
+            "code": "1001",
+            "value": "그랜저 IG"
+          },
+          "badge": {
+            "code": "2001",
+            "value": "가솔린 2.4"
+          },
+          "year": "201803"
+        }
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입력 전",
+      "when": "옵션 선택 후 기타 옵션 입력 화면에 처음 들어왔을 때 (입력창에 커서가 놓임)"
+    },
+    {
+      "id": "typed",
+      "title": "입력 중",
+      "when": "기타 옵션을 입력했을 때 (최대 200자)",
+      "steps": [
+        {
+          "fill": [
+            "#reason",
+            "블랙박스, 하이패스, 썬팅"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "saved",
+      "title": "저장해 둔 내용 · 수정 진입",
+      "when": "이미 기타 옵션을 저장한 신청 건을 수정하러 들어왔을 때 (저장된 내용이 채워지고 버튼이 '저장')",
+      "query": {
+        "from": "legacy"
+      },
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456",
+              "manufacturer": {
+                "code": "001",
+                "value": "현대"
+              },
+              "modelGroup": {
+                "code": "101",
+                "value": "그랜저"
+              },
+              "model": {
+                "code": "1001",
+                "value": "그랜저 IG"
+              },
+              "badge": {
+                "code": "2001",
+                "value": "가솔린 2.4"
+              },
+              "year": "201803"
+            },
+            "vehicleOption": {
+              "additionalOption": "블랙박스, 하이패스, 썬팅"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 옵션 저장 실패",
+      "when": "다음을 눌렀는데 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#reason",
+            "블랙박스"
+          ]
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

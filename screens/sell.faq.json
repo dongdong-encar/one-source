@@ -1,0 +1,42 @@
+{
+  "service": "sell",
+  "route": "/faq",
+  "source": "services/sell/src/pages/faq/index.tsx",
+  "title": "비교견적 FAQ (무엇이 궁금하세요?)",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "자주 묻는 질문 목록",
+      "when": "FAQ 화면에 처음 들어왔을 때 '자주 묻는 질문' 탭의 전체 질문 목록",
+      "note": "질문·답변은 API 없이 app/constants/faqData의 PROCESSED_FAQ_SECTIONS 상수로 그린다(pages/faq/index.tsx)."
+    },
+    {
+      "id": "answer-open",
+      "title": "답변 펼침",
+      "when": "질문을 눌러 답변을 펼쳤을 때",
+      "steps": [
+        {
+          "click": "text=비교견적 셀프는 헤이딜러 셀프와 다른가요?"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "category-self",
+      "title": "비교견적 셀프 탭",
+      "when": "상단 '비교견적 셀프' 탭을 눌러 세부 분류와 질문 목록을 볼 때",
+      "steps": [
+        {
+          "click": "text=비교견적 셀프 >> nth=0"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

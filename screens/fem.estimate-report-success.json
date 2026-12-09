@@ -1,0 +1,111 @@
+{
+  "service": "fem",
+  "route": "/estimate/report/success",
+  "source": "services/fem/src/pages/estimate/SuccessTradePage/index.js",
+  "title": "내차팔기 비교견적 거래완료 (판매완료 내역)",
+  "query": {
+    "dealId": "5001",
+    "id": "SELLER-UNIQUE-1"
+  },
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {
+    "GET /estimate/deal/*/success/seller/*": {
+      "body": {
+        "encodeEstimateId": "ENC8390",
+        "dealId": 5001,
+        "carFrontImageUrl": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='420'><rect width='100%' height='100%' fill='%23d9dde3'/><text x='50%' y='50%' font-size='32' text-anchor='middle' fill='%23667'>차량 사진</text></svg>",
+        "bidPrice": 1850,
+        "dealPrice": 1820,
+        "carNumber": "12가3456",
+        "transferRegistrationCompleteDtm": "2026-12-01T10:00:00",
+        "reduction": [
+          {
+            "part": {
+              "name": "PLATING_STAMPING"
+            },
+            "partCount": 2,
+            "reductionPrice": 20,
+            "content": ""
+          },
+          {
+            "part": {
+              "name": "RESTORE_WHEEL"
+            },
+            "partCount": 1,
+            "reductionPrice": 10,
+            "content": ""
+          }
+        ]
+      }
+    },
+    "GET /estimate/deal/*/success/seller-report": {
+      "body": {}
+    },
+    "GET /estimate/deal/*/success/document": {
+      "body": [
+        {
+          "type": "VEHICLE_TRANSFER_REGISTRATION_CERTIFICATE",
+          "fileExtension": "png",
+          "fileBlob": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN89+7dfwAJLAPGRlTn7QAAAABJRU5ErkJggg=="
+        }
+      ]
+    },
+    "GET /estimate/review/seller/check-submit": {
+      "body": {}
+    },
+    "GET /estimate/decrypt/*": {
+      "body": 8390
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "판매완료 · 가격 조정(감가) 있음",
+      "when": "비교견적으로 차를 팔고 이전 등록까지 끝난 뒤, 알림 링크나 후기 등록 후 이동으로 들어왔을 때. 낙찰가에서 감가된 내역이 함께 보인다",
+      "note": "진입 쿼리 dealId·id(sellerUniqueId)는 EstimateReviewWriteContainer.js:73-78. 응답 필드는 SuccessTradeConverter.js(convertToTradeInfo·convertToReportInfo·convertToReviewInfo)가 읽는 것만 채움. 감가 부위 키(PLATING_STAMPING 등)는 SuccessTrade.js 분기 기준. 등록증 문서는 1x1 PNG 자리값. check-submit 응답 본문은 코드가 registered:false를 덧씌워 쓰므로 빈 객체(packages/api/src/common/api-gateway/api-estimate.ts:111-125)"
+    },
+    {
+      "id": "no-depreciation",
+      "title": "판매완료 · 감가 없이 낙찰가 그대로",
+      "when": "가격 조정 없이 경매 낙찰가 그대로 판매된 경우",
+      "mocks": {
+        "GET /estimate/deal/*/success/seller/*": {
+          "body": {
+            "encodeEstimateId": "ENC8390",
+            "dealId": 5001,
+            "carFrontImageUrl": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='420'><rect width='100%' height='100%' fill='%23d9dde3'/><text x='50%' y='50%' font-size='32' text-anchor='middle' fill='%23667'>차량 사진</text></svg>",
+            "bidPrice": 1850,
+            "dealPrice": 1850,
+            "carNumber": "12가3456",
+            "transferRegistrationCompleteDtm": "2026-12-01T10:00:00",
+            "reduction": []
+          }
+        }
+      }
+    },
+    {
+      "id": "report-layer",
+      "title": "신고하기 레이어",
+      "when": "판매 내용이 안내받은 것과 달라 하단 '신고하기'를 눌렀을 때 신고 내용 입력 레이어가 열린다",
+      "steps": [
+        {
+          "click": "button:has-text(\"신고하기\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "invalid-access",
+      "title": "잘못된 접근 얼럿",
+      "when": "주소에 거래 정보(dealId, id)가 빠진 채 들어왔을 때 '잘못된 접근입니다.' 얼럿이 뜬다",
+      "alert": "show",
+      "query": {
+        "dealId": "",
+        "id": ""
+      },
+      "note": "SuccessTradePage.js:23-28"
+    }
+  ]
+}

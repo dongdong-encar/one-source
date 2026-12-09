@@ -1,0 +1,59 @@
+{
+	"service": "fem",
+	"route": "/join/simple/terms",
+	"query": {
+		"type": "client"
+	},
+	"source": "services/fem/src/pages/join/JoinTermsPage/index.js",
+	"title": "간편가입 · 약관동의",
+	"session": {
+		"join_data": {
+			"social": {
+				"platform": "KAKAO",
+				"token": "mock-sns-token"
+			},
+			"form": {
+				"name": "홍길동",
+				"email": "hong@example.com"
+			}
+		}
+	},
+	"mocks": {
+		"GET /user/socials/*/me": {
+			"body": {
+				"site": "KAKAO",
+				"name": "홍길동",
+				"email": "hong@example.com"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "약관에 동의하기 전",
+			"when": "SNS 간편가입에서 개인회원을 고른 뒤 약관 동의 화면에 처음 들어왔을 때. 필수 약관 두 개를 체크해야 '다음'이 켜진다",
+			"note": "진입: 간편가입은 SNS 로그인 뒤 가입 대상일 때 sessionStorage join_data.social{platform,token}·form을 남기고 들어오는 흐름(hook/login/useLogin.js:122, containers/join/JoinSnsConnectContainer.js:89)이라 이 저장 값을 미리 넣어 재현. /join/simple/* 은 join_data.social이 없으면 /login으로 보냄(pages/join/JoinPage.js:41-43, hook/join/useJoin.js:58-60). 쿼리 type(client·repeat·dealer)이 없으면 404(containers/join/JoinTermsContainer.js:176-183). 유형 선택(/join/simple/type)의 카드가 ?type=값으로 연결. SNS 토큰 확인 GET /user/socials/{platform}/me(packages/api/src/common/api-gateway/api-user.ts:130-133)는 성공 여부만 봄(hook/join/useJoin.js:40-62). 응답 필드 site·name·email은 SNS 콜백에서 읽는 값(hook/login/useLogin.js:111-125)."
+		},
+		{
+			"id": "marketing-bottom-sheet",
+			"title": "마케팅 동의 유도 바텀시트",
+			"when": "필수 약관만 체크하고 '다음'을 눌러, 선택 항목(마케팅 정보 수집·광고 수신) 동의를 권하는 바텀시트가 뜬 상태",
+			"group": "레이어·안내",
+			"note": "마케팅 수집·광고 수신 중 하나라도 미동의면 바텀시트를 엶(containers/join/JoinTermsContainer.js:164-172, components/join/MarketingBenefitBottomSheet).",
+			"steps": [
+				{
+					"click": "label:has-text(\"이용약관 (필수)\")"
+				},
+				{
+					"click": "label:has-text(\"클린엔카 규정에 대한 안내(필수)\")"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		}
+	]
+}

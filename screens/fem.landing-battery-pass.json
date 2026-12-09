@@ -1,0 +1,46 @@
+{
+	"service": "fem",
+	"route": "/landing/battery-pass",
+	"source": "services/fem/src/pages/landing/BatteryPassPage/index.js",
+	"title": "배터리 PASS 전기차 안내",
+	"query": {
+		"carId": "12345678"
+	},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "배터리 PASS 안내 첫 화면",
+			"when": "배터리 PASS 전기차 안내 페이지에 차량 번호(carId)를 달고 들어왔을 때",
+			"note": "API 호출 없음. carId 쿼리는 지표와 \"보상 기준과 범위\" 링크에만 쓰임(BatteryPassPage.js:11, components/landing/BatteryPass/BatteryPass.js:52). 화면 아래쪽에 걸쳐 보이는 \"집중 포인트 1\"의 진단 센터 소개 영상은 자동 재생·반복되는 실제 영상(외부 영상 주소, BatteryPass.js:97-107)이라 찍을 때마다 장면이 달라질 수 있음(글자는 동일). 영상 주소를 막으면 사용자가 보지 않는 재생 오류 문구가 찍혀서 막지 않았음."
+		},
+		{
+			"id": "conditions",
+			"title": "아래로 내렸을 때 · 진단 조건 3가지",
+			"when": "안내 페이지를 내려 \"집중 포인트 2 · 주요 진단 조건을 모두 통과했어요\"의 조건 카드(배터리 성능, 낮은 전압차이, 파손 여부)를 보는 상태",
+			"note": "\"배터리의 모든 전압 차이가 / 이하로 유지되는지\"는 코드에 기준 수치 없이 적혀 있는 그대로임(BatteryPass.js:19-23).",
+			"steps": [
+				{
+					"scroll": "text=2.낮은 전압차이"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "terms",
+			"title": "맨 아래 · 안내사항과 유의사항",
+			"when": "안내 페이지 맨 아래의 안내사항(보상 기준 링크 포함)과 유의사항을 보는 상태",
+			"note": "문구는 constants/ev의 BATTERY_PASS_GUIDE_TEXT, BATTERY_PASS_CAUTION_ITEMS.",
+			"steps": [
+				{
+					"scroll": "text=유의사항"
+				},
+				{
+					"wait": 300
+				}
+			]
+		}
+	]
+}

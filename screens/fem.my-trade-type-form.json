@@ -1,0 +1,118 @@
+{
+  "service": "fem",
+  "route": "/my/trade-type/form",
+  "source": "services/fem/src/pages/my/tradeTypeForm/TradeTypeFormPage.js",
+  "title": "매매유형 입력하기",
+  "query": {
+    "carid": "38000001"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "DEALER",
+        "identified": true,
+        "name": "홍길동"
+      }
+    },
+    "GET /diagnosis/v2/reservation/vehicle/*": {
+      "body": {
+        "user": {
+          "userId": "mockuser"
+        },
+        "masterStatus": "WAIT",
+        "carInfo": {
+          "carNo": "12가3456",
+          "manufacturerNm": "현대",
+          "modelNm": "쏘나타 (DN8)",
+          "badgeNm": "2.0 프리미엄",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        }
+      }
+    },
+    "POST /legacy/usedcar/sale/car/trade-type": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "알림톡 링크로 처음 들어왔을 때",
+      "when": "진단 예약한 매매회원이 알림톡 링크(?carid=)로 들어온 직후. 차량번호·차명과 함께 직접매도/매매알선 중 매매유형을 고르게 한다",
+      "note": "로그인 필수(Layout checkAuth·unAuthToLogin). 주소의 carid로 GET /diagnosis/v2/reservation/vehicle/{carid}를 불러 그린다(containers/my/tradeTypeForm/TradeTypeFormContainer.js). 응답 타입 선언이 없어(packages/api/src/common/api-gateway/diagnosis.ts 19행) 코드가 읽는 필드만 채웠다: user.userId, masterStatus(CANCEL/WAIT/IN_PROGRESS/COMPLETED 주석), carInfo.carNo·manufacturerNm·modelNm·badgeNm·tradeType·tradeOwnerType·tradeCompanyName. carid 없이 열면 carData가 없어 화면이 깨지므로 carid는 필수."
+    },
+    {
+      "id": "brokerage-dealer",
+      "title": "매매알선 · 매매상사를 고른 상태",
+      "when": "매매유형에서 '매매알선', 알선 유형에서 '매매상사'를 고른 경우. 상사 상호명 입력칸이 나타나고 상호명을 넣어야 '완료'를 누를 수 있다",
+      "note": "components/my/tradeTypeForm/TradeTypeForm/TradeTypeForm.js isSubmittable.",
+      "steps": [
+        {
+          "click": "input[value=BROKERAGE]"
+        },
+        {
+          "click": "input[value=CAR_DEALER]"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "complete",
+      "title": "매매유형 등록을 마쳤을 때",
+      "when": "'직접매도'를 고르고 '완료'를 눌러 등록이 끝난 직후. '매매유형이 등록되었습니다' 안내가 뜬다",
+      "note": "POST /legacy/usedcar/sale/car/trade-type 성공 시 완료 화면으로 바뀐다(응답 본문은 읽지 않음). 실패하면 '매매유형 등록 실패' 모달.",
+      "steps": [
+        {
+          "click": "input[value=DIRECT_SELL]"
+        },
+        {
+          "click": "button:has-text(\"완료\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "already-selected",
+      "title": "모달 · 이미 매매유형을 고른 차량",
+      "when": "이미 매매유형을 등록한 차량의 링크로 다시 들어온 경우. '매매유형을 변경할 수 없어요' 모달이 뜬다",
+      "note": "응답의 carInfo.tradeType이 있으면 이 모달(TradeTypeFormContainer.js onReservationCompleted). 같은 방식으로 masterStatus가 CANCEL이면 '차량정보가 만료됐습니다', user.userId가 로그인 계정과 다르면 '로그인 정보가 일치하지 않습니다' 모달이 뜬다(이번에는 찍지 않음).",
+      "mocks": {
+        "GET /diagnosis/v2/reservation/vehicle/*": {
+          "body": {
+            "user": {
+              "userId": "mockuser"
+            },
+            "masterStatus": "WAIT",
+            "carInfo": {
+              "carNo": "12가3456",
+              "manufacturerNm": "현대",
+              "modelNm": "쏘나타 (DN8)",
+              "badgeNm": "2.0 프리미엄",
+              "tradeType": "DIRECT_SELL",
+              "tradeOwnerType": null,
+              "tradeCompanyName": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}

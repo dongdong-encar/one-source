@@ -1,0 +1,282 @@
+{
+	"service": "fem",
+	"route": "/home-service/reapply/[carId]",
+	"entry": "/home-service/reapply/10000001",
+	"query": {
+		"carId": "10000001",
+		"attributes": "retry"
+	},
+	"source": "services/fem/src/pages/hs/HomeserviceReapplyPage.js",
+	"title": "엔카믿고 재신청 · 신청 정보 확인",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser",
+				"grade": "INDIVIDUAL",
+				"identified": true,
+				"name": "홍길동",
+				"email": "hong@example.com",
+				"birth": "1990-01-01",
+				"gender": "MALE",
+				"phone": "01000000000",
+				"contact": "",
+				"address": {},
+				"openSellerInformation": true,
+				"hasPassword": true,
+				"socials": [],
+				"hasMarketingV2": true,
+				"agreements": [
+					{
+						"agreementType": "MARKETING_COLLECTION_INFORMATION",
+						"agreed": true
+					}
+				],
+				"terms": [
+					{
+						"termsType": "SMS",
+						"agreed": true
+					},
+					{
+						"termsType": "EMAIL",
+						"agreed": false
+					},
+					{
+						"termsType": "APP-PUSH",
+						"agreed": false
+					}
+				],
+				"lastModifiedAt": "2026-12-01T10:00:00"
+			}
+		},
+		"POST /ab/v2/tester/bucketing": {
+			"body": {
+				"type": "A",
+				"status": "ONGOING",
+				"allocated": true,
+				"properties": {}
+			}
+		},
+		"GET /home-service/applications/simple-reapplications/conditions": {
+			"body": {
+				"reapplicable": true,
+				"latestCancelledApplicationUuid": "mock-uuid-1"
+			}
+		},
+		"GET /home-service/applications/*/simple-reapplication": {
+			"body": {
+				"carId": 10000001,
+				"applicant": {
+					"id": 1,
+					"userId": "mockuser",
+					"name": "홍길동",
+					"phone": "01000000000",
+					"email": "hong@example.com",
+					"shippingAddress": {
+						"buildingCd": "mock-building-1",
+						"detail": "101동 101호"
+					}
+				},
+				"nominees": [
+					{
+						"id": 11,
+						"nomineeType": "PERSONAL_MAIN",
+						"name": "홍길동",
+						"phone": "01000000000",
+						"email": "hong@example.com",
+						"gender": "MALE",
+						"birth": "19900101",
+						"ownershipRate": 100,
+						"certifiedAddress": {
+							"buildingCd": "mock-building-1",
+							"detail": "101동 101호"
+						}
+					}
+				],
+				"payment": {
+					"activePaymentMethod": "CASH",
+					"firstPaymentMethod": "CASH"
+				},
+				"loan": null
+			}
+		},
+		"GET /location/*": {
+			"body": {
+				"address": "서울 중구 세종대로 1",
+				"postCd": "04500",
+				"abbreviationNm": "서울"
+			}
+		},
+		"GET /legacy/usedcar/sale/car": {
+			"body": [
+				{
+					"carId": 10000001,
+					"modelNm": "그랜저 IG",
+					"badgeNm": "가솔린 2.4 프리미엄",
+					"price": 1850,
+					"imported": false
+				}
+			]
+		},
+		"GET /legacy/usedcar/sale/car/photo/*": {
+			"body": {
+				"carPhotoInfoList": [
+					{
+						"photoPath": "/mock/car-1.jpg"
+					}
+				]
+			}
+		},
+		"IMAGE /mock/car-1.jpg": {
+			"label": "차량 사진"
+		},
+		"GET /home-service/cars/*/estimates": {
+			"body": {
+				"appliedCoupons": [],
+				"totalDiscountAmount": 0,
+				"carPrice": 18500000,
+				"transferCost": 1250000,
+				"transferAgencyFee": 0,
+				"onlineVehicleTransferAgencyFee": 0,
+				"sellingCost": 330000,
+				"consignmentFee": 150000,
+				"userFee": 0,
+				"extendedWarrantyCost": 590000,
+				"extendedWarrantyMonth": 12,
+				"sellerFee": 0,
+				"liabilityInsuranceFee": 0,
+				"encarPayLoan": {
+					"loanAmount": 0,
+					"downPayment": 0,
+					"loanLimitGap": 0
+				},
+				"encarLoan": {
+					"loanAmount": 0
+				},
+				"total": 20820000
+			}
+		},
+		"GET /legacy/usedcar/extend-warrant/product/amount/meetgo/*": {
+			"body": [
+				{
+					"code": "E03",
+					"month": 12,
+					"cost": 590000,
+					"hasAdvertisement": true
+				},
+				{
+					"code": "E03",
+					"month": 6,
+					"cost": 350000,
+					"hasAdvertisement": true
+				}
+			]
+		},
+		"GET /home-service/cars/*/applications/conditions": {
+			"body": {
+				"apply": true,
+				"userApply": true,
+				"carApply": true,
+				"condition": true,
+				"homeServiceCarActive": true,
+				"onSale": true
+			}
+		},
+		"GET /loan/v2/interest-free-cars": {
+			"body": {
+				"totalCount": 0
+			}
+		},
+		"GET /v2/coupons/my": {
+			"body": {
+				"coupons": []
+			}
+		},
+		"GET /home-service/delivery-notices": {
+			"body": []
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "이전 신청 정보로 재신청할 때 (현금 선불)",
+			"when": "엔카믿고를 취소했던 회원이 다른 차량에서 다시 신청해, 이전 신청자·명의자 정보가 채워지고 결제 방법(현금 선불)을 확인하는 화면",
+			"note": "진입: buy 서비스 신청 인트로에서 재신청 가능(reapplicable)이면 /home-service/reapply/{carId}?carId=..&attributes=retry 로 이동(services/buy/src/components/hs/ApplyIntro/ApplyIntro.tsx:118-133). 컨테이너는 경로가 아니라 쿼리 carId를 씀(containers/hs/ReapplyContainer.js:61). 로그인 필수(Layout checkAuth). 응답 모양 근거: 재신청 여부 store/modules/homeservice/reapply.js:453-462(reapplicable, latestCancelledApplicationUuid), 이전 신청 상세 같은 파일 337-405(applicant, nominees, payment.activePaymentMethod/firstPaymentMethod, loan), 차량 store/modules/carInfo.js:44-71 + components/hs/InfoCar/InfoCar.js(modelNm, badgeNm, price), 견적 components/hs/reapply/EstimatePaymentAmount/EstimatePaymentAmount.js:35-47, 보증 상품 reapply.js:425-447(code, month, cost, hasAdvertisement), 신청 가능 context/hs/IsAvailableToApplyProvider.js:78-96, 주소 GET /location/{buildingCd}(address, postCd). 금액은 가짜 값이며 합계와 항목 합은 서버 계산이라 맞추지 않음. '신청 정보' 접힘 영역은 화면에 접혀 있으나 글자는 DOM에 있음."
+		},
+		{
+			"id": "delivery-coupon",
+			"title": "무료배송 쿠폰 안내 바텀시트",
+			"when": "사용 가능한 엔카믿고 무료배송 쿠폰(퍼포먼스 마케팅 발급)이 있는 회원이 재신청 화면에 들어와 쿠폰 안내 바텀시트가 뜬 경우 (A안)",
+			"note": "containers/hs/ReapplyContainer.js:550-575 — coupons 중 issueType PERFORMANCE_MARKETING/DEALER_CANCEL_COMPENSATION이 있으면 바텀시트. 문구는 components/hs/reapply/DeliveryCouponBottomSheet/variantMap.",
+			"mocks": {
+				"GET /v2/coupons/my": {
+					"body": {
+						"coupons": [
+							{
+								"userCouponId": 5001,
+								"issueType": "PERFORMANCE_MARKETING",
+								"expiredAt": "2026-12-31T23:59:00"
+							}
+						]
+					}
+				}
+			},
+			"steps": [
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "already-applied",
+			"title": "다른 차량을 이미 신청 중일 때 (신청 불가 모달)",
+			"when": "이미 다른 차량에 엔카믿고 신청이 진행 중인 회원이 재신청 화면에 들어와 '한 번에 한 건씩만' 안내 모달이 뜬 경우",
+			"note": "context/hs/IsAvailableToApplyProvider.js:85-100, 140-158 (userApply=false → ALREADY_APPLIED_USER)",
+			"mocks": {
+				"GET /home-service/cars/*/applications/conditions": {
+					"body": {
+						"apply": false,
+						"userApply": false,
+						"carApply": true,
+						"condition": true,
+						"homeServiceCarActive": true,
+						"onSale": true
+					}
+				}
+			},
+			"steps": [
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "sold-out",
+			"title": "판매·삭제된 차량 얼럿",
+			"when": "재신청하려는 차량이 이미 판매되었거나 삭제되어 '이 차량은 판매되었거나 삭제된 차량입니다' 얼럿이 뜬 경우",
+			"note": "containers/hs/ReapplyContainer.js:200-207 (차량 조회 결과가 빈 배열)",
+			"alert": "show",
+			"mocks": {
+				"GET /legacy/usedcar/sale/car": {
+					"body": []
+				}
+			},
+			"steps": [
+				{
+					"wait": 1500
+				}
+			]
+		}
+	]
+}

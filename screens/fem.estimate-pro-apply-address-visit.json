@@ -1,0 +1,134 @@
+{
+  "service": "fem",
+  "route": "/estimate/pro/apply/address-visit",
+  "source": "services/fem/src/pages/estimate/ProApplyAddressVisitPage/index.js",
+  "title": "비교견적 믿고 신청 · 방문할 센터 선택",
+  "query": {
+    "estimateId": "1001",
+    "temporaryId": "T1",
+    "carNumber": "12가3456",
+    "isCenterActive": "true"
+  },
+  "mocks": {
+    "GET /estimate/read/front/seller/center/sido": {
+      "body": [
+        {
+          "sidoCode": "SD001",
+          "sidoName": "서울특별시",
+          "abbreviationName": "서울"
+        },
+        {
+          "sidoCode": "SD002",
+          "sidoName": "경기도",
+          "abbreviationName": "경기"
+        },
+        {
+          "sidoCode": "SD003",
+          "sidoName": "부산광역시",
+          "abbreviationName": "부산"
+        }
+      ]
+    },
+    "GET /estimate/read/front/seller/center/sigungu": {
+      "body": [
+        {
+          "sidoCode": "SD001",
+          "sidoName": "서울특별시",
+          "sigunguCode": "SG001",
+          "sigunguName": "강남구"
+        }
+      ]
+    },
+    "GET /estimate/read/front/seller/center": {
+      "body": [
+        {
+          "centerId": 1,
+          "centerName": "엔카 가나센터",
+          "fullAddress": "서울 강남구 테헤란로 000",
+          "landAddress": "서울 강남구 역삼동 000-0",
+          "centerContactNumber": "02-0000-0000"
+        },
+        {
+          "centerId": 2,
+          "centerName": "엔카 다라센터",
+          "fullAddress": "경기 수원시 권선구 가나로 000",
+          "landAddress": "경기 수원시 권선구 가나동 000-0",
+          "centerContactNumber": "031-000-0000"
+        },
+        {
+          "centerId": 3,
+          "centerName": "엔카 마바센터",
+          "fullAddress": "부산 해운대구 다라로 000",
+          "landAddress": "부산 해운대구 다라동 000-0",
+          "centerContactNumber": "051-000-0000"
+        }
+      ]
+    },
+    "GET /estimate-pro/reservation/check-possible-inquiry/by-area": {
+      "body": {
+        "reservationCheckType": "CHECK_OK"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "센터 목록",
+      "when": "믿고 신청 정보 입력 화면에서 '센터 방문' 탭의 센터 선택을 눌러 들어왔을 때 (지역 선택 전, 전체 센터)",
+      "note": "진입: ProConfirmInfoContainer.js:230 (activeTab 1). 응답 타입: packages/api/src/common/api-gateway/api-estimate-read.ts:195-231 (시도·시군구·센터)."
+    },
+    {
+      "id": "center-open",
+      "title": "센터 펼침 (연락처·지도·선택하기)",
+      "when": "목록에서 센터 하나를 눌러 펼쳤을 때",
+      "note": "카카오 지도는 외부 스크립트가 차단되어 빈 칸으로 찍힌다(ProAddressVisit.js KakaoMap).",
+      "steps": [
+        {
+          "click": "text=엔카 가나센터"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "prepare-assignment",
+      "title": "서비스 오픈 준비중 레이어",
+      "when": "고른 센터에 배정 가능한 평가사가 없을 때",
+      "group": "오류·얼럿",
+      "note": "reservationCheckType NOT_EXIST_INSPECTOR_AT_LOCATION → ProApplyAddressVisitContainer.js:85-94.",
+      "mocks": {
+        "GET /estimate-pro/reservation/check-possible-inquiry/by-area": {
+          "body": {
+            "reservationCheckType": "NOT_EXIST_INSPECTOR_AT_LOCATION"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=엔카 가나센터"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "button:has-text(\"선택하기\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "title": "센터 없음 (총 0건)",
+      "when": "센터 목록 조회 결과가 없거나 조회에 실패했을 때",
+      "note": "조회 실패 시에도 빈 목록으로 처리(ProApplyAddressVisitContainer.js:150-153).",
+      "mocks": {
+        "GET /estimate/read/front/seller/center": {
+          "body": []
+        }
+      }
+    }
+  ]
+}

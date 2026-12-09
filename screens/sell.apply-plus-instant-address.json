@@ -1,0 +1,284 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/instant/address",
+  "source": "services/sell/src/pages/apply/plus/instant/address/index.tsx",
+  "title": "인스턴트오퍼 · 탁송 주소 검색",
+  "query": {
+    "temporaryId": "T1",
+    "estimateId": "1",
+    "id": "U1",
+    "instantOfferPrice": "2450"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "thirdEstimatePrice": 2350,
+        "hopePrice": 2400,
+        "hasHopePriceInput": true,
+        "drivenDistance": "46000",
+        "vehicleOption": {
+          "color": "흰색",
+          "seatColorCode": "SEAT_BLACK"
+        },
+        "sidoName": "서울특별시",
+        "sigunguName": "강남구",
+        "sidoCode": "SD001",
+        "sigunguCode": "SG001",
+        "instantOfferPrice": 2450
+      }
+    },
+    "GET /estimate/vehicle/*/detail": {
+      "body": {
+        "mileage": 45200,
+        "mileageCheckDate": "2026-09-14"
+      }
+    },
+    "GET /estimate/read/common/v2/code": {
+      "body": {
+        "colors": [
+          {
+            "code": "WHITE",
+            "displayName": "흰색",
+            "hex": [
+              "#FFFFFF"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "BLACK",
+            "displayName": "검정색",
+            "hex": [
+              "#111111"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "SILVER",
+            "displayName": "은색",
+            "hex": [
+              "#C0C0C0"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "direct_input",
+            "displayName": "직접입력",
+            "hex": [],
+            "type": "COLOR"
+          }
+        ],
+        "seatColors": [
+          {
+            "code": "SEAT_BLACK",
+            "displayName": "블랙",
+            "hex": [
+              "#111111"
+            ],
+            "type": "SEAT_COLOR"
+          },
+          {
+            "code": "SEAT_BEIGE",
+            "displayName": "베이지",
+            "hex": [
+              "#D8C7A8"
+            ],
+            "type": "SEAT_COLOR"
+          }
+        ]
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/instant-offer/availability": {
+      "body": {
+        "isInstantOfferAvailable": true,
+        "instantOfferPrice": 2450
+      }
+    },
+    "GET /estimate/inquiry/seller": {
+      "body": "U1"
+    },
+    "GET /estimate/read/front/seller/delivery/*": {
+      "body": {
+        "isCompleted": true,
+        "basicAddress": "서울 중구 통일로 16길",
+        "detailAddress": "A타워 18층",
+        "dealerAddress": "서울 중구 통일로 16길 A타워 18층",
+        "visitAt": "2026-12-10 13:00:00",
+        "accountHolder": "홍길동",
+        "bankName": "국민은행",
+        "accountNumber": "12345678901234",
+        "sidoCode": "SD008"
+      }
+    },
+    "GET /estimate/by-seller/vehicle/is-corporate/*": {
+      "body": "FALSE"
+    },
+    "GET /estimate-pro/ownership/*/business-status/": {
+      "body": {
+        "ownershipBusinessType": {
+          "hometaxBusinessTypeList": [],
+          "representativeBusinessType": ""
+        }
+      }
+    },
+    "GET /estimate-pro/banks": {
+      "body": [
+        {
+          "bankCode": "004",
+          "bankFullName": "국민은행"
+        },
+        {
+          "bankCode": "088",
+          "bankFullName": "신한은행"
+        }
+      ]
+    },
+    "GET /location/search/*": {
+      "body": [
+        {
+          "address": "서울특별시 중구 통일로 16",
+          "roadPart": "서울특별시 중구 통일로 16",
+          "roadname": "통일로",
+          "streetNo": "16",
+          "buildingNm": "A타워",
+          "postCd": "04511",
+          "buildingCd": "B001",
+          "sidoCd": "SD008",
+          "sidoNm": "서울특별시",
+          "sigunguNm": "중구",
+          "eupmyeondongNm": "순화동",
+          "detail": "",
+          "lotNumberAddress": "서울특별시 중구 순화동 1-1",
+          "jibunAddress": "서울특별시 중구 순화동 1-1"
+        },
+        {
+          "address": "서울특별시 중구 통일로 30",
+          "roadPart": "서울특별시 중구 통일로 30",
+          "roadname": "통일로",
+          "streetNo": "30",
+          "buildingNm": "B빌딩",
+          "postCd": "04512",
+          "buildingCd": "B002",
+          "sidoCd": "SD008",
+          "sidoNm": "서울특별시",
+          "sigunguNm": "중구",
+          "eupmyeondongNm": "순화동",
+          "detail": "",
+          "lotNumberAddress": "서울특별시 중구 순화동 1-1",
+          "jibunAddress": "서울특별시 중구 순화동 1-1"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "empty",
+      "title": "검색 전",
+      "when": "주소 검색 화면에 처음 들어왔을 때"
+    },
+    {
+      "id": "results",
+      "title": "검색 결과 있음",
+      "when": "'통일로'를 입력해 검색 결과가 나왔을 때",
+      "steps": [
+        {
+          "fill": [
+            "input >> nth=0",
+            "통일로"
+          ]
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "상세 주소 입력",
+      "when": "검색 결과에서 주소를 골랐을 때",
+      "steps": [
+        {
+          "fill": [
+            "input >> nth=0",
+            "통일로"
+          ]
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "text=서울특별시 중구 통일로 16 >> nth=0"
+        },
+        {
+          "wait": 700
+        }
+      ]
+    },
+    {
+      "id": "no-results",
+      "title": "검색 결과 없음",
+      "when": "검색어에 맞는 주소가 없을 때",
+      "mocks": {
+        "GET /location/search/*": {
+          "body": []
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "input >> nth=0",
+            "없는주소"
+          ]
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "search-fail",
+      "title": "주소 검색 실패",
+      "when": "주소 검색 API가 실패했을 때",
+      "mocks": {
+        "GET /location/search/*": {
+          "status": 500
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "input >> nth=0",
+            "통일로"
+          ]
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "오류 안내 없이 검색 전 안내 문구가 그대로 보입니다."
+    }
+  ]
+}

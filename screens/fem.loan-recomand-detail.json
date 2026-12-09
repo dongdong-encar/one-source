@@ -1,0 +1,173 @@
+{
+  "service": "fem",
+  "route": "/loan/recomand-detail",
+  "source": "services/fem/src/pages/lo/RecomandModelDetailPage.js",
+  "entry": "/loan/recomand-detail?advance=0&limit=3000&loan=1000&month=36&q=(And.Hidden.N._.Price.range(970..1030)._.(C.ModelCarType.A._.ModelPath.%EC%8B%BC%ED%83%80%ED%8E%98%20CM.))",
+  "title": "한도조회 - 추천 모델의 매물 목록",
+  "query": {},
+  "mocks": {
+    "GET /search/car/list/mobile": {
+      "status": 200,
+      "body": {
+        "Count": 4,
+        "iNav": {
+          "Nodes": [
+            {
+              "Name": "ModelCarType",
+              "Facets": [
+                {
+                  "IsSelected": true,
+                  "Value": "A",
+                  "DisplayValue": "A",
+                  "Refinements": {
+                    "Nodes": [
+                      {
+                        "Name": "ModelPath",
+                        "Facets": [
+                          {
+                            "IsSelected": true,
+                            "Value": "싼타페 CM",
+                            "DisplayValue": "싼타페 CM",
+                            "Count": 4,
+                            "Metadata": {
+                              "ManufacturerName": [
+                                "현대"
+                              ],
+                              "ManufacturerCode": [
+                                "001"
+                              ],
+                              "Code": [
+                                "080"
+                              ]
+                            },
+                            "Refinements": {
+                              "Nodes": [
+                                {
+                                  "Name": "BadgeGroup",
+                                  "Facets": [
+                                    {
+                                      "IsSelected": false,
+                                      "Value": "2WD 2.0 CLX",
+                                      "DisplayValue": "2WD 2.0 CLX",
+                                      "Action": "(And.Hidden.N._.Price.range(970..1030)._.(C.ModelCarType.A._.(C.ModelPath.싼타페 CM._.BadgeGroup.2WD 2.0 CLX.)))",
+                                      "Count": 2
+                                    },
+                                    {
+                                      "IsSelected": false,
+                                      "Value": "2WD 2.2 MLX",
+                                      "DisplayValue": "2WD 2.2 MLX",
+                                      "Action": "(And.Hidden.N._.Price.range(970..1030)._.(C.ModelCarType.A._.(C.ModelPath.싼타페 CM._.BadgeGroup.2WD 2.2 MLX.)))",
+                                      "Count": 1
+                                    },
+                                    {
+                                      "IsSelected": false,
+                                      "Value": "4WD 2.2 SLX",
+                                      "DisplayValue": "4WD 2.2 SLX",
+                                      "Action": "(And.Hidden.N._.Price.range(970..1030)._.(C.ModelCarType.A._.(C.ModelPath.싼타페 CM._.BadgeGroup.4WD 2.2 SLX.)))",
+                                      "Count": 1
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "SearchResults": [
+          {
+            "Id": "90000001",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [
+              "Warranty"
+            ],
+            "Photo": "/mock/car-1_",
+            "Manufacturer": "현대",
+            "Model": "싼타페 CM",
+            "Badge": "2WD 2.0 CLX",
+            "BadgeDetail": "고급형",
+            "Year": 201003.0,
+            "FormYear": "2010",
+            "Mileage": 142000.0,
+            "Price": 970.0,
+            "OfficeCityState": "서울"
+          },
+          {
+            "Id": "90000002",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Photo": "/mock/car-2_",
+            "Manufacturer": "현대",
+            "Model": "싼타페 CM",
+            "Badge": "2WD 2.2 MLX",
+            "BadgeDetail": "럭셔리",
+            "Year": 201105.0,
+            "FormYear": "2011",
+            "Mileage": 128000.0,
+            "Price": 990.0,
+            "OfficeCityState": "경기"
+          },
+          {
+            "Id": "90000003",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [
+              "HomeService"
+            ],
+            "Photo": "/mock/car-3_",
+            "Manufacturer": "현대",
+            "Model": "싼타페 CM",
+            "Badge": "4WD 2.2 SLX",
+            "BadgeDetail": "최고급형",
+            "Year": 201011.0,
+            "FormYear": "2011",
+            "Mileage": 151000.0,
+            "Price": 1010.0,
+            "OfficeCityState": "인천"
+          },
+          {
+            "Id": "90000004",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Photo": "/mock/car-4_",
+            "Manufacturer": "현대",
+            "Model": "싼타페 CM",
+            "Badge": "2WD 2.0 CLX",
+            "BadgeDetail": "(세부등급 없음)",
+            "Year": 200908.0,
+            "FormYear": "2010",
+            "Mileage": 119000.0,
+            "Price": 1030.0,
+            "OfficeCityState": "부산"
+          }
+        ]
+      }
+    },
+    "IMAGE /mock/*": {
+      "label": "차량 사진",
+      "width": 640,
+      "height": 384
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택한 모델의 매물 목록",
+      "when": "구입가능 차량 화면에서 '현대 싼타페 CM' 모델을 눌러 대출금(1,000만원·36개월) 기준 매물과 월납입금을 볼 때",
+      "note": "진입 쿼리는 components/lo/ModelInfo/ModelInfo.js handleClick이 만드는 경로(q=모델 Action에 Hidden.N 삽입). 응답은 store/modules/saleCar.js GET_CAR가 읽는 iNav.Nodes>ModelCarType>선택 Facet>ModelPath>선택 Facet(Value, Metadata.ManufacturerName, Refinements.Nodes[0].Facets=등급 버튼)와 SearchResults(components/lo/CarInfoWrap/CarInfoWrap.js가 읽는 Id·Manufacturer·Model·Badge·BadgeDetail·Photo·Year·FormYear·Mileage·Price·OfficeCityState·Trust, 모양은 CarInfoWrap.test.js 기준). 등급 노드 이름 'BadgeGroup'과 Action 문자열은 코드가 읽지 않는 값이라 임의. 사진은 Image가 IMG_SERVER/carpicture{Photo}001.jpg로 만듦."
+    }
+  ]
+}

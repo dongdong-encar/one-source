@@ -1,0 +1,161 @@
+{
+  "service": "fem",
+  "route": "/home-service/encarpay-limit-result",
+  "source": "services/fem/src/pages/hs/HomeServiceEncarpayLimitResultPage/index.js",
+  "title": "홈서비스 엔카페이 지불 가능 여부 결과",
+  "query": {
+    "carId": "10000001",
+    "customerLeadApplicationUuid": "mock-uuid-1",
+    "payment": "ENCAR_PAY",
+    "directEnterType": "APPROVE",
+    "customerLeadEncarPayId": "7001"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "GET /home-service/applications/*/user-process": {
+      "body": {
+        "applicantUserId": "mockuser"
+      }
+    },
+    "GET /chat/channel-talks/key/external": {
+      "body": {
+        "channelTalk": {
+          "key": "mock-channel-key"
+        }
+      }
+    },
+    "GET /encar-pay/applications/*": {
+      "body": {
+        "id": 7001,
+        "inflow": "MOBILE_ENCAR_PAY_HOME_SERVICE",
+        "financialCompany": "HYUNDAICAPITAL",
+        "financialCompanyName": "현대캐피탈",
+        "interestRate": 5.9,
+        "judgement": {
+          "id": 8001,
+          "status": "APPROVE"
+        },
+        "hyundaiCapitalJudgement": {
+          "carMaximumLimit": 25000000
+        },
+        "baseInterestRates": []
+      }
+    },
+    "GET /home-service/applications/*/estimates": {
+      "body": {
+        "carPrice": 25000000,
+        "encarPayLoan": {
+          "loanAmount": 25000000,
+          "downPayment": 500000,
+          "loanLimitGap": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "계약금만 내면 되는 경우 (전액 승인)",
+      "when": "홈서비스(엔카믿고) 진행 단계 화면에서 엔카페이 조회 결과를 다시 열었고, 지불 가능 금액이 차량 가격과 같아 계약금만 입금하면 되는 경우",
+      "note": "진입: buy 진행 단계 화면에서 들어오는 쿼리 directEnterType=APPROVE + customerLeadEncarPayId (containers/hs/HomeServiceEncarpayLimitResultContainer.js: 이때 견적 GET /home-service/applications/{uuid}/estimates와 GET /encar-pay/applications/{id}를 불러 store에 넣는다). 정상 흐름(엔카페이 간편 재조회 /encar-pay/reapply/limit 뒤 push)은 앞 화면 store 값을 그대로 쓰므로 화면 모양은 같다. 로그인·신청자 확인은 hook/hs/useCustomerLead.js(skipAuth false), 로그인 가짜 응답은 fem.encar-pay-reapply-limit.json과 같다. 상태 판정은 hook/hs/useComputedEstimate.js: APPROVE이고 carPrice - carMaximumLimit == 0이면 전액(COMPLETELY), 0이 아니면 일부(PARTLY). 문구는 components/hs/HomeServiceEncarpayLimitResult/HomeServiceEncarpayLimitResult.js, 계약금은 견적의 encarPayLoan.downPayment. 1:1 채팅 키 GET /chat/channel-talks/key/external은 hook/hs/useHsChannelTalk."
+    },
+    {
+      "id": "partly",
+      "title": "계약금 + 한도부족 금액 입금 (일부 승인)",
+      "when": "지불 가능 금액(2,000만원)이 차량 가격(2,500만원)보다 작아 계약금과 한도부족 금액을 함께 입금해야 하는 경우",
+      "mocks": {
+        "GET /encar-pay/applications/*": {
+          "body": {
+            "id": 7001,
+            "inflow": "MOBILE_ENCAR_PAY_HOME_SERVICE",
+            "financialCompany": "HYUNDAICAPITAL",
+            "financialCompanyName": "현대캐피탈",
+            "interestRate": 5.9,
+            "judgement": {
+              "id": 8001,
+              "status": "APPROVE"
+            },
+            "hyundaiCapitalJudgement": {
+              "carMaximumLimit": 20000000
+            },
+            "baseInterestRates": []
+          }
+        }
+      }
+    },
+    {
+      "id": "rejected",
+      "title": "엔카페이 이용 불가 (부결)",
+      "when": "심사에서 부결되어 엔카페이를 쓸 수 없고, 현금 결제로 계속할지 신청을 취소할지 고르는 경우",
+      "query": {
+        "carId": "10000001",
+        "customerLeadApplicationUuid": "mock-uuid-1",
+        "payment": "ENCAR_PAY",
+        "directEnterType": "REJECT"
+      },
+      "note": "directEnterType=REJECT면 바로 IMPOSSIBLE 화면(HomeServiceEncarpayLimitResult.js resultType)."
+    },
+    {
+      "id": "error",
+      "title": "지불 가능 여부 확인 실패",
+      "when": "조회 중 오류로 지불 가능 여부를 확인하지 못한 경우. 1:1 채팅상담 버튼과 다시 시도하기 버튼이 보인다",
+      "query": {
+        "carId": "10000001",
+        "customerLeadApplicationUuid": "mock-uuid-1",
+        "payment": "ENCAR_PAY",
+        "directEnterType": "ERROR"
+      },
+      "note": "directEnterType=ERROR면 ERROR 화면."
+    }
+  ]
+}

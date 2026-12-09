@@ -1,0 +1,170 @@
+{
+  "service": "sell",
+  "route": "/apply/option-select",
+  "source": "services/sell/src/pages/apply/option-select/index.tsx",
+  "title": "믿고 신청 · 옵션 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          },
+          "modelGroup": {
+            "code": "101",
+            "value": "그랜저"
+          },
+          "model": {
+            "code": "1001",
+            "value": "그랜저 IG"
+          },
+          "badge": {
+            "code": "2001",
+            "value": "가솔린 2.4"
+          },
+          "year": "201803"
+        }
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/vehicle/v1/jato/option": {
+      "body": [
+        {
+          "optionCode": "010",
+          "optionName": "선루프",
+          "active": false
+        },
+        {
+          "optionCode": "024",
+          "optionName": "전동접이 사이드 미러",
+          "active": true
+        },
+        {
+          "optionCode": "058",
+          "optionName": "후방 카메라",
+          "active": true
+        },
+        {
+          "optionCode": "023",
+          "optionName": "자동 에어컨",
+          "active": true
+        },
+        {
+          "optionCode": "057",
+          "optionName": "스마트키",
+          "active": true
+        },
+        {
+          "optionCode": "005",
+          "optionName": "내비게이션",
+          "active": true
+        },
+        {
+          "optionCode": "022",
+          "optionName": "열선 시트(앞좌석)",
+          "active": true
+        }
+      ]
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본 옵션이 미리 선택된 상태",
+      "when": "주행거리 입력 후 옵션 선택 화면에 처음 들어왔을 때 (차량 제원으로 조회한 기본 옵션이 체크되어 있음)",
+      "note": "체크 상태는 제원 옵션 조회(getVehicleJatoOptionsV1) 응답에서 active가 true인 optionCode입니다(option-select/index.tsx initSetJatoData). 하위 옵션이 체크되면 상위 옵션도 함께 체크되고 펼쳐집니다. 응답 모양: packages/api api-estimate.ts ResponseVehicleJatoOptionsV1."
+    },
+    {
+      "id": "none",
+      "title": "선택된 옵션 없음",
+      "when": "차량 제원으로 조회된 기본 옵션이 없을 때 (모든 항목 미체크)",
+      "mocks": {
+        "GET /estimate/vehicle/v1/jato/option": {
+          "body": []
+        }
+      }
+    },
+    {
+      "id": "saved",
+      "title": "저장해 둔 옵션 · 수정 진입",
+      "when": "이미 옵션을 저장한 신청 건을 수정하러 들어왔을 때 (저장된 옵션이 체크되고 버튼이 '저장')",
+      "query": {
+        "from": "legacy"
+      },
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456",
+              "manufacturer": {
+                "code": "001",
+                "value": "현대"
+              },
+              "modelGroup": {
+                "code": "101",
+                "value": "그랜저"
+              },
+              "model": {
+                "code": "1001",
+                "value": "그랜저 IG"
+              },
+              "badge": {
+                "code": "2001",
+                "value": "가솔린 2.4"
+              },
+              "year": "201803"
+            },
+            "vehicleOption": {
+              "list": [
+                {
+                  "code": "010",
+                  "value": "선루프"
+                },
+                {
+                  "code": "005",
+                  "value": "내비게이션"
+                },
+                {
+                  "code": "058",
+                  "value": "후방 카메라"
+                }
+              ],
+              "pureNavigation": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

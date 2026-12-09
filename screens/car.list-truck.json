@@ -1,0 +1,397 @@
+{
+  "service": "car",
+  "route": "/list/truck",
+  "source": "services/car/src/pages/list/truck/index.tsx",
+  "title": "화물·특장차 검색 목록",
+  "note": "화물·특장차 검색 결과 목록. 주소에 search가 없으면 기본 조건(최근 업데이트순)으로, sort가 없으면 sort를 붙여 다시 보냅니다(pages/list/truck/index.tsx getServerSideProps). 접속 허용 확인(POST /pass/user/verify, hofs/withUserPassProps)이 통과해야 목록을 그립니다. 최근 업데이트순 1페이지는 같은 주소 GET /search/truck/list/mobile을 프리미엄(q에 AdType.E)·우대(AdType.F)·일반 세 번 조회하므로(api/searchList getTruckPremium/getTruckPreferential/getTruckNormal) 가짜 응답을 q 값으로 나눴습니다. 응답 모양은 api/types/searchList.ts RyvussTruckRawDto(FormDetail·Capacity·Standard·Varaxis가 화물 전용 필드). 차량·가격은 가짜 값입니다.",
+  "query": {
+    "page": "1",
+    "search": "{\"type\":\"truck\",\"action\":\"Hidden.N.\",\"toggle\":{},\"layer\":\"\",\"sort\":\"MobileModifiedDate\"}"
+  },
+  "mocks": {
+    "POST /pass/user/verify": {
+      "body": {
+        "status": "VERIFIED"
+      }
+    },
+    "GET /global-web/validate-request-ip": {
+      "body": {
+        "isKoreanIp": true
+      }
+    },
+    "IMAGE /carpicture/mock/*": {
+      "label": "차량 사진"
+    },
+    "GET /RealMedia/ads/adstream_sx.ads/m.encar.com/*": {
+      "body": ""
+    },
+    "GET /pass/ft/onelink/enabled": {
+      "body": {
+        "enabled": false
+      }
+    },
+    "GET /search/truck/list/mobile?q=AdType.E": {
+      "body": {
+        "Count": 1,
+        "SearchResults": [
+          {
+            "Id": "91000011",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-11_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "Model": "엑시언트",
+            "Badge": "8x4",
+            "FuelType": "디젤",
+            "Year": 202107,
+            "FormYear": "2021",
+            "Mileage": 198000,
+            "AdType": [
+              "E"
+            ],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 13500,
+            "OfficeCityState": "경기",
+            "ServiceMark": [],
+            "FormDetail": "카고",
+            "Capacity": "25.5톤",
+            "Standard": "장축",
+            "Varaxis": "가변축"
+          }
+        ],
+        "iNav": {
+          "BreadCrumbs": [],
+          "Nodes": []
+        }
+      }
+    },
+    "GET /search/truck/list/mobile?q=AdType.F": {
+      "body": {
+        "Count": 1,
+        "SearchResults": [
+          {
+            "Id": "91000021",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-21_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "Model": "파비스",
+            "Badge": "와이드캡",
+            "FuelType": "디젤",
+            "Year": 202206,
+            "FormYear": "2022",
+            "Mileage": 88200,
+            "AdType": [
+              "F"
+            ],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 8250,
+            "OfficeCityState": "인천",
+            "ServiceMark": [],
+            "FormDetail": "카고",
+            "Capacity": "5톤",
+            "Standard": "장축",
+            "Varaxis": ""
+          }
+        ],
+        "iNav": {
+          "BreadCrumbs": [],
+          "Nodes": []
+        }
+      }
+    },
+    "GET /search/truck/list/mobile": {
+      "body": {
+        "Count": 6,
+        "SearchResults": [
+          {
+            "Id": "91000001",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-1_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "Model": "포터2",
+            "Badge": "슈퍼캡 초장축",
+            "FuelType": "디젤",
+            "Year": 202204,
+            "FormYear": "2022",
+            "Mileage": 58200,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1650,
+            "OfficeCityState": "경기",
+            "ServiceMark": [],
+            "FormDetail": "카고",
+            "Capacity": "1톤",
+            "Standard": "초장축",
+            "Varaxis": ""
+          },
+          {
+            "Id": "91000002",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-2_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "기아",
+            "Model": "봉고3",
+            "Badge": "킹캡 초장축",
+            "FuelType": "디젤",
+            "Year": 202108,
+            "FormYear": "2021",
+            "Mileage": 72400,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1390,
+            "OfficeCityState": "충남",
+            "ServiceMark": [],
+            "FormDetail": "카고",
+            "Capacity": "1톤",
+            "Standard": "초장축",
+            "Varaxis": ""
+          },
+          {
+            "Id": "91000003",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-3_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "Model": "마이티",
+            "Badge": "슈퍼캡",
+            "FuelType": "디젤",
+            "Year": 201911,
+            "FormYear": "2019",
+            "Mileage": 182000,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 4350,
+            "OfficeCityState": "경남",
+            "ServiceMark": [],
+            "FormDetail": "윙바디",
+            "Capacity": "3.5톤",
+            "Standard": "장축",
+            "Varaxis": ""
+          },
+          {
+            "Id": "91000004",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-4_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "Model": "메가트럭",
+            "Badge": "와이드캡",
+            "FuelType": "디젤",
+            "Year": 202006,
+            "FormYear": "2020",
+            "Mileage": 215300,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 6890,
+            "OfficeCityState": "전북",
+            "ServiceMark": [],
+            "FormDetail": "카고",
+            "Capacity": "5톤",
+            "Standard": "장축",
+            "Varaxis": "가변축"
+          },
+          {
+            "Id": "91000005",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-5_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "Model": "포터2",
+            "Badge": "더블캡",
+            "FuelType": "디젤",
+            "Year": 202301,
+            "FormYear": "2023",
+            "Mileage": 31800,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 2290,
+            "OfficeCityState": "서울",
+            "ServiceMark": [],
+            "FormDetail": "냉동탑차",
+            "Capacity": "1톤",
+            "Standard": "초장축",
+            "Varaxis": ""
+          },
+          {
+            "Id": "91000006",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-6_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "기아",
+            "Model": "봉고3",
+            "Badge": "킹캡 장축",
+            "FuelType": "디젤",
+            "Year": 202010,
+            "FormYear": "2020",
+            "Mileage": 64500,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1780,
+            "OfficeCityState": "대구",
+            "ServiceMark": [],
+            "FormDetail": "덤프",
+            "Capacity": "1톤",
+            "Standard": "",
+            "Varaxis": ""
+          }
+        ],
+        "iNav": {
+          "BreadCrumbs": [],
+          "Nodes": []
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "검색 결과 목록 · 최근 업데이트순",
+      "when": "조건 없이 화물·특장차 전체를 기본 정렬(최근 업데이트순)로 볼 때. 프리미엄·우대 광고 차량이 위에, 일반 차량이 그 아래에 나옴"
+    },
+    {
+      "id": "no-data",
+      "title": "검색 결과 없음",
+      "when": "조건에 맞는 화물·특장차가 한 대도 없을 때",
+      "mocks": {
+        "GET /search/truck/list/mobile?q=AdType.E": {
+          "body": {
+            "Count": 0,
+            "SearchResults": [],
+            "iNav": {
+              "BreadCrumbs": [],
+              "Nodes": []
+            }
+          }
+        },
+        "GET /search/truck/list/mobile?q=AdType.F": {
+          "body": {
+            "Count": 0,
+            "SearchResults": [],
+            "iNav": {
+              "BreadCrumbs": [],
+              "Nodes": []
+            }
+          }
+        },
+        "GET /search/truck/list/mobile": {
+          "body": {
+            "Count": 0,
+            "SearchResults": [],
+            "iNav": {
+              "BreadCrumbs": [],
+              "Nodes": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "invalid-query",
+      "title": "잘못된 검색 주소 · 오류 화면",
+      "group": "오류·얼럿",
+      "when": "주소의 검색 조건이 깨져 있을 때(직접 고친 주소, 잘린 링크 등)",
+      "query": {
+        "page": "1",
+        "search": "{"
+      }
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "service": "fem",
+  "route": "/car-verification/details/basic/[carId]",
+  "entry": "/car-verification/details/basic/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationDetails/CarVerificationDetailsBasicPage.js",
+  "title": "차량검수 내역 · 기본정보",
+  "now": "2026-12-04T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동"
+      }
+    },
+    "GET /verification/*/completed": {
+      "body": {}
+    },
+    "GET /verification/*/conditions": {
+      "body": {
+        "carUpdateProgress": false,
+        "carSale": true,
+        "completedVerification": true
+      }
+    },
+    "GET /legacy/usedcar/sale/car/*/simple": {
+      "body": {
+        "id": "mockuser",
+        "manufacturerNm": "현대",
+        "modelNm": "그랜저 IG",
+        "badgeNm": "가솔린 2.4",
+        "carNo": "12가3456",
+        "year": "201810",
+        "mileage": 68000
+      }
+    },
+    "GET /verification/option": {
+      "body": [
+        {
+          "id": 1,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "전면사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 2,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "사이드 리피터 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 3,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "사이드 리피터 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 4,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "전면램프 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 5,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "전면램프 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 6,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "후면사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 7,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "후면램프 운전석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 8,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "후면램프 동승석",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 9,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "번호판 램프",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 331,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 332,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 338,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 10,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "차량키수량",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 11,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "제조사매뉴얼",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 337,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "제조사매뉴얼 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 324,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "제조사매뉴얼 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 13,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "블랙박스",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 14,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "블랙박스 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 15,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "블랙박스 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 16,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "정면유리 틴팅",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 18,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "정면유리 틴팅 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 19,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "정면유리 틴팅 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 17,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "실내냄새",
+          "dataType": "SELECT",
+          "defaultValue": "PASS"
+        },
+        {
+          "id": 343,
+          "category": "BASIC",
+          "subCategory": "기본정보",
+          "optionName": "실내냄새 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        }
+      ]
+    },
+    "GET /verification/*/basic": {
+      "body": {
+        "carId": 10000001,
+        "car": null,
+        "verifier": {
+          "type": "CAM",
+          "userId": "inspector01",
+          "userName": "김검수"
+        },
+        "updatedAt": "2026-12-01T10:00:00",
+        "basic": [
+          {
+            "option": {
+              "id": 2
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 3
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 4
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 5
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 7
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 8
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 9
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 331
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 10
+            },
+            "value": "2",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 11
+            },
+            "value": "INCLUDE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 13
+            },
+            "value": "INCLUDE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 16
+            },
+            "value": "INCLUDE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 17
+            },
+            "value": "FINE",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          }
+        ],
+        "itemPictures": [
+          {
+            "optionId": 1,
+            "attachments": [
+              {
+                "id": 1001,
+                "key": "/mock/verification/front.jpg",
+                "name": "front.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 6,
+            "attachments": [
+              {
+                "id": 1002,
+                "key": "/mock/verification/rear.jpg",
+                "name": "rear.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 332,
+            "attachments": [
+              {
+                "id": 1003,
+                "key": "/mock/verification/key.jpg",
+                "name": "key.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 14,
+            "attachments": [
+              {
+                "id": 1004,
+                "key": "/mock/verification/blackbox.jpg",
+                "name": "blackbox.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "IMAGE /mock/verification/front.jpg": {
+      "label": "전면 사진"
+    },
+    "IMAGE /mock/verification/rear.jpg": {
+      "label": "후면 사진"
+    },
+    "IMAGE /mock/verification/key.jpg": {
+      "label": "차량 키"
+    },
+    "IMAGE /mock/verification/blackbox.jpg": {
+      "label": "블랙박스"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "모든 항목 통과",
+      "when": "판매자가 검수가 끝난 내 차량의 검수 내역을 열었을 때 처음 보이는 기본정보 탭. 등화장치·차량 키·블랙박스 등이 모두 통과인 경우",
+      "note": "로그인한 판매자가 본인 차량의 완료된 검수 내역을 보는 진입. 조건: 쿠키 X-Auth-Token-Encar + GET /user/v2/me/details의 id가 GET /legacy/usedcar/sale/car/*/simple의 id와 같고, GET /verification/*/conditions의 completedVerification이 true(hook/carVerification/useCarVerificationPage.js 143~152행, useCarVerificationAuth.js 82~95행). 항목 id는 constants/carVerificationType.js의 값 그대로. 항목 이름(optionName)은 서버 값이라 코드에 없어 상수 키 이름으로 대신 썼다(실제 표기와 다를 수 있음). 응답 모양은 store/modules/carVerification.js의 GET_CAR_VERIFICATION_OPTION / GET_CAR_VERIFICATION_INFO / GET_DIAGNOSIS_INFO 처리부 기준."
+    },
+    {
+      "id": "check",
+      "title": "알림 항목이 있을 때",
+      "when": "전면 램프·번호판등이 알림이고, 차량 키에 흠집, 매뉴얼·블랙박스 없음, 실내 냄새 알림으로 검수된 경우",
+      "note": "알림 값(CHECK, NOT_INCLUDE, SMOKE)과 결함 코드(SCRATCH)는 constants/carVerificationType.js의 OPTION_TYPE.NEGATIVE, FAULT_OPTIONS 기준.",
+      "mocks": {
+        "GET /verification/*/basic": {
+          "body": {
+            "carId": 10000001,
+            "car": null,
+            "verifier": {
+              "type": "CAM",
+              "userId": "inspector01",
+              "userName": "김검수"
+            },
+            "updatedAt": "2026-12-01T10:00:00",
+            "basic": [
+              {
+                "option": {
+                  "id": 2
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 3
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 4
+                },
+                "value": "CHECK",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 5
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 7
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 8
+                },
+                "value": "PASS",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 9
+                },
+                "value": "CHECK",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 331
+                },
+                "value": "CHECK",
+                "faultOptionValue": "SCRATCH",
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 10
+                },
+                "value": "2",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 11
+                },
+                "value": "NOT_INCLUDE",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 13
+                },
+                "value": "NOT_INCLUDE",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 16
+                },
+                "value": "INCLUDE",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              },
+              {
+                "option": {
+                  "id": 17
+                },
+                "value": "SMOKE",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              }
+            ],
+            "itemPictures": [
+              {
+                "optionId": 1,
+                "attachments": [
+                  {
+                    "id": 1001,
+                    "key": "/mock/verification/front.jpg",
+                    "name": "front.jpg"
+                  }
+                ]
+              },
+              {
+                "optionId": 6,
+                "attachments": [
+                  {
+                    "id": 1002,
+                    "key": "/mock/verification/rear.jpg",
+                    "name": "rear.jpg"
+                  }
+                ]
+              },
+              {
+                "optionId": 332,
+                "attachments": [
+                  {
+                    "id": 1003,
+                    "key": "/mock/verification/key.jpg",
+                    "name": "key.jpg"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

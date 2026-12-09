@@ -1,0 +1,150 @@
+{
+  "service": "fem",
+  "route": "/clean-encar/document/bridge",
+  "source": "services/fem/src/pages/cleanEncar/DocumentBridgePage.js",
+  "title": "서류 등록 요청 (알림톡 발송)",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "POST /clean/document/submissions/alimtalk": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "로그인한 회원이 서류 등록 요청 링크로 들어온 직후. 회원정보의 휴대전화번호로 서류 제출 안내 알림톡을 보내겠다는 안내가 보인다",
+      "note": "로그인 필수(Layout checkAuth+unAuthToLogin, 쿠키 X-Auth-Token-Encar). 전화번호는 회원정보(GET /user/v2/me/details)의 phone을 가운데 마스킹해 표시(components/cleanEncar/DocumentBridge/DocumentBridge.js maskPhone). 로직은 containers/cleanEncar/DocumentBridgeContainer.js."
+    },
+    {
+      "id": "no-phone",
+      "title": "휴대전화번호가 등록되지 않은 회원",
+      "when": "회원정보에 휴대전화번호가 없는 경우. 번호 등록 안내와 '휴대폰번호 등록하기' 버튼이 보인다",
+      "group": "상태",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "body": {
+            "id": "mockuser",
+            "grade": "INDIVIDUAL",
+            "identified": true,
+            "name": "홍길동",
+            "email": "hong@example.com",
+            "birth": "1990-01-01",
+            "gender": "MALE",
+            "phone": "",
+            "contact": "",
+            "address": {},
+            "openSellerInformation": true,
+            "hasPassword": true,
+            "socials": [],
+            "hasMarketingV2": true,
+            "agreements": [
+              {
+                "agreementType": "MARKETING_COLLECTION_INFORMATION",
+                "agreed": true
+              }
+            ],
+            "terms": [
+              {
+                "termsType": "SMS",
+                "agreed": true
+              },
+              {
+                "termsType": "EMAIL",
+                "agreed": false
+              },
+              {
+                "termsType": "APP-PUSH",
+                "agreed": false
+              }
+            ],
+            "lastModifiedAt": "2026-12-01T10:00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "sent",
+      "title": "알림톡 발송 완료 모달",
+      "when": "'알림톡 보내기'를 눌러 발송에 성공한 경우",
+      "note": "POST /clean/document/submissions/alimtalk (packages api: postCleanDocumentSubmissionsAlimtalk). 응답 본문은 쓰지 않는다.",
+      "steps": [
+        {
+          "click": "button:has-text(\"알림톡 보내기\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "send-fail",
+      "title": "알림톡 발송 실패 모달",
+      "when": "'알림톡 보내기'를 눌렀지만 발송에 실패한 경우",
+      "mocks": {
+        "POST /clean/document/submissions/alimtalk": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"알림톡 보내기\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ]
+}

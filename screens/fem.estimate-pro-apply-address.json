@@ -1,0 +1,134 @@
+{
+  "service": "fem",
+  "route": "/estimate/pro/apply/address",
+  "source": "services/fem/src/pages/estimate/ProApplyAddressPage/index.js",
+  "title": "비교견적 믿고 신청 · 출장 진단 주소 입력",
+  "query": {
+    "estimateId": "1001",
+    "temporaryId": "T1",
+    "carNumber": "12가3456"
+  },
+  "mocks": {
+    "GET /location/search/*": {
+      "body": [
+        {
+          "buildingCd": "B0000000001",
+          "postCd": "06236",
+          "address": "서울 강남구 테헤란로 000 (역삼동, 가나빌딩)",
+          "landAddress": "서울 강남구 역삼동 000-0",
+          "roadPart": "서울 강남구 테헤란로 000",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        },
+        {
+          "buildingCd": "B0000000002",
+          "postCd": "06237",
+          "address": "서울 강남구 테헤란로 001 (역삼동, 다라타워)",
+          "landAddress": "서울 강남구 역삼동 000-1",
+          "roadPart": "서울 강남구 테헤란로 001",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        },
+        {
+          "buildingCd": "B0000000003",
+          "postCd": "06238",
+          "address": "서울 강남구 테헤란로 002 (역삼동)",
+          "landAddress": "서울 강남구 역삼동 000-2",
+          "roadPart": "서울 강남구 테헤란로 002",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        }
+      ]
+    },
+    "GET /estimate-pro/reservation/check-possible-inquiry/by-area": {
+      "body": {
+        "reservationCheckType": "CHECK_OK"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "주소 검색 전",
+      "when": "믿고 신청 정보 입력 화면에서 '출장 진단' 주소 입력을 눌러 들어왔을 때",
+      "note": "진입: ProConfirmInfoContainer.js:228 (activeTab 0). 화면 자체는 저장 상태 없이 주소로 바로 열려 직접 연다. 본문: containers/estimate/ProAddressContainer.js, components/estimate/ProAddressGroup."
+    },
+    {
+      "id": "search-result",
+      "title": "주소 검색 결과",
+      "when": "검색창에 주소를 입력해 결과 목록이 나왔을 때 (입력 0.3초 뒤 자동 검색)",
+      "note": "GET /location/search/{주소} (api/api-gateway/api-pay-env.js:13). 항목 필드는 ProAddress.js(postCd, address, landAddress)와 ProAddressContainer.handleClick(buildingCd, roadPart, sidoCd, sidoNm, sigunguCd, sigunguNm)이 읽는 것만 채움.",
+      "steps": [
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "detail-input",
+      "title": "상세주소 입력",
+      "when": "검색 결과에서 주소를 골랐고 그 지역이 출장 진단 가능 지역일 때",
+      "note": "주소 선택 시 GET /estimate-pro/reservation/check-possible-inquiry/by-area 가 CHECK_OK (packages/api/src/common/api-gateway/estimate-pro.ts:150-189).",
+      "steps": [
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "#addressList button >> nth=0"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "only-center",
+      "title": "출장 진단 미지원 지역 안내 레이어",
+      "when": "고른 주소가 출장 진단은 안 되지만 근처 센터 방문은 가능한 지역일 때",
+      "group": "오류·얼럿",
+      "note": "reservationCheckType EXIST_INSPECTOR_AT_CENTER → ProAddressContainer.js:109-117, ProApplyAddressLayer onlyCenterActive.",
+      "mocks": {
+        "GET /estimate-pro/reservation/check-possible-inquiry/by-area": {
+          "body": {
+            "reservationCheckType": "EXIST_INSPECTOR_AT_CENTER"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "#addressList button >> nth=0"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/terms/conditions",
+  "source": "services/fem/src/pages/encarpay/terms/EncarpayTermsConditionsPage.js",
+  "title": "엔카페이 이용동의 약관",
+  "query": {
+    "page": "1",
+    "financialCompany": "HYUNDAICAPITAL"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "이용약관 탭",
+      "when": "엔카페이 한도조회 본인인증 화면의 약관 동의 창에서 '엔카페이 이용약관 (필수)' 보기를 눌러 새 창으로 연 직후(현대캐피탈 한도조회)",
+      "note": "약관 링크는 components/encarpay/SimplePageLayer/SimplePageLayer.js에서 ?page=1~4&financialCompany=...로 만든다. page가 없으면 어떤 탭도 선택되지 않아 본문이 비므로(EncarpayConditionsTerms.js current=query.page) 실제 진입처럼 page를 넣는다. API 호출 없음."
+    },
+    {
+      "id": "counseling",
+      "title": "상담안내 목적 개인정보 동의 탭 · JB우리캐피탈",
+      "when": "JB우리캐피탈 한도조회 중 '상담안내 목적 개인정보 수집이용 동의 (선택)' 보기를 눌러 연 경우. 4번째 탭 이름과 본문이 금융사에 따라 달라진다",
+      "query": {
+        "page": "4",
+        "financialCompany": "JBCAPITAL"
+      }
+    }
+  ]
+}

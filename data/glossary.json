@@ -1,0 +1,134 @@
+{
+  "note": "match는 그 용어를 정확히 가리키는 문구만 넣는다(넓은 상위 개념 금지). 출처가 있는 용어만 verified=true.",
+  "terms": [
+    {
+      "term": "믿고+",
+      "aliases": [
+        "믿고플러스",
+        "플러스",
+        "meetgo plus"
+      ],
+      "match": [
+        "플러스신청",
+        "믿고+"
+      ],
+      "meaning": "타사에서 받은 확정 견적서를 올려 더 높은 가격을 받는 비교견적 상품. AI 자동심사 필수.",
+      "mpm": "MPM-06",
+      "url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767",
+      "verified": true,
+      "source": "MPM Hub 공통 용어 풀이"
+    },
+    {
+      "term": "믿고",
+      "aliases": [],
+      "match": [
+        "믿고"
+      ],
+      "meaning": "엔카 평가사 현장 진단 후 딜러들이 입찰하는 비교견적 상품. 경매 시간 48영업시간.",
+      "mpm": "MPM-05",
+      "url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568",
+      "verified": true,
+      "source": "MPM Hub 공통 용어 풀이"
+    },
+    {
+      "term": "셀프",
+      "aliases": [],
+      "match": [
+        "셀프"
+      ],
+      "meaning": "차주가 엔카 진단 없이 직접 정보를 입력해 경매하는 비교견적 옵션.",
+      "mpm": "MPM-04",
+      "url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667",
+      "verified": true,
+      "source": "MPM Hub 공통 용어 풀이"
+    },
+    {
+      "term": "인스턴트오퍼",
+      "aliases": [
+        "IO",
+        "즉시판매",
+        "인오"
+      ],
+      "match": [
+        "인스턴트오퍼",
+        "인스턴트 오퍼",
+        "즉시판매"
+      ],
+      "meaning": "경매 종료 전·확정 시점에 제시되는 즉시 거래 가격.",
+      "mpm": "MPM-08",
+      "url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783",
+      "verified": true,
+      "source": "MPM Hub 공통 용어 풀이"
+    },
+    {
+      "term": "바로낙찰",
+      "aliases": [],
+      "match": [
+        "바로낙찰"
+      ],
+      "meaning": "차주가 희망가를 입력하면 입찰 경매 없이 즉시 낙찰이 체결되는 기능.",
+      "mpm": "MPM-08",
+      "url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783",
+      "verified": true,
+      "source": "MPM Hub 공통 용어 풀이"
+    },
+    {
+      "term": "상사간안심거래",
+      "aliases": [
+        "바로매입",
+        "즉시매입"
+      ],
+      "match": [
+        "상사간안심거래",
+        "바로매입"
+      ],
+      "meaning": "딜러가 판매 희망가를 수락하면 자동 매입이 확정되는 B2B 즉시매입 상품. 구 바로매입.",
+      "mpm": "MPM-02",
+      "url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/159186955",
+      "verified": true,
+      "source": "MPM Hub 공통 용어 풀이"
+    },
+    {
+      "term": "플신인",
+      "aliases": [
+        "IO-1"
+      ],
+      "match": [
+        "믿고+ AI 심사 통과 시 인스턴트오퍼"
+      ],
+      "meaning": "믿고+ AI 심사 통과 시 인스턴트오퍼 (2025.10 도입).",
+      "mpm": "MPM-08 5.3",
+      "url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-06",
+      "verified": true,
+      "source": "MPM-08 5.3절 제목의 'a.k.a. 플신인'"
+    },
+    {
+      "term": "믿경인",
+      "aliases": [
+        "IO-3"
+      ],
+      "match": [
+        "믿고 경매 종료 전 인스턴트오퍼"
+      ],
+      "meaning": "믿고 경매 종료 전 인스턴트오퍼 (2026.05 신설).",
+      "mpm": "MPM-08 5.1",
+      "url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#p-08-5-1",
+      "verified": true,
+      "source": "MPM-08 5.1절 제목의 'a.k.a. 믿경인'"
+    },
+    {
+      "term": "믿재인",
+      "aliases": [
+        "IO-2"
+      ],
+      "match": [
+        "믿고 재견적 시 인스턴트오퍼"
+      ],
+      "meaning": "믿고 재견적 시 인스턴트오퍼 (2026.03 신설).",
+      "mpm": "MPM-08 5.2",
+      "url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-05",
+      "verified": true,
+      "source": "MPM-08 5.2절 제목의 'a.k.a. 믿재인'"
+    }
+  ]
+}

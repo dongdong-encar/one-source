@@ -1,0 +1,317 @@
+{
+  "service": "fem",
+  "route": "/estimate/dealer-profile",
+  "source": "services/fem/src/pages/estimate/EstimateDealerProfilePage/index.js",
+  "title": "비교견적 · 딜러 프로필",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "id": "U1",
+    "dealerId": "dealer01",
+    "inflowType": "auction",
+    "seqnum": "1",
+    "auctionId": "501",
+    "bidRank": "1"
+  },
+  "mocks": {
+    "GET /adstream_sx.ads/m.encar.com/*": {
+      "body": ""
+    },
+    "GET /estimate/read/front/seller/dealer-profile": {
+      "body": {
+        "dealerId": "dealer01",
+        "dealerName": "김엔카",
+        "profileImagePath": null,
+        "tags": [
+          "친절한 상담",
+          "빠른 방문"
+        ],
+        "intro": "정직한 견적으로 찾아뵙겠습니다.",
+        "city": "서울",
+        "borough": "강서구",
+        "firmName": "가나모터스",
+        "totalBidSuccess": 124,
+        "totalDealSuccessCount": 2,
+        "sellerReviewCount": 1,
+        "bidPrice": 1850,
+        "totalBidCount": 3,
+        "avgBidPrice": 1820,
+        "isPossibleBidsChoice": true
+      }
+    },
+    "GET /estimate/read/bids/*/view": {
+      "body": {
+        "estimate": {
+          "sellerResult": {
+            "code": "PROGRESS"
+          }
+        }
+      }
+    },
+    "GET /estimate/read/front/seller/dealer-profile-deal-list": {
+      "body": {
+        "content": [
+          {
+            "estimateId": 101,
+            "vehicleTitle": "기아 쏘렌토 4세대 2.2 디젤 시그니처",
+            "sellerName": "홍*동",
+            "sellerId": "seller01",
+            "auctionType": "NORMAL",
+            "dealDtm": 1762992000000,
+            "dealExposure": "EXPOSED",
+            "isPlus": false,
+            "bidPrice": 2500,
+            "dealPrice": 2480,
+            "dealReductionList": [
+              {
+                "dealReductionId": 1,
+                "part": {
+                  "name": "PLATING_STAMPING",
+                  "description": "외판 수리 필요"
+                },
+                "content": null,
+                "reductionPrice": 10,
+                "partCount": 1,
+                "reductionImages": []
+              },
+              {
+                "dealReductionId": 2,
+                "part": {
+                  "name": "CHANGE_TIRE",
+                  "description": "타이어 교체"
+                },
+                "content": null,
+                "reductionPrice": 10,
+                "partCount": 1,
+                "reductionImages": []
+              }
+            ],
+            "review": {
+              "sellerReview": {
+                "description": "약속 시간에 맞춰 오시고 설명도 친절했습니다.",
+                "evaluation": {
+                  "name": "BEST"
+                },
+                "evaluationDetailList": [
+                  {
+                    "order": 1,
+                    "emoji": "합리적인 가격이었어요 💰"
+                  },
+                  {
+                    "order": 2,
+                    "emoji": "시간약속을 잘 지켜요 ⏰"
+                  }
+                ]
+              },
+              "dealerReview": {
+                "id": 1,
+                "fullUrl": null
+              }
+            }
+          },
+          {
+            "estimateId": 102,
+            "vehicleTitle": "현대 아반떼 CN7 1.6 인스퍼레이션",
+            "sellerName": "김*수",
+            "sellerId": "seller02",
+            "auctionType": "NORMAL",
+            "dealDtm": 1760313600000,
+            "dealExposure": "EXPOSED",
+            "isPlus": false,
+            "bidPrice": 1700,
+            "dealPrice": 1700,
+            "dealReductionList": [],
+            "review": {
+              "sellerReview": null,
+              "dealerReview": null
+            }
+          }
+        ],
+        "totalElements": 2,
+        "pageable": {
+          "pageNumber": 0
+        }
+      }
+    },
+    "GET /estimate/user/dealer": {
+      "body": {
+        "dealerId": "dealer01",
+        "dealerName": "김엔카",
+        "profileImagePath": null,
+        "tags": [
+          "친절한 상담",
+          "빠른 방문"
+        ],
+        "intro": "정직한 견적으로 찾아뵙겠습니다.",
+        "city": "서울",
+        "borough": "강서구",
+        "firmName": "가나모터스",
+        "totalBidSuccess": 124,
+        "totalDealSuccessCount": 2,
+        "sellerReviewCount": 1
+      }
+    },
+    "GET /estimate/read/front/dealer/dealer-profile-deal-list": {
+      "body": {
+        "content": [
+          {
+            "estimateId": 101,
+            "vehicleTitle": "기아 쏘렌토 4세대 2.2 디젤 시그니처",
+            "sellerName": "홍*동",
+            "sellerId": "seller01",
+            "auctionType": "NORMAL",
+            "dealDtm": 1762992000000,
+            "dealExposure": "EXPOSED",
+            "isPlus": false,
+            "bidPrice": 2500,
+            "dealPrice": 2480,
+            "dealReductionList": [
+              {
+                "dealReductionId": 1,
+                "part": {
+                  "name": "PLATING_STAMPING",
+                  "description": "외판 수리 필요"
+                },
+                "content": null,
+                "reductionPrice": 10,
+                "partCount": 1,
+                "reductionImages": []
+              },
+              {
+                "dealReductionId": 2,
+                "part": {
+                  "name": "CHANGE_TIRE",
+                  "description": "타이어 교체"
+                },
+                "content": null,
+                "reductionPrice": 10,
+                "partCount": 1,
+                "reductionImages": []
+              }
+            ],
+            "review": {
+              "sellerReview": {
+                "description": "약속 시간에 맞춰 오시고 설명도 친절했습니다.",
+                "evaluation": {
+                  "name": "BEST"
+                },
+                "evaluationDetailList": [
+                  {
+                    "order": 1,
+                    "emoji": "합리적인 가격이었어요 💰"
+                  },
+                  {
+                    "order": 2,
+                    "emoji": "시간약속을 잘 지켜요 ⏰"
+                  }
+                ]
+              },
+              "dealerReview": {
+                "id": 1,
+                "fullUrl": null
+              }
+            }
+          },
+          {
+            "estimateId": 102,
+            "vehicleTitle": "현대 아반떼 CN7 1.6 인스퍼레이션",
+            "sellerName": "김*수",
+            "sellerId": "seller02",
+            "auctionType": "NORMAL",
+            "dealDtm": 1760313600000,
+            "dealExposure": "EXPOSED",
+            "isPlus": false,
+            "bidPrice": 1700,
+            "dealPrice": 1700,
+            "dealReductionList": [],
+            "review": {
+              "sellerReview": null,
+              "dealerReview": null
+            }
+          }
+        ],
+        "totalElements": 2,
+        "pageable": {
+          "pageNumber": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "받은 견적에서 딜러를 눌러 들어왔을 때",
+      "when": "신청 상세의 견적 카드에서 딜러를 눌러 프로필을 보는 경우. 견적가와 '견적 선택' 버튼이 함께 보임",
+      "note": "진입 쿼리(id, dealerId, inflowType=auction, seqnum, auctionId, bidRank): hook/estimate/useAuctionBidCard.js:19-25. seqnum과 id가 있으면 판매자용 API 3개를 부른다(containers/estimate/EstimateDealerProfileContainer.js:85,106-121). 프로필에서 읽는 필드: components/estimate/DealerProfile/DealerProfile.js:21-35, ReviewDetailList.js:75-79(totalDealSuccessCount, sellerReviewCount), 컨테이너 45행(isPossibleBidsChoice → 견적 선택 버튼). 거래 내역 항목: components/estimate/ReviewDetail/ReviewDetail.js:34-47, Depreciation.js:15-17, store/modules/estimate.js:430-443(pageable.pageNumber). 추측이 섞인 값: sellerResult.code 값 'PROGRESS'(지표·클릭 인자로만 쓰임), evaluationDetailList[].emoji 문구(서버가 주는 HTML이라 후기 작성 화면의 항목 문구를 빌려 씀), dealDtm 형식(코드가 숫자 뺄셈을 해서 밀리초 숫자로 넣음), auctionType 값 'NORMAL'(코드는 'PRO' 여부만 본다)."
+    },
+    {
+      "id": "modal-request",
+      "title": "판매 신청 확인 모달",
+      "when": "프로필 아래의 '○○만원 견적 선택' 버튼을 누른 경우",
+      "note": "components/estimate/AuctionLayer/AuctionLayer.js:44-77. '판매 신청'은 sell 서비스로 넘어가므로 누르지 않는다.",
+      "steps": [
+        {
+          "click": "button:has-text(\"견적 선택\")"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "from-review",
+      "title": "후기에서 딜러를 눌러 들어왔을 때 · 거래 내역",
+      "when": "비교견적 후기 등에서 딜러 정보를 눌러 들어와(견적가·견적 선택 버튼 없음) 거래 내역까지 내려 본 경우",
+      "note": "진입 쿼리 dealerId만: components/estimate/DealerInfo/DealerInfo.js:28. 이때는 GET /estimate/user/dealer, GET /estimate/read/front/dealer/dealer-profile-deal-list를 부른다(컨테이너 122-132).",
+      "query": {
+        "id": "",
+        "inflowType": "",
+        "seqnum": "",
+        "auctionId": "",
+        "bidRank": ""
+      },
+      "steps": [
+        {
+          "scroll": "[data-testid=\"reviewCarInfo\"]"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "title": "거래 내역이 없는 딜러",
+      "when": "아직 거래를 마친 적이 없는 딜러의 프로필을 본 경우",
+      "mocks": {
+        "GET /estimate/read/front/seller/dealer-profile": {
+          "body": {
+            "dealerId": "dealer01",
+            "dealerName": "김엔카",
+            "profileImagePath": null,
+            "tags": [],
+            "intro": "",
+            "city": "서울",
+            "borough": "강서구",
+            "firmName": "가나모터스",
+            "totalBidSuccess": 0,
+            "totalDealSuccessCount": 0,
+            "sellerReviewCount": 0,
+            "bidPrice": 1850,
+            "totalBidCount": 3,
+            "avgBidPrice": 1820,
+            "isPossibleBidsChoice": true
+          }
+        },
+        "GET /estimate/read/front/seller/dealer-profile-deal-list": {
+          "body": {
+            "content": [],
+            "totalElements": 0,
+            "pageable": {
+              "pageNumber": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

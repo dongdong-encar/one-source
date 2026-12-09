@@ -1,0 +1,264 @@
+{
+	"service": "sell",
+	"route": "/self-register/cart",
+	"source": "services/sell/src/pages/self-register/cart/index.tsx",
+	"title": "셀프등록 · 구매정보 확인(결제 전)",
+	"query": {
+		"carId": "40000001",
+		"mode": "regist",
+		"serviceType": "SELF"
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car/simple": {
+			"body": []
+		},
+		"GET /legacy/usedcar/sale/car/*": {
+			"body": {
+				"carId": 40000001,
+				"id": "tester01",
+				"carType": "CAR",
+				"manufacturerCd": "001",
+				"manufacturerNm": "현대",
+				"modelCd": 1,
+				"modelNm": "그랜저 IG",
+				"badgeCd": 1,
+				"badgeNm": "2.4 가솔린",
+				"badgeDetailCd": 1,
+				"carNo": "12가3456",
+				"price": 2450,
+				"color": "흰색",
+				"year": 201905,
+				"formYear": 2019,
+				"mileage": 46000,
+				"transmission": "오토",
+				"fuelNm": "가솔린",
+				"location": "서울",
+				"saleStatus": "WAIT"
+			}
+		},
+		"GET /legacy/usedcar/sale/car/photo/*": {
+			"body": {
+				"carId": 40000001,
+				"carPhotoInfoList": []
+			}
+		},
+		"GET /v3/order/v3/cart/users/*/cart": {
+			"body": {
+				"userId": "tester01",
+				"vehicles": [
+					{
+						"vehicleId": "40000001",
+						"price": 179000,
+						"discount": 37000,
+						"amount": 142000,
+						"contents": {
+							"advertisementWords": "",
+							"hotMarks": []
+						},
+						"products": [
+							{
+								"productCode": "00I",
+								"productName": "차량등록",
+								"productDisplayName": "차량등록",
+								"price": 27000,
+								"amount": 27000,
+								"discountAmount": 0,
+								"discounts": []
+							}
+						],
+						"packageProducts": [
+							{
+								"packageId": 2,
+								"packageName": "프로",
+								"price": 152000,
+								"discountAmount": 37000,
+								"amount": 115000,
+								"products": [
+									{
+										"productCode": "003",
+										"productName": "우대등록",
+										"productDisplayName": "우대등록",
+										"price": 72000,
+										"amount": 72000,
+										"discountAmount": 0,
+										"discounts": []
+									},
+									{
+										"productCode": "005",
+										"productName": "자동업데이트 스탠다드",
+										"productDisplayName": "자동업데이트 스탠다드",
+										"price": 50000,
+										"amount": 50000,
+										"discountAmount": 0,
+										"discounts": []
+									},
+									{
+										"productCode": "017",
+										"productName": "모바일 강조형",
+										"productDisplayName": "모바일 강조형",
+										"price": 20000,
+										"amount": 20000,
+										"discountAmount": 0,
+										"discounts": []
+									},
+									{
+										"productCode": "004",
+										"productName": "핫마크",
+										"productDisplayName": "핫마크",
+										"price": 10000,
+										"amount": 10000,
+										"discountAmount": 0,
+										"discounts": []
+									}
+								]
+							}
+						]
+					}
+				],
+				"userProducts": [],
+				"summary": {
+					"totalPrice": 179000,
+					"totalAmount": 142000,
+					"totalDiscount": 37000,
+					"totalEmployeeDiscount": 0,
+					"totalPackageDiscount": 37000
+				}
+			}
+		},
+		"GET /v3/order/duplicate": {
+			"body": {
+				"items": []
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "등록비 + 패키지 결제 전",
+			"when": "광고상품 선택 화면에서 차량등록과 패키지를 고르고 '결제하기'로 넘어왔을 때",
+			"note": "장바구니는 GET /v3/order/v3/cart/users/{userId}/cart (query/cannon-api-product/types.ts GetCartResponse)에서 vehicles[0].products + packageProducts[].products를 줄로 그리고(CartInfo.tsx), 합계는 summary.totalAmount. 상품 이름·가격·할인액은 자리 값이며 실제 서버 값과 다를 수 있다. 차량 요약은 GET /legacy/usedcar/sale/car/{carId}, 사진은 GET /legacy/usedcar/sale/car/photo/{carId}의 photoType 001(VehicleInfo.tsx, CarPhoto.tsx). 이 사진은 next/image가 화면 서버를 거쳐 받아 와 캡처 도구의 자리 그림으로 바꿀 수 없어서, 사진 목록을 비워 '사진 없음' 칸으로 찍었다. 실제로는 앞 단계에서 올린 차량 앞측면 사진이 보인다. 진입: 광고상품 선택(/self-register/ad-product)에서 장바구니 담기 후 이동. 쿼리 carId 필수(validateCarId)."
+		},
+		{
+			"id": "register-only",
+			"title": "등록비만 결제",
+			"when": "패키지·단품 광고 없이 차량등록만 담고 넘어왔을 때 (패키지 할인 줄 없음)",
+			"mocks": {
+				"GET /v3/order/v3/cart/users/*/cart": {
+					"body": {
+						"userId": "tester01",
+						"vehicles": [
+							{
+								"vehicleId": "40000001",
+								"price": 27000,
+								"discount": 0,
+								"amount": 27000,
+								"contents": {
+									"advertisementWords": "",
+									"hotMarks": []
+								},
+								"products": [
+									{
+										"productCode": "00I",
+										"productName": "차량등록",
+										"productDisplayName": "차량등록",
+										"price": 27000,
+										"amount": 27000,
+										"discountAmount": 0,
+										"discounts": []
+									}
+								],
+								"packageProducts": []
+							}
+						],
+						"userProducts": [],
+						"summary": {
+							"totalPrice": 27000,
+							"totalAmount": 27000,
+							"totalDiscount": 0,
+							"totalEmployeeDiscount": 0,
+							"totalPackageDiscount": 0
+						}
+					}
+				}
+			},
+			"note": "장바구니는 GET /v3/order/v3/cart/users/{userId}/cart (query/cannon-api-product/types.ts GetCartResponse)에서 vehicles[0].products + packageProducts[].products를 줄로 그리고(CartInfo.tsx), 합계는 summary.totalAmount. 상품 이름·가격·할인액은 자리 값이며 실제 서버 값과 다를 수 있다. 차량 요약은 GET /legacy/usedcar/sale/car/{carId}, 사진은 GET /legacy/usedcar/sale/car/photo/{carId}의 photoType 001(VehicleInfo.tsx, CarPhoto.tsx). 이 사진은 next/image가 화면 서버를 거쳐 받아 와 캡처 도구의 자리 그림으로 바꿀 수 없어서, 사진 목록을 비워 '사진 없음' 칸으로 찍었다. 실제로는 앞 단계에서 올린 차량 앞측면 사진이 보인다."
+		},
+		{
+			"id": "duplicate-modal",
+			"title": "모달 · 입금 대기 중인 상품 있음",
+			"when": "'결제하기'를 눌렀는데 같은 상품의 가상계좌 입금 대기 주문이 있을 때",
+			"mocks": {
+				"GET /v3/order/duplicate": {
+					"body": {
+						"items": [
+							{
+								"orderNo": 1000001,
+								"payMethodGroup": "VIRTUAL_ACCOUNT",
+								"products": [
+									{
+										"productCode": "00I",
+										"productName": "차량등록",
+										"vehicleId": 40000001,
+										"carNo": "12가3456"
+									},
+									{
+										"productCode": "003",
+										"productName": "우대등록",
+										"vehicleId": 40000001,
+										"carNo": "12가3456"
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			"steps": [
+				{
+					"click": "button:text-is(\"결제하기\")"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"note": "cart/index.tsx:147-156, DuplicatePaymentModal.tsx. 응답: cannon-api-product.ts GetOrderDuplicateResponse."
+		},
+		{
+			"id": "empty-cart",
+			"title": "얼럿 · 선택한 광고상품 없음",
+			"when": "결제를 마친 뒤 뒤로가기·새로고침 등으로 빈 장바구니 상태로 들어왔을 때 (확인을 누르면 광고상품 선택으로 돌아감)",
+			"mocks": {
+				"GET /v3/order/v3/cart/users/*/cart": {
+					"body": {
+						"userId": "tester01",
+						"vehicles": [],
+						"userProducts": [],
+						"summary": {
+							"totalPrice": 0,
+							"totalAmount": 0,
+							"totalDiscount": 0,
+							"totalEmployeeDiscount": 0,
+							"totalPackageDiscount": 0
+						}
+					}
+				}
+			},
+			"note": "cart/index.tsx:176-185"
+		}
+	]
+}

@@ -1,0 +1,111 @@
+{
+	"service": "sell",
+	"route": "/self-register/payment",
+	"source": "services/sell/src/pages/self-register/payment/index.tsx",
+	"title": "엔카등록(셀프등록) · 판매 등록 완료",
+	"query": {
+		"carId": "40000001",
+		"orderNo": "ORDER0001",
+		"mode": "regist"
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car/simple": {
+			"body": []
+		},
+		"GET /usedcar/v1/users/possibility": {
+			"body": {
+				"possibility": true
+			}
+		},
+		"GET /legacy/usedcar/sale/car/*/simple": {
+			"body": {
+				"carId": 40000001,
+				"id": "tester01",
+				"carType": "CAR",
+				"manufacturerNm": "현대",
+				"modelNm": "그랜저 IG",
+				"badgeNm": "2.4 가솔린",
+				"badgeDetailNm": "프리미엄",
+				"carNo": "12가3456",
+				"saleStatus": "SALE"
+			}
+		},
+		"GET /v3/order/*": {
+			"body": {
+				"paymentMethod": "신용카드",
+				"amount": 27000,
+				"paymentStatus": "결제완료",
+				"clientPayload": null
+			}
+		},
+		"GET /usedcar/direct-deal/inquiry/route/*": {
+			"body": "DIRECT_DEAL_SELF"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "바텀시트 · 결제 내역 (등록 완료)",
+			"when": "광고 상품 결제를 마치고 돌아왔을 때. 등록 완료 화면 위에 결제 내역 시트가 먼저 뜬다",
+			"note": "진입: ?carId&orderNo&mode (utils/serverSideProps.ts validateOrderNo, 결제 후 돌아오는 주소는 cart/index.tsx:117). 차량 GET /legacy/usedcar/sale/car/{id}/simple(packages/api legacy-usedcar.ts:19), 주문 GET /v3/order/{orderNo}(cannon-api-product.ts:67 GetOrderInfoResponse). 결제수단 문구 '신용카드'와 route 응답 값은 예시(코드에 있는 값은 '가상계좌','구글플레이','입금대기','결제완료')."
+		},
+		{
+			"id": "complete",
+			"title": "판매 등록 완료",
+			"when": "결제 내역 시트에서 확인을 눌러 닫았을 때 (차량 설명글 작성 안내)",
+			"steps": [
+				{
+					"click": "button:text-is(\"확인\"):visible"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "virtual-account",
+			"title": "바텀시트 · 무통장 입금 안내",
+			"when": "가상계좌(무통장 입금)로 결제해 입금 대기 중일 때",
+			"note": "PaymentReceiptSheet.tsx:22",
+			"mocks": {
+				"GET /v3/order/*": {
+					"body": {
+						"paymentMethod": "가상계좌",
+						"amount": 27000,
+						"paymentStatus": "입금대기",
+						"clientPayload": null,
+						"virtualAccount": {
+							"bankName": "국민",
+							"dueDate": "2026-12-14",
+							"accountNumber": "00000000000000"
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "free-register",
+			"title": "바텀시트 · 무료 혜택 등록",
+			"when": "무료 등록 혜택으로 결제 없이 등록했을 때 (주소에 freeRegister=Y)",
+			"note": "ad-product/index.tsx:224, PaymentReceiptSheet.tsx:103",
+			"query": {
+				"freeRegister": "Y"
+			}
+		}
+	]
+}

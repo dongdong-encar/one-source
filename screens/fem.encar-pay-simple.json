@@ -1,0 +1,115 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/simple",
+  "entry": "/encar-pay/verification/meetgo",
+  "source": "services/fem/src/pages/encarpay/EncarpaySimplePage.js",
+  "title": "엔카페이 한도조회 · 본인인증",
+  "query": {
+    "carId": "10000001",
+    "inflow": "MOBILE_ENCAR_PAY_MEET_GO"
+  },
+  "mocks": {
+    "GET /v1/readside/vehicles": {
+      "body": [
+        {
+          "vehicleId": 10000001,
+          "vehicleNo": "12가3456"
+        }
+      ]
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "POST /keypad/token": {
+      "body": "mock-keypad-token"
+    },
+    "POST /keypad/rsa-public-key": {
+      "body": "mock-public-key"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "믿고 엔카페이 한도조회 안내에서 '시작하기'를 누르고 약관에 모두 동의한 뒤 들어온 직후. 휴대전화 본인인증과 성명·주민번호 입력란이 비어 있다",
+      "steps": [
+        {
+          "click": "button:has-text(\"시작하기\")"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "label[for=\"allTerms\"]"
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "exit-confirm",
+      "title": "확인창 · 한도조회 그만하기",
+      "when": "왼쪽 위 닫기(X)를 눌렀을 때 뜨는 중도 이탈 확인창",
+      "steps": [
+        {
+          "click": "button:has-text(\"시작하기\")"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "label[for=\"allTerms\"]"
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"닫기\")"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "keypad-fail",
+      "title": "얼럿 · 통신 오류",
+      "when": "화면에 들어왔는데 보안 키패드 준비(토큰 발급)가 실패한 경우. 확인을 누르면 이전 화면으로 돌아간다",
+      "mocks": {
+        "POST /keypad/token": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"시작하기\")"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "label[for=\"allTerms\"]"
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ]
+}

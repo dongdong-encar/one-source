@@ -1,0 +1,82 @@
+{
+	"service": "fem",
+	"route": "/join/marketing",
+	"source": "services/fem/src/pages/join/JoinMarketingTermPage.js",
+	"title": "마케팅 약관 동의 안내",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"now": "2026-12-07T10:00:00+09:00",
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser",
+				"grade": "INDIVIDUAL",
+				"name": "홍길동",
+				"email": "hong@example.com",
+				"hasMarketingV2": false
+			}
+		},
+		"GET /user/agreements/*": {
+			"body": {
+				"hasMarketingV2": false,
+				"terms": [
+					{
+						"agreedAt": "2026-12-07T10:00:00"
+					}
+				]
+			}
+		},
+		"PUT /user/agreements": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "마케팅 동의를 아직 하지 않은 회원에게 뜨는 안내",
+			"when": "로그인한 회원 중 마케팅 정보 수신·활용에 아직 동의하지 않은 사람에게 혜택 안내와 함께 동의를 권하는 화면",
+			"note": "로그인 필요(Layout checkAuth, pages/join/JoinMarketingTermPage.js:25 → hook/common/useAuth.js:33-46, 쿠키 X-Auth-Token-Encar·ENID_ACCESS_TOKEN + GET /user/v2/me/details·GET /site(services/fem/src/api/HttpClient.js:30)). 회원 id가 없거나 GET /user/agreements/{id}의 hasMarketingV2가 true면 홈으로 보냄(containers/join/JoinMarketingTermContainer.js:130-148). 응답은 코드가 읽는 hasMarketingV2와 동의 후 terms[0].agreedAt만 채움(API 정의 packages/api/src/common/api-gateway/api-user.ts:167-170).",
+			"steps": [
+				{
+					"scroll": "text=3일간 보지 않기"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "agreed-modal",
+			"title": "전체 동의 후 '동의'를 눌렀을 때 (동의 완료 모달)",
+			"when": "마케팅 약관에 모두 동의하고 '동의'를 눌러 '마케팅 정보 수신 및 활용 동의에 동의하셨습니다.' 모달과 동의 일시가 뜬 상태",
+			"note": "PUT /user/agreements 성공 후 GET /user/agreements/{id}의 terms[0].agreedAt으로 일시를 표시(containers/join/JoinMarketingTermContainer.js:83-111, 183-206). 하나도 동의하지 않고 눌러도 같은 모달이 '미동의'로 뜬다.",
+			"steps": [
+				{
+					"scroll": "text=3일간 보지 않기"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "text=마케팅 정보 수신 및 활용 동의"
+				},
+				{
+					"click": "button:has-text(\"동의\") >> nth=-1"
+				},
+				{
+					"wait": 800
+				}
+			]
+		}
+	]
+}

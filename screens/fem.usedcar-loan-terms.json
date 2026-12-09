@@ -1,0 +1,23 @@
+{
+  "service": "fem",
+  "route": "/usedcar-loan/terms",
+  "entry": "/usedcar-loan/terms?type=privateInfo",
+  "source": "services/fem/src/pages/usedCarLoan/UsedCarLoanTermsPage.js",
+  "title": "중고차론 상담 신청 약관",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "개인정보 수집 및 이용 동의",
+      "when": "상담 신청서의 '개인정보 수집 및 이용 동의' 약관 보기를 눌렀을 때",
+      "note": "쿼리 type=privateInfo (UsedCarLoanTermsPage.js, statics/usedcarLoan/UsedCarLoanTerms.js:116). API 호출 없음."
+    },
+    {
+      "id": "private-info-to-other",
+      "title": "개인정보 제3자 제공 동의",
+      "when": "상담 신청서의 '개인정보 제3자 제공 동의' 약관 보기를 눌렀을 때",
+      "entry": "/usedcar-loan/terms?type=privateInfoToOther",
+      "note": "쿼리 type=privateInfoToOther (UsedCarLoanTerms.js:117)."
+    }
+  ]
+}

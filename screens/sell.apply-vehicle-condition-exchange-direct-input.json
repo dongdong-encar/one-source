@@ -1,0 +1,121 @@
+{
+  "service": "sell",
+  "route": "/apply/vehicle-condition/exchange-direct-input",
+  "source": "services/sell/src/pages/apply/vehicle-condition/exchange-direct-input/index.tsx",
+  "title": "비교견적 · 사고 내용 직접 입력",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입력 전",
+      "when": "사고 부위를 모를 때 사고 내용을 직접 적는 화면에 처음 들어왔을 때 (저장 버튼 비활성)",
+      "steps": [
+        {
+          "wait": 500
+        }
+      ],
+      "note": "주소에 temporaryId가 있어야 열립니다(validateTempId). 입력값 초기값은 임시저장 신청정보의 exchangeComment, 견적 방식(estimateProcessType)이 NO_REDUCTION이면 고정 문구입니다(exchange-direct-input/index.tsx:62-71). 10자 미만이면 저장 버튼 비활성(:22)."
+    },
+    {
+      "id": "typed",
+      "title": "입력 완료",
+      "when": "사고 내용을 10자 이상 입력해 저장 버튼이 활성화됐을 때",
+      "steps": [
+        {
+          "fill": [
+            "#etc",
+            "앞범퍼 쪽으로 가벼운 접촉사고가 있었어요"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "no-reduction",
+      "title": "무감가 견적 · 문구 자동 입력",
+      "when": "무감가로 견적받기를 고른 신청 건으로 들어왔을 때 (입력창에 '무감가로 견적 받기…' 문구가 채워짐)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "NO_REDUCTION"
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 저장 실패",
+      "when": "내용을 입력하고 저장을 눌렀는데 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#etc",
+            "앞범퍼 쪽으로 가벼운 접촉사고가 있었어요"
+          ]
+        },
+        {
+          "click": "button:text-is(\"저장\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

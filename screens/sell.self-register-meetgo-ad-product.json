@@ -1,0 +1,711 @@
+{
+	"service": "sell",
+	"route": "/self-register/meetgo/ad-product",
+	"source": "services/sell/src/pages/self-register/meetgo/ad-product/index.tsx",
+	"title": "직거래 믿고 · 광고상품 선택(결제옵션)",
+	"query": {
+		"carId": "40000001"
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car/simple": {
+			"body": []
+		},
+		"GET /legacy/usedcar/sale/car/*": {
+			"body": {
+				"carId": 40000001,
+				"id": "tester01",
+				"carType": "CAR",
+				"manufacturerCd": "001",
+				"manufacturerNm": "현대",
+				"modelCd": 1,
+				"modelNm": "그랜저 IG",
+				"badgeCd": 1,
+				"badgeNm": "2.4 가솔린",
+				"badgeDetailCd": 1,
+				"carNo": "12가3456",
+				"price": 2450,
+				"color": "흰색",
+				"year": 201905,
+				"formYear": 2019,
+				"mileage": 46000,
+				"saleStatus": "WAIT"
+			}
+		},
+		"GET /estimate/read/third-party/inspect/payment/possibility": {
+			"body": {
+				"isEncarCheck": true,
+				"isPaymentPossible": true
+			}
+		},
+		"GET /estimate/read/third-party/inspect/encar-check/is-payment": {
+			"body": false
+		},
+		"GET /estimate/read/third-party/inspect/meeting/*": {
+			"body": {
+				"meetingDate": "2026-12-10T14:00:00",
+				"roadPart": "서울 강남구 테헤란로 000"
+			}
+		},
+		"GET /usedcar/direct-deal/inquiry/route/*": {
+			"body": "DIRECT_DEAL_INSPECT_RESERVATION"
+		},
+		"GET /estimate/read/third-party/inspect/identification/*": {
+			"body": {
+				"estimateId": 1,
+				"sellerUniqueId": "U1",
+				"temporaryId": "T1"
+			}
+		},
+		"GET /estimate/read/owner-auth/simple-result": {
+			"body": true
+		},
+		"GET /v2/products/eligible": {
+			"body": {
+				"userId": "tester01",
+				"vehicleId": "40000001",
+				"siteType": "ENCAR_PC",
+				"inUseProducts": [],
+				"registerProducts": [
+					{
+						"productCode": "00I",
+						"productName": "차량등록",
+						"productDisplayName": "차량등록",
+						"listPrice": 27000,
+						"discount": 0,
+						"netPrice": 27000,
+						"purchasable": true
+					}
+				],
+				"premiumProducts": {
+					"packages": [
+						{
+							"packageId": 31,
+							"packageName": "라이트",
+							"listPrice": 90000,
+							"discount": 27000,
+							"netPrice": 63000,
+							"purchasable": true,
+							"products": [
+								{
+									"productCode": "CK1",
+									"productName": "엔카체크",
+									"productDisplayName": "엔카체크",
+									"listPrice": 40000,
+									"discount": 0,
+									"netPrice": 40000,
+									"purchasable": true
+								},
+								{
+									"productCode": "017",
+									"productName": "모바일 강조형",
+									"productDisplayName": "모바일 강조형",
+									"listPrice": 20000,
+									"discount": 0,
+									"netPrice": 20000,
+									"purchasable": true
+								},
+								{
+									"productCode": "005",
+									"optionCode": "001",
+									"productName": "자동업데이트 라이트",
+									"productDisplayName": "자동업데이트 라이트",
+									"listPrice": 30000,
+									"discount": 0,
+									"netPrice": 30000,
+									"purchasable": true
+								}
+							]
+						},
+						{
+							"packageId": 32,
+							"packageName": "스탠다드",
+							"listPrice": 192000,
+							"discount": 77000,
+							"netPrice": 115000,
+							"purchasable": true,
+							"products": [
+								{
+									"productCode": "CK1",
+									"productName": "엔카체크",
+									"productDisplayName": "엔카체크",
+									"listPrice": 40000,
+									"discount": 0,
+									"netPrice": 40000,
+									"purchasable": true
+								},
+								{
+									"productCode": "017",
+									"productName": "모바일 강조형",
+									"productDisplayName": "모바일 강조형",
+									"listPrice": 20000,
+									"discount": 0,
+									"netPrice": 20000,
+									"purchasable": true
+								},
+								{
+									"productCode": "005",
+									"optionCode": "002",
+									"productName": "자동업데이트 스탠다드",
+									"productDisplayName": "자동업데이트 스탠다드",
+									"listPrice": 50000,
+									"discount": 0,
+									"netPrice": 50000,
+									"purchasable": true
+								},
+								{
+									"productCode": "003",
+									"productName": "우대등록",
+									"productDisplayName": "우대등록",
+									"listPrice": 72000,
+									"discount": 7000,
+									"netPrice": 65000,
+									"purchasable": true
+								},
+								{
+									"productCode": "004",
+									"productName": "핫마크",
+									"productDisplayName": "핫마크",
+									"listPrice": 10000,
+									"discount": 1000,
+									"netPrice": 9000,
+									"purchasable": true
+								}
+							]
+						},
+						{
+							"packageId": 33,
+							"packageName": "맥스",
+							"listPrice": 394000,
+							"discount": 197000,
+							"netPrice": 197000,
+							"purchasable": true,
+							"products": [
+								{
+									"productCode": "CK1",
+									"productName": "엔카체크",
+									"productDisplayName": "엔카체크",
+									"listPrice": 40000,
+									"discount": 0,
+									"netPrice": 40000,
+									"purchasable": true
+								},
+								{
+									"productCode": "017",
+									"productName": "모바일 강조형",
+									"productDisplayName": "모바일 강조형",
+									"listPrice": 20000,
+									"discount": 0,
+									"netPrice": 20000,
+									"purchasable": true
+								},
+								{
+									"productCode": "005",
+									"optionCode": "003",
+									"productName": "자동업데이트 맥스",
+									"productDisplayName": "자동업데이트 맥스",
+									"listPrice": 70000,
+									"discount": 0,
+									"netPrice": 70000,
+									"purchasable": true
+								},
+								{
+									"productCode": "003",
+									"productName": "우대등록",
+									"productDisplayName": "우대등록",
+									"listPrice": 72000,
+									"discount": 7000,
+									"netPrice": 65000,
+									"purchasable": true
+								},
+								{
+									"productCode": "004",
+									"productName": "핫마크",
+									"productDisplayName": "핫마크",
+									"listPrice": 10000,
+									"discount": 1000,
+									"netPrice": 9000,
+									"purchasable": true
+								},
+								{
+									"productCode": "002",
+									"productName": "사진우대",
+									"productDisplayName": "사진우대",
+									"listPrice": 72000,
+									"discount": 7000,
+									"netPrice": 65000,
+									"purchasable": true
+								},
+								{
+									"productCode": "008",
+									"productName": "모바일 프리미엄",
+									"productDisplayName": "모바일 프리미엄",
+									"listPrice": 110000,
+									"discount": 11000,
+									"netPrice": 99000,
+									"purchasable": true
+								}
+							]
+						}
+					],
+					"products": [
+						{
+							"productCode": "008",
+							"productName": "모바일 프리미엄",
+							"productDisplayName": "모바일 프리미엄",
+							"listPrice": 110000,
+							"discount": 11000,
+							"netPrice": 99000,
+							"purchasable": true
+						},
+						{
+							"productCode": "002",
+							"productName": "사진우대",
+							"productDisplayName": "사진우대",
+							"listPrice": 72000,
+							"discount": 7000,
+							"netPrice": 65000,
+							"purchasable": true
+						},
+						{
+							"productCode": "003",
+							"productName": "우대등록",
+							"productDisplayName": "우대등록",
+							"listPrice": 72000,
+							"discount": 7000,
+							"netPrice": 65000,
+							"purchasable": true
+						},
+						{
+							"productCode": "004",
+							"productName": "핫마크",
+							"productDisplayName": "핫마크",
+							"listPrice": 10000,
+							"discount": 1000,
+							"netPrice": 9000,
+							"purchasable": true
+						}
+					]
+				},
+				"addonProducts": []
+			}
+		},
+		"DELETE /v3/order/v3/cart/users/*/cart": {
+			"body": {}
+		},
+		"PUT /v3/order/v3/cart/users/*/cart": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "기본 · 스탠다드 패키지 선택",
+			"when": "평가사 예약 후 광고상품 선택 화면에 들어왔을 때 (두 번째 패키지가 미리 선택돼 있고, 버튼에 등록비 포함 합계 표시)",
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "bottom",
+			"title": "기본 · 화면 아래쪽",
+			"when": "화면을 아래로 내려 추가 광고(단품) 목록을 볼 때 (선택한 패키지에 포함된 광고는 선택 불가)",
+			"steps": [
+				{
+					"scroll": "text=패키지와 함께 광고를 추가할 수 있어요"
+				}
+			],
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "light-with-product",
+			"title": "라이트 패키지 + 광고 추가 선택",
+			"when": "첫 번째 패키지로 바꾸고 추가 광고 하나를 더 골랐을 때 (합계 금액 변경)",
+			"steps": [
+				{
+					"click": "li:nth-child(1) input[name=\"package\"]"
+				},
+				{
+					"click": "text=모바일 프리미엄 >> nth=-1"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"scroll": "text=패키지와 함께 광고를 추가할 수 있어요"
+				}
+			],
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "tooltip-discount",
+			"title": "툴팁 · 할인율",
+			"when": "\"할인율\" 옆 물음표를 눌렀을 때",
+			"steps": [
+				{
+					"click": "[data-enlog-dt-eventname=\"할인율\"]"
+				},
+				{
+					"wait": 300
+				}
+			],
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "tooltip-register",
+			"title": "툴팁 · 등록비 더 알아보기",
+			"when": "\"등록비 더 알아보기\" 옆 물음표를 눌렀을 때",
+			"steps": [
+				{
+					"click": "[data-enlog-dt-eventname=\"등록비더알아보기\"]"
+				},
+				{
+					"wait": 300
+				}
+			],
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "reservation-complete",
+			"title": "바텀시트 · 평가사 예약 완료",
+			"when": "평가사 방문 예약을 마치고 바로 넘어왔고 소유주 인증이 끝난 상태일 때",
+			"query": {
+				"reservationComplete": "Y"
+			},
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "reservation-complete-unverified",
+			"title": "바텀시트 · 평가사 예약 완료(소유주 인증 대기)",
+			"when": "평가사 방문 예약을 마치고 바로 넘어왔지만 소유주 인증이 아직 끝나지 않았을 때",
+			"query": {
+				"reservationComplete": "Y"
+			},
+			"mocks": {
+				"GET /estimate/read/owner-auth/simple-result": {
+					"body": false
+				}
+			},
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "from-mypage",
+			"title": "광고만 추가(마이페이지 유입)",
+			"when": "마이페이지의 프리미엄 광고 결제로 들어왔을 때 (패키지 미선택, 추가 광고를 고르기 전에는 결제 버튼 비활성)",
+			"query": {
+				"from": "mypage"
+			},
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "packages-unavailable",
+			"title": "광고만 추가(구매 가능한 패키지 없음)",
+			"when": "구매할 수 있는 패키지가 하나도 없을 때 (패키지 전체 비활성, 추가 광고만 선택 가능)",
+			"mocks": {
+				"GET /v2/products/eligible": {
+					"body": {
+						"userId": "tester01",
+						"vehicleId": "40000001",
+						"siteType": "ENCAR_PC",
+						"inUseProducts": [],
+						"registerProducts": [
+							{
+								"productCode": "00I",
+								"productName": "차량등록",
+								"productDisplayName": "차량등록",
+								"listPrice": 27000,
+								"discount": 0,
+								"netPrice": 27000,
+								"purchasable": true
+							}
+						],
+						"premiumProducts": {
+							"packages": [
+								{
+									"packageId": 31,
+									"packageName": "라이트",
+									"listPrice": 90000,
+									"discount": 27000,
+									"netPrice": 63000,
+									"purchasable": false,
+									"products": [
+										{
+											"productCode": "CK1",
+											"productName": "엔카체크",
+											"productDisplayName": "엔카체크",
+											"listPrice": 40000,
+											"discount": 0,
+											"netPrice": 40000,
+											"purchasable": true
+										},
+										{
+											"productCode": "017",
+											"productName": "모바일 강조형",
+											"productDisplayName": "모바일 강조형",
+											"listPrice": 20000,
+											"discount": 0,
+											"netPrice": 20000,
+											"purchasable": true
+										},
+										{
+											"productCode": "005",
+											"optionCode": "001",
+											"productName": "자동업데이트 라이트",
+											"productDisplayName": "자동업데이트 라이트",
+											"listPrice": 30000,
+											"discount": 0,
+											"netPrice": 30000,
+											"purchasable": true
+										}
+									]
+								},
+								{
+									"packageId": 32,
+									"packageName": "스탠다드",
+									"listPrice": 192000,
+									"discount": 77000,
+									"netPrice": 115000,
+									"purchasable": false,
+									"products": [
+										{
+											"productCode": "CK1",
+											"productName": "엔카체크",
+											"productDisplayName": "엔카체크",
+											"listPrice": 40000,
+											"discount": 0,
+											"netPrice": 40000,
+											"purchasable": true
+										},
+										{
+											"productCode": "017",
+											"productName": "모바일 강조형",
+											"productDisplayName": "모바일 강조형",
+											"listPrice": 20000,
+											"discount": 0,
+											"netPrice": 20000,
+											"purchasable": true
+										},
+										{
+											"productCode": "005",
+											"optionCode": "002",
+											"productName": "자동업데이트 스탠다드",
+											"productDisplayName": "자동업데이트 스탠다드",
+											"listPrice": 50000,
+											"discount": 0,
+											"netPrice": 50000,
+											"purchasable": true
+										},
+										{
+											"productCode": "003",
+											"productName": "우대등록",
+											"productDisplayName": "우대등록",
+											"listPrice": 72000,
+											"discount": 7000,
+											"netPrice": 65000,
+											"purchasable": true
+										},
+										{
+											"productCode": "004",
+											"productName": "핫마크",
+											"productDisplayName": "핫마크",
+											"listPrice": 10000,
+											"discount": 1000,
+											"netPrice": 9000,
+											"purchasable": true
+										}
+									]
+								},
+								{
+									"packageId": 33,
+									"packageName": "맥스",
+									"listPrice": 394000,
+									"discount": 197000,
+									"netPrice": 197000,
+									"purchasable": false,
+									"products": [
+										{
+											"productCode": "CK1",
+											"productName": "엔카체크",
+											"productDisplayName": "엔카체크",
+											"listPrice": 40000,
+											"discount": 0,
+											"netPrice": 40000,
+											"purchasable": true
+										},
+										{
+											"productCode": "017",
+											"productName": "모바일 강조형",
+											"productDisplayName": "모바일 강조형",
+											"listPrice": 20000,
+											"discount": 0,
+											"netPrice": 20000,
+											"purchasable": true
+										},
+										{
+											"productCode": "005",
+											"optionCode": "003",
+											"productName": "자동업데이트 맥스",
+											"productDisplayName": "자동업데이트 맥스",
+											"listPrice": 70000,
+											"discount": 0,
+											"netPrice": 70000,
+											"purchasable": true
+										},
+										{
+											"productCode": "003",
+											"productName": "우대등록",
+											"productDisplayName": "우대등록",
+											"listPrice": 72000,
+											"discount": 7000,
+											"netPrice": 65000,
+											"purchasable": true
+										},
+										{
+											"productCode": "004",
+											"productName": "핫마크",
+											"productDisplayName": "핫마크",
+											"listPrice": 10000,
+											"discount": 1000,
+											"netPrice": 9000,
+											"purchasable": true
+										},
+										{
+											"productCode": "002",
+											"productName": "사진우대",
+											"productDisplayName": "사진우대",
+											"listPrice": 72000,
+											"discount": 7000,
+											"netPrice": 65000,
+											"purchasable": true
+										},
+										{
+											"productCode": "008",
+											"productName": "모바일 프리미엄",
+											"productDisplayName": "모바일 프리미엄",
+											"listPrice": 110000,
+											"discount": 11000,
+											"netPrice": 99000,
+											"purchasable": true
+										}
+									]
+								}
+							],
+							"products": [
+								{
+									"productCode": "008",
+									"productName": "모바일 프리미엄",
+									"productDisplayName": "모바일 프리미엄",
+									"listPrice": 110000,
+									"discount": 11000,
+									"netPrice": 99000,
+									"purchasable": true
+								},
+								{
+									"productCode": "002",
+									"productName": "사진우대",
+									"productDisplayName": "사진우대",
+									"listPrice": 72000,
+									"discount": 7000,
+									"netPrice": 65000,
+									"purchasable": true
+								},
+								{
+									"productCode": "003",
+									"productName": "우대등록",
+									"productDisplayName": "우대등록",
+									"listPrice": 72000,
+									"discount": 7000,
+									"netPrice": 65000,
+									"purchasable": true
+								},
+								{
+									"productCode": "004",
+									"productName": "핫마크",
+									"productDisplayName": "핫마크",
+									"listPrice": 10000,
+									"discount": 1000,
+									"netPrice": 9000,
+									"purchasable": true
+								}
+							]
+						},
+						"addonProducts": []
+					}
+				}
+			},
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "exit-modal",
+			"title": "모달 · 결제 이탈 방지",
+			"when": "왼쪽 위 닫기(X)를 눌렀을 때",
+			"steps": [
+				{
+					"click": "button:has-text(\"닫기\") >> nth=0"
+				},
+				{
+					"wait": 500
+				}
+			],
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "not-payable",
+			"title": "얼럿 · 결제 불가 차량",
+			"when": "결제할 수 없는 차량이거나 이미 결제한 차량으로 들어왔을 때 (확인을 누르면 내차고로 이동)",
+			"mocks": {
+				"GET /estimate/read/third-party/inspect/payment/possibility": {
+					"body": {
+						"isEncarCheck": true,
+						"isPaymentPossible": false
+					}
+				}
+			},
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "check-fail",
+			"title": "얼럿 · 결제 가능여부 검증 실패",
+			"when": "결제 가능여부 조회 API가 실패했을 때 (확인을 누르면 내차고로 이동)",
+			"mocks": {
+				"GET /estimate/read/third-party/inspect/payment/possibility": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		},
+		{
+			"id": "cart-fail",
+			"title": "얼럿 · 주문서 생성 실패",
+			"when": "결제 버튼을 눌렀는데 장바구니 담기 API가 실패했을 때",
+			"mocks": {
+				"PUT /v3/order/v3/cart/users/*/cart": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-enlog-dt-eventname=\"결제\"]"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"note": "화면의 패키지 이름, 가격, 할인율은 자리 값입니다. 실제 값은 서버가 내려 주며 이 캡처와 다를 수 있습니다."
+		}
+	]
+}

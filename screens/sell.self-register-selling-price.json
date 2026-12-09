@@ -1,0 +1,101 @@
+{
+	"service": "sell",
+	"route": "/self-register/selling-price",
+	"source": "services/sell/src/pages/self-register/selling-price/index.tsx",
+	"title": "직거래 믿고 신청 · 차량 판매가 입력",
+	"query": {
+		"temporaryId": "T1",
+		"seqnum": "1"
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car/simple": {
+			"body": []
+		},
+		"GET /usedcar/v1/users/possibility": {
+			"body": {
+				"possibility": true
+			}
+		},
+		"GET /estimate/read/inspect/current/status/*": {
+			"body": {
+				"inspectCompleteDate": "",
+				"inspectVisitDate": "2026-12-10T14:00:00",
+				"proStatusType": "",
+				"temporaryId": "T1"
+			}
+		},
+		"GET /estimate/by-seller/init/inquiry/ongoing/*/price/HOPE": {
+			"body": 2450
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "평가 예약 상태",
+			"when": "믿고(방문평가) 신청 차량으로 직거래 믿고를 신청하려고 들어왔을 때. 평가사 방문 일정이 잡혀 있고, 앞서 입력한 판매 희망가가 채워져 있다",
+			"note": "진입: ?temporaryId&seqnum (validateTempId), 앞 화면 car-info/index.tsx:409. 평가정보 GET /estimate/read/inspect/current/status/{temporaryId}(packages/api api-estimate-read.ts:354), 희망가 GET /estimate/by-seller/init/inquiry/ongoing/{temporaryId}/price/HOPE(api-estimate.ts:1471, 응답 타입 선언이 없어 숫자로 가정). 정상 제출은 소유자 인증 화면으로 넘어가므로 찍지 않는다."
+		},
+		{
+			"id": "inspect-complete",
+			"title": "평가 완료 상태",
+			"when": "평가사 차량 평가가 이미 끝난 차량일 때 (진행 순서 3번 문구와 날짜 표시가 달라진다)",
+			"note": "ProcessCheck.tsx:15",
+			"mocks": {
+				"GET /estimate/read/inspect/current/status/*": {
+					"body": {
+						"inspectCompleteDate": "2026-12-03T15:30:00",
+						"inspectVisitDate": "2026-12-03T14:00:00",
+						"proStatusType": "",
+						"temporaryId": "T1"
+					}
+				}
+			}
+		},
+		{
+			"id": "price-invalid",
+			"title": "입력 오류 · 판매가 범위 벗어남",
+			"when": "판매가를 10만원 미만으로 입력했을 때 (20,000만원 초과도 같은 자리에 안내, 신청 버튼 비활성)",
+			"note": "selling-price/index.tsx:56",
+			"steps": [
+				{
+					"fill": [
+						"#price",
+						"5"
+					]
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "inspect-load-fail",
+			"title": "얼럿 · 평가데이터 조회 실패",
+			"when": "평가 정보 조회 API가 실패했을 때 (확인을 누르면 내 차고로 이동)",
+			"note": "selling-price/index.tsx:231",
+			"mocks": {
+				"GET /estimate/read/inspect/current/status/*": {
+					"status": 500,
+					"body": {
+						"message": "Internal Server Error"
+					}
+				}
+			}
+		}
+	]
+}

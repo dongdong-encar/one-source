@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/estimate/guide/tire-replacement",
+  "source": "services/fem/src/pages/estimate/EstimateGuideTireReplacementPage/index.js",
+  "title": "비교견적 타이어 교체 안내",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "타이어 교체 안내",
+      "when": "비교견적 신청 중 타이어 교체 안내를 열었을 때",
+      "note": "정적 안내(statics/estimate/EstimateGuideTireReplacement). API 호출 없음."
+    }
+  ]
+}

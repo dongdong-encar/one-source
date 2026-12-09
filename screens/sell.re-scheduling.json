@@ -1,0 +1,58 @@
+{
+  "service": "sell",
+  "route": "/re-scheduling",
+  "source": "services/sell/src/pages/re-scheduling/index.tsx",
+  "title": "비교견적 셀프 판매신청 (딜러 만남 설정)",
+  "now": "2026-12-01T10:00:00+09:00",
+  "query": {
+    "seqnum": "1",
+    "uniqueId": "U1",
+    "dealerId": "D1",
+    "auctionId": "100",
+    "bidPrice": "1500"
+  },
+  "mocks": {
+    "GET /estimate/by-seller/bids/*": {
+      "body": {
+        "isResponsiblePurchaseAgree": false
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입력 전",
+      "when": "비교견적에서 딜러를 고르고 셀프 판매신청 화면에 처음 들어왔을 때 (주소·방문 일정 미입력, 신청완료 버튼 비활성)",
+      "note": "진입 쿼리 seqnum·uniqueId·dealerId 필수(getServerSideProps, pages/re-scheduling/index.tsx:808). 서버에서 GET /estimate/by-seller/bids/{seqnum}(packages/api api-estimate.ts:273)을 부르고 isResponsiblePurchaseAgree만 읽는다."
+    },
+    {
+      "id": "date-layer",
+      "title": "방문 희망 일정 레이어",
+      "when": "'날짜 선택'을 눌러 달력에서 방문 희망 일정을 고르는 화면 (4주 이내, 3개 이상 선택)",
+      "note": "layer=date 쿼리로 SelectDateLayer를 띄운다(index.tsx:691). 오늘(now) 기준 28일까지 선택 가능.",
+      "steps": [
+        { "click": "text=날짜 선택" },
+        { "scroll": "text=방문 희망 일정을 선택해 주세요" }
+      ]
+    },
+    {
+      "id": "delay-layer",
+      "title": "방문 일정 연기 레이어",
+      "when": "'방문일정연기'를 눌러 연기 사유를 입력하는 화면",
+      "note": "layer=delay 쿼리로 DelayMeetingLayer를 띄운다(index.tsx:704).",
+      "steps": [
+        { "click": "text=방문일정연기" },
+        { "scroll": "text=연기 사유" }
+      ]
+    },
+    {
+      "id": "detail-fail",
+      "title": "오류 화면 (신청 정보 조회 실패)",
+      "when": "판매신청 정보를 불러오지 못했을 때 공통 오류 화면이 뜬다",
+      "note": "getServerSideProps의 catch가 error.statusCode 500을 넘기고 _app.tsx:90이 Error 컴포넌트를 그린다.",
+      "mocks": {
+        "GET /estimate/by-seller/bids/*": { "status": 500, "body": {} }
+      }
+    }
+  ]
+}

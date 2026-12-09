@@ -1,0 +1,366 @@
+{
+  "service": "sell",
+  "route": "/ad-package",
+  "source": "services/sell/src/pages/ad-package/index.tsx",
+  "title": "이용권 선택 (판매 차량 광고 상품)",
+  "query": {
+    "carids": "40000001"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        }
+      }
+    },
+    "GET /v1/readside/vehicles": {
+      "body": [
+        {
+          "vehicleId": "40000001",
+          "vehicleNo": "12가3456",
+          "yearMonth": "201905",
+          "category": {
+            "type": "CAR",
+            "modelName": "그랜저 IG",
+            "gradeName": "2.4 가솔린",
+            "importType": "DOMESTIC",
+            "yearMonth": "201905",
+            "formCd": 0,
+            "formDetailCd": 0,
+            "capacityCd": 0
+          },
+          "spec": {
+            "mileage": "46000",
+            "transmissionName": "오토",
+            "fuelName": "가솔린"
+          },
+          "contact": {
+            "address": "서울"
+          },
+          "advertisement": {
+            "price": "2450",
+            "status": "WAIT",
+            "hotMark": [],
+            "oneLineText": "",
+            "type": "NORMAL"
+          },
+          "photos": [
+            {
+              "code": "001",
+              "path": "/mock/car-1.jpg",
+              "updateDateTime": "2026-12-01T10:00:00"
+            }
+          ]
+        }
+      ]
+    },
+    "GET /v2/products/eligible": {
+      "body": {
+        "userId": "tester01",
+        "vehicleId": "40000001",
+        "siteType": "ENCAR_PC",
+        "inUseProducts": [],
+        "registerProducts": [
+          {
+            "productCode": "00I",
+            "productName": "차량등록",
+            "productDisplayName": "차량등록",
+            "listPrice": 27000,
+            "discount": 0,
+            "netPrice": 27000,
+            "purchasable": true
+          }
+        ],
+        "premiumProducts": {
+          "packages": [
+            {
+              "packageId": 1,
+              "packageName": "베이직",
+              "listPrice": 50000,
+              "discount": 5000,
+              "netPrice": 45000,
+              "purchasable": true,
+              "products": [
+                {
+                  "productCode": "005",
+                  "optionCode": "001",
+                  "productName": "자동업데이트 라이트",
+                  "productDisplayName": "자동업데이트 라이트",
+                  "listPrice": 30000,
+                  "discount": 0,
+                  "netPrice": 30000,
+                  "purchasable": true
+                },
+                {
+                  "productCode": "017",
+                  "productName": "모바일 강조형",
+                  "productDisplayName": "모바일 강조형",
+                  "listPrice": 20000,
+                  "discount": 0,
+                  "netPrice": 20000,
+                  "purchasable": true
+                }
+              ]
+            },
+            {
+              "packageId": 2,
+              "packageName": "프로",
+              "listPrice": 162000,
+              "discount": 47000,
+              "netPrice": 115000,
+              "purchasable": true,
+              "products": [
+                {
+                  "productCode": "003",
+                  "productName": "우대등록",
+                  "productDisplayName": "우대등록",
+                  "listPrice": 72000,
+                  "discount": 0,
+                  "netPrice": 72000,
+                  "purchasable": true
+                },
+                {
+                  "productCode": "005",
+                  "optionCode": "002",
+                  "productName": "자동업데이트 스탠다드",
+                  "productDisplayName": "자동업데이트 스탠다드",
+                  "listPrice": 50000,
+                  "discount": 0,
+                  "netPrice": 50000,
+                  "purchasable": true
+                },
+                {
+                  "productCode": "017",
+                  "productName": "모바일 강조형",
+                  "productDisplayName": "모바일 강조형",
+                  "listPrice": 20000,
+                  "discount": 0,
+                  "netPrice": 20000,
+                  "purchasable": true
+                },
+                {
+                  "productCode": "004",
+                  "productName": "핫마크",
+                  "productDisplayName": "핫마크",
+                  "listPrice": 10000,
+                  "discount": 0,
+                  "netPrice": 10000,
+                  "purchasable": true
+                }
+              ]
+            },
+            {
+              "packageId": 3,
+              "packageName": "슈퍼",
+              "listPrice": 344000,
+              "discount": 152000,
+              "netPrice": 192000,
+              "purchasable": true,
+              "products": [
+                {
+                  "productCode": "002",
+                  "productName": "사진우대",
+                  "productDisplayName": "사진우대",
+                  "listPrice": 72000,
+                  "discount": 0,
+                  "netPrice": 72000,
+                  "purchasable": true
+                },
+                {
+                  "productCode": "005",
+                  "optionCode": "002",
+                  "productName": "자동업데이트 스탠다드",
+                  "productDisplayName": "자동업데이트 스탠다드",
+                  "listPrice": 50000,
+                  "discount": 0,
+                  "netPrice": 50000,
+                  "purchasable": true
+                },
+                {
+                  "productCode": "017",
+                  "productName": "모바일 강조형",
+                  "productDisplayName": "모바일 강조형",
+                  "listPrice": 20000,
+                  "discount": 0,
+                  "netPrice": 20000,
+                  "purchasable": true
+                },
+                {
+                  "productCode": "008",
+                  "productName": "모바일 프리미엄",
+                  "productDisplayName": "모바일 프리미엄",
+                  "listPrice": 110000,
+                  "discount": 0,
+                  "netPrice": 110000,
+                  "purchasable": true
+                },
+                {
+                  "productCode": "004",
+                  "productName": "핫마크",
+                  "productDisplayName": "핫마크",
+                  "listPrice": 10000,
+                  "discount": 0,
+                  "netPrice": 10000,
+                  "purchasable": true
+                },
+                {
+                  "productCode": "003",
+                  "productName": "우대등록",
+                  "productDisplayName": "우대등록",
+                  "listPrice": 72000,
+                  "discount": 0,
+                  "netPrice": 72000,
+                  "purchasable": true
+                }
+              ]
+            }
+          ],
+          "products": [
+            {
+              "productCode": "008",
+              "productName": "모바일 프리미엄",
+              "productDisplayName": "모바일 프리미엄",
+              "listPrice": 110000,
+              "discount": 0,
+              "netPrice": 110000,
+              "purchasable": true
+            },
+            {
+              "productCode": "005",
+              "optionCode": "001",
+              "productName": "자동업데이트 라이트",
+              "productDisplayName": "자동업데이트 라이트",
+              "listPrice": 30000,
+              "discount": 0,
+              "netPrice": 30000,
+              "purchasable": true
+            },
+            {
+              "productCode": "005",
+              "optionCode": "002",
+              "productName": "자동업데이트 스탠다드",
+              "productDisplayName": "자동업데이트 스탠다드",
+              "listPrice": 50000,
+              "discount": 0,
+              "netPrice": 50000,
+              "purchasable": true
+            },
+            {
+              "productCode": "005",
+              "optionCode": "003",
+              "productName": "자동업데이트 맥스",
+              "productDisplayName": "자동업데이트 맥스",
+              "listPrice": 70000,
+              "discount": 0,
+              "netPrice": 70000,
+              "purchasable": true
+            },
+            {
+              "productCode": "017",
+              "productName": "모바일 강조형",
+              "productDisplayName": "모바일 강조형",
+              "listPrice": 20000,
+              "discount": 0,
+              "netPrice": 20000,
+              "purchasable": true
+            }
+          ]
+        },
+        "addonProducts": [],
+        "key": {
+          "userType": "INDIVIDUAL",
+          "vehicleType": "CAR",
+          "carType": "CAR",
+          "siteCode": "ENCAR_PC",
+          "adStatus": "WAIT",
+          "registrationType": "NORMAL"
+        }
+      }
+    },
+    "GET /user/v4/using-service/*/payments": {
+      "body": {
+        "registrations": [],
+        "additional": []
+      }
+    },
+    "GET /v3/order/inspection": {
+      "body": {}
+    },
+    "POST /user/v4/owner-auth/cars/requirements": {
+      "body": {
+        "results": [
+          {
+            "carId": "40000001",
+            "status": "VERIFIED"
+          }
+        ]
+      }
+    },
+    "IMAGE /mock/car-1.jpg": {
+      "label": "차량 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "등록 대기 차량 · 이용권 선택",
+      "when": "마이페이지 판매대기 차량에서 광고 등록을 눌러 이용권(대당이용권)과 광고 패키지를 고르는 화면에 처음 들어왔을 때",
+      "note": "로그인 필요(GET /site, /user/v2/me/details). 상품 GET /v2/products/eligible(query/ad-package/types.ts IUnifiedData, 값은 sell.self-register-ad-product.json과 같고 key만 추가), 차량 GET /v1/readside/vehicles(ICarDetail, advertisement.status WAIT=등록 대기), 보유 이용권 GET /user/v4/using-service/{userId}/payments(IticketList), 점검 GET /v3/order/inspection(200이면 정상), 소유주 인증 POST /user/v4/owner-auth/cars/requirements. 상품명·가격은 자리 값."
+    },
+    {
+      "id": "owner-unverified",
+      "title": "레이어 · 소유주 미인증 차량",
+      "when": "소유주 인증이 안 된 등록 대기 차량으로 들어왔을 때 (광고 등록 제한 안내)",
+      "mocks": {
+        "POST /user/v4/owner-auth/cars/requirements": {
+          "body": {
+            "results": [
+              {
+                "carId": "40000001",
+                "status": "REQUIRED"
+              }
+            ]
+          }
+        }
+      },
+      "note": "hooks/ad-package/useOwnerAuthCheck.ts: status REQUIRED면 OwnerVerificationLayer."
+    },
+    {
+      "id": "product-error",
+      "title": "모달 · 상품 정보 조회 실패",
+      "when": "광고 상품 조회 API가 실패했을 때 (확인을 누르면 마이페이지로 이동)",
+      "mocks": {
+        "GET /v2/products/eligible": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "note": "hooks/ad-package/useApiErrorHandle.ts."
+    },
+    {
+      "id": "system-inspection",
+      "title": "모달 · 시스템 점검 안내",
+      "when": "결제 시스템 점검 시간에 들어왔을 때",
+      "mocks": {
+        "GET /v3/order/inspection": {
+          "status": 503,
+          "body": {
+            "startDateTime": "2026-12-08T02:00:00",
+            "endDateTime": "2026-12-08T06:00:00",
+            "comment": ""
+          }
+        }
+      },
+      "note": "packages/design hooks/common/useSystemNotice.ts: 503 + startDateTime/endDateTime이면 점검 모달. 점검 시각은 자리 값."
+    }
+  ]
+}

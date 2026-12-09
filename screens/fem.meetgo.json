@@ -1,0 +1,87 @@
+{
+	"service": "fem",
+	"route": "/meetgo",
+	"source": "services/fem/src/pages/meetgo/guide/GuidePage.js",
+	"title": "엔카믿고 방문 안내",
+	"mocks": {
+		"GET /legacy/user/branches": {
+			"body": {
+				"list": [
+					{
+						"code": "7001",
+						"centerName": "가짜수원믿고센터",
+						"simpleAddress": "경기 수원시 권선구 가짜로 11",
+						"tel": "031-000-0011"
+					},
+					{
+						"code": "7002",
+						"centerName": "가짜용인믿고센터",
+						"simpleAddress": "경기 용인시 기흥구 가짜로 12",
+						"tel": "031-000-0012"
+					},
+					{
+						"code": "7003",
+						"centerName": "가짜부산믿고센터",
+						"simpleAddress": "부산 기장군 가짜로 13",
+						"tel": "051-000-0013"
+					}
+				]
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "엔카믿고 방문 안내 첫 화면",
+			"when": "엔카믿고 방문 안내 페이지에 들어왔을 때. 아래에 \"믿고 차량 보러가기\" 버튼이 고정돼 있다",
+			"note": "안내 문구는 components/meetgo/MeetgoGuide/MeetgoGuide.js와 constants/meetgo(USAGE, FAQ, NOTICE)에 고정. API는 믿고 거래존 목록 1개(containers/meetgo/guide/MeetgoGuideContainer.js:30-36, api/api-gateway/legacy-user.js:38)이며 화면은 list[].centerName, tel만 읽음(MeetgoGuide.js:97-101). 가짜 응답은 fem.encar-center-meetgo.json과 같은 값."
+		},
+		{
+			"id": "usage",
+			"title": "아래로 내렸을 때 · 서비스 이용방법",
+			"when": "안내 페이지를 내려 \"서비스 이용방법\" 카드(옆으로 넘기는 영역)를 보는 상태",
+			"note": "자동 넘김 없음(MeetgoGuide.js:12-25 swiperOptions에 autoplay 없음).",
+			"steps": [
+				{
+					"scroll": "text=서비스 이용방법"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "centers",
+			"title": "아래로 내렸을 때 · 믿고 거래존 전화번호 목록",
+			"when": "안내 페이지를 내려 \"엔카 믿고 거래존\" 목록(센터 이름: 전화번호)을 보는 상태",
+			"steps": [
+				{
+					"scroll": "text=※ 상담 가능 시간은"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "centers-fail",
+			"title": "오류 · 믿고 거래존 목록을 못 불러왔을 때",
+			"when": "믿고 거래존 목록 조회가 실패한 경우. 얼럿 없이 목록만 비어 보인다",
+			"note": "실패는 기록만 하고 넘어감(MeetgoGuideContainer.js:37-40).",
+			"mocks": {
+				"GET /legacy/user/branches": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"steps": [
+				{
+					"scroll": "text=※ 상담 가능 시간은"
+				},
+				{
+					"wait": 500
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,171 @@
+{
+  "service": "fem",
+  "route": "/landing/vendor-inquiry",
+  "source": "services/fem/src/pages/landing/VendorInquiryPage/VendorInquiryPage.js",
+  "title": "리스·렌트 제휴몰 입점문의",
+  "mocks": {
+    "POST /legacy/usedcar/rent/company/email/partnership": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입점문의 작성 첫 화면",
+      "when": "리스·렌트 제휴몰 입점을 원하는 업체 담당자가 문의 양식을 처음 연 상태(빈 양식)",
+      "note": "진입 시 API 호출 없음. 양식은 components/landing/VendorInquiryWrap/VendorInquiryWrap.js(typeName=리스렌트제휴몰), fem.landing-brand-inquiry.json과 같은 부품. 입력값은 sessionStorage vendorInquiryData에 저장·복원됨."
+    },
+    {
+      "id": "empty-alert",
+      "title": "빈 양식으로 보내기 누른 얼럿",
+      "when": "아무것도 입력하지 않고 '보내기'를 누르면 '회사명을 입력해주세요.' 얼럿이 뜬다",
+      "alert": "show",
+      "steps": [
+        {
+          "click": "button:has-text(\"보내기\")"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "VendorInquiryWrap.js handleCheck: 회사명→담당자→전화번호→이메일→문의 내용→약관 동의 순으로 검사해 첫 빈 항목을 얼럿."
+    },
+    {
+      "id": "confirm",
+      "title": "보내기 전 확인 레이어",
+      "when": "모든 항목을 입력하고 개인정보 동의 후 '보내기'를 눌러, 문의 메일을 보낼지 묻는 레이어가 뜬 상태",
+      "steps": [
+        {
+          "fill": [
+            "#companyName",
+            "(주)가나다렌터카"
+          ]
+        },
+        {
+          "fill": [
+            "#managerName",
+            "홍길동"
+          ]
+        },
+        {
+          "select": [
+            "#contact1",
+            "010"
+          ]
+        },
+        {
+          "fill": [
+            "#contact2",
+            "0000"
+          ]
+        },
+        {
+          "fill": [
+            "#contact3",
+            "0000"
+          ]
+        },
+        {
+          "fill": [
+            "#email1",
+            "hong"
+          ]
+        },
+        {
+          "select": [
+            "#emailSelect",
+            "naver.com"
+          ]
+        },
+        {
+          "fill": [
+            "#contents",
+            "리스·렌트 제휴몰 입점 절차와 비용이 궁금합니다."
+          ]
+        },
+        {
+          "click": "label[for=\"ewInquiry\"]"
+        },
+        {
+          "click": "button:has-text(\"보내기\")"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "note": "필수 항목 검사 통과 시 LayerComm을 엶(VendorInquiryWrap.js handleCheck)."
+    },
+    {
+      "id": "sent",
+      "title": "문의 접수 완료 얼럿",
+      "when": "확인 레이어에서 '확인'을 눌러 문의 메일 전송이 성공했을 때 뜨는 접수 완료 안내",
+      "alert": "show",
+      "steps": [
+        {
+          "fill": [
+            "#companyName",
+            "(주)가나다렌터카"
+          ]
+        },
+        {
+          "fill": [
+            "#managerName",
+            "홍길동"
+          ]
+        },
+        {
+          "select": [
+            "#contact1",
+            "010"
+          ]
+        },
+        {
+          "fill": [
+            "#contact2",
+            "0000"
+          ]
+        },
+        {
+          "fill": [
+            "#contact3",
+            "0000"
+          ]
+        },
+        {
+          "fill": [
+            "#email1",
+            "hong"
+          ]
+        },
+        {
+          "select": [
+            "#emailSelect",
+            "naver.com"
+          ]
+        },
+        {
+          "fill": [
+            "#contents",
+            "리스·렌트 제휴몰 입점 절차와 비용이 궁금합니다."
+          ]
+        },
+        {
+          "click": "label[for=\"ewInquiry\"]"
+        },
+        {
+          "click": "button:has-text(\"보내기\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "note": "POST /legacy/usedcar/rent/company/email/partnership(packages/api/src/common/api-gateway/legacy-usedcar.ts:340) 성공 후 얼럿, 이어서 window.close. 응답 본문은 읽지 않음."
+    }
+  ]
+}

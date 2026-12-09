@@ -1,0 +1,663 @@
+{
+  "service": "car",
+  "route": "/list/car/[manufacturer]/[modelGroup]/[model]",
+  "source": "services/car/src/pages/list/car/[manufacturer]/[modelGroup]/[model].tsx",
+  "entry": "/list/car/현대/아반떼/아반떼.(CN7)",
+  "title": "제조사·모델·세부모델별 차량 목록",
+  "note": "주소의 제조사·모델 이름으로 검색 조건을 만드는 목록입니다(utils/searchListSeoPath.ts createPageQuery). 항상 1페이지·최근 업데이트순이라 프리미엄(q에 AdType.E.)·모바일 우대(AdType.F.)·차량 목록을 같은 주소로 세 번 조회합니다(api/searchList/index.ts). 응답 모양은 api/types/searchList.ts RyvussCarRawDto. 검색 조건 요약(iNav)은 hooks/searchList/useINav.ts가 읽는 구조로 썼고, 차종 값 'A'는 같은 파일 주석을 근거로 한 추정입니다. 광고 배너(DA)는 빈 응답으로 막았고, 직거래 전환 안내 대상 조회(GET /mobile/usability/target)는 대상 아님으로 응답했습니다. 주소의 점(.)은 공백으로 바뀝니다(아반떼.(CN7) → 아반떼 (CN7)). 키워드 광고 AB 배정은 영역이 없는 A군, 모델 FAQ(GET /mocha/faqList)는 항목 없음으로 응답했습니다.",
+  "mocks": {
+    "GET /RealMedia/ads/adstream_sx.ads/m.encar.com/*": {
+      "body": ""
+    },
+    "POST /pass/user/verify": {
+      "body": {
+        "status": "VERIFIED"
+      }
+    },
+    "GET /global-web/validate-request-ip": {
+      "body": {
+        "isKoreanIp": true
+      }
+    },
+    "GET /pass/ft/onelink/enabled": {
+      "body": {
+        "enabled": false
+      }
+    },
+    "IMAGE /carpicture/mock/*": {
+      "label": "차량 사진"
+    },
+    "GET /search/car/list/mobile?q=AdType.E.": {
+      "body": {
+        "Count": 2,
+        "SearchResults": [
+          {
+            "Id": "90000123",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [
+              "Inspection",
+              "Record"
+            ],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-23.jpg",
+                "updatedDate": "2026-01-01T00:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202203,
+            "FormYear": "2022",
+            "Mileage": 44400,
+            "AdType": [
+              "E"
+            ],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1890,
+            "OfficeCityState": "서울",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000124",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [
+              "Inspection",
+              "Record"
+            ],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-24.jpg",
+                "updatedDate": "2026-01-01T00:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202106,
+            "FormYear": "2021",
+            "Mileage": 61200,
+            "AdType": [
+              "E"
+            ],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1650,
+            "OfficeCityState": "경기",
+            "ServiceMark": [
+              "EncarDiagnosisP2"
+            ],
+            "ServiceCopyCar": "ORIGINAL"
+          }
+        ]
+      }
+    },
+    "GET /search/car/list/mobile?q=AdType.F.": {
+      "body": {
+        "Count": 3,
+        "SearchResults": [
+          {
+            "Id": "90000125",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [
+              "Inspection",
+              "Record"
+            ],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-25.jpg",
+                "updatedDate": "2026-01-01T00:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202301,
+            "FormYear": "2023",
+            "Mileage": 18900,
+            "AdType": [
+              "F"
+            ],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 2190,
+            "OfficeCityState": "인천",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000126",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [
+              "Inspection",
+              "Record"
+            ],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-26.jpg",
+                "updatedDate": "2026-01-01T00:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202009,
+            "FormYear": "2020",
+            "Mileage": 83500,
+            "AdType": [
+              "F"
+            ],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1320,
+            "OfficeCityState": "대전",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000127",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [
+              "Inspection",
+              "Record"
+            ],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-27.jpg",
+                "updatedDate": "2026-01-01T00:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202205,
+            "FormYear": "2022",
+            "Mileage": 37700,
+            "AdType": [
+              "F"
+            ],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1980,
+            "OfficeCityState": "부산",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL"
+          }
+        ]
+      }
+    },
+    "GET /search/car/list/mobile": {
+      "body": {
+        "Count": 6,
+        "SearchResults": [
+          {
+            "Id": "90000128",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [
+              "Inspection",
+              "Record"
+            ],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-28.jpg",
+                "updatedDate": "2026-01-01T00:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202203,
+            "FormYear": "2022",
+            "Mileage": 44400,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1890,
+            "OfficeCityState": "서울",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000129",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [
+              "Inspection",
+              "Record"
+            ],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-29.jpg",
+                "updatedDate": "2026-01-01T00:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202106,
+            "FormYear": "2021",
+            "Mileage": 61200,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1650,
+            "OfficeCityState": "경기",
+            "ServiceMark": [
+              "EncarDiagnosisP0"
+            ],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000130",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [
+              "Inspection",
+              "Record"
+            ],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-30.jpg",
+                "updatedDate": "2026-01-01T00:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202301,
+            "FormYear": "2023",
+            "Mileage": 18900,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 2190,
+            "OfficeCityState": "인천",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000131",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [
+              "Inspection",
+              "Record"
+            ],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-31.jpg",
+                "updatedDate": "2026-01-01T00:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202009,
+            "FormYear": "2020",
+            "Mileage": 83500,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1320,
+            "OfficeCityState": "대전",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000132",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [
+              "Inspection",
+              "Record"
+            ],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-32.jpg",
+                "updatedDate": "2026-01-01T00:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 202205,
+            "FormYear": "2022",
+            "Mileage": 37700,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1980,
+            "OfficeCityState": "부산",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000133",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [
+              "Inspection",
+              "Record"
+            ],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-33.jpg",
+                "updatedDate": "2026-01-01T00:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아반떼",
+            "Model": "아반떼 (CN7)",
+            "Badge": "1.6",
+            "BadgeDetail": "인스퍼레이션",
+            "FuelType": "가솔린",
+            "Transmission": "오토",
+            "Year": 201911,
+            "FormYear": "2019",
+            "Mileage": 102300,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 1090,
+            "OfficeCityState": "대구",
+            "ServiceMark": [],
+            "ServiceCopyCar": "ORIGINAL"
+          }
+        ],
+        "iNav": {
+          "BreadCrumbs": [],
+          "Nodes": [
+            {
+              "Name": "CarType",
+              "IsSelected": true,
+              "Facets": [
+                {
+                  "Value": "A",
+                  "Count": 6,
+                  "IsSelected": true,
+                  "Refinements": {
+                    "BreadCrumbs": [],
+                    "Nodes": [
+                      {
+                        "Name": "Manufacturer",
+                        "IsSelected": true,
+                        "Facets": [
+                          {
+                            "Value": "현대",
+                            "Count": 6,
+                            "IsSelected": true,
+                            "Metadata": {
+                              "CarType": [
+                                "Y"
+                              ],
+                              "Code": [
+                                "001"
+                              ],
+                              "EngName": [
+                                "Hyundai"
+                              ]
+                            },
+                            "Refinements": {
+                              "BreadCrumbs": [],
+                              "Nodes": [
+                                {
+                                  "Name": "ModelGroup",
+                                  "IsSelected": true,
+                                  "Facets": [
+                                    {
+                                      "Value": "아반떼",
+                                      "Count": 6,
+                                      "IsSelected": true,
+                                      "Metadata": {
+                                        "Code": [
+                                          "002"
+                                        ],
+                                        "EngName": [
+                                          "Avante"
+                                        ]
+                                      },
+                                      "Refinements": {
+                                        "BreadCrumbs": [],
+                                        "Nodes": [
+                                          {
+                                            "Name": "Model",
+                                            "IsSelected": true,
+                                            "Facets": [
+                                              {
+                                                "Value": "아반떼 (CN7)",
+                                                "Count": 6,
+                                                "IsSelected": true,
+                                                "Metadata": {
+                                                  "Code": [
+                                                    "054"
+                                                  ],
+                                                  "EngName": [
+                                                    "Avante (CN7)"
+                                                  ]
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "ServiceMark",
+              "IsSelected": false,
+              "Facets": [
+                {
+                  "Value": "EncarDiagnosisP0",
+                  "Count": 1,
+                  "IsSelected": false
+                },
+                {
+                  "Value": "EncarDiagnosisP1",
+                  "Count": 1,
+                  "IsSelected": false
+                },
+                {
+                  "Value": "EncarDiagnosisP2",
+                  "Count": 1,
+                  "IsSelected": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "GET /mobile/usability/target": {
+      "body": {
+        "active": false
+      }
+    },
+    "POST /ab/v2/tester/bucketing": {
+      "body": {
+        "type": "A",
+        "status": "ONGOING",
+        "allocated": true,
+        "properties": {
+          "property_1": "off",
+          "property_2": "none",
+          "property_3": "swipe"
+        }
+      }
+    },
+    "GET /mocha/faqList/*/*": {
+      "body": {
+        "status": "success",
+        "faqlist": []
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "현대 아반떼 (CN7) 목록 · 최근 업데이트순",
+      "when": "현대 아반떼 (CN7) 매물 주소(검색엔진·사이트맵 링크 등)로 들어왔을 때. 위에서부터 프리미엄, 모바일 우대, 차량 목록 순서로 나옴"
+    },
+    {
+      "id": "normal-only",
+      "title": "광고 차량 없이 차량 목록만",
+      "when": "이 조건에 프리미엄·모바일 우대 광고 차량이 없을 때. '차량 목록'만 나옴",
+      "mocks": {
+        "GET /search/car/list/mobile?q=AdType.E.": {
+          "body": {
+            "Count": 0,
+            "SearchResults": []
+          }
+        },
+        "GET /search/car/list/mobile?q=AdType.F.": {
+          "body": {
+            "Count": 0,
+            "SearchResults": []
+          }
+        }
+      }
+    },
+    {
+      "id": "no-data",
+      "title": "검색 결과 없음",
+      "when": "이 조건에 맞는 차량이 한 대도 없을 때",
+      "mocks": {
+        "GET /search/car/list/mobile?q=AdType.E.": {
+          "body": {
+            "Count": 0,
+            "SearchResults": []
+          }
+        },
+        "GET /search/car/list/mobile?q=AdType.F.": {
+          "body": {
+            "Count": 0,
+            "SearchResults": []
+          }
+        },
+        "GET /search/car/list/mobile": {
+          "body": {
+            "Count": 0,
+            "SearchResults": [],
+            "iNav": {
+              "BreadCrumbs": [],
+              "Nodes": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

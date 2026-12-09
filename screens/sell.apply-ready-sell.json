@@ -1,0 +1,213 @@
+{
+  "service": "sell",
+  "route": "/apply/ready-sell",
+  "source": "services/sell/src/pages/apply/ready-sell/index.tsx",
+  "title": "믿고 · 판매 준비하기 (신청 전 정보 미리 등록)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+      "body": {
+        "vehicleTitle": "현대 그랜저 IG",
+        "estimateProcessType": "MANUAL",
+        "estimateImages": [],
+        "estimateAddImages": [],
+        "location": null,
+        "isDirectDeal": false,
+        "temporaryContent": {
+          "temporaryId": "T1",
+          "estimateId": 1,
+          "estimateCarInfo": {
+            "plateNumber": "12가3456"
+          }
+        }
+      }
+    },
+    "GET /estimate/read/inspect/recent-approve/*": {
+      "body": ""
+    },
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "NOT_REQUESTED",
+        "remainingSeconds": 0,
+        "reason": "",
+        "phoneNumber": "",
+        "expiredAt": ""
+      }
+    },
+    "GET /estimate/vehicle/*/detail": {
+      "body": {
+        "businessType": "PERSONAL",
+        "isProduct": false
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "아무것도 등록하지 않음",
+      "when": "로그인한 개인회원이 판매 준비하기에 처음 들어왔을 때 (소유주 인증 전, 희망가·사진·차량 정보 모두 미입력)",
+      "note": "소유주 인증 항목은 로그인 상태에서 인증 상태 조회 결과에 따라 보인다(index.tsx:50-51, packages/api/src/libs/checkOwnerVerification.ts). 화면이 읽는 필드는 app/components/info-add-input/types.ts의 TemporaryData 중 hopePrice, thirdEstimatePrice, estimateImages, estimateAddImages, location.sigunguNm, drivenDistance, vehicleOption.color, exchangeType, 차량 상태 4개, isDirectDeal이다."
+    },
+    {
+      "id": "filled",
+      "title": "정보 등록 완료",
+      "when": "소유주 인증을 마쳤고 희망가(2,400만원)·사진 8장·차량 정보(100%)·타사 견적서(2,300만원)를 모두 등록했을 때",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "AUTHENTICATED",
+            "remainingSeconds": 0,
+            "reason": "",
+            "phoneNumber": "01000000000",
+            "expiredAt": ""
+          }
+        },
+        "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+          "body": {
+            "vehicleTitle": "현대 그랜저 IG",
+            "estimateProcessType": "MANUAL",
+            "estimateImages": [
+              {
+                "id": 1,
+                "estimateId": 1,
+                "imagePath": "/mock/car-1.jpg",
+                "key": "k1",
+                "imageType": "OUTSIDE",
+                "created": 0
+              },
+              {
+                "id": 2,
+                "estimateId": 1,
+                "imagePath": "/mock/car-2.jpg",
+                "key": "k2",
+                "imageType": "OUTSIDE",
+                "created": 0
+              },
+              {
+                "id": 3,
+                "estimateId": 1,
+                "imagePath": "/mock/car-3.jpg",
+                "key": "k3",
+                "imageType": "OUTSIDE",
+                "created": 0
+              },
+              {
+                "id": 4,
+                "estimateId": 1,
+                "imagePath": "/mock/car-4.jpg",
+                "key": "k4",
+                "imageType": "OUTSIDE",
+                "created": 0
+              },
+              {
+                "id": 5,
+                "estimateId": 1,
+                "imagePath": "/mock/car-5.jpg",
+                "key": "k5",
+                "imageType": "OUTSIDE",
+                "created": 0
+              },
+              {
+                "id": 6,
+                "estimateId": 1,
+                "imagePath": "/mock/car-6.jpg",
+                "key": "k6",
+                "imageType": "OUTSIDE",
+                "created": 0
+              },
+              {
+                "id": 7,
+                "estimateId": 1,
+                "imagePath": "/mock/car-7.jpg",
+                "key": "k7",
+                "imageType": "OUTSIDE",
+                "created": 0
+              },
+              {
+                "id": 8,
+                "estimateId": 1,
+                "imagePath": "/mock/car-8.jpg",
+                "key": "k8",
+                "imageType": "OUTSIDE",
+                "created": 0
+              }
+            ],
+            "estimateAddImages": [],
+            "location": {
+              "active": true,
+              "sidoCd": "11",
+              "sidoNm": "서울",
+              "sigunguCd": "11680",
+              "sigunguNm": "강남구"
+            },
+            "isDirectDeal": false,
+            "temporaryContent": {
+              "temporaryId": "T1",
+              "estimateId": 1,
+              "estimateCarInfo": {
+                "plateNumber": "12가3456"
+              },
+              "hopePrice": 2400,
+              "thirdEstimatePrice": 2300,
+              "drivenDistance": 45000,
+              "exchangeType": "NONE",
+              "smartKeyCount": "2",
+              "vehicleOption": {
+                "color": "흰색"
+              }
+            }
+          }
+        }
+      },
+      "note": "차량 정보 %는 주행거리·색상·지역·교환 여부·차량 상태 5개 항목이 채워졌는지만 본다(index.tsx:69-108). exchangeType·smartKeyCount 값은 채워짐 여부만 쓰이므로 임의 값이다."
+    },
+    {
+      "id": "same-apply",
+      "title": "모달 · 동일 차량 경매 진행 중",
+      "when": "\"비교견적 바로 신청하기\"를 눌렀는데 같은 차량이 이미 경매 진행 중이라고 서버가 응답했을 때 (오류 코드 40028)",
+      "mocks": {
+        "GET /estimate/temporary/*/available-service": {
+          "status": 400,
+          "body": {
+            "code": 40028,
+            "message": "mock"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"비교견적 바로 신청하기\")"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "신청 가능 여부 조회(GET /estimate/temporary/{id}/available-service)가 오류 코드를 주면 코드별 안내 모달을 띄운다(index.tsx:209-227). 정상 응답이면 서비스 선택 패널이 열리는데, 그 상태는 이 정의에 넣지 않았다."
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 데이터 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/summary/*/*": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+	"service": "fem",
+	"route": "/callback/kakao",
+	"source": "services/fem/src/pages/callback/SnsCallbackPage/index.js",
+	"title": "카카오 로그인 복귀 (경유 화면)",
+	"alert": "show",
+	"query": {
+		"code": "mock-kakao-code-0001",
+		"state": "1700000000000"
+	},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "잘못된 접근 얼럿",
+			"when": "카카오 인증을 마치고 돌아왔지만 인가 코드가 이미 쓰였거나 만료되어 카카오가 토큰 발급을 거절했을 때 (예: 뒤로가기로 이 주소가 다시 열림)",
+			"group": "오류·얼럿",
+			"mocks": {
+				"POST /oauth/token": {
+					"status": 400,
+					"body": {
+						"error": "invalid_grant",
+						"error_code": "KOE320"
+					}
+				}
+			},
+			"note": "카카오 토큰 요청(POST https://kauth.kakao.com/oauth/token, api/server/external.js:11)이 응답 있는 실패면 '잘못된 접근입니다.' (hook/sns/useSnsCallback.js initKakao의 catch). 토큰은 받았지만 state가 저장 값과 다를 때도 같은 문구다. 응답 본문의 error/error_code는 로그 제목에만 쓰인다(getKakaoTokenErrorTitle). 경유 화면이라 정상 흐름은 로딩만 보이고 곧바로 다음 화면으로 넘어간다. 머무는 상태는 브라우저 기본 얼럿뿐이며, 확인을 누르면 로그인 화면(/login)으로 간다."
+		},
+		{
+			"id": "network-error",
+			"title": "네트워크 불안정 얼럿",
+			"when": "카카오 토큰 요청이 네트워크 문제로 응답 없이 실패했을 때 (1회 재시도 후에도 실패)",
+			"group": "오류·얼럿",
+			"note": "가짜 응답을 두지 않아 요청이 끊기는 것으로 재현했다. 응답 없는 실패(Network Error)는 1회 재시도하고, 그래도 실패하면 KAKAO_TOKEN_NETWORK_ERROR_MESSAGE를 띄운다(hook/sns/useSnsCallback.js initKakao). 경유 화면이라 정상 흐름은 로딩만 보이고 곧바로 다음 화면으로 넘어간다. 머무는 상태는 브라우저 기본 얼럿뿐이며, 확인을 누르면 로그인 화면(/login)으로 간다."
+		},
+		{
+			"id": "auth-fail",
+			"title": "인증 실패 얼럿",
+			"when": "카카오 인증은 정상인데 엔카 로그인 처리(서버)가 실패했을 때",
+			"group": "오류·얼럿",
+			"session": {
+				"sns_auth_data": {
+					"type": "LOGIN",
+					"state": "1700000000000",
+					"options": {}
+				}
+			},
+			"mocks": {
+				"POST /oauth/token": {
+					"body": {
+						"access_token": "mock-kakao-token"
+					}
+				},
+				"POST /user/sign-in/KAKAO": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"note": "진입: 로그인 화면에서 저장한 sessionStorage sns_auth_data(type LOGIN, state)와 쿼리 state가 같아야 한다. POST /user/sign-in/KAKAO(api/api-gateway/api-user.js:21)가 404·탈퇴·블랙리스트가 아닌 실패면 hook/login/useLogin.js handleErrorRedirect가 다시 던지고 hook/sns/useSnsCallback.js handleVerifyToken의 catch가 '인증이 실패했습니다.'를 띄운다. 경유 화면이라 정상 흐름은 로딩만 보이고 곧바로 다음 화면으로 넘어간다. 머무는 상태는 브라우저 기본 얼럿뿐이며, 확인을 누르면 로그인 화면(/login)으로 간다."
+		},
+		{
+			"id": "already-connected",
+			"title": "이미 다른 계정에 연결된 소셜계정 얼럿",
+			"when": "회원정보 수정에서 카카오 계정 연동을 시도했는데 그 카카오 계정이 이미 다른 엔카 계정에 연결되어 있을 때",
+			"group": "오류·얼럿",
+			"session": {
+				"sns_auth_data": {
+					"type": "CONNECT_LOGIN",
+					"state": "1700000000000"
+				}
+			},
+			"mocks": {
+				"POST /oauth/token": {
+					"body": {
+						"access_token": "mock-kakao-token"
+					}
+				},
+				"PUT /user/sign-up/KAKAO": {
+					"status": 400,
+					"body": {
+						"code": "30006"
+					}
+				}
+			},
+			"note": "sns_auth_data.type이 CONNECT_LOGIN이면 PUT /user/sign-up/KAKAO(api-user.js:68)를 부르고, 응답 code가 '30006'이면 이 문구(hook/sns/useSnsCallback.js handleVerifyToken의 catch). 응답의 HTTP 상태값 400은 추정(코드는 code만 본다). 확인을 누르면 /my/info/update로 간다. 실제로는 로그인 상태에서 들어오지만 화면 모양은 같아 로그인 쿠키는 넣지 않았다. 연동 성공 얼럿('소셜계정이 연동되었습니다.')은 캡처 도구의 얼럿 그리기가 try 안의 얼럿에서 catch 분기까지 실행시켜 정확히 찍을 수 없어 넣지 않았다. 네이버·구글·애플 연동도 같은 분기를 탄다."
+		}
+	]
+}

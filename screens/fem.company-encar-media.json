@@ -1,0 +1,107 @@
+{
+	"service": "fem",
+	"route": "/company/encar-media",
+	"source": "services/fem/src/pages/company/EncarMediaPage.js",
+	"title": "회사소개 - 언론기사 목록",
+	"mocks": {
+		"GET /legacy/user/company/articles": {
+			"body": {
+				"list": [
+					{
+						"regid": 3001,
+						"title": "엔카닷컴, 연말 중고차 시세 전망 발표",
+						"reportDate": "2026-12-02T09:00:00",
+						"articleImg": "/mock/article-1.jpg",
+						"origin": "1",
+						"originNm": "경향신문",
+						"linkUrl": "https://example.com/article/1"
+					},
+					{
+						"regid": 3002,
+						"title": "중고차 거래 플랫폼 엔카, 비대면 판매 확대",
+						"reportDate": "2026-11-25T09:00:00",
+						"articleImg": "/mock/article-2.jpg",
+						"origin": "2",
+						"originNm": "국민일보",
+						"linkUrl": "https://example.com/article/2"
+					},
+					{
+						"regid": 3003,
+						"title": "엔카닷컴 \"SUV 인기 지속\"",
+						"reportDate": "2026-11-18T09:00:00",
+						"articleImg": "/mock/article-3.jpg",
+						"origin": "11",
+						"originNm": "동아일보",
+						"linkUrl": "https://example.com/article/3"
+					},
+					{
+						"regid": 3004,
+						"title": "엔카, 전기차 잔존가치 분석 결과 공개",
+						"reportDate": "2026-11-05T09:00:00",
+						"articleImg": "/mock/article-4.jpg",
+						"origin": "14",
+						"originNm": "매일경제",
+						"linkUrl": "https://example.com/article/4"
+					},
+					{
+						"regid": 3005,
+						"title": "엔카닷컴, 소비자 설문 결과 발표",
+						"reportDate": "2026-10-22T09:00:00",
+						"articleImg": "/mock/article-5.jpg",
+						"origin": "16",
+						"originNm": "머니투데이",
+						"linkUrl": "https://example.com/article/5"
+					},
+					{
+						"regid": 3006,
+						"title": "엔카, 진단 서비스 이용 고객 증가",
+						"reportDate": "2026-10-08T09:00:00",
+						"articleImg": "/mock/article-6.jpg",
+						"origin": "9999",
+						"originNm": "가짜일보",
+						"linkUrl": "https://example.com/article/6"
+					}
+				],
+				"totalCount": 14
+			}
+		},
+		"IMAGE /mock/article-*.jpg": {
+			"label": "기사 사진"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "기사 목록",
+			"when": "회사소개 메뉴의 '언론기사'. 기사 6건(사진·언론사·제목·날짜)과 아래 쪽 번호가 보인다. 기사를 누르면 언론사 사이트가 새 창으로 열린다",
+			"note": "api.getCompanyMedia(api/api-gateway/legacy-user.js:33), 응답 {list,totalCount}(store/modules/company.js MEDIA_GET_DATA). 항목 필드 regid, title, reportDate, articleImg, linkUrl, origin(언론사 코드), originNm(components/company/BoardList/BoardList.js). origin이 BoardListPress.json의 code와 맞으면 언론사 로고 그림, 아니면 originNm 글자(마지막 항목이 그 경우). origin 값이 문자열 코드라는 것은 BoardListPress.json의 code 형식에서 따온 것이고 실제 응답으로 확인하지는 못함."
+		},
+		{
+			"id": "empty",
+			"title": "기사 없음",
+			"when": "등록된 기사가 한 건도 없을 때. '데이터가 없습니다' 문구만 보인다",
+			"note": "list가 빈 배열이면 isNone → BoardList의 none 문구, 쪽 번호 숨김.",
+			"mocks": {
+				"GET /legacy/user/company/articles": {
+					"body": {
+						"list": [],
+						"totalCount": 0
+					}
+				}
+			}
+		},
+		{
+			"id": "error",
+			"title": "목록 조회 실패",
+			"when": "기사 목록을 불러오지 못했을 때. 오류 문구 없이 회색 자리 표시(스켈레톤)가 그대로 남는다",
+			"note": "isError면 BoardList가 skeleton을 그린다. 별도 오류 문구·얼럿 없음.",
+			"group": "오류·얼럿",
+			"mocks": {
+				"GET /legacy/user/company/articles": {
+					"status": 500,
+					"body": {}
+				}
+			}
+		}
+	]
+}

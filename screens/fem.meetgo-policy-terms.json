@@ -1,0 +1,16 @@
+{
+	"service": "fem",
+	"route": "/meetgo/policy/terms",
+	"source": "services/fem/src/pages/meetgo/policy/TermsPage.js",
+	"title": "엔카 믿고 - 이용약관",
+	"query": {},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "약관 본문",
+			"when": "엔카 믿고 약관 화면에서 '믿고 이용약관' 탭을 열었을 때(현행 버전)",
+			"note": "hook/meetgo/usePolicy.js: 경로 3번째 토막 'terms' → libs/meetgoPolicyInfo.js terms(최신 ver 1) → statics/meetgo/policy/Terms/Terms_01. 배포 버전이 1개라 버전 선택 상자(FilterVersion)는 안 보임. API 호출 없음."
+		}
+	]
+}

@@ -1,0 +1,144 @@
+{
+  "service": "fem",
+  "route": "/landing/update-agree",
+  "source": "services/fem/src/pages/landing/UpdateAgreePage/index.js",
+  "title": "자동연장 상품 변경 안내",
+  "query": {
+    "hit": "updateagree"
+  },
+  "now": "2025-11-10T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "GET /legacy/payment/regular/agreement/target": {
+      "body": {
+        "hasExtensionAgreement": null,
+        "isExtensionTarget": true,
+        "paymentRegularProducts": [
+          {
+            "productCode": "MOCK_UPDATE_A",
+            "productName": "자동 업데이트 이용권",
+            "originUpdateCount": 10,
+            "newUpdateCount": 5,
+            "netPrice": 33000
+          }
+        ]
+      }
+    },
+    "POST /legacy/payment/regular/extension": {
+      "body": {}
+    },
+    "PUT /legacy/payment/regular/cancel": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "자동연장 상품 변경 동의 요청",
+      "when": "자동연장(정기결제) 업데이트 이용권을 쓰는 회원이 안내 링크로 들어와 현재/변경 이용권 정보와 동의하기·해지하기 버튼을 보는 상태",
+      "note": "로그인 필요(pages/landing/UpdateAgreePage/UpdateAgreePage.js: 비로그인이면 얼럿 후 로그인으로). 컨테이너(containers/landing/UpdateAgreeContainer.js)는 2025-10-28(운영 10-30)~2025-11-30 18시 사이에만 열려 그 밖이면 '잘못된 접근입니다' 후 홈으로 가므로 now를 2025-11-10으로 고정. GET /legacy/payment/regular/agreement/target?userId(packages/api/src/common/api-gateway/legacy-payment.ts:67)의 hasExtensionAgreement(true=이미 동의, false=이미 해지, 그 외=미선택), isExtensionTarget, paymentRegularProducts[productCode, productName, originUpdateCount, newUpdateCount, netPrice]를 읽음(components/landing/UpdateAgree/UpdateAgree.js). 타입 정의 없음, 상품명·횟수·금액은 지어낸 값. 로그인 쿠키·GET /site·GET /user/v2/me/details는 fem.encar-pay-limit-applicationId.json과 같음."
+    },
+    {
+      "id": "agree-done",
+      "title": "동의 완료 모달",
+      "when": "'동의하기'를 눌러 동의가 저장된 뒤 '자동연장 결제금액 변경에 동의하셨습니다' 모달이 뜬 상태",
+      "steps": [
+        {
+          "click": "button:has-text(\"동의하기\")"
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "note": "POST /legacy/payment/regular/extension({dealerId, products}) 성공 시 Modal 열림(UpdateAgreeContainer.js onSubmit). 응답 본문은 읽지 않음."
+    },
+    {
+      "id": "cancel-confirm",
+      "title": "해지 확인 모달",
+      "when": "'해지하기'를 누르면 즉시 해지되며 다시 동의할 수 없다고 묻는 모달이 뜬 상태",
+      "steps": [
+        {
+          "click": "button:has-text(\"해지하기\")"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "UpdateAgree.js의 해지 확인 Modal. 확인 시 PUT /legacy/payment/regular/cancel 후 얼럿과 홈 이동."
+    },
+    {
+      "id": "already-agreed",
+      "title": "이미 동의한 회원 얼럿",
+      "when": "이미 동의를 마친 회원이 안내 링크를 다시 열면 '이미 동의하셨습니다.' 얼럿 후 홈으로 간다",
+      "alert": "show",
+      "mocks": {
+        "GET /legacy/payment/regular/agreement/target": {
+          "body": {
+            "hasExtensionAgreement": true,
+            "isExtensionTarget": true,
+            "paymentRegularProducts": [
+              {
+                "productCode": "MOCK_UPDATE_A",
+                "productName": "자동 업데이트 이용권",
+                "originUpdateCount": 10,
+                "newUpdateCount": 5,
+                "netPrice": 33000
+              }
+            ]
+          }
+        }
+      },
+      "note": "hasExtensionAgreement === true면 얼럿 후 window.location.href='/'(UpdateAgreeContainer.js). 얼럿 뒤 화면은 로딩 바."
+    }
+  ]
+}

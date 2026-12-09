@@ -1,0 +1,96 @@
+{
+  "service": "sell",
+  "route": "/estimate-pro/business-lookup",
+  "source": "services/sell/src/pages/estimate-pro/business-lookup/index.tsx",
+  "title": "믿고 진행상황 · 명의자 정보 입력",
+  "query": {
+    "id": "U1",
+    "temporaryId": "T1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        },
+        "session": {
+          "siteUser": {
+            "id": "tester01"
+          }
+        }
+      }
+    },
+    "GET /estimate/read/front/seller/progress/*/*": {
+      "body": {
+        "salesMethod": "AUCTION",
+        "meta": {
+          "phase": {
+            "name": "INSPECT_RESERVATION",
+            "description": "평가예약"
+          }
+        },
+        "estimateProDetail": {
+          "sellerId": "tester01",
+          "car": {
+            "estimateId": "1",
+            "reserveId": 101
+          }
+        }
+      }
+    },
+    "GET /estimate/by-seller/vehicle/owner-names/*": {
+      "body": {
+        "ownerNames": [
+          "홍길동"
+        ]
+      }
+    },
+    "POST /estimate-pro/keypad/token": {
+      "body": "mock-keypad-token"
+    },
+    "POST /estimate-pro/keypad/rsa-public-key": {
+      "body": "mock-public-key"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "명의자 1명",
+      "when": "진행상황에서 명의 이전 서류 안내를 위해 들어왔고 차량 명의자가 1명일 때",
+      "note": "진입 주소는 fem 진행상황의 링크(id, temporaryId)와 같습니다. 신청번호는 진행상황 조회 응답의 estimateProDetail.car.estimateId에서 읽습니다(hooks/apply/plus/useBusinessLookUp.ts). 주민등록번호 뒷자리는 보안 키패드 입력이라 \"조회하기\" 이후 단계는 캡처하지 않았습니다."
+    },
+    {
+      "id": "co-owners",
+      "title": "공동명의",
+      "when": "차량 명의자가 2명일 때 (공동명의 안내 노출)",
+      "mocks": {
+        "GET /estimate/by-seller/vehicle/owner-names/*": {
+          "body": {
+            "ownerNames": [
+              "홍길동",
+              "김영희"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-names-fail",
+      "title": "명의자 이름 조회 실패",
+      "when": "명의자 이름 조회 API가 실패했을 때 (이름 칸이 빈 채로 노출)",
+      "mocks": {
+        "GET /estimate/by-seller/vehicle/owner-names/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

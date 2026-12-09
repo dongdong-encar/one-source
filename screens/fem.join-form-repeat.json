@@ -1,0 +1,94 @@
+{
+	"service": "fem",
+	"route": "/join/form/repeat",
+	"entry": "/join/certification?type=repeat",
+	"source": "services/fem/src/pages/join/JoinFormRepeatPage.js",
+	"title": "회원가입 · 반복회원 정보입력",
+	"session": {
+		"join_data": {
+			"terms": {
+				"allTerms": true,
+				"useInfo": true,
+				"adCollection": true,
+				"adReceive": true,
+				"adNoMember": true,
+				"cleanEncarInfo": true
+			},
+			"agreements": [
+				{
+					"agreementType": "USE",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_COLLECTION_INFORMATION",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_RECEIVE_INFORMATION",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_NONMEMBER",
+					"agreed": true
+				},
+				{
+					"agreementType": "CLEAN_ENCAR",
+					"agreed": true
+				}
+			]
+		},
+		"identify_temp_data": {
+			"id": "mock-identity-0001",
+			"name": "홍길동",
+			"birthDate": "1985-01-01",
+			"gender": "MALE",
+			"phoneNumber": "01000000000"
+		}
+	},
+	"mocks": {
+		"POST /user/sign/identity/encoding": {
+			"body": {
+				"encodedData": "mock-encoded"
+			}
+		},
+		"POST /user/sign-up/validations": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "정보를 입력하기 전",
+			"when": "반복회원(개인 판매를 자주 하는 회원) 가입 중 약관 동의와 본인인증을 마치고 회원정보 입력 화면에 처음 들어왔을 때. 이름·생년월일·휴대전화번호는 본인인증 결과로 채워져 고칠 수 없다",
+			"note": "진입: 모바일 본인인증은 외부 사이트를 거쳐 /callback/identify가 sessionStorage identify_temp_data에 인증 결과를 남기고 /join/certification?type=repeat로 돌려보냄(hook/identify/useIdentify.js:82-94). 그 화면이 identify_temp_data를 읽어 POST /user/sign-up/validations(identityKey 중복 확인) 성공 시 identify_data로 옮기고 /join/form/repeat로 이동(containers/join/JoinIdentifyContainer.js:20-25, hook/identify/useIdentify.js:61-72) → 이 저장 값과 약관 동의값(join_data.terms, pages/join/JoinPage.js:38-40)을 미리 넣어 재현. 인증 결과는 GET /user/sign/identity/{id} 응답이며 화면은 name·birthDate·gender·phoneNumber·id만 읽음(containers/join/JoinCommonFormRepeatDealerContainer.js:47-58). 휴대전화번호가 인증값으로 채워져 인증번호 입력칸은 없음(components/join/JoinPhoneCertificationForm/JoinPhoneCertificationForm.js:48, 360). 매매회원(/join/form/dealer)과 같은 컨테이너이며 반복회원은 주소가 필수이고 버튼이 '완료'(같은 파일 :251-254, :602).",
+			"steps": [
+				{
+					"scroll": "#email"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "empty-submit",
+			"title": "필수 항목을 비워 두고 완료를 눌렀을 때 (입력 오류 안내)",
+			"when": "이메일·아이디·비밀번호·주소를 입력하지 않고 '완료'를 눌러 항목별 입력 오류 문구가 뜬 상태",
+			"note": "containers/join/JoinCommonFormRepeatDealerContainer.js:227-259에서 항목별 검사 문구를 세팅(반복회원은 주소 필수 문구 포함)하고 첫 오류(이메일)에 포커스.",
+			"steps": [
+				{
+					"scroll": "#email"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"완료\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

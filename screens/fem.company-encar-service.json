@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/company/encar-service",
+	"source": "services/fem/src/pages/company/EncarServicePage.js",
+	"title": "회사소개 - 서비스 소개",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "회사소개 메뉴의 '서비스 소개'. 엔카 서비스를 소개하는 고정 내용 화면",
+			"note": "API 없음. 내용은 statics/company/EncarServiceStatic.js. 라우트 pages/company/CompanyPage.js."
+		}
+	]
+}

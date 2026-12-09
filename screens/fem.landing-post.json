@@ -1,0 +1,54 @@
+{
+	"service": "fem",
+	"route": "/landing/post",
+	"source": "services/fem/src/pages/landing/PostRedirectPage/index.js",
+	"title": "공유 링크 이동 중 화면",
+	"clock": "paused",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "이동할 주소가 있을 때 · 잠깐 보이는 로딩",
+			"when": "공유된 엔카 링크를 열었을 때 원래 페이지로 넘어가기 전 약 1초간 보이는 'Loading' 화면",
+			"note": "쿼리 t(제목)·pu(PC 주소)·mu(모바일 주소)·d(설명)·i(이미지)로 공유 미리보기 메타를 만들고 1초 뒤 mu(PC면 pu)로 이동(PostRedirectPage.js:13-27). 시계를 멈춰 이동 전 상태를 찍음. 이동 주소는 가짜 값 '/'(실제 공유 링크 값은 확인 못함). API 호출 없음.",
+			"query": {
+				"t": "엔카 공유 링크",
+				"mu": "/",
+				"pu": "/",
+				"d": "엔카에서 확인하세요"
+			},
+			"steps": [
+				{
+					"tick": 500
+				},
+				{
+					"wait": 3000
+				},
+				{
+					"tick": 300
+				},
+				{
+					"wait": 1500
+				}
+			]
+		},
+		{
+			"id": "no-url",
+			"title": "이동할 주소가 없을 때",
+			"when": "주소 정보(mu·pu)가 빠진 공유 링크를 열어 '정보가 없습니다.'만 보이는 상태",
+			"note": "mu·pu 둘 다 없으면 decodeURIComponent(undefined)='undefined' → 이동하지 않고 LoadInfo view=false(PostRedirectPage.js:17,22,42, statics/landing/PostRedirect/LoadInfo.js:22).",
+			"group": "오류·얼럿",
+			"query": {
+				"t": "엔카 공유 링크"
+			},
+			"steps": [
+				{
+					"tick": 500
+				},
+				{
+					"wait": 3000
+				}
+			]
+		}
+	]
+}

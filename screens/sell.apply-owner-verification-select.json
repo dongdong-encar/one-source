@@ -1,0 +1,85 @@
+{
+  "service": "sell",
+  "route": "/apply/owner-verification/select",
+  "source": "services/sell/src/pages/apply/owner-verification/select/index.tsx",
+  "title": "소유주 인증 · 본인/타인 소유 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "serviceType": "self",
+    "successUrl": "/apply/complete?temporaryId=T1&seqnum=1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/owner-auth/*/owner-info/by-seller": {
+      "body": {
+        "ownerName": "홍길동",
+        "userId": "tester01",
+        "carNumber": "12가3456"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "소유주 인증이 필요한 신청 건에서 본인 차량인지 묻는 화면에 처음 들어왔을 때 (다음 버튼 비활성)",
+      "note": "소유주 이름은 getOwnerInfoBySeller 응답의 ownerName입니다(owner-verification/select/index.tsx). 응답 모양: packages/api api-estimate.ts EstimateOwnerAuthResponse."
+    },
+    {
+      "id": "mine",
+      "title": "본인 인증 선택",
+      "when": "'네, 제가 인증할게요'를 골랐을 때 (다음을 누르면 본인 인증 수단 선택으로 이동)",
+      "steps": [
+        {
+          "click": "text=네, 제가 인증할게요"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "title": "소유주에게 요청 선택",
+      "when": "'아니요, 소유주에게 인증 요청할게요'를 골랐을 때 (다음을 누르면 소유주 전화번호 입력으로 이동)",
+      "steps": [
+        {
+          "click": "text=아니요, 소유주에게 인증 요청할게요"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "no-temporary-id",
+      "title": "오류 화면 · 잘못된 접근",
+      "when": "주소에 temporaryId 없이 들어왔을 때",
+      "query": {
+        "temporaryId": ""
+      }
+    }
+  ]
+}

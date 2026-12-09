@@ -1,0 +1,367 @@
+{
+  "service": "fem",
+  "route": "/qa/nps-preview",
+  "entry": "/qa/nps-preview/landing/nps-survey-v3/38",
+  "source": "services/fem/src/pages/qa/NpsSurveyPreviewPage/index.js",
+  "title": "NPS 설문 미리보기 (QA 전용)",
+  "note": "App.js에서 prod/staging 배포에는 라우트가 등록되지 않는 QA 전용 화면. /qa/nps-preview 아래에 실제 설문 경로(/landing/nps-survey*, -v2, -v3)를 같은 모양으로 붙여 실제 설문 페이지를 그대로 그리고, 미리보기 Context로 검증 생략·제출 차단을 켠다(NpsSurveyPreviewPage.js). 경로 없이 열면 뱃지와 버튼만 나와서, NPS 현황 테이블의 '설문 열기' 링크 모양(surveyPreviewLinks.js)대로 v3 설문 38번으로 연다. 설문 응답은 fem.landing-nps-survey-v3-eventId.json 것을 재사용.",
+  "mocks": {
+    "GET /report/satisfaction/survey/events/answers/valid": {
+      "body": {
+        "expired": false,
+        "alreadyAnswered": false
+      }
+    },
+    "GET /report/satisfaction/survey/events/*": {
+      "body": {
+        "id": 38,
+        "title": "CES_플랫폼_차량리스트",
+        "subject": "customerEffortScore-1",
+        "comment": "고객만족도 조사 - 차량리스트",
+        "eventName": "ces-platform-car-list",
+        "eventType": "CES_PLATFORM_CAR_LIST",
+        "createdAt": 1786089576124,
+        "meta": {
+          "scaleMinLabel": "전혀 찾을 수 없었다",
+          "scaleMaxLabel": "한눈에 쉽게 찾았다",
+          "terms": "INTERVIEW",
+          "scaleLabel": "선택해주세요",
+          "pageExist": "TRUE",
+          "cooldownDay": "9999",
+          "scaleMax": "10",
+          "scaleMin": "0"
+        },
+        "pages": [
+          {
+            "id": 15,
+            "pageId": 1,
+            "questions": [
+              {
+                "id": 52,
+                "isEntry": true,
+                "question": "어제 차량을 탐색하실 때 원하는 조건의 차량을 찾기가 얼마나 쉬웠나요?",
+                "questionType": "OBJECTIVE",
+                "pageId": 1,
+                "imagePath": "/common/report/ces/38_survey_list.png",
+                "conditions": [
+                  {
+                    "id": "7e4d9a06",
+                    "answerType": "SCORE_CHOICE",
+                    "hasScale": true,
+                    "score": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7
+                    ],
+                    "hasOption": true,
+                    "options": [
+                      {
+                        "id": 118,
+                        "title": " ",
+                        "sort": 1,
+                        "noteActive": false,
+                        "nextQuestionId": 53
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c5b1f3e8",
+                    "answerType": "SCORE_CHOICE",
+                    "hasScale": true,
+                    "score": [
+                      8,
+                      9,
+                      10
+                    ],
+                    "hasOption": true,
+                    "options": [
+                      {
+                        "id": 119,
+                        "title": " ",
+                        "sort": 1,
+                        "noteActive": false,
+                        "nextQuestionId": 55
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 16,
+            "pageId": 2,
+            "questions": [
+              {
+                "id": 53,
+                "isEntry": false,
+                "question": "원하는 차량을 찾는 데 어떤 점이 아쉬웠는지 알려주세요",
+                "questionType": "OBJECTIVE",
+                "pageId": 2,
+                "imagePath": "/common/report/ces/38_survey_detail.png",
+                "category": "차량정보",
+                "note": "해당하는 항목을 모두 선택해 주세요.",
+                "conditions": [
+                  {
+                    "id": "2d8a7c4f",
+                    "answerType": "MULTIPLE_CHOICE",
+                    "hasScale": false,
+                    "hasOption": true,
+                    "options": [
+                      {
+                        "id": 120,
+                        "title": "시세 대비 가격 판단이 어려웠다",
+                        "sort": 1,
+                        "noteActive": false,
+                        "nextQuestionId": 54
+                      },
+                      {
+                        "id": 121,
+                        "title": "주요 옵션, 사양 정보 등의 파악이 어려웠다",
+                        "sort": 2,
+                        "noteActive": false,
+                        "nextQuestionId": 54
+                      },
+                      {
+                        "id": 122,
+                        "title": "연식, 주행거리 대비 차량 상태 판단이 어려웠다",
+                        "sort": 3,
+                        "noteActive": false,
+                        "nextQuestionId": 54
+                      },
+                      {
+                        "id": 123,
+                        "title": "광고, 스폰서 매물이 섞여 있어 차량 탐색이 어려웠다",
+                        "sort": 4,
+                        "noteActive": false,
+                        "nextQuestionId": 54
+                      },
+                      {
+                        "id": 124,
+                        "title": "기타 (직접입력)",
+                        "sort": 5,
+                        "noteActive": true,
+                        "nextQuestionId": 54,
+                        "notePlaceholder": "예)차량 사진이나 색상 등 외관 정보가 부족했다"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 17,
+            "pageId": 3,
+            "questions": [
+              {
+                "id": 54,
+                "isEntry": false,
+                "question": "차량 탐색을 위한 필터/정렬 기능에서 어떤 점이 아쉬웠는지 알려주세요",
+                "questionType": "OBJECTIVE",
+                "pageId": 3,
+                "imagePath": "/common/report/ces/38_survey_filter.png",
+                "category": "필터/정렬",
+                "note": "해당하는 항목을 모두 선택해 주세요.",
+                "conditions": [
+                  {
+                    "id": "f6c3d80a",
+                    "answerType": "MULTIPLE_CHOICE",
+                    "hasScale": false,
+                    "hasOption": true,
+                    "options": [
+                      {
+                        "id": 125,
+                        "title": "원하는 필터가 없어 원하는 조건으로 차량 탐색이 어려웠다",
+                        "sort": 1,
+                        "noteActive": false
+                      },
+                      {
+                        "id": 126,
+                        "title": "필터가 어디 있는지 찾기가 어려웠다",
+                        "sort": 2,
+                        "noteActive": false
+                      },
+                      {
+                        "id": 127,
+                        "title": "원하는 리스트 정렬 조건이 없어 원하는 순서로 정렬할 수 없었다",
+                        "sort": 3,
+                        "noteActive": false
+                      },
+                      {
+                        "id": 128,
+                        "title": "리스트 정렬 기능을 찾기가 어렵거나 있는지 몰랐다",
+                        "sort": 4,
+                        "noteActive": false
+                      },
+                      {
+                        "id": 129,
+                        "title": "기타 (직접 입력)",
+                        "sort": 5,
+                        "noteActive": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 18,
+            "pageId": 4,
+            "questions": [
+              {
+                "id": 55,
+                "isEntry": false,
+                "question": "차량 선택에 도움이 된 정보는 무엇인가요?",
+                "questionType": "OBJECTIVE",
+                "pageId": 4,
+                "imagePath": "/common/report/ces/38_survey_detail.png",
+                "category": "차량정보",
+                "note": "해당하는 항목을 모두 선택해 주세요.",
+                "conditions": [
+                  {
+                    "id": "1e5b8f2c",
+                    "answerType": "MULTIPLE_CHOICE",
+                    "hasScale": false,
+                    "hasOption": true,
+                    "options": [
+                      {
+                        "id": 130,
+                        "title": "차량 가격(3,200만원)이 한눈에 보였다",
+                        "sort": 1,
+                        "noteActive": false,
+                        "nextQuestionId": 56
+                      },
+                      {
+                        "id": 131,
+                        "title": "연식, 주행거리 등 차량의 기본 정보를 바로 확인하기 쉬웠다",
+                        "sort": 2,
+                        "noteActive": false,
+                        "nextQuestionId": 56
+                      },
+                      {
+                        "id": 132,
+                        "title": "진단 등급 정보(엔카진단++)로 차량 상태를 확인할 수 있었다",
+                        "sort": 3,
+                        "noteActive": false,
+                        "nextQuestionId": 56
+                      },
+                      {
+                        "id": 133,
+                        "title": "주요 옵션과 차량 특징(배터리 PASS, 집앞배송 등)이 키워드로 확인하기 쉽게 표시되어 있었다",
+                        "sort": 4,
+                        "noteActive": false,
+                        "nextQuestionId": 56
+                      },
+                      {
+                        "id": 134,
+                        "title": "기타 (직접 입력)",
+                        "sort": 5,
+                        "noteActive": true,
+                        "nextQuestionId": 56,
+                        "notePlaceholder": "예)차량 사진이나 색상 등 외관 정보가 정확했다"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 19,
+            "pageId": 5,
+            "questions": [
+              {
+                "id": 56,
+                "isEntry": false,
+                "question": "원하는 차량을 찾을 때 필터/정렬에서 편리했던 점은 무엇인가요?",
+                "questionType": "OBJECTIVE",
+                "pageId": 5,
+                "imagePath": "/common/report/ces/38_survey_filter.png",
+                "category": "필터/정렬",
+                "note": "해당하는 항목을 모두 선택해 주세요.",
+                "conditions": [
+                  {
+                    "id": "4a7d3e91",
+                    "answerType": "MULTIPLE_CHOICE",
+                    "hasScale": false,
+                    "hasOption": true,
+                    "options": [
+                      {
+                        "id": 135,
+                        "title": "필터를 통해 원하는 조건(연식, 주행거리 등)으로 매물을 좁힐 수 있었다",
+                        "sort": 1,
+                        "noteActive": false
+                      },
+                      {
+                        "id": 136,
+                        "title": "필터 버튼의 위치를 찾기 쉬웠다",
+                        "sort": 2,
+                        "noteActive": false
+                      },
+                      {
+                        "id": 137,
+                        "title": "리스트 정렬 기능을 통해 원하는 순서(가격순, 연식순 등)으로 정렬할 수 있었다",
+                        "sort": 3,
+                        "noteActive": false
+                      },
+                      {
+                        "id": 138,
+                        "title": "리스트 정렬 버튼의 위치를 찾기 쉬웠다",
+                        "sort": 4,
+                        "noteActive": false
+                      },
+                      {
+                        "id": 139,
+                        "title": "기타 (직접 입력)",
+                        "sort": 5,
+                        "noteActive": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "templateViewType": "CARD"
+      }
+    },
+    "IMAGE /common/report/ces/38_survey_detail.png": {
+      "label": "설문 설명 이미지"
+    },
+    "IMAGE /common/report/ces/38_survey_filter.png": {
+      "label": "설문 설명 이미지"
+    },
+    "IMAGE /common/report/ces/38_survey_list.png": {
+      "label": "설문 설명 이미지"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "설문 미리보기 (v3 설문)",
+      "when": "개발·QA 환경에서 NPS 현황 테이블의 '설문 열기'로 설문을 미리 볼 때. 위에 '미리보기 · 제출 안 됨' 뱃지, 아래에 화면 편집·데이터 편집 버튼이 붙는다"
+    },
+    {
+      "id": "data-editor",
+      "title": "설문지 데이터 편집기 열림",
+      "when": "'설문지 데이터 편집'을 누르면 설문 화면 옆(좁은 화면에서는 아래)에 설문지 JSON 편집기가 열린다",
+      "note": "NpsSurveyPreviewPage.js isEditorOpen → NpsSurveyDataEditor(lazy). 360 폭에서는 위아래로 나뉜다.",
+      "steps": [
+        {
+          "click": "button:has-text(\"설문지 데이터 편집\")"
+        },
+        {
+          "wait": 2500
+        }
+      ]
+    }
+  ]
+}

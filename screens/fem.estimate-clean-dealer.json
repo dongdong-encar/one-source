@@ -1,0 +1,125 @@
+{
+  "service": "fem",
+  "route": "/estimate/clean-dealer",
+  "source": "services/fem/src/pages/estimate/CleanDealerPage/index.js",
+  "title": "비교견적 제휴딜러 · 엔카 감가보상 딜러 신청",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "GET /estimate/user/dealer": {
+      "body": {
+        "goodDealerStatus": {
+          "code": "TARGET_SELECTED"
+        }
+      }
+    },
+    "GET /m.encar.com/all@Top3": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "감가보상 딜러 대상자 안내·약관",
+      "when": "감가보상 딜러 대상자로 선정된 제휴딜러가 신청 안내 문자의 링크로 들어온 경우. 축하 안내, 약관 동의, 신청하기 버튼이 나온다",
+      "note": "로그인 필요(Layout checkAuth unAuthToLogin). 들어오면 GET /estimate/user/dealer?dealerId={로그인 id}(api/api-gateway/api-estimate.js:18)로 딜러 정보를 받아 goodDealerStatus.code만 본다(containers/estimate/CleanDealerContainer.js). 코드 값은 constants/estimate.js CLEANDEALER_REQUEST_STATUS. 화면의 딜러 이름은 로그인 사용자 이름(GET /user/v2/me/details name). 광고 호출(RealMedia all@Top3)은 빈 응답으로 막음. 대상자 선정 상태(TARGET_SELECTED)."
+    },
+    {
+      "id": "terms-required",
+      "title": "얼럿 · 약관 동의 필요",
+      "when": "약관에 동의하지 않고 '엔카 감가보상 딜러 신청하기'를 누른 경우",
+      "note": "components/estimate/CleanDealerTerms/CleanDealerTerms.js handleClick.",
+      "alert": "show",
+      "steps": [
+        {
+          "click": "button:has-text(\"엔카 감가보상 딜러 신청하기\")"
+        }
+      ]
+    },
+    {
+      "id": "already-applied",
+      "title": "얼럿 · 이미 신청 완료",
+      "when": "이미 신청을 마친 딜러가 약관 동의 후 신청하기를 다시 누른 경우",
+      "note": "신청 버튼을 누르면 딜러 정보를 다시 받아 TARGET_SELECTED가 아니면 이 얼럿(CleanDealerContainer.js handleRequest). 신청 상태(APPLICATION)로 둠. 약관 동의 체크박스 id premiumDealerTermsAgree.",
+      "alert": "show",
+      "mocks": {
+        "GET /estimate/user/dealer": {
+          "body": {
+            "goodDealerStatus": {
+              "code": "APPLICATION"
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "label[for=\"premiumDealerTermsAgree\"]"
+        },
+        {
+          "click": "button:has-text(\"엔카 감가보상 딜러 신청하기\")"
+        }
+      ]
+    },
+    {
+      "id": "not-target",
+      "title": "얼럿 · 대상자가 아님",
+      "when": "감가보상 딜러 대상자가 아닌 회원이 이 주소로 들어온 경우. 확인 후 비교견적 홈으로 이동한다",
+      "note": "딜러 정보에 goodDealerStatus가 없으면 '대상자가 아닙니다.' 얼럿 후 /estimate로 이동(카카오 인앱은 창 닫기).",
+      "alert": "show",
+      "mocks": {
+        "GET /estimate/user/dealer": {
+          "body": {}
+        }
+      }
+    }
+  ]
+}

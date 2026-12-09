@@ -1,0 +1,42 @@
+{
+	"service": "fem",
+	"route": "/landing/nps-survey-v2",
+	"source": "services/fem/src/pages/landing/NpsSurveyV2Page/index.js",
+	"title": "롱텀 만족도 설문 (카드형 v2, 설문 번호 없는 주소)",
+	"mocks": {
+		"GET /report/satisfaction/survey/events/answers/valid": {
+			"body": {
+				"expired": false,
+				"alreadyAnswered": false
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "설문 링크 정보 없이 열었을 때",
+			"when": "설문 발송 키(deliveryKey) 없이 주소만 열었을 때 '유효한 접근이 아닙니다.' 얼럿이 뜬다(확인 후 홈으로 이동)",
+			"note": "eventId 없으면 DEFAULT_EVENT_ID '1'(constants/npsSurvey.js:22). deliveryKey 없으면 INVALID_ACCESS 얼럿 → push('/') (NpsSurveyV2Page.js:31-34). 정상 설문 화면은 넣지 않음: eventId 1 설문지는 pages 구조(v3)라 v2에서 questions를 읽지 못한다(qa/NpsTablePage/surveyPreviewLinks.js:4-6, NpsSurveyV2/NpsSurvey.js:45). 정상 화면은 fem.landing-nps-survey-v2-eventId.json 참고.",
+			"alert": "show"
+		},
+		{
+			"id": "expired",
+			"title": "만료된 설문 링크",
+			"when": "응답 기한이 지난 설문 링크를 열었을 때 '설문이 만료되었습니다.' 얼럿이 뜬다",
+			"note": "valid expired=true (api-report.ts:56-61, NpsSurveyV2Page.js:49-52). 설문 조회 전에 끝난다.",
+			"group": "오류·얼럿",
+			"alert": "show",
+			"query": {
+				"deliveryKey": "mock-delivery-key"
+			},
+			"mocks": {
+				"GET /report/satisfaction/survey/events/answers/valid": {
+					"body": {
+						"expired": true,
+						"alreadyAnswered": false
+					}
+				}
+			}
+		}
+	]
+}

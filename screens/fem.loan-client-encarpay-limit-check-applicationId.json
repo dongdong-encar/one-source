@@ -1,0 +1,224 @@
+{
+  "service": "fem",
+  "route": "/loan/client/encarpay-limit-check/[applicationId]",
+  "source": "services/fem/src/pages/lo/ClientEncarpayLimitCheckPage/index.js",
+  "title": "엔카페이 한도조회 결과",
+  "entry": "/encar-pay/callback",
+  "query": {
+    "applicationId": "7001",
+    "inflow": "MOBILE_ENCAR_PAY",
+    "financialCompany": "HYUNDAICAPITAL"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "GET /encar-pay/applications/*": {
+      "body": {
+        "id": 7001,
+        "inflow": "MOBILE_ENCAR_PAY",
+        "financialCompany": "HYUNDAICAPITAL",
+        "financialCompanyName": "현대캐피탈",
+        "interestRate": 5.9,
+        "judgement": {
+          "id": 8001,
+          "status": "APPROVE"
+        },
+        "hyundaiCapitalJudgement": {
+          "id": 9001,
+          "carMaximumLimit": 30000000,
+          "status": "APPROVE",
+          "createdAt": "2026-12-01T10:00:00"
+        },
+        "baseInterestRates": [
+          {
+            "financialCompany": "JBCAPITAL",
+            "financialCompanyName": "JB우리캐피탈",
+            "interestRate": 6.5
+          },
+          {
+            "financialCompany": "BNKCAPITAL",
+            "financialCompanyName": "BNK캐피탈",
+            "interestRate": 6.9
+          }
+        ],
+        "client": {
+          "name": "홍길동"
+        },
+        "car": {
+          "carId": 10000001,
+          "modelNm": "그랜저",
+          "price": 2500
+        }
+      }
+    },
+    "GET /loan/v2/hyundai-capital/judgements/*/vehicles/credit-limit": {
+      "body": {}
+    },
+    "GET /v1/readside/vehicles": {
+      "body": [
+        {
+          "vehicleId": 10000001,
+          "category": {
+            "modelName": "그랜저 IG",
+            "gradeName": "가솔린 2.4",
+            "gradeDetailName": "프리미엄"
+          },
+          "photos": [
+            {
+              "code": "001",
+              "path": "/mock/car-1.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    "IMAGE /mock/car-1.jpg": {
+      "label": "차량 사진"
+    },
+    "POST /ab/v2/tester/bucketing": {
+      "body": {
+        "type": "A",
+        "status": "ONGOING",
+        "allocated": true,
+        "properties": {}
+      }
+    },
+    "POST /encar-pay/judgements/*/notes": {
+      "body": {}
+    },
+    "POST /encar-pay/applications/*/transfer": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "한도조회 승인 · 전액 할부 가능",
+      "when": "엔카페이 한도조회(현대캐피탈)에서 승인되어, 차량 가격 전액을 할부로 살 수 있다는 결과와 금융사별 금리·월 납입금 계산기, '지금 상담 신청하기' 버튼이 보이는 상태",
+      "steps": [
+        {
+          "scroll": "button:has-text(\"지금 상담 신청하기\")"
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "note": "진입: 실제 흐름대로 /encar-pay/callback?applicationId&inflow=MOBILE_ENCAR_PAY&financialCompany=HYUNDAICAPITAL로 열면 콜백(pages/encarpay/EncarpayCallbackPage.js)이 GET /encar-pay/applications/{id}를 store(store/modules/encarpay/apply.js:139)에 넣고 한도조회 대기 화면(containers/encarpay/EncarpayLimitContainer.js)이 GET /loan/v2/hyundai-capital/judgements/{id}/vehicles/credit-limit(응답 안 읽음) 뒤 이 화면으로 replace한다. 이 화면은 store에 신청 정보가 없으면 '잘못된 접근입니다' 후 홈으로 감(containers/lo/ClientEncarpayLimitCheckContainer.js). 컨테이너가 신청 정보를 다시 읽고 car.carId로 GET /v1/readside/vehicles(category·photos code 001)를 부름. 화면(components/lo/ClientEncarpayLimitCheck)은 client.name, car.modelNm/price(만원), hyundaiCapitalJudgement.carMaximumLimit(전액 여부 = 한도 - 가격 >= 0), interestRate + baseInterestRates(금리 낮은 순)를 읽음. 승인이고 일반 유입이면 금융 혜택 도우미 AB(POST /ab/v2/tester/bucketing)를 조회해 A(미노출)로 응답. 금융사·금리·차량 값은 fem.home-service-encarloan-limit-result.json에서 가져온 지어낸 값. 로그인 쿠키·GET /site·GET /user/v2/me/details는 fem.encar-pay-limit-applicationId.json과 같음."
+    },
+    {
+      "id": "counsel-success",
+      "title": "상담 신청 완료",
+      "when": "승인 결과에서 '지금 상담 신청하기'를 눌러 할부 상담이 접수된 뒤 '엔카 전용 할부 상품 상담이 신청되었습니다' 안내가 보이는 상태",
+      "steps": [
+        {
+          "click": "button:has-text(\"지금 상담 신청하기\")"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "note": "COUNSEL_FOR_MOBILE_ENCARPAY: 비고 POST /encar-pay/judgements/{id}/notes(packages/api/src/common/server/loan.ts:41) → 이관 POST /encar-pay/applications/{id}/transfer(packages/api/src/common/api-gateway/encar-loan.ts:64, transferredLoan2ApplicationId만 읽음) 성공 시 PageStatus SUCCESS(ClientEncarpayLimitCheckPage.js). 완료 화면에서 띄우는 엔카 설문(EncarSurvey)은 외부 스크립트라 찍히지 않을 수 있음."
+    },
+    {
+      "id": "reject",
+      "title": "한도조회 부결 · 제휴 대출 안내",
+      "when": "한도조회 결과 승인되지 않아 엔카 할부 대신 제휴 대출(웰컴저축은행)을 안내받는 상태",
+      "mocks": {
+        "GET /encar-pay/applications/*": {
+          "body": {
+            "id": 7001,
+            "inflow": "MOBILE_ENCAR_PAY",
+            "financialCompany": "HYUNDAICAPITAL",
+            "financialCompanyName": "현대캐피탈",
+            "interestRate": 5.9,
+            "judgement": {
+              "id": 8001,
+              "status": "REJECT"
+            },
+            "hyundaiCapitalJudgement": {
+              "id": 9001,
+              "carMaximumLimit": 30000000,
+              "status": "REJECT",
+              "createdAt": "2026-12-01T10:00:00"
+            },
+            "baseInterestRates": [
+              {
+                "financialCompany": "JBCAPITAL",
+                "financialCompanyName": "JB우리캐피탈",
+                "interestRate": 6.5
+              },
+              {
+                "financialCompany": "BNKCAPITAL",
+                "financialCompanyName": "BNK캐피탈",
+                "interestRate": 6.9
+              }
+            ],
+            "client": {
+              "name": "홍길동"
+            },
+            "car": {
+              "carId": 10000001,
+              "modelNm": "그랜저",
+              "price": 2500
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 1000
+        }
+      ],
+      "note": "judgement.status가 APPROVE가 아니면(또는 interestRate 0) ClientEncarpayUnavailable(components/lo/ClientEncarpayUnavailable)을 보여 줌. 부결 상태 값 'REJECT'는 fem.home-service-encarloan-limit-result.json 노트(REJECT면 이 화면으로 넘어감)를 따름. 한도조회 대기 화면은 상태와 상관없이 MOBILE_ENCAR_PAY면 이 화면으로 넘김(EncarpayLimitContainer.js handleRedirect)."
+    }
+  ]
+}

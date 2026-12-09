@@ -1,0 +1,109 @@
+{
+  "service": "fem",
+  "route": "/my/withdraw/terms",
+  "source": "services/fem/src/pages/my/withdraw/MyWithdrawTermsPage.js",
+  "title": "회원탈퇴 · 탈퇴 전 유의사항 동의",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "name": "홍길동",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "hasPassword": true,
+        "socials": [],
+        "phone": "01000000000"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "본인인증을 마친 회원이 처음 들어왔을 때",
+      "when": "로그인한 회원(소셜 연동 없음, 본인인증 완료)이 회원탈퇴를 시작한 직후. 동의 체크 전이라 '다음'이 눌리지 않는다",
+      "note": "로그인 판정: Layout checkAuth → GET /site(siteUser), 쿠키 X-Auth-Token-Encar. 탈퇴 진행 데이터(sessionStorage withdraw_data)는 ENID_ACCESS_TOKEN의 user.id로 소유자를 확인한다(hook/my/withdraw/useWithdrawData.js). GET /user/v2/me/details에서 읽는 필드: name, hasPassword, socials[].socialSite, identified, grade, phone (containers/my/withdraw/MyWithdrawTermsContainer.js initPage, store/modules/auth.js GET_USER_INFO). 회원 정보 조회가 실패하면 브라우저 기본 얼럿('사용자정보를 불러오지 못했습니다.')이 뜨는데 캡처 도구로는 찍지 않았다."
+    },
+    {
+      "id": "agreed",
+      "title": "유의사항 끝까지 읽고 동의에 체크했을 때",
+      "when": "본인인증 회원이 아래로 내려 '탈퇴 유예 기간 7일' 안내까지 보고 동의에 체크해 '다음'이 켜진 상태",
+      "note": "'탈퇴 신청 후 탈퇴 유예 기간 7일 운영' 항목과 '클린엔카 규정보기' 링크는 본인인증 회원(identified=true)에게만 보인다(components/my/withdraw/WithdrawTermsContent/WithdrawTermsContent.js).",
+      "steps": [
+        {
+          "scroll": "a:has-text(\"클린엔카 규정보기\")"
+        },
+        {
+          "click": "#withdrawAgree"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "unidentified",
+      "title": "본인인증을 하지 않은 회원일 때 (유예 기간 안내 없음)",
+      "when": "본인인증을 하지 않은 회원이 유의사항을 끝까지 내린 상태. 7일 유예 기간 항목이 빠지고 탈퇴가 즉시 처리되는 회원이다",
+      "note": "identified=false이면 gracePeriod 항목이 빠진다(WithdrawTermsContent.js filteredTerms).",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "body": {
+            "id": "mockuser",
+            "name": "홍길동",
+            "grade": "INDIVIDUAL",
+            "identified": false,
+            "hasPassword": true,
+            "socials": [],
+            "phone": "01000000000"
+          }
+        }
+      },
+      "steps": [
+        {
+          "scroll": "h3:has-text(\"소셜 계정 연동 자동 해지\")"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "sns-multi-modal",
+      "title": "모달 · SNS 계정이 2개 이상 연결돼 있을 때",
+      "when": "카카오와 네이버처럼 SNS 계정을 두 개 이상 연결한 회원이 들어온 경우. 하나만 남기고 해제해야 탈퇴를 진행할 수 있다는 안내가 뜬다",
+      "note": "socials 길이가 2 이상이면 모달이 열린다(MyWithdrawTermsContainer.js initPage). 'SNS 연결 해제하기'를 누르면 /my/info/update?scrollTo=snsConnection 으로 이동.",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "body": {
+            "id": "mockuser",
+            "name": "홍길동",
+            "grade": "INDIVIDUAL",
+            "identified": true,
+            "hasPassword": true,
+            "socials": [
+              {
+                "socialSite": "KAKAO"
+              },
+              {
+                "socialSite": "NAVER"
+              }
+            ],
+            "phone": "01000000000"
+          }
+        }
+      }
+    }
+  ]
+}

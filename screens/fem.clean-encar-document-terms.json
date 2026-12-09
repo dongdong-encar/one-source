@@ -1,0 +1,27 @@
+{
+  "service": "fem",
+  "route": "/clean-encar/document/terms",
+  "source": "services/fem/src/pages/cleanEncar/DocumentTermsPage.js",
+  "title": "서류 등록 개인정보 수집 및 이용 동의",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "차량정보수정 업무의 동의 내용",
+      "when": "서류 등록 요청의 동의 바텀시트에서 '개인정보 수집 및 이용 동의' 내용 보기를 눌러 새 창으로 열린 화면. 요청 업무가 '차량정보수정'일 때",
+      "note": "쿼리 requestType 값에 따라 수집 항목·목적 문구가 달라진다(statics/policy/CleanEncarDocument/DocumentTerms.js TERMS_BY_REQUEST_TYPE). requestType이 없거나 모르는 값이면 본문이 비어 보인다. 로그인 불필요."
+    },
+    {
+      "id": "etc",
+      "title": "기타 업무의 동의 내용",
+      "when": "요청 업무가 '기타'일 때. 수집하는 서류 종류가 길게 나열된다",
+      "group": "상태",
+      "query": {
+        "requestType": "ETC"
+      }
+    }
+  ],
+  "query": {
+    "requestType": "CAR_INFO_UPDATE"
+  }
+}

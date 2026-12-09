@@ -1,0 +1,33 @@
+{
+	"service": "fem",
+	"route": "/account/find/id",
+	"source": "services/fem/src/pages/accountManagement/Id/EmailAuthorization/index.js",
+	"title": "아이디 찾기 · 이메일 인증 (이름·이메일 입력)",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "아이디 찾기에서 '이메일 인증'을 골라 들어온 직후, 아직 아무것도 입력하지 않은 상태"
+		},
+		{
+			"id": "filled",
+			"title": "이름과 이메일을 입력한 상태",
+			"when": "가입할 때 등록한 이름과 이메일을 입력하고 '확인'을 누르기 직전",
+			"steps": [
+				{
+					"fill": [
+						"#name",
+						"홍길동"
+					]
+				},
+				{
+					"fill": [
+						"#email",
+						"hong@example.com"
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+  "service": "fem",
+  "route": "/meetgo/walk-in/intro",
+  "source": "services/fem/src/pages/meetgo/reservation/WalkInReservationIntroPage.js",
+  "title": "믿고 방문예약 진입 (경유 화면)",
+  "alert": "show",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "잘못된 접근 얼럿",
+      "when": "차량 번호(carId) 없이 이 주소로 들어왔을 때. 정상 진입이면 화면 없이 바로 방문 예약 날짜 선택 화면으로 넘어간다",
+      "group": "오류·얼럿",
+      "note": "WalkInReservationIntroPage.js 31~35행: carId 쿼리가 없으면 alert('잘못된 접근입니다.') 후 창 닫기. carId가 있으면 차량 조회 뒤 /meetgo/reservation/date?carId= 로 replace(56~57행)라 머무는 화면이 없다."
+    }
+  ]
+}

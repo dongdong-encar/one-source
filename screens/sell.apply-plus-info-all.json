@@ -1,0 +1,680 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/info-all",
+  "source": "services/sell/src/pages/apply/plus/info-all/index.tsx",
+  "title": "믿고+ 신청 · 차량정보 (원페이지)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/vehicle/*/detail": {
+      "body": {
+        "mileage": 45200,
+        "mileageCheckDate": "2026-09-14"
+      }
+    },
+    "GET /estimate/read/common/v2/code": {
+      "body": {
+        "colors": [
+          {
+            "code": "WHITE",
+            "displayName": "흰색",
+            "hex": [
+              "#FFFFFF"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "BLACK",
+            "displayName": "검정색",
+            "hex": [
+              "#111111"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "SILVER",
+            "displayName": "은색",
+            "hex": [
+              "#C0C0C0"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "direct_input",
+            "displayName": "직접입력",
+            "hex": [],
+            "type": "COLOR"
+          }
+        ],
+        "seatColors": [
+          {
+            "code": "SEAT_BLACK",
+            "displayName": "블랙",
+            "hex": [
+              "#111111"
+            ],
+            "type": "SEAT_COLOR"
+          },
+          {
+            "code": "SEAT_BEIGE",
+            "displayName": "베이지",
+            "hex": [
+              "#D8C7A8"
+            ],
+            "type": "SEAT_COLOR"
+          }
+        ]
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "warning-sheet",
+      "title": "첫 진입 · 유의사항 바텀시트",
+      "when": "화면에 들어오면 항상 먼저 뜸"
+    },
+    {
+      "id": "empty",
+      "title": "입력 전",
+      "when": "유의사항을 닫았고 저장된 값이 없을 때 (다음 버튼 비활성)",
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "empty-vehicle",
+      "title": "입력 전 · 차량 정보 영역",
+      "when": "같은 화면의 아래쪽 (주행거리·외장 색상·내장 색상)",
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scroll": "#btns_color_outer"
+        }
+      ]
+    },
+    {
+      "id": "filled",
+      "title": "모두 입력됨",
+      "when": "타사 견적가·희망가·거래 지역·주행거리·색상이 모두 저장돼 있을 때 (다음 버튼 활성)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "thirdEstimatePrice": 2350,
+            "hopePrice": 2400,
+            "hasHopePriceInput": true,
+            "drivenDistance": "46000",
+            "vehicleOption": {
+              "color": "흰색",
+              "seatColorCode": "SEAT_BLACK"
+            },
+            "sidoName": "서울특별시",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "filled-vehicle",
+      "title": "모두 입력됨 · 차량 정보 영역",
+      "when": "같은 화면의 아래쪽 (주행거리 46,000km, 흰색, 블랙)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "thirdEstimatePrice": 2350,
+            "hopePrice": 2400,
+            "hasHopePriceInput": true,
+            "drivenDistance": "46000",
+            "vehicleOption": {
+              "color": "흰색",
+              "seatColorCode": "SEAT_BLACK"
+            },
+            "sidoName": "서울특별시",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scroll": "#btns_color_outer"
+        }
+      ]
+    },
+    {
+      "id": "ai-price",
+      "title": "AI 인식 견적가",
+      "when": "AI 심사가 견적서에서 금액을 읽어낸 경우 (타사 견적가 입력란 대신 금액 표시)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "thirdEstimatePrice": 2350,
+            "hopePrice": 2400,
+            "hasHopePriceInput": true,
+            "drivenDistance": "46000",
+            "vehicleOption": {
+              "color": "흰색",
+              "seatColorCode": "SEAT_BLACK"
+            },
+            "sidoName": "서울특별시",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "plusEstimateAiAnalyze": {
+              "price": 2350,
+              "resultType": "VALID"
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "hope-any",
+      "title": "희망가 · 기존 견적가보다 높으면 상관없어요",
+      "when": "희망가 레이어에서 금액 대신 '상관없어요'를 골랐을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "thirdEstimatePrice": 2350,
+            "hopePrice": null,
+            "hasHopePriceInput": true,
+            "drivenDistance": "46000",
+            "vehicleOption": {
+              "color": "흰색",
+              "seatColorCode": "SEAT_BLACK"
+            },
+            "sidoName": "서울특별시",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "hope-high",
+      "title": "희망가 · 타사 견적가보다 많이 높음",
+      "when": "저장된 희망가가 타사 견적가 대비 높은 구간일 때 (안내 문구)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "thirdEstimatePrice": 2350,
+            "hopePrice": 3000,
+            "hasHopePriceInput": true,
+            "drivenDistance": "46000",
+            "vehicleOption": {
+              "color": "흰색",
+              "seatColorCode": "SEAT_BLACK"
+            },
+            "sidoName": "서울특별시",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "price-required",
+      "title": "입력 오류 · 타사 견적가 비움",
+      "when": "타사 견적가를 입력했다가 지웠을 때",
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "fill": [
+            "#third_estimate_price",
+            "1"
+          ]
+        },
+        {
+          "fill": [
+            "#third_estimate_price",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mileage-below",
+      "title": "입력 오류 · 주행거리가 조회값보다 작음",
+      "when": "조회된 주행거리(45,200km)보다 작은 값을 입력했을 때",
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "fill": [
+            "#mileage",
+            "30000"
+          ]
+        },
+        {
+          "scroll": "#mileage"
+        }
+      ]
+    },
+    {
+      "id": "mileage-date-sheet",
+      "title": "바텀시트 · 날짜 기준 주행거리란?",
+      "when": "기준 주행거리 옆 물음표를 눌렀을 때",
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "[class*=\"question_mark\"]"
+        }
+      ]
+    },
+    {
+      "id": "wish-price-missing",
+      "title": "얼럿 · 타사 견적가를 입력해 주세요",
+      "when": "타사 견적가 없이 희망가 '입력하기'를 눌렀을 때",
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=입력하기"
+        }
+      ]
+    },
+    {
+      "id": "wish-price-sheet",
+      "title": "희망가 레이어 · 희망가 선택",
+      "when": "타사 견적가(2,350만원)가 있는 상태에서 희망가 '입력하기'를 눌렀을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "thirdEstimatePrice": 2350
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=입력하기"
+        }
+      ]
+    },
+    {
+      "id": "wish-price-direct",
+      "title": "희망가 레이어 · 직접 입력",
+      "when": "희망가 레이어에서 직접 입력 탭에 2,500만원을 넣었을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "thirdEstimatePrice": 2350
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=입력하기"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "button:text-is(\"직접 입력\")"
+        },
+        {
+          "fill": [
+            "#userInputPrice",
+            "2500"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "address-layer",
+      "title": "거래 지역 선택 레이어",
+      "when": "거래 지역 '지역 선택 필수'를 눌렀을 때",
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=지역 선택 필수"
+        }
+      ],
+      "mocks": {
+        "GET /location/code/sido": {
+          "body": [
+            {
+              "sidoCd": "SD001",
+              "sidoNm": "서울"
+            },
+            {
+              "sidoCd": "SD002",
+              "sidoNm": "경기"
+            },
+            {
+              "sidoCd": "SD003",
+              "sidoNm": "부산"
+            }
+          ]
+        },
+        "GET /location/code/sigungu": {
+          "body": [
+            {
+              "sidoCd": "SD001",
+              "sidoNm": "서울",
+              "sigunguCd": "SG001",
+              "sigunguNm": "강남구"
+            },
+            {
+              "sidoCd": "SD001",
+              "sidoNm": "서울",
+              "sigunguCd": "SG002",
+              "sigunguNm": "서초구"
+            },
+            {
+              "sidoCd": "SD001",
+              "sidoNm": "서울",
+              "sigunguCd": "SG003",
+              "sigunguNm": "송파구"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "custom-color",
+      "title": "외장 색상 · 직접입력",
+      "when": "외장 색상이 목록에 없는 값으로 저장돼 있을 때 (세부 색상 입력란 노출)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "thirdEstimatePrice": 2350,
+            "hopePrice": 2400,
+            "hasHopePriceInput": true,
+            "drivenDistance": "46000",
+            "vehicleOption": {
+              "color": "직접입력",
+              "customColor": "펄 화이트",
+              "seatColorCode": "SEAT_BLACK"
+            },
+            "sidoName": "서울특별시",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scroll": "#btns_color_outer"
+        }
+      ]
+    },
+    {
+      "id": "save-ok",
+      "title": "토스트 · 저장되었어요",
+      "when": "색상을 눌러 저장에 성공했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "thirdEstimatePrice": 2350,
+            "hopePrice": 2400,
+            "hasHopePriceInput": true,
+            "drivenDistance": "46000",
+            "vehicleOption": {
+              "color": "흰색",
+              "seatColorCode": "SEAT_BLACK"
+            },
+            "sidoName": "서울특별시",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001"
+          }
+        },
+        "PUT /estimate/inquiry/temporary": {
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "#btn_BLACK"
+        }
+      ]
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 저장 실패",
+      "when": "색상을 눌렀는데 저장 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "thirdEstimatePrice": 2350,
+            "hopePrice": 2400,
+            "hasHopePriceInput": true,
+            "drivenDistance": "46000",
+            "vehicleOption": {
+              "color": "흰색",
+              "seatColorCode": "SEAT_BLACK"
+            },
+            "sidoName": "서울특별시",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001"
+          }
+        },
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "#btn_BLACK"
+        }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "회원 신청건 여부 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+          "status": 500
+        }
+      }
+    },
+    {
+      "id": "already-applied",
+      "title": "얼럿 · 이미 신청 완료",
+      "when": "신청이 끝난 건으로 재진입했을 때 (신청 퍼널 공통)",
+      "mocks": {
+        "GET /estimate/*/registration-possibility": {
+          "body": false
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "note": "실제로 들어오면 유의사항 바텀시트가 이 얼럿 위에 먼저 보입니다. 얼럿을 보이려고 바텀시트를 닫고 찍었습니다."
+    }
+  ]
+}

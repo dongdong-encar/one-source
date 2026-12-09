@@ -1,0 +1,171 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/instant/complete",
+  "source": "services/sell/src/pages/apply/plus/instant/complete/index.tsx",
+  "title": "인스턴트오퍼 · 판매 완료",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "thirdEstimatePrice": 2350,
+        "hopePrice": 2400,
+        "hasHopePriceInput": true,
+        "drivenDistance": "46000",
+        "vehicleOption": {
+          "color": "흰색",
+          "seatColorCode": "SEAT_BLACK"
+        },
+        "sidoName": "서울특별시",
+        "sigunguName": "강남구",
+        "sidoCode": "SD001",
+        "sigunguCode": "SG001",
+        "instantOfferPrice": 2450
+      }
+    },
+    "GET /estimate/vehicle/*/detail": {
+      "body": {
+        "mileage": 45200,
+        "mileageCheckDate": "2026-09-14"
+      }
+    },
+    "GET /estimate/read/common/v2/code": {
+      "body": {
+        "colors": [
+          {
+            "code": "WHITE",
+            "displayName": "흰색",
+            "hex": [
+              "#FFFFFF"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "BLACK",
+            "displayName": "검정색",
+            "hex": [
+              "#111111"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "SILVER",
+            "displayName": "은색",
+            "hex": [
+              "#C0C0C0"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "direct_input",
+            "displayName": "직접입력",
+            "hex": [],
+            "type": "COLOR"
+          }
+        ],
+        "seatColors": [
+          {
+            "code": "SEAT_BLACK",
+            "displayName": "블랙",
+            "hex": [
+              "#111111"
+            ],
+            "type": "SEAT_COLOR"
+          },
+          {
+            "code": "SEAT_BEIGE",
+            "displayName": "베이지",
+            "hex": [
+              "#D8C7A8"
+            ],
+            "type": "SEAT_COLOR"
+          }
+        ]
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/instant-offer/availability": {
+      "body": {
+        "isInstantOfferAvailable": true,
+        "instantOfferPrice": 2450
+      }
+    },
+    "GET /estimate/inquiry/seller": {
+      "body": "U1"
+    },
+    "GET /estimate/read/front/seller/delivery/*": {
+      "body": {
+        "isCompleted": true,
+        "basicAddress": "서울 중구 통일로 16길",
+        "detailAddress": "A타워 18층",
+        "dealerAddress": "서울 중구 통일로 16길 A타워 18층",
+        "visitAt": "2026-12-10 13:00:00",
+        "accountHolder": "홍길동",
+        "bankName": "국민은행",
+        "accountNumber": "12345678901234",
+        "sidoCode": "SD008"
+      }
+    },
+    "GET /estimate/by-seller/vehicle/is-corporate/*": {
+      "body": "FALSE"
+    },
+    "GET /estimate-pro/ownership/*/business-status/": {
+      "body": {
+        "ownershipBusinessType": {
+          "hometaxBusinessTypeList": [],
+          "representativeBusinessType": ""
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "done",
+      "title": "즉시 판매 완료",
+      "when": "플신인(믿고+ 신청에서 즉시 판매)으로 판매가 확정됐을 때"
+    },
+    {
+      "id": "done-retry",
+      "title": "즉시 판매 완료 · 믿고 재견적에서 진입",
+      "when": "재견적(from=retryProToPro)에서 즉시 판매를 완료했을 때",
+      "query": {
+        "from": "retryProToPro"
+      }
+    },
+    {
+      "id": "done-transfer",
+      "title": "즉시 판매 완료 · 믿고 경매 중 전환 (믿경인)",
+      "when": "경매 중 즉시 판매로 전환(from=transferProToInstant)했을 때",
+      "query": {
+        "from": "transferProToInstant",
+        "instantOfferPrice": "2450"
+      }
+    }
+  ]
+}

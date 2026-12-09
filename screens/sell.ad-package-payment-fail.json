@@ -1,0 +1,21 @@
+{
+  "service": "sell",
+  "route": "/ad-package/payment/fail",
+  "source": "services/sell/src/pages/ad-package/payment/fail/index.tsx",
+  "title": "이용권 · 결제 실패",
+  "query": {
+    "carids": "40000001"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": { "body": { "id": "tester01", "name": "홍길동", "phone": "01000000000", "grade": "INDIVIDUAL" } },
+    "GET /site": { "body": { "siteUser": { "id": "tester01" } } }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "결제 실패 안내",
+      "when": "이용권 결제 중 실패하거나 취소해 결제 실패 화면으로 돌아왔을 때 (홈으로 이동 / 주문서로 돌아가기)",
+      "note": "로그인 사용자 정보(auth.userInfo)가 있어야 그려짐(fail/index.tsx). 문구는 PaymentFailForMobile.tsx."
+    }
+  ]
+}

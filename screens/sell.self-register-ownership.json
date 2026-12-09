@@ -1,0 +1,264 @@
+{
+	"service": "sell",
+	"route": "/self-register/ownership",
+	"source": "services/sell/src/pages/self-register/ownership/index.tsx",
+	"title": "엔카등록(셀프등록) · 소유 상태 선택",
+	"entry": "/self-register",
+	"query": {},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car/simple": {
+			"body": []
+		},
+		"GET /usedcar/v1/users/possibility": {
+			"body": {
+				"possibility": true
+			}
+		},
+		"GET /usedcar/v1/vehicles/latest": {
+			"status": 404,
+			"body": {}
+		},
+		"GET /report/display-event/wait-car/user": {
+			"body": {
+				"alive": false
+			}
+		},
+		"GET /usedcar/v1/external-vehicles/simple": {
+			"body": {
+				"vehicleNo": "12가3456",
+				"modelYear": "2019",
+				"modelGroupName": "그랜저",
+				"vehicleInquiryId": "V1"
+			}
+		},
+		"GET /usedcar/v1/external-vehicles/detail": {
+			"body": {
+				"vehicleNo": "12가3456",
+				"externalHistoryId": "H1",
+				"vehicleNoType": "FULL_LICENSE",
+				"vehicleSpec": {
+					"manufacturer": {
+						"manufacturerCd": "001",
+						"manufacturerNm": "현대"
+					},
+					"modelGroup": {
+						"modelGroupCd": "010",
+						"modelGroupNm": "그랜저"
+					},
+					"model": {
+						"manufacturerCd": "001",
+						"modelCd": "100",
+						"modelNm": "그랜저 IG"
+					},
+					"badge": {
+						"badgeCd": "200",
+						"badgeNm": "2.4 가솔린"
+					},
+					"badgeDetail": {
+						"badgeDetailCd": "300",
+						"badgeDetailNm": "프리미엄"
+					},
+					"fuel": {
+						"fuelCd": "001",
+						"fuelNm": "가솔린"
+					},
+					"transmission": {
+						"transmissionCd": "001",
+						"transmissionNm": "오토"
+					},
+					"modelYear": "2019",
+					"modelYearMonth": "201905",
+					"displacement": "2359",
+					"firstRegsiteredAt": "2019-05-20",
+					"importType": "DOMESTIC"
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "일반차량 선택",
+			"when": "차량정보 조회가 끝나 소유 상태 선택 화면에 들어왔을 때 (일반차량이 기본 선택)",
+			"note": "진입: 저장 상태(redux selfRegister.pageData.ownership)가 있어야 열린다. 여기서는 차량번호 입력 → 소유자명 입력 → 차량정보 조회(auto-begins)를 거쳐 들어온다(auto-begins/index.tsx:54,259, 이 경로는 주소에 from=pc 가 붙는다). 비교견적에서 넘어오는 경로(car-info/index.tsx:117,694)도 같은 화면이다. 상세 조회 GET /usedcar/v1/external-vehicles/detail(packages/api usedcar.ts:141).",
+			"steps": [
+				{
+					"fill": [
+						"#inputCarNumber",
+						"12가3456"
+					]
+				},
+				{
+					"scroll": "text=소유자명을 알려주세요."
+				},
+				{
+					"wait": 500
+				},
+				{
+					"fill": [
+						"#inputCarNumber",
+						"홍길동"
+					]
+				},
+				{
+					"click": "button:text-is(\"다음\")"
+				},
+				{
+					"scroll": "text=소유 상태를 선택해주세요."
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "lease-rent",
+			"title": "레이어 · 리스/렌트 차량 안내",
+			"when": "리스 승계 차량 또는 렌트 차량을 고르고 다음을 눌렀을 때",
+			"note": "ownership/index.tsx:62, LeaseRentLayer.tsx",
+			"steps": [
+				{
+					"fill": [
+						"#inputCarNumber",
+						"12가3456"
+					]
+				},
+				{
+					"scroll": "text=소유자명을 알려주세요."
+				},
+				{
+					"wait": 500
+				},
+				{
+					"fill": [
+						"#inputCarNumber",
+						"홍길동"
+					]
+				},
+				{
+					"click": "button:text-is(\"다음\")"
+				},
+				{
+					"scroll": "text=소유 상태를 선택해주세요."
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "text=리스 승계 차량"
+				},
+				{
+					"click": "button:text-is(\"다음\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "none-selected",
+			"title": "선택 해제",
+			"when": "선택된 항목을 다시 눌러 아무것도 선택하지 않았을 때 (다음 버튼 비활성)",
+			"note": "ownership/index.tsx:93 submitDisabled",
+			"steps": [
+				{
+					"fill": [
+						"#inputCarNumber",
+						"12가3456"
+					]
+				},
+				{
+					"scroll": "text=소유자명을 알려주세요."
+				},
+				{
+					"wait": 500
+				},
+				{
+					"fill": [
+						"#inputCarNumber",
+						"홍길동"
+					]
+				},
+				{
+					"click": "button:text-is(\"다음\")"
+				},
+				{
+					"scroll": "text=소유 상태를 선택해주세요."
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "text=일반차량"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "create-fail",
+			"title": "얼럿 · 차량 생성 실패",
+			"when": "일반차량으로 다음을 눌렀는데 차량 생성 API가 실패했을 때 (from=pc 경로)",
+			"note": "ownership/index.tsx:176. POST /usedcar/v1/vehicles/estimate-bridge/direct/{from}",
+			"mocks": {
+				"POST /usedcar/v1/vehicles/estimate-bridge/direct/*": {
+					"status": 500,
+					"body": {
+						"message": "Internal Server Error"
+					}
+				}
+			},
+			"steps": [
+				{
+					"fill": [
+						"#inputCarNumber",
+						"12가3456"
+					]
+				},
+				{
+					"scroll": "text=소유자명을 알려주세요."
+				},
+				{
+					"wait": 500
+				},
+				{
+					"fill": [
+						"#inputCarNumber",
+						"홍길동"
+					]
+				},
+				{
+					"click": "button:text-is(\"다음\")"
+				},
+				{
+					"scroll": "text=소유 상태를 선택해주세요."
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:text-is(\"다음\")"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		}
+	]
+}

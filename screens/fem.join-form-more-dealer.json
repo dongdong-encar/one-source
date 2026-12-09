@@ -1,0 +1,76 @@
+{
+	"service": "fem",
+	"route": "/join/form-more/dealer",
+	"source": "services/fem/src/pages/join/JoinFormMoreDealerPage.js",
+	"title": "회원가입 · 매매회원 상사정보 입력",
+	"session": {
+		"join_data": {
+			"terms": {
+				"allTerms": true,
+				"useInfo": true,
+				"adCollection": true,
+				"adReceive": true,
+				"adNoMember": true,
+				"cleanEncarInfo": true
+			},
+			"agreements": [
+				{
+					"agreementType": "USE",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_COLLECTION_INFORMATION",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_RECEIVE_INFORMATION",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_NONMEMBER",
+					"agreed": true
+				},
+				{
+					"agreementType": "CLEAN_ENCAR",
+					"agreed": true
+				}
+			]
+		}
+	},
+	"mocks": {
+		"GET /associations": {
+			"body": [
+				{
+					"code": "19",
+					"name": "가짜매매조합"
+				},
+				{
+					"code": "1",
+					"name": "가짜조합(직접입력)"
+				}
+			]
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "상사 정보를 입력하기 전",
+			"when": "매매회원 가입 중 본인인증과 회원정보 입력을 마치고 상사·판매자 정보 입력 화면에 처음 들어왔을 때",
+			"note": "정상 진입은 본인인증(외부 NICE) 후 /join/form/dealer에서 '다음'(containers/join/JoinCommonFormRepeatDealerContainer.js:402)이라 클릭으로 재현 불가 → sessionStorage join_data에 약관 동의값만 넣어 진입. 이 경로는 join_data.terms만 검사(pages/join/JoinPage.js:38-40). 조합 목록 GET /associations는 components/common/FirmInfoInput/FirmInfoInput.js:44-55에서 code·name만 읽음."
+		},
+		{
+			"id": "empty-submit",
+			"title": "필수 항목을 비워 두고 완료를 눌렀을 때 (입력 오류 안내)",
+			"when": "상사 정보를 하나도 입력하지 않고 '완료'를 눌러 항목별 입력 오류 문구가 뜬 상태",
+			"note": "containers/join/JoinCommonFormMoreDealerContainer.js:267-311에서 항목별 검사 문구를 세팅하고 첫 오류(조합명)에 포커스.",
+			"steps": [
+				{
+					"click": "button:has-text(\"완료\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

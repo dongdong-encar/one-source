@@ -1,0 +1,138 @@
+{
+	"service": "fem",
+	"route": "/my/affiliate/complex/usage",
+	"entry": "/my/affiliate/complex/usage",
+	"source": "services/fem/src/pages/my/affiliate/AffiliateComplexUsagePage.js",
+	"title": "단지제휴 이용내역 정산 · 요약",
+	"now": "2026-12-01T10:00:00+09:00",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser"
+			}
+		},
+		"GET /legacy/user/admin/server/time": {
+			"body": "2026-12-01T10:00:00+09:00"
+		},
+		"GET /v2/partnership/calculate/maintenance": {
+			"body": {
+				"inMaintenance": false,
+				"nextStartDateTime": "2026-12-01T23:30:00",
+				"nextEndDateTime": "2026-12-02T00:30:00"
+			}
+		},
+		"GET /legacy/cooperation/dealership/settle/members": {
+			"body": {
+				"list": [
+					{
+						"dealershipCd": "S001",
+						"dealershipNm": "가짜오토단지"
+					}
+				]
+			}
+		},
+		"GET /v1/partnership/calculate/exists-specification": {
+			"body": {
+				"existsSpecificationFlag": "Y"
+			}
+		},
+		"GET /v1/partnership/calculate/target-firms": {
+			"body": [
+				{
+					"firmCode": "F001",
+					"firmName": "가짜모터스"
+				},
+				{
+					"firmCode": "F002",
+					"firmName": "새봄상사"
+				}
+			]
+		},
+		"POST /legacy/cooperation/dealership/stats/log": {
+			"body": {}
+		},
+		"GET /v1/partnership/calculate/summary": {
+			"body": [
+				{
+					"firmCode": "F001",
+					"firmName": "가짜모터스",
+					"dealerId": "dealer01",
+					"dealerName": "김딜러",
+					"registerCount": 12,
+					"dualAdvertisementCount": 2,
+					"noShowCount": 1,
+					"totalConfirmedFlag": "N"
+				},
+				{
+					"firmCode": "F001",
+					"firmName": "가짜모터스",
+					"dealerId": "dealer02",
+					"dealerName": "이딜러",
+					"registerCount": 8,
+					"dualAdvertisementCount": 0,
+					"noShowCount": 0,
+					"totalConfirmedFlag": "Y"
+				},
+				{
+					"firmCode": "F002",
+					"firmName": "새봄상사",
+					"dealerId": "dealer03",
+					"dealerName": "박딜러",
+					"registerCount": 5,
+					"dualAdvertisementCount": 1,
+					"noShowCount": 2,
+					"totalConfirmedFlag": "N"
+				}
+			]
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "요약 · 상사·딜러별 등록·노쇼 대수",
+			"when": "단지 관리자(딜러)가 이용내역 정산 화면을 처음 열었을 때. 관리 단지가 하나라 자동으로 선택되고 이번 달 기준으로 상사별 합계와 딜러별 등록대수(멀티광고)·노쇼대수 표가 보인다",
+			"note": "딜러 로그인 필요(pages/my/affiliate/AffiliateComplexUsagePage.js:10-17 checkAuth·unAuthToLogin). 세 주소가 같은 페이지·컨테이너를 쓰고 주소로 요약/상세/조정내역을 나눔(pages/my/affiliate/AffiliatePage.js:26, containers/my/affiliate/ComplexUsageContainer.js:214-216). 관리 단지 목록 GET /legacy/cooperation/dealership/settle/members의 list[].dealershipCd·dealershipNm(ComplexUsageContainer.js:88-114), 상사 목록 GET /v1/partnership/calculate/target-firms의 [].firmCode·firmName(같은 파일:144-166), 정산 확정 여부 GET /v1/partnership/calculate/exists-specification의 existsSpecificationFlag('N'이면 확정완료, 같은 파일:120-138), 점검 여부 GET /v2/partnership/calculate/maintenance의 inMaintenance(hook/my/affiliate/useMaintenanceCheck.js), 서버 시각 GET /legacy/user/admin/server/time(hook/common/useNow.js). 조회 기록 POST /legacy/cooperation/dealership/stats/log는 응답을 쓰지 않음. 관리 단지가 1개면 단지·이번 달을 주소 쿼리로 채움(ComplexUsageContainer.js:116-142). 요약 GET /v1/partnership/calculate/summary는 배열이며 firmCode로 묶음(containers/my/affiliate/ComplexSummaryContainer.js:31-55), 항목 필드 firmName·dealerName·dealerId·registerCount·dualAdvertisementCount·noShowCount·totalConfirmedFlag는 components/my/affiliate/ComplexUsageSummary/ComplexUsageSummary.js:46-70 사용처 기준."
+		},
+		{
+			"id": "maintenance",
+			"title": "정산 마감 점검 안내",
+			"when": "정산 마감 점검 시간에 화면을 열었을 때. 점검 안내가 표 위에 뜬다",
+			"note": "inMaintenance가 true면 MaintenanceNotice 노출(ComplexUsageContainer.js:91-93, 293-298). 점검 시각 문구는 nextStartDateTime·nextEndDateTime의 HH:mm(useMaintenanceCheck.js:7-13).",
+			"mocks": {
+				"GET /v2/partnership/calculate/maintenance": {
+					"body": {
+						"inMaintenance": true,
+						"nextStartDateTime": "2026-12-01T09:30:00",
+						"nextEndDateTime": "2026-12-01T10:30:00"
+					}
+				}
+			}
+		},
+		{
+			"id": "no-complex-alert",
+			"title": "얼럿 · 조회 가능한 제휴 단지가 없습니다",
+			"when": "관리하는 제휴 단지가 없는 아이디로 열었을 때",
+			"alert": "show",
+			"note": "단지 목록이 비면 얼럿 후 창을 닫음(ComplexUsageContainer.js:97-101).",
+			"mocks": {
+				"GET /legacy/cooperation/dealership/settle/members": {
+					"body": {
+						"list": []
+					}
+				}
+			}
+		}
+	]
+}

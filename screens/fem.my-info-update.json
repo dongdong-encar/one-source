@@ -1,0 +1,148 @@
+{
+  "service": "fem",
+  "route": "/my/info/update",
+  "source": "services/fem/src/pages/my/info/MyInfoUpdatePage.js",
+  "title": "회원정보수정",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "session": {
+    "my_info_access": {
+      "id": "bW9ja3VzZXI=",
+      "expired": "2099-01-01T00:00:00.000Z",
+      "platform": "ENCAR"
+    }
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "POST /user/sign/identity/encoding": {
+      "body": {
+        "encodedData": "mock-encoded-data"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "개인회원 · 본인인증 완료 계정",
+      "when": "개인회원이 회원확인(비밀번호 또는 SNS)을 통과해 들어온 직후. 이름·생년월일은 고칠 수 없고 이메일·휴대전화번호·주소 등을 수정한다",
+      "note": "로그인 상태는 쿠키 X-Auth-Token-Encar(hook/common/useAuth.js)와 GET /site, GET /user/v2/me/details 응답으로 만든다. 회원확인을 통과한 상태는 sessionStorage my_info_access(hook/my/useMyInfoAccess.js handleSuccess가 남기는 값)로 만든다. 회원 정보 필드는 MyInfoUpdateContainer.js initPage가 읽는 것만 채웠다. 매매/반복회원 화면(상사정보 포함)은 본인인증 키가 추가로 필요해 이번에는 넣지 않았다."
+    },
+    {
+      "id": "unidentified",
+      "title": "개인회원 · 본인인증 안 한 계정",
+      "when": "본인인증을 한 번도 하지 않은 개인회원이 들어온 경우. 맨 위에 본인 인증이 필요하다는 안내가 뜨고 이름 변경(개명) 링크가 없다",
+      "note": "회원 정보의 identified가 false일 때(components/my/info/MyUpdateIdentifiedBanner).",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "body": {
+            "id": "mockuser",
+            "grade": "INDIVIDUAL",
+            "identified": false,
+            "name": "홍길동",
+            "email": "hong@example.com",
+            "birth": "1990-01-01",
+            "gender": "MALE",
+            "phone": "01000000000",
+            "contact": "",
+            "address": {},
+            "openSellerInformation": true,
+            "hasPassword": true,
+            "socials": [],
+            "hasMarketingV2": true,
+            "agreements": [
+              {
+                "agreementType": "MARKETING_COLLECTION_INFORMATION",
+                "agreed": true
+              }
+            ],
+            "terms": [
+              {
+                "termsType": "SMS",
+                "agreed": true
+              },
+              {
+                "termsType": "EMAIL",
+                "agreed": false
+              },
+              {
+                "termsType": "APP-PUSH",
+                "agreed": false
+              }
+            ],
+            "lastModifiedAt": "2026-12-01T10:00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "bottom",
+      "title": "화면 아래쪽 · 판매자 정보 공개, 회원 전환, 마케팅 알림",
+      "when": "같은 화면을 아래로 내린 상태. 구매자 전달용 판매자 정보 공개 여부, 매매/반복회원 전환 버튼, 마케팅 알림 설정이 있고 그 아래에 수정 버튼과 탈퇴신청이 이어진다",
+      "steps": [
+        {
+          "scroll": "a[href=\"/my/info/type-change?type=dealer\"]"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "pass-change",
+      "title": "비밀번호 설정 및 변경만 보기",
+      "when": "주소에 viewType=passChange를 붙여 들어온 경우(비밀번호 변경 안내에서 진입). 새 비밀번호 입력란만 보인다",
+      "note": "MyInfoUpdateContainer.js isPassChangeView 분기.",
+      "query": {
+        "viewType": "passChange"
+      }
+    }
+  ]
+}

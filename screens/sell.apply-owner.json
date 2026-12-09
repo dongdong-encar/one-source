@@ -1,0 +1,151 @@
+{
+  "service": "sell",
+  "route": "/apply/owner",
+  "source": "services/sell/src/pages/apply/owner/index.tsx",
+  "title": "믿고 신청 · 소유자명 입력",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "PUT /estimate/inquiry/temporary/base-spec": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입력 전",
+      "when": "차량번호 입력 후 소유자명 입력 화면에 처음 들어왔을 때 (확인 버튼 없음, 개인정보처리방침 링크 노출)"
+    },
+    {
+      "id": "typing",
+      "title": "입력 중",
+      "when": "소유자명 입력창에 커서를 두고 이름을 입력하는 중일 때 (확인 버튼 노출, 개인정보처리방침 링크 숨김)",
+      "steps": [
+        {
+          "fill": [
+            "#inputCarNumber",
+            "홍길동"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "typed-blur",
+      "title": "입력 완료 · 입력창 포커스 해제",
+      "when": "이름을 입력한 뒤 입력창 밖을 눌러 키보드를 내렸을 때 (확인 버튼과 개인정보처리방침 링크가 함께 노출)",
+      "steps": [
+        {
+          "fill": [
+            "#inputCarNumber",
+            "홍길동"
+          ]
+        },
+        {
+          "click": "text=자동차등록증에 기재된 성명(명칭)"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "long-name",
+      "title": "입력 중 · 긴 소유자명",
+      "when": "법인·리스사처럼 긴 소유자명을 입력했을 때 (최대 50자)",
+      "steps": [
+        {
+          "fill": [
+            "#inputCarNumber",
+            "주식회사 엔카오토리스파이낸셜서비스코리아"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 소유자명 저장 실패",
+      "when": "확인을 눌렀는데 소유자명 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary/base-spec": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#inputCarNumber",
+            "홍길동"
+          ]
+        },
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "already-applied",
+      "title": "얼럿 · 이미 신청 완료",
+      "when": "이미 신청이 끝난 건으로 다시 들어왔을 때 (확인을 누르면 내차팔기 홈으로 이동)",
+      "mocks": {
+        "GET /estimate/*/registration-possibility": {
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    },
+    {
+      "id": "no-temporary-id",
+      "title": "오류 화면 · 잘못된 접근",
+      "when": "주소에 temporaryId 없이 들어왔을 때",
+      "query": {
+        "temporaryId": ""
+      }
+    }
+  ]
+}

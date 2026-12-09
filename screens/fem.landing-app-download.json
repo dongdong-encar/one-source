@@ -1,0 +1,37 @@
+{
+	"service": "fem",
+	"route": "/landing/app-download",
+	"source": "services/fem/src/pages/landing/AppDownloadPage/index.js",
+	"title": "앱 다운로드 안내",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "앱 다운로드 안내 첫 화면",
+			"when": "모바일 웹에서 앱 다운로드 안내 페이지에 들어왔을 때. 1초간 로딩 표시 후 안내와 \"엔카 앱 다운로드 하기\" 버튼이 보인다",
+			"note": "API 호출 없음. 쿼리 없이 들어온 기본 상태(AppDownloadPage.js:26-39). type=download, type=directApp, campaign=001 쿼리는 들어오자마자 앱·스토어·외부 링크로 넘기므로 찍지 않음.",
+			"steps": [
+				{
+					"wait": 1500
+				}
+			]
+		},
+		{
+			"id": "reasons",
+			"title": "아래로 내렸을 때 · 엔카를 쓰는 이유",
+			"when": "안내 페이지를 아래로 내려 \"내차 살때 / 내차 팔때, 왜 엔카일까요?\" 소개를 보는 상태",
+			"note": "문구는 statics/landing/AppDownload/AppDownloadStatic.js에 고정.",
+			"steps": [
+				{
+					"wait": 1500
+				},
+				{
+					"scroll": "text=내차 팔때, 왜 엔카일까요?"
+				},
+				{
+					"wait": 300
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,356 @@
+{
+  "service": "fem",
+  "route": "/car-verification/report/[carId]",
+  "entry": "/car-verification/report/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationReport/CarVerificationReportPage.js",
+  "title": "차량리포트 (구매 전 쿠션)",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "fromAdType": "NORMAL"
+  },
+  "mocks": {
+    "GET /verification/*/report-version": {
+      "body": {
+        "reportVersion": "1.0"
+      }
+    },
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [
+            "HomeService"
+          ],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": true,
+            "reportVersion": "1.0"
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [],
+          "tuning": []
+        },
+        "photos": [
+          {
+            "type": "OUTER",
+            "code": "001",
+            "path": "/mock/car-1.jpg"
+          }
+        ],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    },
+    "GET /verification/*/unified-report/lite": {
+      "body": {
+        "aiReport": {
+          "summary": {
+            "performance": {
+              "available": true,
+              "accidentHistory": false,
+              "repairHistory": true,
+              "oilLeakCount": 0,
+              "minorOilLeakCount": 1
+            },
+            "insuranceHistory": {
+              "available": true,
+              "ownerChangedCount": 1,
+              "usageChanged": false,
+              "myAccidentCount": 1,
+              "myAccidentCost": 850000
+            },
+            "options": {
+              "hasChoiceOptions": true,
+              "choiceOptionTotalPrice": 1200000,
+              "standardOptionCount": 21
+            }
+          },
+          "marketPrice": {
+            "carId": 10000001,
+            "available": true,
+            "blurred": true
+          },
+          "mileageInfo": {
+            "carId": 10000001,
+            "available": true,
+            "blurred": true
+          }
+        },
+        "verificationReport": {
+          "carId": 10000001,
+          "disabled": true,
+          "checkPointCount": 3,
+          "basic": [
+            {
+              "optionId": 10,
+              "name": "차량 키 수량",
+              "value": "2"
+            },
+            {
+              "optionId": 11,
+              "name": "제조사 매뉴얼",
+              "value": "INCLUDE"
+            },
+            {
+              "optionId": 16,
+              "name": "틴팅 (정면 유리)",
+              "value": "INCLUDE"
+            }
+          ],
+          "exterior": [
+            {
+              "optionId": 186,
+              "name": "리페어 장비",
+              "value": "INCLUDE"
+            },
+            {
+              "optionId": 189,
+              "name": "소화기",
+              "value": "INCLUDE"
+            }
+          ],
+          "itemPictures": [
+            {
+              "optionId": 235,
+              "name": "성능점검기록부",
+              "photoCount": 1
+            },
+            {
+              "optionId": 239,
+              "name": "기타정비내역",
+              "photoCount": 1
+            },
+            {
+              "optionId": 1,
+              "name": "전면사진",
+              "photoCount": 1
+            },
+            {
+              "optionId": 6,
+              "name": "후면사진",
+              "photoCount": 1
+            },
+            {
+              "optionId": 160,
+              "name": "운전석 시트",
+              "photoCount": 2
+            },
+            {
+              "optionId": 85,
+              "name": "운전석 앞 휠",
+              "photoCount": 4
+            }
+          ]
+        }
+      }
+    },
+    "GET /verification/*/simple": {
+      "body": {
+        "itemPictures": [
+          {
+            "optionId": 1,
+            "attachments": [
+              {
+                "id": 1001,
+                "key": "/mock/verification/front.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 6,
+            "attachments": [
+              {
+                "id": 1002,
+                "key": "/mock/verification/rear.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 160,
+            "attachments": [
+              {
+                "id": 1003,
+                "key": "/mock/verification/seat.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "GET /home-service/cars/*/existence": {
+      "body": {
+        "existence": true
+      }
+    },
+    "GET /escrow/v2/cars/*/applications/conditions": {
+      "body": {
+        "apply": true
+      }
+    },
+    "IMAGE /carpicture/mock/car-1.jpg": {
+      "label": "차량 사진"
+    },
+    "IMAGE /mock/verification/front.jpg": {
+      "label": "전면 사진"
+    },
+    "IMAGE /mock/verification/rear.jpg": {
+      "label": "후면 사진"
+    },
+    "IMAGE /mock/verification/seat.jpg": {
+      "label": "운전석 시트"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "쿠션 화면 (리포트 구매 전)",
+      "when": "차량 상세에서 차량리포트를 눌러 들어온, 아직 리포트를 구매하지 않은 사용자가 처음 보는 화면. 차량 요약과 '리포트 확인하기' 버튼이 보인다",
+      "note": "쿼리에 reportType·from·예약/신청 id가 없으면 쿠션(LITE)이다(hook/carVerification/useCarVerificationViewModel.js). 로그인 없이 열린다(로그인했고 열람권이 있으면 유료 화면으로 넘어감, hoc/withCarVerificationReportAuth.js). 먼저 GET /verification/{carId}/report-version 이 2면 얼럿 후 닫힌다(같은 파일). 본문은 GET /verification/{carId}/unified-report/lite 의 aiReport·verificationReport(store/modules/carVerification.js GET_CAR_REPORT_LITE), 상단 차량 정보·사진·가격은 GET /v1/readside/vehicle/{carId}(components/carVerification/ReportHeroDark, hook/carVerification/useAiReportSummary.js). 현장 사진은 verificationReport.disabled가 true일 때 부르는 GET /verification/{carId}/simple 의 itemPictures(optionId 1·6·160, hook/carVerification/useCarVerificationDisableReport.js). 응답은 코드가 읽는 필드만 채웠다: aiReport.summary(performance/insuranceHistory/options), marketPrice.available, verificationReport.basic·exterior(optionId,name,value)·itemPictures(optionId,photoCount)·checkPointCount (hook/carVerification/useCarVerificationReport.js). 쿠션 응답에 disabled:true가 온다는 것과 항목 name 값은 코드 주석·상수 이름에서 추정했다. 휠타이어 값은 쿠션 응답에 오는지 알 수 없어 넣지 않았다(화면에서는 흐림 처리). 하단 '리포트 확인하기'는 결제 검증 화면으로 가므로 누르지 않는다."
+    },
+    {
+      "id": "ai-section",
+      "title": "차량분석 AI 요약 (시세·주행거리 잠금)",
+      "when": "쿠션 화면을 내려 '차량분석 AI'를 볼 때. 성능점검·보험이력·옵션 요약은 보이고 매물 경쟁력과 주행거리는 잠겨 있다",
+      "steps": [
+        {
+          "scroll": "text=매물 경쟁력"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "요약 값은 aiReport.summary에서 만든다(useAiReportSummary.js). 쿠션은 marketPrice가 available·blurred만 와서 값이 가려진다(components/carVerification/ReportAiSection)."
+    },
+    {
+      "id": "inspection-locked",
+      "title": "항목별 점검 리포트 · 잠긴 탭",
+      "when": "쿠션 화면에서 '항목별 점검 리포트'의 실내 탭을 눌렀을 때. 기본정보 탭 외에는 잠금 안내가 보인다",
+      "steps": [
+        {
+          "scroll": "text=항목별 점검 리포트"
+        },
+        {
+          "click": "button:has-text(\"실내\")"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "scroll": "text=리포트에서 확인할 수 있어요"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "쿠션에서는 기본정보 탭만 실제 값이고 나머지 탭은 잠금 안내 박스다(components/carVerification/ReportInspectionSection)."
+    },
+    {
+      "id": "load-fail",
+      "title": "리포트 조회 실패 얼럿",
+      "when": "차량리포트 조회(서버)가 실패했을 때",
+      "group": "오류·얼럿",
+      "alert": "show",
+      "mocks": {
+        "GET /verification/*/unified-report/lite": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "note": "조회 실패 시 응답 messages[0]이 없으면 브라우저 기본 얼럿 '일시적인 오류가 있습니다. 잠시 후 다시 시도해주세요.' 후 화면을 닫는다(containers/carVerification/CarVerificationReportContainer.js의 조회 useEffect catch, getReportErrorMessage). 상태 코드 500은 임의."
+    }
+  ]
+}

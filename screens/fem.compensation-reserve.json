@@ -1,0 +1,106 @@
+{
+	"service": "fem",
+	"route": "/compensation/reserve",
+	"source": "services/fem/src/pages/compensation/CompensationReservePage.js",
+	"title": "헛걸음보상 · 방문예약 신청",
+	"now": "2026-12-01T10:00:00+09:00",
+	"query": {
+		"carId": "40000001"
+	},
+	"mocks": {
+		"POST /legacy/usedcar/service/compensate/visit-reservation": {
+			"body": {
+				"result": "FAULTCAR"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "헛걸음보상 차량의 방문예약 신청 화면을 연 직후. 출발일자는 오늘로 고정, 출발시간은 지금 이후 가장 가까운 30분 단위가 선택되어 있고 '신청하기'는 비활성",
+			"note": "쿼리 carId 필수(없으면 신청 버튼이 켜지지 않는다, containers/compensation/CompensationReserveContainer.js submitAvailable). 로그인 없이도 열린다(Layout checkAuth + isPassAuth, pages/compensation/CompensationReservePage.js). 출발시간은 현재 시각 이후 30분 단위~23:30(buildTimeSlots)이라 now로 시계를 10:00에 고정했다. 23:30 이후에는 '예약 가능한 시간이 없습니다.'만 나오지만 케이스별 시계 고정이 없어 만들지 않았다."
+		},
+		{
+			"id": "invalid-phone",
+			"title": "휴대전화번호 형식이 틀렸을 때",
+			"when": "휴대전화번호를 잘못 입력하고 입력란을 벗어나 안내 문구가 나온 상태",
+			"note": "입력란을 벗어날 때 검증(CompensationReserveContainer.js handlePhoneValidation, 문구는 libs/inputValidation getPhoneInvalidMessage).",
+			"group": "오류·얼럿",
+			"steps": [
+				{
+					"fill": [
+						"#phone",
+						"0100000"
+					]
+				},
+				{
+					"click": "h3"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "fail-fault-car",
+			"title": "차량이 판매·삭제되어 예약 실패 바텀시트",
+			"when": "시간·휴대전화번호를 입력하고 동의 후 '신청하기'를 눌렀는데, 그 사이 차량이 판매되었거나 삭제된 경우",
+			"note": "POST /legacy/usedcar/service/compensate/visit-reservation 응답 result가 FAULTCAR(packages/api/src/common/api-gateway/legacy-usedcar.ts:402). TIMEIMPOSSIBLE이면 '방문예약이 불가능한 시간이에요' 문구로 같은 바텀시트(components/compensation/CompensationReserve.js FAIL_MESSAGE). SUCCESS·DUPRES면 완료 화면으로 넘어간다.",
+			"group": "레이어·안내",
+			"steps": [
+				{
+					"fill": [
+						"#phone",
+						"01000000000"
+					]
+				},
+				{
+					"scroll": "#agreePrivacy"
+				},
+				{
+					"click": "#agreePrivacy"
+				},
+				{
+					"click": "button:has-text(\"신청하기\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "fail-etc",
+			"title": "예약 요청 실패 바텀시트",
+			"when": "'신청하기'를 눌렀는데 서버 오류로 예약이 접수되지 않은 경우",
+			"note": "API가 실패하면 catch에서 ETC 문구('방문예약에 실패했어요')로 바텀시트를 연다(CompensationReserveContainer.js handleSubmit).",
+			"group": "오류·얼럿",
+			"mocks": {
+				"POST /legacy/usedcar/service/compensate/visit-reservation": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"steps": [
+				{
+					"fill": [
+						"#phone",
+						"01000000000"
+					]
+				},
+				{
+					"scroll": "#agreePrivacy"
+				},
+				{
+					"click": "#agreePrivacy"
+				},
+				{
+					"click": "button:has-text(\"신청하기\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		}
+	]
+}

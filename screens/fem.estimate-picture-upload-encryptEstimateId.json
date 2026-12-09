@@ -1,0 +1,17 @@
+{
+	"service": "fem",
+	"route": "/estimate/picture-upload/[encryptEstimateId]",
+	"entry": "/estimate/picture-upload/ENC1",
+	"source": "services/fem/src/pages/estimate/EstimatePictureUploadPage/index.js",
+	"title": "비교견적 사진 등록 (경유)",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "invalid-access",
+			"title": "얼럿 · 잘못된 접근",
+			"when": "사진 등록 링크에 신청자 정보(id)가 빠진 채 들어왔을 때",
+			"note": "경유 화면. encryptEstimateId와 id 쿼리가 모두 있으면 곧바로 sell의 /apply/picture/direct로 넘어가 이 화면에는 머무는 상태가 없음(pages/estimate/EstimatePictureUploadPage/EstimatePictureUploadPage.js:29-35). 하나라도 없으면 얼럿 뒤 /estimate로 이동.",
+			"alert": "show"
+		}
+	]
+}

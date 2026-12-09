@@ -1,0 +1,191 @@
+{
+	"service": "fem",
+	"route": "/home-service/confirm-process/customer",
+	"entry": "/home-service/confirm-process/identity",
+	"source": "services/fem/src/pages/hs/confirmProcess/CustomerConfirmProcessPage.js",
+	"title": "홈서비스 진행 여부 확인 (구매 고객)",
+	"mocks": {
+		"POST /home/certifications": {
+			"body": {
+				"key": "mock-cert-key",
+				"phone": "01000000000"
+			}
+		},
+		"POST /home/certifications/*": {
+			"body": {}
+		},
+		"GET /home/applications/*/APPLICANT/valid": {
+			"body": {}
+		},
+		"GET /home/applications/*": {
+			"body": {
+				"id": 1234567,
+				"lastProgress": "WAIT_CONSULTATION",
+				"applicant": {
+					"userId": "mockuser",
+					"name": "홍길동",
+					"nominees": [
+						{
+							"name": "홍길동",
+							"applicantType": "PERSONAL"
+						}
+					]
+				},
+				"payment": {
+					"activePaymentMethods": "LOAN"
+				},
+				"homeServiceCar": {
+					"carId": 10000001
+				},
+				"consignments": [
+					{
+						"type": "CONSIGNMENT",
+						"destination": {
+							"buildingCd": "mock-building",
+							"detail": "101동 101호"
+						}
+					}
+				]
+			}
+		},
+		"GET /legacy/usedcar/sale/car": {
+			"body": [
+				{
+					"carId": 10000001,
+					"manufacturerNm": "현대",
+					"modelNm": "그랜저 IG",
+					"badgeNm": "가솔린 2.4",
+					"carNo": "12가3456"
+				}
+			]
+		},
+		"GET /legacy/usedcar/sale/car/photo/*": {
+			"body": {
+				"carPhotoInfoList": []
+			}
+		},
+		"GET /location/*": {
+			"body": {
+				"address": "서울 중구 세종대로 1"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "진행 여부 선택 화면",
+			"when": "구매 고객이 본인 확인(이름·휴대전화 인증)을 마치고 들어와 신청 정보와 '진행/취소' 선택지를 볼 때",
+			"note": "본인확인 화면(/confirm-process/identity)에서 인증 후 '다음'으로 들어온다(ConfirmProcessIdentityContainer.js:94-124). 인증: POST /home/certifications, /home/certifications/{key}, GET /home/applications/{id}/APPLICANT/valid (packages/api/src/common/api-gateway/api-user.ts:234-261). 신청 정보: GET /home/applications/{id}(lastProgress, applicant.nominees, payment.activePaymentMethods, homeServiceCar.carId, consignments[].destination), 차량 GET /legacy/usedcar/sale/car?carIds=, 배송지 GET /location/{buildingCd} (hook/hs/useConfirmProcess.js:55-93, containers/hs/confirmProcess/CustomerConfirmProcessContainer.js:58-90, 150-180). 결제수단 값 LOAN·명의 PERSONAL은 코드의 표(같은 파일 30-43)에서 고른 예시.",
+			"steps": [
+				{
+					"fill": [
+						"#name",
+						"홍길동"
+					]
+				},
+				{
+					"fill": [
+						"#cellphone",
+						"01000000000"
+					]
+				},
+				{
+					"click": "button:has-text(\"인증번호 요청\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"fill": [
+						"#code",
+						"12345"
+					]
+				},
+				{
+					"click": "button:has-text(\"인증하기\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "text=홈서비스 신청 정보"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "cancel-reason",
+			"title": "취소 사유 선택 레이어",
+			"when": "'아니오, 취소할게요.'를 고르고 '다음'을 눌렀을 때",
+			"note": "CustomerConfirmProcessContainer.js:128-134, 190-260.",
+			"steps": [
+				{
+					"fill": [
+						"#name",
+						"홍길동"
+					]
+				},
+				{
+					"fill": [
+						"#cellphone",
+						"01000000000"
+					]
+				},
+				{
+					"click": "button:has-text(\"인증번호 요청\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"fill": [
+						"#code",
+						"12345"
+					]
+				},
+				{
+					"click": "button:has-text(\"인증하기\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "text=홈서비스 신청 정보"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"click": "input[name=process][value=CANCEL]"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "auth-required",
+			"title": "인증 필요 얼럿",
+			"when": "본인 확인을 거치지 않고 이 화면 주소로 바로 들어왔을 때",
+			"note": "sessionStorage에 본인확인 값이 없으면 alert 후 본인확인 화면으로 보낸다(CustomerConfirmProcessContainer.js:63-71). 쿼리는 화면 공통값(id, userId)을 그대로 쓴다(type은 이 화면에서 읽지 않음).",
+			"entry": "/home-service/confirm-process/customer",
+			"alert": "show"
+		}
+	],
+	"query": {
+		"type": "customer",
+		"userId": "mockuser",
+		"id": "1234567"
+	}
+}

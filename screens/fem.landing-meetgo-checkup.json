@@ -1,0 +1,48 @@
+{
+	"service": "fem",
+	"route": "/landing/meetgo/checkup",
+	"source": "services/fem/src/pages/landing/MeetgoCheckupPage/index.js",
+	"title": "전문가 출장 확인 서비스 안내",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "출장 확인 안내 첫 화면",
+			"when": "전문가 출장 확인 서비스 안내 페이지에 들어왔을 때. 서비스 소개가 보인다",
+			"note": "API 호출 없음. 모든 문구·가격은 components/landing/MeetgoCheckup/MeetgoCheckup.js 상단 상수에 고정."
+		},
+		{
+			"id": "steps",
+			"title": "아래로 내렸을 때 · 진행 단계",
+			"when": "안내 페이지를 내려 가격(국산차 69,000원 / 수입차 99,000원)과 \"1 진행 단계\"를 보는 상태",
+			"steps": [
+				{
+					"scroll": "text=STEP 1"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "faq-open",
+			"title": "자주 묻는 질문을 펼쳤을 때",
+			"when": "자주 묻는 질문에서 \"결제는 어떻게 진행 되나요?\"를 눌러 답변을 펼친 상태",
+			"note": "FAQ_ITEMS(MeetgoCheckup.js:103-131).",
+			"steps": [
+				{
+					"click": "button:has-text(\"결제는 어떻게 진행 되나요?\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"scroll": "button:has-text(\"결제는 어떻게 진행 되나요?\")"
+				},
+				{
+					"wait": 300
+				}
+			]
+		}
+	]
+}

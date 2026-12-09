@@ -1,0 +1,74 @@
+{
+	"service": "fem",
+	"route": "/join/form/client",
+	"entry": "/join/terms",
+	"query": {
+		"type": "client"
+	},
+	"source": "services/fem/src/pages/join/JoinFormClientPage.js",
+	"title": "회원가입 · 개인회원 정보입력",
+	"mocks": {
+		"GET /location/code/sido": {
+			"body": [
+				{
+					"sidoCd": "SD001",
+					"sidoNm": "서울",
+					"abbreviationNm": "서울"
+				},
+				{
+					"sidoCd": "SD002",
+					"sidoNm": "경기",
+					"abbreviationNm": "경기"
+				}
+			]
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "정보를 입력하기 전",
+			"when": "개인회원 가입 중 약관에 모두 동의하고 '다음'을 눌러 회원정보 입력 화면에 처음 들어왔을 때",
+			"steps": [
+				{
+					"click": "label:has-text(\"전체 동의하기\")"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "#name"
+				},
+				{
+					"wait": 600
+				}
+			],
+			"note": "진입: 약관동의(/join/terms?type=client)에서 전체 동의 후 '다음' → containers/join/JoinTermsContainer.js:126-128. /join/form/client는 sessionStorage join_data.terms가 없으면 /login으로 보냄(pages/join/JoinPage.js:38-40, hook/join/useJoin.js:15-21). 거주지 시도 목록 GET /location/code/sido는 components/join/JoinConciseAddress/JoinConciseAddress.js:16-25에서 sidoCd·sidoNm만 읽음(제출 시 abbreviationNm)."
+		},
+		{
+			"id": "empty-submit",
+			"title": "필수 항목을 비워 두고 완료를 눌렀을 때 (입력 오류 안내)",
+			"when": "아무것도 입력하지 않고 '완료'를 눌러 항목별 입력 오류 문구가 뜬 상태",
+			"note": "containers/join/JoinBasicFormClientContainer.js:139-158에서 모든 항목 검사 문구를 한꺼번에 세팅한 뒤 첫 오류(이름)에 포커스.",
+			"steps": [
+				{
+					"click": "label:has-text(\"전체 동의하기\")"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"scroll": "#name"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"완료\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,94 @@
+{
+  "service": "fem",
+  "route": "/escrow/application/cars/[carId]",
+  "entry": "/escrow/application/cars/10000001",
+  "source": "services/fem/src/pages/escrow/application/EscrowApplicationCarsPage.js",
+  "title": "홈서비스 방문 픽업 신청 · 차량정보 확인",
+  "now": "2026-12-07T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "phone": "01000000000",
+        "birth": "19900101"
+      }
+    },
+    "GET /legacy/usedcar/sale/car/*/simple": {
+      "body": {
+        "carId": 10000001,
+        "manufacturerNm": "현대",
+        "modelNm": "그랜저 IG",
+        "badgeNm": "가솔린 2.4",
+        "badgeDetailNm": "프리미엄",
+        "carNo": "12가3456",
+        "year": "201810",
+        "mileage": 68000,
+        "location": "경기",
+        "price": 1850,
+        "imported": false
+      }
+    },
+    "GET /escrow/cars/*/extended-warranties": {
+      "body": [
+        {
+          "code": "E03",
+          "month": 6,
+          "cost": 330000
+        },
+        {
+          "code": "E03",
+          "month": 3,
+          "cost": 200000
+        }
+      ]
+    },
+    "GET /legacy/usedcar/sale/car/photo/*": {
+      "body": {
+        "carPhotoInfoList": [
+          {
+            "photoType": "001",
+            "photoPath": "/mock/car-1.jpg"
+          }
+        ]
+      }
+    },
+    "IMAGE /carpicture/mock/car-1.jpg": {
+      "label": "차량 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "신청할 차량 정보가 보일 때",
+      "when": "차량상세에서 홈서비스(엔카믿고) 방문 픽업 신청을 누르고 들어온 첫 화면. 신청할 차량의 사진·이름·연식·주행거리·가격이 보인다"
+    },
+    {
+      "id": "sold-alert",
+      "title": "얼럿 · 판매되었거나 삭제된 차량",
+      "when": "신청을 시작했는데 차량 정보 조회가 실패했을 때(판매 완료·삭제 등). 얼럿을 닫으면 창이 닫힌다",
+      "alert": "show",
+      "mocks": {
+        "GET /legacy/usedcar/sale/car/*/simple": {
+          "status": 404,
+          "body": {}
+        }
+      }
+    }
+  ],
+  "note": "진입: services/fem/src/pages/escrow/index.js (EscrowPage) 라우트 /escrow/application/cars/:carId, IsAvailableToApplyProvider+EscrowApplicationProvider로 감쌈. Provider(context/escrow/EscrowApplicationProvider.js)가 getCarSimple(/legacy/usedcar/sale/car/{id}/simple)→imported===false면 getEscrowWarranty(/escrow/cars/{id}/extended-warranties) 조회 후 화면 표시, 실패 시 alert+window.close. 차량 필드는 components/escrow/application/EscrowApplicationCarInfo.js가 읽는 manufacturerNm·modelNm·badgeNm·badgeDetailNm·year·mileage·location·price·carNo와 컨테이너가 쓰는 carId만 채움(타입 파일 없음). 사진은 /legacy/usedcar/sale/car/photo/{id}의 carPhotoInfoList[photoType=001].photoPath (store/modules/escrow/car.js). 로그인 판단은 쿠키 X-Auth-Token-Encar + /site, /user/v2/me/details."
+}

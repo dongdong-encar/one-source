@@ -1,0 +1,23 @@
+{
+	"service": "fem",
+	"route": "/callback/affiliate/firm/payment",
+	"source": "services/fem/src/pages/callback/AffiliateFirmPaymentCallbackPage.js",
+	"title": "제휴 정산 결제 복귀 (경유 화면)",
+	"query": { "orderNo": "ORDER-0001", "payNo": "PAY-0001" },
+	"session": { "affiliatePaymentData": { "billSeq": 1, "year": "2026", "month": "11" } },
+	"mocks": {
+		"GET /legacy/payment/*": { "status": 503, "body": {} },
+		"GET /v2/partnership/calculate/maintenance": {
+			"body": { "inMaintenance": true, "nextStartDateTime": "2026-12-01T00:00:00", "nextEndDateTime": "2026-12-01T02:00:00" }
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "정산 마감 점검 안내",
+			"when": "제휴 정산 결제를 마치고 돌아왔는데 정산 시스템이 점검 중일 때",
+			"group": "레이어·안내",
+			"note": "경유 화면이라 정상 흐름은 로딩만 보이고 곧바로 /my/affiliate/payment/status 로 넘어간다. 머무는 상태는 결제 조회가 503일 때의 점검 안내뿐(AffiliateFirmPaymentCallbackPage.js:65, hook/my/affiliate/useMaintenanceCheck.js:48). 진입 조건: 쿼리 orderNo·payNo + sessionStorage affiliatePaymentData.billSeq(같은 파일 :75, 저장은 containers/my/affiliate/PaymentContainer.js:684). 점검 시간은 GET /v2/partnership/calculate/maintenance 의 nextStartDateTime/nextEndDateTime(useMaintenanceCheck.js:7). 결제 실패 시 '결제 생성중 문제가 발생했습니다.'는 브라우저 기본 얼럿이라 스크린샷에 찍히지 않는다. master에서 이 경로로 보내는 코드는 찾지 못했다(결제 복귀 주소는 /my/affiliate/payment/status, PaymentContainer.js:682)."
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+  "fetchedAt": "2026-11-30",
+  "source": "Figma 비교견적 서비스 유저퍼널 · 마스터_v3.3_261016",
+  "fileUrl": "https://www.figma.com/design/d8uDdwjgLnMZThCSRoJOnZ/",
+  "screens": {
+    "비교견적플러스신청_견적첨부": { "found": true, "count": 24, "nodeId": "11296:86094" },
+    "비교견적플러스신청_금액입력": { "found": true, "count": 1, "nodeId": "11296:107040", "note": "재견적 구간에만 있음" },
+    "비교견적플러스신청_희망가입력": { "found": true, "count": 2, "nodeId": "11296:107041", "note": "재견적 구간에만 있음" },
+    "비교견적플러스신청_차량정보": { "found": true },
+    "비교견적신청_타사견적": { "found": false }
+  }
+}

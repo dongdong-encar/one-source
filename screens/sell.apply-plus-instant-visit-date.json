@@ -1,0 +1,337 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/instant/visit-date",
+  "source": "services/sell/src/pages/apply/plus/instant/visit-date/index.tsx",
+  "title": "인스턴트오퍼 · 방문 일시 선택",
+  "entry": "/apply/plus/instant/car-delivery",
+  "now": "2026-12-03T10:00:00+09:00",
+  "query": {
+    "temporaryId": "T1",
+    "estimateId": "1",
+    "id": "U1",
+    "instantOfferPrice": "2450"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "thirdEstimatePrice": 2350,
+        "hopePrice": 2400,
+        "hasHopePriceInput": true,
+        "drivenDistance": "46000",
+        "vehicleOption": {
+          "color": "흰색",
+          "seatColorCode": "SEAT_BLACK"
+        },
+        "sidoName": "서울특별시",
+        "sigunguName": "강남구",
+        "sidoCode": "SD001",
+        "sigunguCode": "SG001",
+        "instantOfferPrice": 2450
+      }
+    },
+    "GET /estimate/vehicle/*/detail": {
+      "body": {
+        "mileage": 45200,
+        "mileageCheckDate": "2026-09-14"
+      }
+    },
+    "GET /estimate/read/common/v2/code": {
+      "body": {
+        "colors": [
+          {
+            "code": "WHITE",
+            "displayName": "흰색",
+            "hex": [
+              "#FFFFFF"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "BLACK",
+            "displayName": "검정색",
+            "hex": [
+              "#111111"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "SILVER",
+            "displayName": "은색",
+            "hex": [
+              "#C0C0C0"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "direct_input",
+            "displayName": "직접입력",
+            "hex": [],
+            "type": "COLOR"
+          }
+        ],
+        "seatColors": [
+          {
+            "code": "SEAT_BLACK",
+            "displayName": "블랙",
+            "hex": [
+              "#111111"
+            ],
+            "type": "SEAT_COLOR"
+          },
+          {
+            "code": "SEAT_BEIGE",
+            "displayName": "베이지",
+            "hex": [
+              "#D8C7A8"
+            ],
+            "type": "SEAT_COLOR"
+          }
+        ]
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/instant-offer/availability": {
+      "body": {
+        "isInstantOfferAvailable": true,
+        "instantOfferPrice": 2450
+      }
+    },
+    "GET /estimate/inquiry/seller": {
+      "body": "U1"
+    },
+    "GET /estimate/read/front/seller/delivery/*": {
+      "body": {
+        "isCompleted": true,
+        "basicAddress": "서울 중구 통일로 16길",
+        "detailAddress": "A타워 18층",
+        "dealerAddress": "서울 중구 통일로 16길 A타워 18층",
+        "visitAt": "2026-12-10 13:00:00",
+        "accountHolder": "홍길동",
+        "bankName": "국민은행",
+        "accountNumber": "12345678901234",
+        "sidoCode": "SD008"
+      }
+    },
+    "GET /estimate/by-seller/vehicle/is-corporate/*": {
+      "body": "FALSE"
+    },
+    "GET /estimate-pro/ownership/*/business-status/": {
+      "body": {
+        "ownershipBusinessType": {
+          "hometaxBusinessTypeList": [],
+          "representativeBusinessType": ""
+        }
+      }
+    },
+    "GET /estimate-pro/banks": {
+      "body": [
+        {
+          "bankCode": "004",
+          "bankFullName": "국민은행"
+        },
+        {
+          "bankCode": "088",
+          "bankFullName": "신한은행"
+        }
+      ]
+    },
+    "GET /estimate-pro/delivery/available-dates": {
+      "body": {
+        "availableDateList": [
+          {
+            "date": "2026-12-08",
+            "time": [
+              "10:00",
+              "13:00",
+              "15:00"
+            ]
+          },
+          {
+            "date": "2026-12-10",
+            "time": [
+              "13:00",
+              "15:00"
+            ]
+          },
+          {
+            "date": "2026-12-11",
+            "time": [
+              "10:00"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "saved",
+      "title": "저장된 일시가 선택됨",
+      "when": "탁송 예약 정보에 저장된 방문 일시(12월 10일 13시)가 있을 때",
+      "steps": [
+        {
+          "click": "text=수정 >> nth=1"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "other-date",
+      "title": "다른 날짜 선택",
+      "when": "예약 가능한 다른 날짜(12월 8일)를 눌렀을 때",
+      "steps": [
+        {
+          "click": "text=수정 >> nth=1"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "text=\"8\""
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "saved-gone",
+      "title": "저장된 일시가 더 이상 예약 불가",
+      "when": "저장된 날짜가 예약 가능 목록에서 빠졌을 때 (선택이 초기화됨)",
+      "mocks": {
+        "GET /estimate-pro/delivery/available-dates": {
+          "body": {
+            "availableDateList": [
+              {
+                "date": "2026-12-08",
+                "time": [
+                  "10:00"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=수정 >> nth=1"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "next-month",
+      "title": "이번 달 예약 불가 · 다음 달부터 표시",
+      "when": "예약 가능한 날짜가 다음 달에만 있을 때",
+      "mocks": {
+        "GET /estimate-pro/delivery/available-dates": {
+          "body": {
+            "availableDateList": [
+              {
+                "date": "2027-01-05",
+                "time": [
+                  "10:00",
+                  "13:00"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=수정 >> nth=1"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "no-dates",
+      "title": "예약 가능한 날짜 없음",
+      "when": "예약 가능 일자 조회 결과가 비어 있을 때",
+      "mocks": {
+        "GET /estimate-pro/delivery/available-dates": {
+          "body": {
+            "availableDateList": []
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=수정 >> nth=1"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "예약 가능한 날짜가 하나도 없는데도 저장돼 있던 일시가 선택된 것으로 남아 '확인' 버튼이 활성 상태입니다."
+    },
+    {
+      "id": "load-fail",
+      "title": "예약 가능 일자 조회 실패",
+      "when": "예약 가능 일자 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate-pro/delivery/available-dates": {
+          "status": 500
+        }
+      },
+      "steps": [
+        {
+          "click": "text=수정 >> nth=1"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "예약 가능한 날짜가 하나도 없는데도 저장돼 있던 일시가 선택된 것으로 남아 '확인' 버튼이 활성 상태입니다. 오류 안내도 나오지 않습니다."
+    },
+    {
+      "id": "leave-confirm",
+      "title": "모달 · 등록된 정보는 저장되지 않습니다",
+      "when": "상단 닫기를 눌렀을 때",
+      "steps": [
+        {
+          "click": "text=수정 >> nth=1"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"닫기\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ]
+}

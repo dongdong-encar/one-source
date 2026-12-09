@@ -1,0 +1,95 @@
+{
+  "service": "sell",
+  "route": "/walk-in-registration",
+  "source": "services/sell/src/pages/walk-in-registration/index.tsx",
+  "title": "현장접수 · 동의하기",
+  "query": {
+    "estimateId": "1",
+    "temporaryId": "T1"
+  },
+  "now": "2026-12-01T10:00:00+09:00",
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        }
+      }
+    },
+    "GET /estimate/read/front/seller/onsite-reception/detail": {
+      "body": {
+        "registerDate": "2026-12-01 09:00:00",
+        "plateNumber": "12가3456",
+        "requestPhoneNumber": "01000000000",
+        "sellerUniqueId": "S1",
+        "isReservationCompleted": true
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "현장접수 동의 (개인)",
+      "when": "평가사가 현장에서 접수한 신청건을 개인 회원이 로그인해 열었을 때 (진행 절차·평가 불가 사례 안내, 동의하고 접수하기)",
+      "note": "로그인 판단: GET /site + GET /user/v2/me/details 성공(store/modules/auth/thunks.ts:25). 비로그인이면 alert 후 로그인 페이지로 이동. 접수 정보 GetWalkInRegistrationInfoResponse(packages/api/src/common/api-gateway/api-estimate-read.ts:744). registerDate가 오늘(now 고정)이어야 동의 화면(WalkInRegistrationAgree.tsx checkAvailable)."
+    },
+    {
+      "id": "dealer",
+      "title": "현장접수 동의 (딜러 · 판매 희망가 입력)",
+      "when": "딜러 회원이 열었을 때 (판매 희망가 입력칸, 상사 간 안심거래 안내)",
+      "note": "auth.userInfo.grade === 'DEALER'이면 희망가 입력과 딜러 문구 노출.",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "body": {
+            "id": "tester01",
+            "name": "홍길동",
+            "phone": "01000000000",
+            "grade": "DEALER"
+          }
+        }
+      }
+    },
+    {
+      "id": "expired",
+      "title": "현장 접수 시간 만료",
+      "when": "접수 당일이 지나 동의할 수 없을 때",
+      "note": "registerDate가 오늘이 아니면 만료 화면.",
+      "mocks": {
+        "GET /estimate/read/front/seller/onsite-reception/detail": {
+          "body": {
+            "registerDate": "2026-11-30 09:00:00",
+            "plateNumber": "12가3456",
+            "requestPhoneNumber": "01000000000",
+            "sellerUniqueId": "S1",
+            "isReservationCompleted": true
+          }
+        }
+      }
+    },
+    {
+      "id": "phone-mismatch",
+      "title": "연락처 불일치 모달",
+      "when": "신청할 때 적은 연락처와 로그인한 계정의 연락처가 다를 때",
+      "note": "requestPhoneNumber !== userInfo.phone 이면 모달(확인 시 홈 이동).",
+      "mocks": {
+        "GET /estimate/read/front/seller/onsite-reception/detail": {
+          "body": {
+            "registerDate": "2026-12-01 09:00:00",
+            "plateNumber": "12가3456",
+            "requestPhoneNumber": "01011112222",
+            "sellerUniqueId": "S1",
+            "isReservationCompleted": true
+          }
+        }
+      }
+    }
+  ]
+}

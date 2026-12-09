@@ -1,0 +1,1284 @@
+{
+  "service": "fem",
+  "route": "/cars/report/inspect/[carId]",
+  "entry": "/cars/report/inspect/10000001",
+  "source": "services/fem/src/pages/cars/ReportInspectPage.js",
+  "title": "차량상세 - 성능점검",
+  "now": "2026-12-04T10:00:00+09:00",
+  "mocks": {
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": [
+              "TABLE"
+            ]
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [],
+          "tuning": []
+        },
+        "photos": [],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    },
+    "GET /v1/readside/user/*": {
+      "body": {
+        "userId": "dealer01",
+        "userName": "김엔카",
+        "salesStatus": {
+          "currentlyOnSales": 12,
+          "recentYearSales": 87
+        },
+        "companyList": [
+          {
+            "companyType": "FIRM",
+            "companyName": "가나모터스",
+            "certificatedEmployeeNumber": "GG-00-00000"
+          }
+        ],
+        "userProfile": {
+          "profileImagePath": null,
+          "useCompanyName": true,
+          "contactableTime": null,
+          "extendWarrantDealerLevel": null
+        },
+        "userConfig": {
+          "loanPartner": false
+        },
+        "compensateDealer": null
+      }
+    },
+    "GET /v1/readside/inspection/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "master": {
+          "supplyNum": "0000000000",
+          "accdient": false,
+          "simpleRepair": false,
+          "detail": {
+            "version": "V200922",
+            "recordNo": "00-00-000000",
+            "firstRegistrationDate": "2018-10-15",
+            "issueDate": "2026-11-18",
+            "transmissionType": {
+              "code": "A",
+              "title": "자동"
+            },
+            "guarantyType": {
+              "code": "2",
+              "title": "보험사보증"
+            },
+            "motorType": "G4KJ",
+            "boardStateType": {
+              "code": "1",
+              "title": "양호"
+            },
+            "mileageStateType": {
+              "code": "1",
+              "title": "보통"
+            },
+            "mileage": 68000,
+            "carStateType": {
+              "code": "1",
+              "title": "양호"
+            },
+            "tuningStateTypes": [],
+            "seriousTypes": [],
+            "usageChangeTypes": [],
+            "coout": "0.0",
+            "hcout": "0",
+            "smout": null,
+            "colorType": null,
+            "paintPartTypes": [],
+            "mainOptionTypes": [],
+            "recall": false,
+            "recallFullFillTypes": [],
+            "comments": "특이사항 없음",
+            "inspName": "홍길동",
+            "noticeName": "김엔카"
+          }
+        },
+        "images": [],
+        "outers": [],
+        "inners": [
+          {
+            "type": {
+              "code": "S01",
+              "title": "원동기"
+            },
+            "price": null,
+            "children": [
+              {
+                "type": {
+                  "code": "s001",
+                  "title": "작동상태(공회전)"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "양호"
+                },
+                "description": null,
+                "children": []
+              },
+              {
+                "type": {
+                  "code": "s002",
+                  "title": "오일누유"
+                },
+                "statusType": null,
+                "description": null,
+                "children": [
+                  {
+                    "type": {
+                      "code": "s003",
+                      "title": "실린더 커버(로커암 커버)"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "없음"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s004",
+                      "title": "실린더 헤드 / 개스킷"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "없음"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s005",
+                      "title": "실린더 블록 / 오일팬"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "없음"
+                    },
+                    "description": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": {
+                  "code": "s006",
+                  "title": "오일 유량"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "적정"
+                },
+                "description": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "type": {
+              "code": "S02",
+              "title": "변속기"
+            },
+            "price": null,
+            "children": [
+              {
+                "type": {
+                  "code": "s007",
+                  "title": "자동변속기(A/T)"
+                },
+                "statusType": null,
+                "description": null,
+                "children": [
+                  {
+                    "type": {
+                      "code": "s008",
+                      "title": "오일누유"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "없음"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s009",
+                      "title": "오일유량 및 상태"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "적정"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s010",
+                      "title": "작동상태(공회전)"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "양호"
+                    },
+                    "description": null,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": {
+              "code": "S03",
+              "title": "동력전달"
+            },
+            "price": null,
+            "children": [
+              {
+                "type": {
+                  "code": "s011",
+                  "title": "클러치 어셈블리"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "양호"
+                },
+                "description": null,
+                "children": []
+              },
+              {
+                "type": {
+                  "code": "s012",
+                  "title": "등속조인트"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "양호"
+                },
+                "description": null,
+                "children": []
+              },
+              {
+                "type": {
+                  "code": "s013",
+                  "title": "추진축 및 베어링"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "양호"
+                },
+                "description": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "type": {
+              "code": "S04",
+              "title": "조향"
+            },
+            "price": null,
+            "children": [
+              {
+                "type": {
+                  "code": "s014",
+                  "title": "동력조향 작동 오일 누유"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "없음"
+                },
+                "description": null,
+                "children": []
+              },
+              {
+                "type": {
+                  "code": "s015",
+                  "title": "작동상태"
+                },
+                "statusType": null,
+                "description": null,
+                "children": [
+                  {
+                    "type": {
+                      "code": "s016",
+                      "title": "스티어링 펌프"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "양호"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s017",
+                      "title": "스티어링 기어(MDPS포함)"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "양호"
+                    },
+                    "description": null,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": {
+              "code": "S05",
+              "title": "제동"
+            },
+            "price": null,
+            "children": [
+              {
+                "type": {
+                  "code": "s018",
+                  "title": "브레이크 마스터 실린더오일 누유"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "없음"
+                },
+                "description": null,
+                "children": []
+              },
+              {
+                "type": {
+                  "code": "s019",
+                  "title": "브레이크 오일 누유"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "없음"
+                },
+                "description": null,
+                "children": []
+              },
+              {
+                "type": {
+                  "code": "s020",
+                  "title": "배력장치 상태"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "양호"
+                },
+                "description": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "type": {
+              "code": "S06",
+              "title": "전기"
+            },
+            "price": null,
+            "children": [
+              {
+                "type": {
+                  "code": "s021",
+                  "title": "발전기 출력"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "양호"
+                },
+                "description": null,
+                "children": []
+              },
+              {
+                "type": {
+                  "code": "s022",
+                  "title": "시동 모터"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "양호"
+                },
+                "description": null,
+                "children": []
+              },
+              {
+                "type": {
+                  "code": "s023",
+                  "title": "와이퍼 모터 기능"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "양호"
+                },
+                "description": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "type": {
+              "code": "S07",
+              "title": "연료"
+            },
+            "price": null,
+            "children": [
+              {
+                "type": {
+                  "code": "s024",
+                  "title": "연료누출(LP가스포함)"
+                },
+                "statusType": {
+                  "code": "1",
+                  "title": "없음"
+                },
+                "description": null,
+                "children": []
+              }
+            ]
+          }
+        ],
+        "etcs": null,
+        "price": null,
+        "inspectionSource": null
+      }
+    },
+    "IMAGE /mock/inspect-1.jpg": {
+      "label": "성능점검기록부 사진 1"
+    },
+    "IMAGE /mock/inspect-2.jpg": {
+      "label": "성능점검기록부 사진 2"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "성능점검기록부 (사고·수리 없음)",
+      "when": "차량상세에서 성능점검을 눌러 판매자가 등록한 성능·상태 점검기록부를 볼 때",
+      "note": "응답 필드는 components/cars/ReportInspectList/ReportInspectList.js와 InspectOuter.js가 읽는 것만 채움(타입 파일 없음). 세부상태 항목 이름은 법정 성능점검기록부 양식을 따랐고 코드 값(S01 등)은 자리 값. price(가격조사)는 없는 차량으로 둠. 외판 그림은 자동 넘김 없는 스와이프 2장."
+    },
+    {
+      "id": "simple-repair",
+      "title": "단순수리가 있는 차량 (후드 교환, 휀더 판금)",
+      "when": "외판에 교환·판금 이력이 있는 차량의 성능점검기록부를 볼 때",
+      "mocks": {
+        "GET /v1/readside/inspection/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "master": {
+              "supplyNum": "0000000000",
+              "accdient": false,
+              "simpleRepair": true,
+              "detail": {
+                "version": "V200922",
+                "recordNo": "00-00-000000",
+                "firstRegistrationDate": "2018-10-15",
+                "issueDate": "2026-11-18",
+                "transmissionType": {
+                  "code": "A",
+                  "title": "자동"
+                },
+                "guarantyType": {
+                  "code": "2",
+                  "title": "보험사보증"
+                },
+                "motorType": "G4KJ",
+                "boardStateType": {
+                  "code": "1",
+                  "title": "양호"
+                },
+                "mileageStateType": {
+                  "code": "1",
+                  "title": "보통"
+                },
+                "mileage": 68000,
+                "carStateType": {
+                  "code": "1",
+                  "title": "양호"
+                },
+                "tuningStateTypes": [],
+                "seriousTypes": [],
+                "usageChangeTypes": [],
+                "coout": "0.0",
+                "hcout": "0",
+                "smout": null,
+                "colorType": null,
+                "paintPartTypes": [],
+                "mainOptionTypes": [],
+                "recall": false,
+                "recallFullFillTypes": [],
+                "comments": "특이사항 없음",
+                "inspName": "홍길동",
+                "noticeName": "김엔카"
+              }
+            },
+            "images": [],
+            "outers": [
+              {
+                "type": {
+                  "code": "P011",
+                  "title": "후드"
+                },
+                "statusTypes": [
+                  {
+                    "code": "X",
+                    "title": "교환(교체)"
+                  }
+                ],
+                "attributes": [
+                  "RANK_ONE"
+                ]
+              },
+              {
+                "type": {
+                  "code": "P021",
+                  "title": "프론트 휀더(좌)"
+                },
+                "statusTypes": [
+                  {
+                    "code": "W",
+                    "title": "판금/용접"
+                  }
+                ],
+                "attributes": [
+                  "RANK_ONE"
+                ]
+              }
+            ],
+            "inners": [
+              {
+                "type": {
+                  "code": "S01",
+                  "title": "원동기"
+                },
+                "price": null,
+                "children": [
+                  {
+                    "type": {
+                      "code": "s001",
+                      "title": "작동상태(공회전)"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "양호"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s002",
+                      "title": "오일누유"
+                    },
+                    "statusType": null,
+                    "description": null,
+                    "children": [
+                      {
+                        "type": {
+                          "code": "s003",
+                          "title": "실린더 커버(로커암 커버)"
+                        },
+                        "statusType": {
+                          "code": "1",
+                          "title": "없음"
+                        },
+                        "description": null,
+                        "children": []
+                      },
+                      {
+                        "type": {
+                          "code": "s004",
+                          "title": "실린더 헤드 / 개스킷"
+                        },
+                        "statusType": {
+                          "code": "1",
+                          "title": "없음"
+                        },
+                        "description": null,
+                        "children": []
+                      },
+                      {
+                        "type": {
+                          "code": "s005",
+                          "title": "실린더 블록 / 오일팬"
+                        },
+                        "statusType": {
+                          "code": "1",
+                          "title": "없음"
+                        },
+                        "description": null,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "type": {
+                      "code": "s006",
+                      "title": "오일 유량"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "적정"
+                    },
+                    "description": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": {
+                  "code": "S02",
+                  "title": "변속기"
+                },
+                "price": null,
+                "children": [
+                  {
+                    "type": {
+                      "code": "s007",
+                      "title": "자동변속기(A/T)"
+                    },
+                    "statusType": null,
+                    "description": null,
+                    "children": [
+                      {
+                        "type": {
+                          "code": "s008",
+                          "title": "오일누유"
+                        },
+                        "statusType": {
+                          "code": "1",
+                          "title": "없음"
+                        },
+                        "description": null,
+                        "children": []
+                      },
+                      {
+                        "type": {
+                          "code": "s009",
+                          "title": "오일유량 및 상태"
+                        },
+                        "statusType": {
+                          "code": "1",
+                          "title": "적정"
+                        },
+                        "description": null,
+                        "children": []
+                      },
+                      {
+                        "type": {
+                          "code": "s010",
+                          "title": "작동상태(공회전)"
+                        },
+                        "statusType": {
+                          "code": "1",
+                          "title": "양호"
+                        },
+                        "description": null,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": {
+                  "code": "S03",
+                  "title": "동력전달"
+                },
+                "price": null,
+                "children": [
+                  {
+                    "type": {
+                      "code": "s011",
+                      "title": "클러치 어셈블리"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "양호"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s012",
+                      "title": "등속조인트"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "양호"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s013",
+                      "title": "추진축 및 베어링"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "양호"
+                    },
+                    "description": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": {
+                  "code": "S04",
+                  "title": "조향"
+                },
+                "price": null,
+                "children": [
+                  {
+                    "type": {
+                      "code": "s014",
+                      "title": "동력조향 작동 오일 누유"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "없음"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s015",
+                      "title": "작동상태"
+                    },
+                    "statusType": null,
+                    "description": null,
+                    "children": [
+                      {
+                        "type": {
+                          "code": "s016",
+                          "title": "스티어링 펌프"
+                        },
+                        "statusType": {
+                          "code": "1",
+                          "title": "양호"
+                        },
+                        "description": null,
+                        "children": []
+                      },
+                      {
+                        "type": {
+                          "code": "s017",
+                          "title": "스티어링 기어(MDPS포함)"
+                        },
+                        "statusType": {
+                          "code": "1",
+                          "title": "양호"
+                        },
+                        "description": null,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": {
+                  "code": "S05",
+                  "title": "제동"
+                },
+                "price": null,
+                "children": [
+                  {
+                    "type": {
+                      "code": "s018",
+                      "title": "브레이크 마스터 실린더오일 누유"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "없음"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s019",
+                      "title": "브레이크 오일 누유"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "없음"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s020",
+                      "title": "배력장치 상태"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "양호"
+                    },
+                    "description": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": {
+                  "code": "S06",
+                  "title": "전기"
+                },
+                "price": null,
+                "children": [
+                  {
+                    "type": {
+                      "code": "s021",
+                      "title": "발전기 출력"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "양호"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s022",
+                      "title": "시동 모터"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "양호"
+                    },
+                    "description": null,
+                    "children": []
+                  },
+                  {
+                    "type": {
+                      "code": "s023",
+                      "title": "와이퍼 모터 기능"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "양호"
+                    },
+                    "description": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": {
+                  "code": "S07",
+                  "title": "연료"
+                },
+                "price": null,
+                "children": [
+                  {
+                    "type": {
+                      "code": "s024",
+                      "title": "연료누출(LP가스포함)"
+                    },
+                    "statusType": {
+                      "code": "1",
+                      "title": "없음"
+                    },
+                    "description": null,
+                    "children": []
+                  }
+                ]
+              }
+            ],
+            "etcs": null,
+            "price": null,
+            "inspectionSource": null
+          }
+        }
+      },
+      "note": "외판 부위 코드는 InspectOuter.module.scss의 클래스(p011, p021 …)에 맞춤. 부위 이름과 코드의 짝은 기록부 양식 번호 순서로 추정."
+    },
+    {
+      "id": "photo-registered",
+      "title": "기록부를 사진으로 등록한 차량",
+      "when": "판매자가 성능점검기록부를 표 대신 사진으로만 등록했을 때",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "vehicleType": "CAR",
+            "vehicleNo": "12가3456",
+            "category": {
+              "domestic": true,
+              "importType": null,
+              "originPrice": 3112,
+              "warranty": null,
+              "manufacturerCd": "001",
+              "manufacturerName": "현대",
+              "manufacturerEnglishName": "Hyundai",
+              "modelGroupCd": "004",
+              "modelGroupName": "그랜저",
+              "modelGroupEnglishName": "Grandeur",
+              "modelCd": "106",
+              "modelName": "그랜저 IG",
+              "gradeCd": "001",
+              "gradeName": "가솔린 2.4",
+              "gradeDetailCd": "001",
+              "gradeDetailName": "프리미엄",
+              "formYear": "2019",
+              "yearMonth": "201810"
+            },
+            "spec": {
+              "mileage": 68000,
+              "fuelCd": "001",
+              "fuelName": "가솔린",
+              "transmissionName": "오토",
+              "colorName": "흰색",
+              "bodyName": "대형차",
+              "tradeType": null,
+              "tradeOwnerType": null,
+              "tradeCompanyName": null
+            },
+            "advertisement": {
+              "status": "ADVERTISE",
+              "salesStatus": null,
+              "advertisementType": "NORMAL",
+              "price": 1850,
+              "oneLineText": null,
+              "trust": [],
+              "hotMark": [],
+              "encarCheck": false,
+              "directInspected": false,
+              "deemedExtendWarranty": false,
+              "verification": {
+                "reportExists": false,
+                "reportVersion": null
+              },
+              "innerPanorama": {
+                "available": false,
+                "thumbnail": null,
+                "photos": []
+              },
+              "underBodyPhotos": []
+            },
+            "contact": {
+              "userId": "dealer01",
+              "userType": "DEALER",
+              "contactType": null,
+              "no": "050-0000-0000",
+              "address": "경기 수원시 권선구 000",
+              "isVerifyOwner": false
+            },
+            "manage": {
+              "dummy": false,
+              "dummyVehicleId": null,
+              "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+            },
+            "condition": {
+              "accident": {
+                "recordView": false,
+                "resumeView": false
+              },
+              "inspection": {
+                "formats": [
+                  "IMAGE"
+                ]
+              }
+            },
+            "options": {
+              "standard": [
+                "010",
+                "032",
+                "058",
+                "022",
+                "034",
+                "085"
+              ],
+              "choice": [],
+              "tuning": []
+            },
+            "photos": [],
+            "partnership": {
+              "brand": false,
+              "certifiedBrand": null,
+              "rent": null,
+              "lease": null,
+              "testdrive": null,
+              "dealer": {
+                "visitReservation": false,
+                "firm": {
+                  "diag2Partnered": false,
+                  "meetgoCenters": []
+                }
+              }
+            },
+            "view": {
+              "encarDiagnosis": null,
+              "encarMeetGo": null
+            }
+          }
+        },
+        "GET /v1/readside/inspection/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "master": {
+              "supplyNum": "0000000000",
+              "accdient": false,
+              "simpleRepair": false
+            },
+            "images": [
+              {
+                "type": "I1",
+                "path": "/mock/inspect-1.jpg",
+                "title": "성능점검기록부 1"
+              },
+              {
+                "type": "I2",
+                "path": "/mock/inspect-2.jpg",
+                "title": "성능점검기록부 2"
+              }
+            ],
+            "outers": [],
+            "inners": [],
+            "etcs": null,
+            "price": null,
+            "inspectionSource": null
+          }
+        }
+      },
+      "note": "inspect.master.detail이 없으면 ReportInspectImage를 그림 (ReportInspectList.js 끝부분)."
+    },
+    {
+      "id": "no-inspect",
+      "title": "성능점검 정보가 없을 때",
+      "when": "판매자가 성능점검기록부를 등록하지 않은 차량(개인 판매 등)일 때",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "vehicleType": "CAR",
+            "vehicleNo": "12가3456",
+            "category": {
+              "domestic": true,
+              "importType": null,
+              "originPrice": 3112,
+              "warranty": null,
+              "manufacturerCd": "001",
+              "manufacturerName": "현대",
+              "manufacturerEnglishName": "Hyundai",
+              "modelGroupCd": "004",
+              "modelGroupName": "그랜저",
+              "modelGroupEnglishName": "Grandeur",
+              "modelCd": "106",
+              "modelName": "그랜저 IG",
+              "gradeCd": "001",
+              "gradeName": "가솔린 2.4",
+              "gradeDetailCd": "001",
+              "gradeDetailName": "프리미엄",
+              "formYear": "2019",
+              "yearMonth": "201810"
+            },
+            "spec": {
+              "mileage": 68000,
+              "fuelCd": "001",
+              "fuelName": "가솔린",
+              "transmissionName": "오토",
+              "colorName": "흰색",
+              "bodyName": "대형차",
+              "tradeType": null,
+              "tradeOwnerType": null,
+              "tradeCompanyName": null
+            },
+            "advertisement": {
+              "status": "ADVERTISE",
+              "salesStatus": null,
+              "advertisementType": "NORMAL",
+              "price": 1850,
+              "oneLineText": null,
+              "trust": [],
+              "hotMark": [],
+              "encarCheck": false,
+              "directInspected": false,
+              "deemedExtendWarranty": false,
+              "verification": {
+                "reportExists": false,
+                "reportVersion": null
+              },
+              "innerPanorama": {
+                "available": false,
+                "thumbnail": null,
+                "photos": []
+              },
+              "underBodyPhotos": []
+            },
+            "contact": {
+              "userId": "dealer01",
+              "userType": "DEALER",
+              "contactType": null,
+              "no": "050-0000-0000",
+              "address": "경기 수원시 권선구 000",
+              "isVerifyOwner": false
+            },
+            "manage": {
+              "dummy": false,
+              "dummyVehicleId": null,
+              "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+            },
+            "condition": {
+              "accident": {
+                "recordView": false,
+                "resumeView": false
+              },
+              "inspection": {
+                "formats": []
+              }
+            },
+            "options": {
+              "standard": [
+                "010",
+                "032",
+                "058",
+                "022",
+                "034",
+                "085"
+              ],
+              "choice": [],
+              "tuning": []
+            },
+            "photos": [],
+            "partnership": {
+              "brand": false,
+              "certifiedBrand": null,
+              "rent": null,
+              "lease": null,
+              "testdrive": null,
+              "dealer": {
+                "visitReservation": false,
+                "firm": {
+                  "diag2Partnered": false,
+                  "meetgoCenters": []
+                }
+              }
+            },
+            "view": {
+              "encarDiagnosis": null,
+              "encarMeetGo": null
+            }
+          }
+        }
+      },
+      "note": "base.condition.inspection.formats가 비어 있으면 점검 API를 부르지 않고 안내 문구만 나옴 (containers/cars/ReportInspectContainer.js)."
+    }
+  ]
+}

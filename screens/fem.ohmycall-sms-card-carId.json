@@ -1,0 +1,183 @@
+{
+  "service": "fem",
+  "route": "/ohmycall/sms/card/[carId]",
+  "entry": "/ohmycall/sms/card/10000001?userId=dealer01&relaxNumber=05000000000&customerNumber=01000000000",
+  "source": "services/fem/src/pages/ohmycall/sms/SmsCardPage.js",
+  "title": "오마이콜 문자보내기 - 명함",
+  "now": "2026-12-04T10:00:00+09:00",
+  "mocks": {
+    "GET /user/mycall": {
+      "body": {
+        "usedCar": {
+          "vehicleId": 10000001,
+          "vehicleType": "CAR",
+          "vehicleNo": "12가3456",
+          "category": {
+            "domestic": true,
+            "importType": null,
+            "originPrice": 3112,
+            "warranty": null,
+            "manufacturerCd": "001",
+            "manufacturerName": "현대",
+            "manufacturerEnglishName": "Hyundai",
+            "modelGroupCd": "004",
+            "modelGroupName": "그랜저",
+            "modelGroupEnglishName": "Grandeur",
+            "modelCd": "106",
+            "modelName": "그랜저 IG",
+            "gradeCd": "001",
+            "gradeName": "가솔린 2.4",
+            "gradeDetailCd": "001",
+            "gradeDetailName": "프리미엄",
+            "formYear": "2019",
+            "yearMonth": "201810"
+          },
+          "spec": {
+            "mileage": 68000,
+            "fuelCd": "001",
+            "fuelName": "가솔린",
+            "transmissionName": "오토",
+            "colorName": "흰색",
+            "bodyName": "대형차",
+            "tradeType": null,
+            "tradeOwnerType": null,
+            "tradeCompanyName": null
+          },
+          "advertisement": {
+            "status": "ADVERTISE",
+            "salesStatus": null,
+            "advertisementType": "NORMAL",
+            "price": 1850,
+            "oneLineText": null,
+            "trust": [],
+            "hotMark": [],
+            "encarCheck": false,
+            "directInspected": false,
+            "deemedExtendWarranty": false,
+            "verification": {
+              "reportExists": false,
+              "reportVersion": null
+            },
+            "innerPanorama": {
+              "available": false,
+              "thumbnail": null,
+              "photos": []
+            },
+            "underBodyPhotos": []
+          },
+          "contact": {
+            "userId": "dealer01",
+            "userType": "DEALER",
+            "contactType": null,
+            "no": "050-0000-0000",
+            "address": "경기 수원시 권선구 000",
+            "isVerifyOwner": false
+          },
+          "manage": {
+            "dummy": false,
+            "dummyVehicleId": null,
+            "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+          },
+          "condition": {
+            "accident": {
+              "recordView": true,
+              "resumeView": false
+            },
+            "inspection": {
+              "formats": []
+            }
+          },
+          "options": {
+            "standard": [
+              "010",
+              "032",
+              "058",
+              "022",
+              "034",
+              "085"
+            ],
+            "choice": [],
+            "tuning": []
+          },
+          "photos": [
+            {
+              "code": "001",
+              "type": "OUTER",
+              "path": "/mock/car-1.jpg",
+              "updateDateTime": "2026-11-20T10:00:00"
+            }
+          ],
+          "partnership": {
+            "brand": false,
+            "certifiedBrand": null,
+            "rent": null,
+            "lease": null,
+            "testdrive": null,
+            "dealer": {
+              "visitReservation": false,
+              "firm": {
+                "diag2Partnered": false,
+                "meetgoCenters": []
+              }
+            }
+          },
+          "view": {
+            "encarDiagnosis": null,
+            "encarMeetGo": null
+          }
+        },
+        "record": {
+          "myAccidentCnt": 1,
+          "otherAccidentCnt": 0
+        },
+        "enquiry": {
+          "phone": 2
+        },
+        "memos": [
+          {
+            "memoText": "오후에 직접 방문 희망",
+            "createdAt": "2026-12-02T14:00:00"
+          },
+          {
+            "memoText": "할부 문의함",
+            "createdAt": "2026-12-01T11:00:00"
+          }
+        ],
+        "loan": {
+          "existsAffiliateDealers": true,
+          "existsApplications": true
+        }
+      }
+    },
+    "IMAGE /mock/car-1.jpg": {
+      "label": "차량 사진"
+    },
+    "GET /user/mycall/namecard/*": {
+      "body": {
+        "userId": "dealer01",
+        "comment": "정직하게 판매하겠습니다. 편하게 연락 주세요."
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "명함 한마디가 저장된 상태",
+      "when": "딜러가 오마이콜 문자보내기에서 고객에게 보낼 명함의 한마디를 확인·수정할 때",
+      "note": "API GET /user/mycall/namecard/{userId}?carId (api-user.js getNameCard). 응답 타입 파일 없음 — SmsCard.js가 읽는 userId·comment만 채움. 상단 탭(NavOhMyCallSms)이 GET /user/mycall(프롤로그 응답)을 불러 loan.existsAffiliateDealers가 true면 '금융' 탭을 보임. 앱이 아닌 브라우저라 쿼리 userId·relaxNumber·customerNumber를 Base64 해독 없이 그대로 씀(libs/ohMyCallUtil.js)."
+    },
+    {
+      "id": "empty",
+      "title": "작성된 한마디가 없을 때",
+      "when": "명함에 저장된 한마디가 없어 작성 안내 문구가 보일 때",
+      "mocks": {
+        "GET /user/mycall/namecard/*": {
+          "body": {
+            "userId": "dealer01",
+            "comment": null
+          }
+        }
+      }
+    }
+  ]
+}

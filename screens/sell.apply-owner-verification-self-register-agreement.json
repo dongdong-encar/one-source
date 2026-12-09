@@ -1,0 +1,76 @@
+{
+  "service": "sell",
+  "route": "/apply/owner-verification/self-register/agreement",
+  "source": "services/sell/src/pages/apply/owner-verification/self-register/agreement/index.tsx",
+  "title": "직거래 등록 · 소유주 확인 확약서",
+  "now": "2026-12-01T10:00:00+09:00",
+  "query": {
+    "carId": "1",
+    "successUrl": "/self-register/ad-product?carId=1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /usedcar/direct-deal/inquiry/*": {
+      "body": {
+        "vehicle": {
+          "vehicleId": 1,
+          "vehicleNo": "12가3456"
+        },
+        "ownerName": "홍길동"
+      }
+    },
+    "POST /usedcar/users/owner-auth/biz/keys/force-confirm": {
+      "body": {
+        "status": "SUCCESS"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "확약서 내용",
+      "when": "소유주 인증 상태가 '확약서 필요'여서 확약서 동의 화면으로 넘어왔을 때",
+      "note": "차량번호·소유주명은 직거래 신청정보 조회(GET /usedcar/direct-deal/inquiry/{carId}, usedcar.ts:497)의 vehicle.vehicleNo, ownerName입니다. 서명란 날짜는 오늘 날짜라 캡처에서는 시계를 2026-12-01로 고정했습니다."
+    },
+    {
+      "id": "agree-fail",
+      "title": "얼럿 · 소유주 정보 확인 실패",
+      "when": "'동의하기'를 눌렀는데 소유자명 확정 결과가 성공이 아닐 때 (확인을 누르면 소유주 인증 요청 화면으로 이동)",
+      "note": "확약서 동의(POST /usedcar/users/owner-auth/biz/keys/force-confirm, usedcar.ts:645)의 status가 SUCCESS가 아니거나 호출이 실패한 경우입니다.",
+      "mocks": {
+        "POST /usedcar/users/owner-auth/biz/keys/force-confirm": {
+          "body": {
+            "status": "FAILED"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"동의하기\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "얼럿 · 차량 정보 조회 실패",
+      "when": "차량 정보 조회 API가 실패했을 때 (확인을 누르면 이전 화면으로 돌아감)",
+      "mocks": {
+        "GET /usedcar/direct-deal/inquiry/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

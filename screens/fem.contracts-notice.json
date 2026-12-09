@@ -1,0 +1,110 @@
+{
+	"service": "fem",
+	"route": "/contracts/notice",
+	"entry": "/contracts/certify",
+	"source": "services/fem/src/pages/contracts/NoticePage.js",
+	"title": "전자계약서 · 계약시 주의사항",
+	"query": {
+		"key": "mock-contract-key",
+		"dkey": "mock-document-key",
+		"targetType": "MAIN_APPLICANT_NOMINEE"
+	},
+	"session": {
+		"identify_temp_data": {
+			"name": "홍길동",
+			"phoneNumber": "01000000000"
+		}
+	},
+	"mocks": {
+		"GET /biz/contracts": {
+			"body": {
+				"lastProgress": "IN_PROGRESS_CONTRACT",
+				"bizType": "MEETGO",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000"
+					}
+				],
+				"lastDocument": {
+					"key": "mock-document-key",
+					"useInspection": false,
+					"signatures": [
+						{
+							"id": 1,
+							"signature": null
+						}
+					]
+				}
+			}
+		},
+		"GET /biz/contracts/form/nominees": {
+			"body": {
+				"carNm": "현대 그랜저 IG 2.4 프리미엄",
+				"plate": "12가3456",
+				"namePlate": null,
+				"inspectSheetMobileUrl": "",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000",
+						"applicantType": "PERSONAL",
+						"benefits": [],
+						"certifiedBuildingCd": "mock-building-1",
+						"certifiedDetail": "101동 101호",
+						"postalBuildingCd": "mock-building-1",
+						"postalDetail": "101동 101호",
+						"invoiceType": "CASH_RECEIPT",
+						"invoiceIssueRequest": false
+					}
+				]
+			}
+		},
+		"POST /user/sign/identity/encoding": {
+			"body": {
+				"encodedData": "mock-encoded-data"
+			}
+		},
+		"GET /location/*": {
+			"body": {
+				"address": "서울 중구 세종대로 1",
+				"postCd": "04500"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "본인인증을 마치고 전자계약서 작성 1단계(주의사항)에 들어온 직후. 다섯 항목을 모두 체크해야 다음으로 갈 수 있다",
+			"note": "직접 열면 '잘못된 접근입니다.' 얼럿 뒤 홈으로 간다(pages/contracts/NoticePage.js:27, 본인인증 성공 때 스토어에 넣는 targetInfo가 필요). 그래서 본인인증 화면(entry)을 본인인증 결과가 저장된 상태(sessionStorage identify_temp_data, hook/identify/useIdentify.js)로 열어, 이름·번호가 명의자와 일치해 이 화면으로 넘어오는 실제 흐름을 탄다(containers/contracts/CertifyContainer.js:40). 들어오면 GET /biz/contracts/form/nominees와 명의자 주소 GET /location/{buildingCd}(api/api-gateway/api-pay-env.js:12)를 부른다(containers/contracts/NoticeContainer.js initPage)."
+		},
+		{
+			"id": "all-checked",
+			"title": "다섯 항목을 모두 체크했을 때",
+			"when": "주의사항 다섯 항목을 모두 체크해 '내용을 확인했습니다.' 버튼이 활성(빨강)으로 바뀐 상태",
+			"group": "상태",
+			"steps": [
+				{
+					"click": "label[for=\"checkNotice1\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice2\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice3\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice4\"]"
+				},
+				{
+					"click": "label[for=\"checkNotice5\"]"
+				},
+				{
+					"wait": 300
+				}
+			],
+			"note": "하나라도 빠지면 버튼이 회색이고 눌러도 넘어가지 않는다(NoticeContainer.js checkDisable)."
+		}
+	]
+}

@@ -1,0 +1,29 @@
+{
+	"service": "fem",
+	"route": "/landing/display/ad-info/[tabName]",
+	"source": "services/fem/src/pages/landing/DisplayAdInfoPage/index.js",
+	"title": "디스플레이 광고 안내 (탭 지정)",
+	"entry": "/landing/display/ad-info/mobile",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "엔카 모바일 탭 · 브랜딩 타입",
+			"when": "광고 안내 주소에 탭(mobile)을 지정해 들어왔을 때. \"엔카 모바일\" 탭의 브랜딩 타입 설명이 보인다",
+			"note": "API 호출 없음. 탭 값 web/mobile/magazine(constants/displayAdInfo.js). mobile 탭은 타입 선택에서 타켓팅이 빠짐(DisplayAdInfoMobile.js:41-44)."
+		},
+		{
+			"id": "mobile-normal",
+			"title": "엔카 모바일 탭 · 일반 노출 타입",
+			"when": "엔카 모바일 탭에서 광고 타입을 \"일반 노출 타입\"으로 바꿨을 때",
+			"steps": [{ "select": ["#type >> visible=true", "normal"] }, { "wait": 500 }]
+		},
+		{
+			"id": "magazine",
+			"title": "엔카 매거진 탭",
+			"when": "광고 안내 주소에 탭(magazine)을 지정해 들어왔을 때. 타입 선택 없이 매거진 광고 설명 이미지만 보인다",
+			"entry": "/landing/display/ad-info/magazine",
+			"note": "magazine 탭은 선택 상자 없이 magazine.jpeg 한 장(DisplayAdInfoMobile.js:52-57)."
+		}
+	]
+}

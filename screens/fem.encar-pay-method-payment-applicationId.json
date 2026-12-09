@@ -1,0 +1,188 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/method/payment/[applicationId]",
+  "entry": "/encar-pay/method/identify/1001",
+  "source": "services/fem/src/pages/encarpay/method/EncarpayMethodPaymentPage.js",
+  "title": "홈서비스 최종 결제 · 결제수단 선택",
+  "mocks": {
+    "POST /home/applications/*/payment-methods/possibility": {
+      "body": {}
+    },
+    "GET /home/applications/*/payments/completions/amounts": {
+      "body": {
+        "paymentCompleteAmount": 300000
+      }
+    },
+    "GET /home/applications/*": {
+      "body": {
+        "id": 1001,
+        "applicant": {
+          "nominees": [
+            {
+              "phone": "01000000000"
+            }
+          ]
+        },
+        "car": {
+          "carId": 10000001
+        },
+        "homeServiceCar": {
+          "car": {
+            "manufacturerNm": "현대",
+            "modelNm": "그랜저",
+            "badgeNm": "2.5 프리미엄"
+          }
+        },
+        "estimate": {
+          "carPrice": 20000000,
+          "transferCost": 1200000,
+          "sellingCost": 330000,
+          "transferAgencyFee": 33000,
+          "consignmentFee": 100000,
+          "fee": 300000
+        },
+        "encarPayLoan": {
+          "applicationId": 9001
+        },
+        "payment": {
+          "paymentV2": {
+            "transactionId": "mock-transaction-1"
+          }
+        }
+      }
+    },
+    "GET /v2/orders/transactions/*": {
+      "body": {
+        "payments": [
+          {
+            "paymentMethod": "VIRTUAL_ACCOUNT",
+            "status": "COMPLETE",
+            "amount": 300000,
+            "createdAt": "2026-11-20T10:00:00",
+            "account": {
+              "bank": "가짜은행",
+              "number": "000-000-000000"
+            }
+          }
+        ]
+      }
+    },
+    "GET /applications/*": {
+      "body": {
+        "application": {
+          "lastest_judgement": {
+            "amt": 2000,
+            "mons": 60,
+            "rate": 7.9,
+            "financialcorp": {
+              "nm": "가짜캐피탈"
+            }
+          }
+        }
+      }
+    },
+    "GET /installment-amount-per-month": {
+      "body": {
+        "instamtmons": 404570
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "엔카페이 결제가 선택된 상태",
+      "when": "차량 명의자 본인확인을 통과한 직후. 엔카페이(대출) 결제가 먼저 선택되어 있고 대출 조건과 현금으로 낼 부대비용, 결제 필요 금액을 보여 준다",
+      "note": "주소를 직접 열면 본인확인 화면으로 돌려보내므로(hook/encarpay/useMethod.js initApplicationInfo: 저장된 번호·신청번호가 신청서의 명의자와 같아야 함) 본인확인 화면에서 번호를 입력하고 '다음'을 눌러 들어간다. 신청서는 GET /home/applications/{id}, 결제 완료 금액은 .../payments/completions/amounts, 대출 조건은 대출 서비스의 GET /applications/{id}와 GET /installment-amount-per-month(api/server/loan.js). 필드는 EncarpayMethodChoice·useMethod가 읽는 것만 채웠고 금액·금융사 이름·월납입금은 가짜 값이다. ",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "cash",
+      "title": "현금 결제를 선택한 상태",
+      "when": "결제수단에서 '현금 결제'를 누른 경우. 차량가격까지 모두 현금으로 내는 금액으로 바뀐다",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:text-is(\"현금 결제\")"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "title": "확인창 · 결제수단 최종 선택",
+      "when": "엔카페이를 고른 채 '다음'을 누른 경우. 선택 후에는 결제수단을 바꿀 수 없다고 한 번 더 묻는다",
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 · 신청 데이터를 불러오지 못함",
+      "when": "본인확인은 통과했지만 신청서 조회가 실패한 경우. '신청 데이터를 불러오지 못했습니다.' 얼럿을 닫으면 이 문구만 남는다",
+      "note": "GET /home/applications/{id}가 500일 때(useMethod.js initApplicationInfo의 catch). 브라우저 얼럿은 스크린샷에 찍히지 않는다.",
+      "mocks": {
+        "GET /home/applications/*": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#phoneNumber",
+            "01000000000"
+          ]
+        },
+        {
+          "click": "button:has-text(\"다음\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ]
+}

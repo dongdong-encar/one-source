@@ -1,0 +1,99 @@
+{
+  "service": "sell",
+  "route": "/apply/car-status",
+  "source": "services/sell/src/pages/apply/car-status/index.tsx",
+  "title": "믿고 신청 · 차량 상태(사고 여부) 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "차량 정보 입력 마지막 단계로 차량 상태 화면에 처음 들어왔을 때 (항목을 누르면 저장 후 바로 다음 화면으로 이동)"
+    },
+    {
+      "id": "saved-yes",
+      "title": "이전에 고른 값 표시",
+      "when": "이전에 '차체 교환/판금이 있어요'를 골라 저장한 뒤 다시 들어왔을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "exchangeType": "YES"
+          }
+        }
+      },
+      "note": "임시저장 신청정보의 exchangeType 값으로 선택 표시를 복원합니다(car-status/index.tsx의 apply.data.exchangeType)."
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 차량 상태 저장 실패",
+      "when": "'사고난 적 없어요'를 눌렀는데 저장 API가 실패했을 때",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "label:has-text(\"사고난 적 없어요\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

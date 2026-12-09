@@ -1,0 +1,35 @@
+{
+  "service": "car",
+  "route": "/car-report/intro/[carId]",
+  "source": "services/car/src/pages/car-report/intro/[carId]/index.tsx",
+  "title": "리포트 자세히 알아보기(소개)",
+  "note": "열람권을 사기 전에 리포트에 무엇이 들어 있는지 예시 그림 5장으로 보여 주는 화면입니다. 조회·로그인이 없는 정적 화면이고, 주소의 reportVersion 이 2.0 이면 2.0 그림, 아니면 1.0 그림을 씁니다. sample 은 처음 보여 줄 장(ai·photo·tire·inspection·checkpoint)입니다(containers/carReport/IntroContainer, components/carReport/CarReportCommon/ReportIntroCarousel). 쿠션 화면이 reportVersion=2.0 을 붙여 보냅니다(libs/carReport/introUrl.ts). 하단 '리포트 확인하기'는 결제로 넘어가므로 누르지 않습니다.",
+  "entry": "/car-report/intro/90000001",
+  "query": {
+    "reportVersion": "2.0"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본 (2.0 · 첫 장)",
+      "when": "쿠션 리포트에서 '리포트 자세히 알아보기'로 들어왔을 때. 첫 장은 AI 시세·주행거리 분석"
+    },
+    {
+      "id": "sample-checkpoint",
+      "title": "특정 장으로 바로 진입 (체크포인트)",
+      "when": "쿠션 리포트의 예시 카드 중 체크포인트를 눌러 들어왔을 때. 마지막 장이 먼저 보임",
+      "query": {
+        "sample": "checkpoint"
+      }
+    },
+    {
+      "id": "version-1",
+      "title": "1.0 리포트 차량",
+      "when": "리포트 1.0 차량에서 들어왔을 때(주소에 reportVersion 이 2.0 이 아님). 1.0 예시 그림이 보임",
+      "query": {
+        "reportVersion": "1.0"
+      }
+    }
+  ]
+}

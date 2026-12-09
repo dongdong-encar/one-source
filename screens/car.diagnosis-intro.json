@@ -1,0 +1,64 @@
+{
+  "service": "car",
+  "route": "/diagnosis/intro",
+  "source": "services/car/src/pages/diagnosis/intro/index.tsx",
+  "title": "엔카진단 소개",
+  "note": "엔카진단 차량이 무엇인지, 세 등급의 차이와 장점, 자주 묻는 질문을 보여 주는 공개 화면입니다. 모바일에서는 조회가 없고 로그인 여부로 달라지는 것이 없습니다(로그인 정보는 PC 헤더에만 쓰임). 구성은 containers/diagnosis/DiagnosisIntroContainer, 등급 탭과 보증범위 바텀시트는 components/diagnosis/DiagnosisIntro/DiagnosisGrade.",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "엔카진단 소개 화면을 열었을 때"
+    },
+    {
+      "id": "grade-p1",
+      "title": "엔카진단 등급 · 진단+ 선택",
+      "when": "엔카진단 등급 구역에서 '진단+' 탭을 눌렀을 때",
+      "steps": [
+        {
+          "scroll": "text=이런 점이 좋아요!"
+        },
+        {
+          "click": "text=\"진단+\" >> nth=0"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "warranty-sheet",
+      "title": "보증범위 바텀시트",
+      "when": "진단++ 장점 문구의 '보증범위'를 눌렀을 때",
+      "steps": [
+        {
+          "scroll": "text=이런 점이 좋아요!"
+        },
+        {
+          "click": "[data-enlog-dt-eventname=\"보증범위\"]"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "faq-open",
+      "title": "자주 묻는 질문 펼침",
+      "when": "자주 묻는 질문의 첫 질문을 눌러 답변을 펼쳤을 때",
+      "steps": [
+        {
+          "scroll": "text=자주 묻는 질문"
+        },
+        {
+          "click": "[aria-label=\"질문 펼침/닫힘\"] >> nth=0"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ]
+}

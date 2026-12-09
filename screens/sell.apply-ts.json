@@ -1,0 +1,152 @@
+{
+  "service": "sell",
+  "route": "/apply/ts",
+  "source": "services/sell/src/pages/apply/ts/index.tsx",
+  "title": "믿고 신청 · 차량번호 조회 중(경유)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "clock": "paused",
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "POST /estimate/vehicle/v1/ts/detail": {
+      "body": {
+        "vehicleInquiryId": 1
+      }
+    },
+    "GET /estimate/vehicle/v1/ts/detail": {
+      "body": {
+        "inquiryResultType": null,
+        "vehicleName": null,
+        "vehicleType": null,
+        "responseType": "SUCCESS"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "차량번호 조회 중",
+      "when": "차량번호를 입력한 직후 국토부(TS) 차량 정보를 조회하는 동안 ('차량 번호를 조회중입니다.' 애니메이션)",
+      "steps": [
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 2000
+        },
+        {
+          "tick": 2000
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "note": "POST /estimate/vehicle/v1/ts/detail로 조회 번호를 받고 GET /estimate/vehicle/v1/ts/detail로 결과를 확인합니다(packages/api/src/common/api-gateway/api-estimate.ts:596-625, 응답 타입 TsHistory). 결과(vehicleName)가 없으면 5초 뒤부터 최대 3번 다시 묻고, 애니메이션이 끝나면 소유자명 입력(/apply/owner)으로 넘어가는 경유 화면입니다(ts/index.tsx:242-271, 315-323). 시계를 멈춰 재조회 전 애니메이션 상태를 찍습니다. responseType 'SUCCESS'는 화면에서 'ABANDONED'만 검사하므로 임의 값입니다."
+    },
+    {
+      "id": "abandoned",
+      "title": "얼럿 · 말소 차량",
+      "when": "조회한 차량번호가 말소된 차량일 때 (확인을 누르면 내차팔기 홈으로 이동)",
+      "mocks": {
+        "GET /estimate/vehicle/v1/ts/detail": {
+          "body": {
+            "vehicleName": null,
+            "responseType": "ABANDONED"
+          }
+        }
+      },
+      "steps": [
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 2000
+        }
+      ]
+    },
+    {
+      "id": "inquiry-fail",
+      "title": "얼럿 · 조회 실패(네트워크)",
+      "when": "차량 조회 요청 API가 실패했을 때 (확인을 누르면 이전 화면으로)",
+      "mocks": {
+        "POST /estimate/vehicle/v1/ts/detail": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 2000
+        }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      },
+      "steps": [
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 2000
+        }
+      ]
+    }
+  ]
+}

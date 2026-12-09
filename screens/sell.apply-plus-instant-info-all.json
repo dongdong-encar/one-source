@@ -1,0 +1,339 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/instant/info-all",
+  "source": "services/sell/src/pages/apply/plus/instant/info-all/index.tsx",
+  "title": "인스턴트오퍼 · 차량정보와 탁송 예약",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "thirdEstimatePrice": 2350,
+        "hopePrice": 2400,
+        "hasHopePriceInput": true,
+        "drivenDistance": "46000",
+        "vehicleOption": {
+          "color": "흰색",
+          "seatColorCode": "SEAT_BLACK"
+        },
+        "sidoName": "서울특별시",
+        "sigunguName": "강남구",
+        "sidoCode": "SD001",
+        "sigunguCode": "SG001",
+        "instantOfferPrice": 2450
+      }
+    },
+    "GET /estimate/vehicle/*/detail": {
+      "body": {
+        "mileage": 45200,
+        "mileageCheckDate": "2026-09-14"
+      }
+    },
+    "GET /estimate/read/common/v2/code": {
+      "body": {
+        "colors": [
+          {
+            "code": "WHITE",
+            "displayName": "흰색",
+            "hex": [
+              "#FFFFFF"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "BLACK",
+            "displayName": "검정색",
+            "hex": [
+              "#111111"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "SILVER",
+            "displayName": "은색",
+            "hex": [
+              "#C0C0C0"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "direct_input",
+            "displayName": "직접입력",
+            "hex": [],
+            "type": "COLOR"
+          }
+        ],
+        "seatColors": [
+          {
+            "code": "SEAT_BLACK",
+            "displayName": "블랙",
+            "hex": [
+              "#111111"
+            ],
+            "type": "SEAT_COLOR"
+          },
+          {
+            "code": "SEAT_BEIGE",
+            "displayName": "베이지",
+            "hex": [
+              "#D8C7A8"
+            ],
+            "type": "SEAT_COLOR"
+          }
+        ]
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/instant-offer/availability": {
+      "body": {
+        "isInstantOfferAvailable": true,
+        "instantOfferPrice": 2450
+      }
+    },
+    "GET /estimate/inquiry/seller": {
+      "body": "U1"
+    },
+    "GET /estimate/read/front/seller/delivery/*": {
+      "body": {
+        "isCompleted": true,
+        "basicAddress": "서울 중구 통일로 16길",
+        "detailAddress": "A타워 18층",
+        "dealerAddress": "서울 중구 통일로 16길 A타워 18층",
+        "visitAt": "2026-12-10 13:00:00",
+        "accountHolder": "홍길동",
+        "bankName": "국민은행",
+        "accountNumber": "12345678901234",
+        "sidoCode": "SD008"
+      }
+    },
+    "GET /estimate/by-seller/vehicle/is-corporate/*": {
+      "body": "FALSE"
+    },
+    "GET /estimate-pro/ownership/*/business-status/": {
+      "body": {
+        "ownershipBusinessType": {
+          "hometaxBusinessTypeList": [],
+          "representativeBusinessType": ""
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "warning-sheet",
+      "title": "첫 진입 · 유의사항 바텀시트",
+      "when": "이 브라우저 세션에서 처음 들어왔을 때"
+    },
+    {
+      "id": "ready",
+      "title": "모두 입력됨",
+      "when": "차량정보와 탁송 예약 정보가 모두 저장돼 있을 때",
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "ready-delivery",
+      "title": "모두 입력됨 · 탁송 예약 영역",
+      "when": "탁송 예약 정보가 저장돼 있을 때 화면 아래쪽",
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scroll": "text=탁송 예약 정보"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "delivery-empty",
+      "title": "탁송 예약 정보 미입력",
+      "when": "탁송 예약 정보를 아직 입력하지 않았을 때 (다음 버튼 비활성)",
+      "mocks": {
+        "GET /estimate/read/front/seller/delivery/*": {
+          "body": {
+            "isCompleted": false,
+            "basicAddress": "",
+            "detailAddress": "",
+            "dealerAddress": "",
+            "visitAt": "",
+            "accountHolder": "",
+            "bankName": "",
+            "accountNumber": "",
+            "sidoCode": ""
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scroll": "text=탁송 예약 정보"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "expired-modal",
+      "title": "모달 · 즉시 판매 신청 기간 경과",
+      "when": "전시 기간이 끝난 상태에서 '다음'을 눌렀을 때",
+      "mocks": {
+        "GET /estimate/instant-offer/availability": {
+          "body": {
+            "isInstantOfferAvailable": false,
+            "instantOfferPrice": 0
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    },
+    {
+      "id": "corporate",
+      "title": "법인 차량 · 명의자 정보 없음",
+      "when": "신청자가 법인이라 명의자 정보 줄이 나오지 않을 때",
+      "mocks": {
+        "GET /estimate/by-seller/vehicle/is-corporate/*": {
+          "body": "TRUE"
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scroll": "text=탁송 예약 정보"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "owner-done",
+      "title": "명의자 정보 입력 완료",
+      "when": "명의자 사업자 정보가 이미 저장돼 있을 때",
+      "mocks": {
+        "GET /estimate-pro/ownership/*/business-status/": {
+          "body": {
+            "ownershipBusinessType": {
+              "hometaxBusinessTypeList": [
+                {
+                  "businessType": "NONE"
+                }
+              ],
+              "representativeBusinessType": "NONE"
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scroll": "text=탁송 예약 정보"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "seller-info-fail",
+      "title": "법인 여부 조회 실패",
+      "when": "법인 여부 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/by-seller/vehicle/is-corporate/*": {
+          "status": 500
+        }
+      },
+      "steps": [
+        {
+          "click": "text=모두 확인했어요"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "scroll": "text=탁송 예약 정보"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "코드에는 '데이터를 불러오는 중 오류가 발생했습니다.' 토스트가 있지만 캡처에서는 뜨지 않았고, 개인 신청자와 같은 화면(명의자 정보 줄 노출)이 나왔습니다."
+    }
+  ]
+}

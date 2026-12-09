@@ -1,0 +1,28 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/terms/required",
+  "source": "services/fem/src/pages/encarpay/terms/EncarpayTermsRequiredPage.js",
+  "title": "엔카페이 필수약관",
+  "query": {
+    "page": "1",
+    "financialCompany": "HYUNDAICAPITAL"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "개인정보 수집·이용 탭 · 현대캐피탈",
+      "when": "엔카페이 한도조회 중 필수약관 동의 창에서 첫 번째 약관 '보기'를 눌러 새 창으로 연 직후(현대캐피탈 한도조회)",
+      "note": "링크는 libs/encarpay.js createTermList(LOAN_TERM_DEFAULT_PATH)와 components/encarpay/EncarpaySuitability/BnkLayer/BnkLayer.js가 ?page=&financialCompany=로 만든다. financialCompany별 메뉴/본문은 statics/encarpay/EncarpayTerms/EncarpayRequiredTerms.js. API 호출 없음."
+    },
+    {
+      "id": "bnk",
+      "title": "BNK캐피탈 필수약관",
+      "when": "BNK캐피탈 적합성 확인 화면의 약관 창에서 첫 번째 약관 '보기'를 눌러 연 경우. 약관 탭 구성과 본문이 금융사에 따라 달라진다",
+      "query": {
+        "page": "1",
+        "financialCompany": "BNKCAPITAL"
+      }
+    }
+  ]
+}

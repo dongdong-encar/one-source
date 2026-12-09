@@ -1,0 +1,135 @@
+{
+  "service": "fem",
+  "route": "/pre-delivery",
+  "source": "services/fem/src/pages/preDelivery/guide/GuidePage.js",
+  "title": "엔카부름(미리배송) 서비스 안내",
+  "clock": "paused",
+  "mocks": {
+    "GET /legacy/usedcar/pre-delivery/preview/cars": {
+      "body": [
+        10000001,
+        10000002,
+        10000003
+      ]
+    },
+    "GET /v1/readside/vehicles": {
+      "body": [
+        {
+          "vehicleId": 10000001,
+          "category": {
+            "manufacturerName": "현대",
+            "modelName": "그랜저 IG",
+            "gradeDetailName": "프리미엄"
+          },
+          "advertisement": {
+            "price": 1850,
+            "trust": [
+              "Warranty"
+            ]
+          },
+          "photos": [
+            {
+              "code": "001",
+              "type": "OUTER",
+              "path": "/mock/car-1.jpg"
+            }
+          ]
+        },
+        {
+          "vehicleId": 10000002,
+          "category": {
+            "manufacturerName": "기아",
+            "modelName": "K5 3세대",
+            "gradeDetailName": "노블레스"
+          },
+          "advertisement": {
+            "price": 2190,
+            "trust": []
+          },
+          "photos": [
+            {
+              "code": "001",
+              "type": "OUTER",
+              "path": "/mock/car-2.jpg"
+            }
+          ]
+        },
+        {
+          "vehicleId": 10000003,
+          "category": {
+            "manufacturerName": "제네시스",
+            "modelName": "G80 (RG3)",
+            "gradeDetailName": "기본형"
+          },
+          "advertisement": {
+            "price": 4950,
+            "trust": []
+          },
+          "photos": [
+            {
+              "code": "001",
+              "type": "OUTER",
+              "path": "/mock/car-3.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    "IMAGE /mock/car-1.jpg": {
+      "label": "차량 사진 1"
+    },
+    "IMAGE /mock/car-2.jpg": {
+      "label": "차량 사진 2"
+    },
+    "IMAGE /mock/car-3.jpg": {
+      "label": "차량 사진 3"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "추천 차량 3대가 보이는 안내 화면",
+      "when": "엔카부름 안내 화면을 처음 연 상태. 맨 위에 최근 본 엔카부름 차량(없으면 광고 등록이 가장 오래된 엔카부름 차량) 3대가 넘김 목록으로 보인다",
+      "note": "statics/preDelivery/PreDeliveryGuide/PreDeliveryGuideStatic.js: 쿠키의 최근 본 차량 id로 GET /legacy/usedcar/pre-delivery/preview/cars를 불러 차량 id 배열을 받고(data를 그대로 getCarsItems에 넘김), GET /v1/readside/vehicles(api-gateway/cannon-api-readside.js:44)로 차량 정보를 받는다. 화면이 읽는 필드는 category.manufacturerName/modelName/gradeDetailName, advertisement.price/trust('Warranty'면 '진단' 표시), photos[].path. '서비스 이용 방법' 넘김 목록이 autoplay라 clock paused로 고정.",
+      "steps": [
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 2000
+        }
+      ]
+    },
+    {
+      "id": "no-cars",
+      "title": "보여 줄 엔카부름 차량이 없을 때",
+      "when": "추천할 엔카부름 차량이 하나도 없어 맨 위 차량 목록이 비어 있는 상태",
+      "note": "차량 목록 응답이 빈 배열이면 swiperContents가 비어 BaseSwiper를 그리지 않는다(PreDeliveryGuideStatic.js).",
+      "mocks": {
+        "GET /v1/readside/vehicles": {
+          "body": []
+        }
+      },
+      "steps": [
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "tick": 1000
+        },
+        {
+          "wait": 2000
+        }
+      ]
+    }
+  ]
+}

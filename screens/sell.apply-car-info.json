@@ -1,0 +1,103 @@
+{
+  "service": "sell",
+  "route": "/apply/car-info",
+  "source": "services/sell/src/pages/apply/car-info/index.tsx",
+  "title": "믿고 신청 · 차량정보 저장 중(경유 화면)",
+  "entry": "/apply/badge-detail",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          },
+          "model": {
+            "code": "001",
+            "value": "그랜저 IG"
+          },
+          "badge": {
+            "code": "001",
+            "value": "2.4 가솔린"
+          },
+          "transmission": {
+            "code": "001",
+            "value": "오토"
+          },
+          "fuel": {
+            "code": "001",
+            "value": "가솔린"
+          },
+          "year": "201905",
+          "formYear": "2019"
+        }
+      }
+    },
+    "GET /estimate/common/code/car/badge/detail": {
+      "body": [
+        {
+          "badgeDetailCd": "001",
+          "badgeDetailNm": "모던"
+        },
+        {
+          "badgeDetailCd": "002",
+          "badgeDetailNm": "프리미엄"
+        },
+        {
+          "badgeDetailCd": "003",
+          "badgeDetailNm": "프리미엄 스페셜"
+        }
+      ]
+    },
+    "GET /estimate/read/common/body-style": {
+      "body": {
+        "bodyStyle": "대형차"
+      }
+    },
+    "PUT /estimate/inquiry/temporary/base-spec": {
+      "status": 500,
+      "body": {
+        "message": "Internal Server Error"
+      }
+    },
+    "GET /estimate/vehicle/v1/jato/option": {
+      "body": []
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "얼럿 · 차량정보 저장 실패",
+      "when": "세부등급까지 고른 뒤 차량정보를 저장하는 중(로딩 표시)에 저장 API가 실패했을 때. 정상이면 로딩만 잠깐 보이고 바로 다음 화면으로 넘어간다",
+      "note": "이전 화면에서 고른 값이 있어야 동작하는 경유 화면이라 세부등급 선택 화면에서 항목을 눌러 진입한다.",
+      "steps": [
+        {
+          "click": "text=프리미엄 스페셜"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ]
+}

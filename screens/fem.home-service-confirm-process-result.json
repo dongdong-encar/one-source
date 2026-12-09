@@ -1,0 +1,50 @@
+{
+	"service": "fem",
+	"route": "/home-service/confirm-process/result",
+	"source": "services/fem/src/pages/hs/confirmProcess/ConfirmProcessResultPage.js",
+	"title": "홈서비스 진행/판매가능 여부 확인 · 전송 결과",
+	"session": {
+		"homeservice_confirm_process_identified_data": "\"JTdCJTIyaWQlMjI6MTIzNDU2NyU3RA==\""
+	},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "딜러 · 판매 가능 응답 완료",
+			"when": "딜러가 판매가능 여부 확인 화면에서 '판매 가능(상사 매입 차량)'으로 응답을 마쳤을 때",
+			"query": {
+				"type": "COMPLETE_DEALER_CAN_SELLING",
+				"applicationUuid": "mock-application-uuid"
+			},
+			"note": "문구는 ?type 값으로 constants/homeservice.js:71-195 표에서 고른다. 앞 단계(본인확인/판매가능 여부 확인 화면)가 sessionStorage 'homeservice_confirm_process_identified_data'에 Base64(encodeURI(JSON)) 값을 남겨야 화면이 보인다(hook/hs/useConfirmProcess.js:21-40, ConfirmProcessResultPage.js:85-89). 앞 화면에서 응답을 제출해 넘어오는 흐름이라 저장 값을 직접 넣어 재현했다(값 {id:1234567})."
+		},
+		{
+			"id": "dealer-unavailable",
+			"title": "딜러 · 판매 불가 응답 완료",
+			"when": "딜러가 판매 불가 사유(이미 판매됨, 계약중 등)를 골라 응답을 마쳤을 때",
+			"query": {
+				"type": "COMPLETE_DEALER_UNAVAILABLE_SELLING",
+				"applicationUuid": "mock-application-uuid"
+			},
+			"note": "DealerConfirmProcessContainer.js:61-75 — FIRM·LEASE_RENT 외 응답은 모두 이 결과로 간다."
+		},
+		{
+			"id": "customer-confirmed",
+			"title": "구매 고객 · 진행 신청 완료",
+			"when": "구매 고객이 홈서비스 진행 여부 확인에서 '진행'을 선택해 신청을 마쳤을 때",
+			"query": {
+				"type": "COMPLETE_CUSTOMER_CONFIRMATION"
+			}
+		},
+		{
+			"id": "expired-key",
+			"title": "만료된 확인 요청 안내",
+			"when": "딜러가 예전 알림톡 링크를 열었는데 그 사이 새 확인 요청이 접수되어 이 링크가 만료되었을 때",
+			"query": {
+				"type": "ERROR_EXPIRED_KEY",
+				"applicationUuid": "mock-application-uuid"
+			},
+			"note": "DealerConfirmProcessContainer.js:121-125 — 최신 이력의 key가 링크의 key와 다르면 이 결과로 보낸다."
+		}
+	]
+}

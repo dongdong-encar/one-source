@@ -1,0 +1,58 @@
+{
+  "service": "fem",
+  "route": "/estimate/cancel-write",
+  "source": "services/fem/src/pages/estimate/EstimateCancelWritePage/index.js",
+  "title": "비교견적 · 거래 불발 후기 작성",
+  "query": {
+    "estimateId": "8390"
+  },
+  "mocks": {
+    "GET /estimate/secure/bid/success/*": {
+      "body": {
+        "estimateId": 8390,
+        "estimateAddInfo": {
+          "manufacturer": "현대",
+          "model": "그랜저 IG",
+          "badge": "2.4",
+          "badgeDetail": "프리미엄"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "거래 불발 사유 선택",
+      "when": "거래 확인 알림톡의 '거래하셨나요?' 화면에서 '아니오'를 눌러 들어온 경우. 거래가 성사되지 않은 이유를 고르고 후기를 등록한다",
+      "note": "라우트 주석상 '미사용(알림톡만 남아있음)'(pages/estimate/EstimatePage.js). 앞 화면 containers/estimate/EstimateConfirmDealContainer.js의 '아니오' 링크가 /estimate/cancel-write?estimateId=… 로 보낸다. GET /estimate/secure/bid/success/{estimateId}(api/api-gateway/api-estimate.js:22, store/modules/estimate.js GET_SECURE_BID → bid)에서 estimateId, estimateAddInfo(manufacturer, model, badge, badgeDetail)만 그리는 데 쓴다(containers/estimate/EstimateCancelWriteContainer.js). 응답은 fem.estimate-price-write.json과 같은 모양. 등록 시 window.confirm을 쓰므로 등록 완료 상태는 만들지 않았다. 로그인 확인 없음."
+    },
+    {
+      "id": "etc-empty",
+      "title": "얼럿 · 기타 사유 입력 필요",
+      "when": "불발 사유에서 '기타'를 고르고 내용을 쓰지 않은 채 '후기 등록 완료'를 누른 경우",
+      "note": "기타를 고르면 입력칸이 열리고, 비어 있으면 handleSubmit에서 얼럿.",
+      "alert": "show",
+      "steps": [
+        {
+          "click": "label[for=\"ETC\"]"
+        },
+        {
+          "click": "button:has-text(\"후기 등록 완료\")"
+        }
+      ]
+    },
+    {
+      "id": "no-estimate",
+      "title": "얼럿 · 신청정보 없음",
+      "when": "견적 번호 없이 들어왔거나 견적 정보를 불러오지 못한(서버 오류) 경우. 확인 후 비교견적 홈으로 이동한다",
+      "note": "GET /estimate/secure/bid/success/* 가 500 이상이면 얼럿 후 /estimate로 replace(쿼리 estimateId가 없을 때도 같은 얼럿).",
+      "alert": "show",
+      "mocks": {
+        "GET /estimate/secure/bid/success/*": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    }
+  ]
+}

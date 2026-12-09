@@ -1,0 +1,57 @@
+{
+  "service": "fem",
+  "route": "/home-service/reapply-limit-inquiry/[carId]",
+  "entry": "/home-service/reapply-limit-inquiry/10000001",
+  "source": "services/fem/src/pages/hs/ReapplyLimitInquiryPage/index.js",
+  "title": "홈서비스 재신청 · 엔카페이 한도 조회 결과",
+  "query": {
+    "carId": "10000001",
+    "isHsReapply": "Y"
+  },
+  "session": {
+    "persist:encarpay.apply": "{\"carId\":\"\\\"U2FsdGVkX18+isAGDQMxz/XKOb+QBeyvQLVCMC+ool8=\\\"\",\"applicationId\":\"\\\"U2FsdGVkX19PIFF8fcloYkOZEQawd5Yznn79ZZINvYE=\\\"\",\"carMaximumLimit\":\"\\\"U2FsdGVkX1/ibElaqEnRlM+w/CgnYQ8zSBT/I43YR4k=\\\"\",\"judgementStatus\":\"\\\"U2FsdGVkX1+LZZhZSWolYpc+UyJ0oIh28kHbFVv/6gA=\\\"\",\"applicationStorage\":\"\\\"U2FsdGVkX18MHGp1l6E6Cin9p3/3dRilwkUUnNelpcSC0Bw6taIrb6e7dYFAlpJiAznSg2vJ/hfzMmpqVr3wBULc2x3FlN1l8Vq0sMhrMx8Gv+M1eI3HbVRhvjqRE5YFiONvIAbU1e3ms4fEQsRSlVPJeDR5toSRuC24VsXvBSD3zE7SbT0TWsACtOAc7+DeIU/AKLk8bo1FzmoD4SePcK0SJAzFGDNUlMoyaKDq1NTMNxqYN2pwUouvYtJJFJk7\\\"\",\"_persist\":\"\\\"U2FsdGVkX1/kG5fAshdQfIsaG5/Uc4x2jR2LBfKoYMUx7ruGf80w3GveqxgvYO0zy7S16VOGben+VY4uXDO4Pg==\\\"\"}",
+    "persist:homeservice.estimate": "{\"paymentEstimateInfo\":\"\\\"U2FsdGVkX18c8zOI/4HaaFw6efaG+3ZYsKoYh9we5uGGmZ0GXuGtNqU1LKCPlvP7\\\"\",\"estimateInfo\":\"\\\"U2FsdGVkX18E5QHzhnaf5+uSL/w7fS84dUoHSHmxnHa5DBGFVY5xYW40tqnpth1x\\\"\",\"_persist\":\"\\\"U2FsdGVkX1+GPfK0vAekb67T5FxpYMEku2z8ZecBIl+cKve53L6iuGqHX2osxIykg/tugdfISRMJovobV+PNzw==\\\"\"}"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "한도 충분 (홈서비스 신청 가능)",
+      "when": "홈서비스 재신청 중 엔카페이 한도를 조회했고, 한도(2,500만원)가 차량 가격과 같아 계약금만 결제하면 되는 경우",
+      "note": "API 호출 없음. 앞 화면(엔카페이 한도조회 containers/encarpay/EncarpayLimitContainer.js:58 isHsReapply=Y, 또는 간편 재조회 EncarpayReapplyLimitContainer.js:54)이 store에 남긴 값만 읽는다(statics/hs/ReapplyLimitInquiry/ReapplyLimitInquiry.js). store는 redux-persist로 sessionStorage에 암호화 저장되므로(libs/encryptPersistReducer.js, 비밀키=저장 키 이름) 'persist:encarpay.apply'(carId, applicationId, carMaximumLimit, judgementStatus, error, applicationStorage[id].client.name)와 'persist:homeservice.estimate'(paymentEstimateInfo.carPrice, estimateInfo.downPayment)를 같은 방식으로 암호화해 넣었다. 판정은 hook/hs/useComputedEstimate.js. 확신 낮음: estimateInfo.downPayment(계약금)를 채우는 곳은 fem 안에서 차량 상세 홈서비스 견적(containers/cars/AcquisitionHomeserviceContainer.js)뿐이라, 실제 재신청 흐름에서는 계약금 숫자가 비어 보일 수 있다. 50만원은 지어낸 값."
+    },
+    {
+      "id": "partly",
+      "title": "한도 부족 (부족 금액 선입금 안내)",
+      "when": "한도(2,000만원)가 차량 가격(2,500만원)보다 작아 계약금과 부족 금액 500만원을 먼저 입금해야 하는 경우",
+      "session": {
+        "persist:encarpay.apply": "{\"carId\":\"\\\"U2FsdGVkX18jjx+TJgAGoqUZu8Wm20BUYlnPItEjIWM=\\\"\",\"applicationId\":\"\\\"U2FsdGVkX1/69JuLCR/c/DHxcCo1ONvQSbjyWxkhaoQ=\\\"\",\"carMaximumLimit\":\"\\\"U2FsdGVkX1+wXKoBxwamI3GNAK36wCosxL6pJoYPFT4=\\\"\",\"judgementStatus\":\"\\\"U2FsdGVkX1/ca6mNDba1MC8k3qX/HAAZ6LYUYSyj8bc=\\\"\",\"applicationStorage\":\"\\\"U2FsdGVkX1/sEljzPPzscW18nDJyaqL1k/IS5Qv2bYVoJtZ6SgH18HWXoSxML91N3E5StSJ/blFSsvtgccFha1XKdsO6iRp4E8IZXy/EBhhfFSzBVMicSOt45XLcJ3zA22R0dE1ouLjLtjQObygPE1rZXQ+82Jky8vTyBrO8s0hgcTzHCu7k1AH3MxAOWnkIFPd/WyvSYlJ3ma8R87eQ1Zu4h8uKtRna54JAt7QS5EsEyEt7zFwCrhBjWDejj/e/\\\"\",\"_persist\":\"\\\"U2FsdGVkX1/2KMx+5T1VYGfciy0j7LVCtFL4WJeCyPnatp2c/fwIbmDc2wfi8Z5W1OZkHMbp2Tfja9v22xD2cQ==\\\"\"}",
+        "persist:homeservice.estimate": "{\"paymentEstimateInfo\":\"\\\"U2FsdGVkX19lYk/MrWrDCRpHGeLA6GiF6iL37JEjp88lUsnlEItQIcPQJ0spbbWk\\\"\",\"estimateInfo\":\"\\\"U2FsdGVkX1+BNNkstedJfJmQ501X683Q4ax5V5JhbQmM+wodWd/FVpGzhH1PrXdh\\\"\",\"_persist\":\"\\\"U2FsdGVkX18VUjJ1pbepA5xdEpuo/QuJTLBLA8wr4CnIMiEb01J/uy/ejtJzPzgJXPAEnT+ATYJkKxhCPy/jCQ==\\\"\"}"
+      }
+    },
+    {
+      "id": "rejected",
+      "title": "엔카페이 이용 불가 (부결)",
+      "when": "신용 심사에서 부결되어 전액결제로 진행하라고 안내하는 경우",
+      "session": {
+        "persist:encarpay.apply": "{\"carId\":\"\\\"U2FsdGVkX1+68WhgzO0Nc0Emna6kbEaFDJwaWVlX9Oo=\\\"\",\"applicationId\":\"\\\"U2FsdGVkX189DFeJIjhNSwNOeP0lMIEe3k3l48oyJHU=\\\"\",\"carMaximumLimit\":\"\\\"U2FsdGVkX1+jNLudW4nxgxw1XZDUGN/6/qNpXMngRhM=\\\"\",\"judgementStatus\":\"\\\"U2FsdGVkX1/7TLdllqcoxFDADtKUeDNBcZOPKtmrwU8=\\\"\",\"applicationStorage\":\"\\\"U2FsdGVkX19PkCMwr0YlqL7wv0dj3gzR1icQgYd6SpYwKrD45FlAgR6VDTWZGfATh49OSkMRb2yptoPy72Y7bLxzXrT2bTB6I2Y6tDTtLOwjxOvLzM27AiuLJ3sMw/v6m3J2jHdopGuilCZWIfcAzGkUaaoT8cMkLFQdLbeJs5mKeyZ/vDhM9ME8E49IrfqaTCBloHtFB2tXd9vJfXPy9OVif9ivBh2O3a9Y+LpHduL25tINZHHqzJV30SugqTkY\\\"\",\"_persist\":\"\\\"U2FsdGVkX18tJL+vWP1pEIN2tcTW/NSAmJpd8YczZoIs7H81Kbtp2PyTUJjQNBELJeHVbKs376WTS2qrMfK5uQ==\\\"\"}",
+        "persist:homeservice.estimate": "{\"paymentEstimateInfo\":\"\\\"U2FsdGVkX18y+DGswXaCu8Y/t/enlfxQRmzxtwYjMVPJYcoj4o7muXP9px7zcno6\\\"\",\"estimateInfo\":\"\\\"U2FsdGVkX19K6kg5/yrVdQnKdTtByU1fP+55T5qJWXgCS+k85FEPZ/m0/NZPwxo6\\\"\",\"_persist\":\"\\\"U2FsdGVkX19k/WyxjCTWR60NHLpmDiMKsBbdYOSOxN1HdBjHy7oHl8BkqpTSxJAtSG9GjCdgwnRyXK0a5DeUZw==\\\"\"}"
+      }
+    },
+    {
+      "id": "error",
+      "title": "한도 조회 실패",
+      "when": "엔카페이 간편 재조회가 통신 오류 등으로 실패한 경우",
+      "query": {
+        "carId": "10000001",
+        "isHsReapply": "Y",
+        "isEncarpayReapply": "Y"
+      },
+      "session": {
+        "persist:encarpay.apply": "{\"carId\":\"\\\"U2FsdGVkX1/L9vMcczM2bJ5PVJmiVE+l5j7ZD5qmZ2U=\\\"\",\"applicationId\":\"\\\"U2FsdGVkX181CD6Npg4cyz3HPDtaDTSgTZXku4flk5Q=\\\"\",\"carMaximumLimit\":\"\\\"U2FsdGVkX1+g7z4Or3FxR55fe2iaSvqc+bsy3wDrFk4=\\\"\",\"judgementStatus\":\"\\\"U2FsdGVkX18YHmzu7CcvyIVJH/YbIIBgW6yLdZNJPgg=\\\"\",\"applicationStorage\":\"\\\"U2FsdGVkX19vw8Y46btESG26UhslJih5yXWQwICPkkmXs6Fk/Dhw8URsrVaBNY85+uotI1SKZdathx9o2SJ0Ds7lerL7lau+qHdRhHkJTortysIWXmh0OdkbF5Uz232Qf4bS7othvyZHW5DHajM9+QW6FEl5UVfrrWIFREoghxqmzo5SWanX6m8a8AWpBuOxvAHyBnjSpnX/BNSWoTTDjuTpAX3P+uzx1XsC0eIKiZXLH90cNHh6+3aU9p+w/6Zj\\\"\",\"error\":\"\\\"U2FsdGVkX1/Xay3azWpfrL1qskKrvL0cjoiR2X9AHK6WvJag0zJbxYgoIPV7K+9m\\\"\",\"_persist\":\"\\\"U2FsdGVkX18kKhW+hOJ4dYDCuY5XboBc8Qm9HDtC55erOfHWIQnGYW37JALUY1KeFM/rocp9Jpt6pvkCnqwIGg==\\\"\"}",
+        "persist:homeservice.estimate": "{\"paymentEstimateInfo\":\"\\\"U2FsdGVkX19R8NVXJnYR9QC0ArRKDJrc/3+2aVF9Pz25+n+r1dUUXmCbOrJkbrVC\\\"\",\"estimateInfo\":\"\\\"U2FsdGVkX1/y4AFH7kQmTAYaoU+weP/w0d7oIhS5WP0Xrx+Y/KVPRKZVf0lKodTv\\\"\",\"_persist\":\"\\\"U2FsdGVkX18cLITANhMmJjlkCqxgU0UphNOgSihJGH5Df+lET+OKi2DOkTNhb6tXSAa7MGjkr60RCmYPV0l5Pg==\\\"\"}"
+      },
+      "note": "store error가 있고 쿼리 isEncarpayReapply=Y일 때 '엔카페이 지불한도 조회 실패'. error.errorCode가 20015(INVALID_JUDGEMENT_STATUS_FOR_REUSE)면 부결 문구가 나온다. 이 쿼리를 붙이는 곳은 fem 안에서 찾지 못했다(statics/encarpay/EncarpayReapplyIntro가 읽기만 함)."
+    }
+  ]
+}

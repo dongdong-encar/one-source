@@ -1,0 +1,36 @@
+{
+	"service": "fem",
+	"route": "/login",
+	"source": "services/fem/src/pages/login/SnsLoginPage/index.js",
+	"title": "로그인 (간편 로그인)",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "로그인 첫 화면",
+			"when": "로그인하지 않은 채 모바일 웹에서 로그인 화면에 들어왔을 때. 카카오·네이버·구글·애플·엔카 아이디 로그인 버튼이 보인다",
+			"note": "API 호출 없음. 소셜 버튼은 외부 인증 사이트로 넘어가므로 누르지 않음. 이미 로그인한 상태로 들어오면 바로 다른 화면으로 넘김(containers/snsLogin/SnsContainer.js:50). 앱(웹뷰)에서는 네이티브 로그인 화면을 띄우고 뒤로 감(SnsContainer.js:24-46)."
+		},
+		{
+			"id": "skip",
+			"title": "비회원으로 계속하기 버튼이 있을 때",
+			"when": "로그인 없이도 이어 갈 수 있는 흐름에서 넘어와(skipAble=true, skipPath 있음) 카카오 버튼 아래에 \"비회원으로 계속하기\"가 보이는 상태",
+			"note": "쿼리 skipAble=true와 skipPath가 모두 있을 때만 보임(components/login/SnsLogin/SnsLogin.js:25, 84-95). skipPath 값은 가짜 값.",
+			"query": {
+				"skipAble": "true",
+				"skipPath": "/"
+			}
+		},
+		{
+			"id": "skip-purchase",
+			"title": "비회원으로 문의하기 버튼이 있을 때",
+			"when": "구매 문의 흐름에서 넘어와(service=purchase) 건너뛰기 버튼 문구가 \"비회원으로 문의하기\"로 바뀐 상태",
+			"note": "SKIP_TEXT.purchase(SnsLogin.js:11-14). skipPath 값은 가짜 값.",
+			"query": {
+				"skipAble": "true",
+				"skipPath": "/",
+				"service": "purchase"
+			}
+		}
+	]
+}

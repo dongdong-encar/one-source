@@ -1,0 +1,16 @@
+{
+  "service": "fem",
+  "route": "/loan/terms/use",
+  "source": "services/fem/src/pages/lo/TermsUsePage.js",
+  "title": "엔카금융 약관 - 이용약관",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "약관 본문",
+      "when": "엔카금융 이용약관을 열었을 때",
+      "note": "정적 약관(statics/lo/Terms/Use.js). API 호출 없음."
+    }
+  ]
+}

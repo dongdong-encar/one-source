@@ -1,0 +1,269 @@
+{
+  "service": "fem",
+  "route": "/car-verification/details/etc/[carId]",
+  "entry": "/car-verification/details/etc/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationDetails/CarVerificationDetailsEtcPage.js",
+  "title": "차량검수 내역 · 부가정보",
+  "now": "2026-12-04T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동"
+      }
+    },
+    "GET /verification/*/completed": {
+      "body": {}
+    },
+    "GET /verification/*/conditions": {
+      "body": {
+        "carUpdateProgress": false,
+        "carSale": true,
+        "completedVerification": true
+      }
+    },
+    "GET /legacy/usedcar/sale/car/*/simple": {
+      "body": {
+        "id": "mockuser",
+        "manufacturerNm": "현대",
+        "modelNm": "그랜저 IG",
+        "badgeNm": "가솔린 2.4",
+        "carNo": "12가3456",
+        "year": "201810",
+        "mileage": 68000
+      }
+    },
+    "GET /verification/option": {
+      "body": [
+        {
+          "id": 234,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "차량등록증 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 235,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "성능기록부 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 236,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "의무성능보험료",
+          "dataType": "NUMBER",
+          "defaultValue": null
+        },
+        {
+          "id": 238,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "기타상세 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 239,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "정비내역서 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 240,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "보증서 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 241,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "기타 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 242,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "기타 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 243,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "외부외관상태 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 244,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "실내상태 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 246,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "휠타이어상태 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 247,
+          "category": "ETC",
+          "subCategory": "부가정보",
+          "optionName": "총평 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        }
+      ]
+    },
+    "GET /verification/*/etc": {
+      "body": {
+        "carId": 10000001,
+        "car": null,
+        "verifier": {
+          "type": "CAM",
+          "userId": "inspector01",
+          "userName": "김검수"
+        },
+        "updatedAt": "2026-12-01T10:00:00",
+        "etc": [
+          {
+            "option": {
+              "id": 236
+            },
+            "value": "33000",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 238
+            },
+            "value": "정비내역서 원본을 함께 전달드립니다.",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 247
+            },
+            "value": "연식과 주행거리 대비 내·외관 관리 상태가 양호한 차량입니다.",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          }
+        ],
+        "itemPictures": [
+          {
+            "optionId": 234,
+            "attachments": [
+              {
+                "id": 5001,
+                "key": "/mock/verification/registration.jpg",
+                "name": "registration.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 235,
+            "attachments": [
+              {
+                "id": 5002,
+                "key": "/mock/verification/inspection.jpg",
+                "name": "inspection.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 239,
+            "attachments": [
+              {
+                "id": 5003,
+                "key": "/mock/verification/maintenance.jpg",
+                "name": "maintenance.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "IMAGE /mock/verification/registration.jpg": {
+      "label": "자동차 등록증"
+    },
+    "IMAGE /mock/verification/inspection.jpg": {
+      "label": "성능기록부"
+    },
+    "IMAGE /mock/verification/maintenance.jpg": {
+      "label": "정비내역서"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "서류 사진과 총평이 있을 때",
+      "when": "검수 내역의 부가정보 탭. 자동차 등록증·성능기록부·정비내역서 사진과 의무성능보험료, 추가 의견, 총평이 등록된 경우",
+      "note": "로그인한 판매자가 본인 차량의 완료된 검수 내역을 보는 진입. 조건: 쿠키 X-Auth-Token-Encar + GET /user/v2/me/details의 id가 GET /legacy/usedcar/sale/car/*/simple의 id와 같고, GET /verification/*/conditions의 completedVerification이 true(hook/carVerification/useCarVerificationPage.js 143~152행, useCarVerificationAuth.js 82~95행). 항목 id는 constants/carVerificationType.js의 값 그대로. 항목 이름(optionName)은 서버 값이라 코드에 없어 상수 키 이름으로 대신 썼다(실제 표기와 다를 수 있음). 응답 모양은 store/modules/carVerification.js의 GET_CAR_VERIFICATION_OPTION / GET_CAR_VERIFICATION_INFO / GET_DIAGNOSIS_INFO 처리부 기준. 판매자(SELLER)로 볼 때는 '점검자 의견' 영역이 나오지 않는다(EtcDetail.js 195행)."
+    },
+    {
+      "id": "no-photo",
+      "title": "등록된 사진이 없을 때",
+      "when": "서류 사진을 하나도 올리지 않고 총평만 입력해 검수를 마친 경우. 사진 자리마다 \"등록된 이미지가 없습니다.\"가 나온다",
+      "note": "사진이 없으면 empty_box 문구를 그린다(EtcDetail.js 46~53행). 의무성능보험료·추가 의견은 값이 없으면 줄 자체가 없다.",
+      "mocks": {
+        "GET /verification/*/etc": {
+          "body": {
+            "carId": 10000001,
+            "car": null,
+            "verifier": {
+              "type": "CAM",
+              "userId": "inspector01",
+              "userName": "김검수"
+            },
+            "updatedAt": "2026-12-01T10:00:00",
+            "etc": [
+              {
+                "option": {
+                  "id": 247
+                },
+                "value": "연식과 주행거리 대비 내·외관 관리 상태가 양호한 차량입니다.",
+                "faultOptionValue": null,
+                "faultStatusValue": null
+              }
+            ],
+            "itemPictures": []
+          }
+        }
+      }
+    }
+  ]
+}

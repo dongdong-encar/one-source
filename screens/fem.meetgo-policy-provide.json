@@ -1,0 +1,16 @@
+{
+	"service": "fem",
+	"route": "/meetgo/policy/provide",
+	"source": "services/fem/src/pages/meetgo/policy/PrivacyProvidePage.js",
+	"title": "엔카 믿고 - 개인정보처리 위탁 동의",
+	"query": {},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "동의서 본문",
+			"when": "엔카 믿고 '개인정보처리의 위탁에 관한 동의' 약관을 열었을 때",
+			"note": "본문은 statics/meetgo/policy/PrivacyProvide. master 코드 안에는 이 주소로 이어지는 링크가 없음(외부·앱에서 직접 여는 것으로 보임). API 호출 없음."
+		}
+	]
+}

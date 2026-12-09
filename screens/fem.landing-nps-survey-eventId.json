@@ -1,0 +1,206 @@
+{
+	"service": "fem",
+	"route": "/landing/nps-survey/[eventId]",
+	"source": "services/fem/src/pages/landing/NpsSurveyPage/index.js",
+	"title": "만족도 설문 (목록형 v1)",
+	"entry": "/landing/nps-survey/4",
+	"query": {
+		"deliveryKey": "mock-delivery-key"
+	},
+	"mocks": {
+		"GET /report/satisfaction/survey/events/answers/valid": {
+			"body": {
+				"expired": false,
+				"alreadyAnswered": false
+			}
+		},
+		"GET /report/satisfaction/survey/events/*": {
+			"body": {
+				"id": 4,
+				"title": "서비스를 이용하시면서 판매자와 엔카닷컴을 주변에 추천할 의향이 얼마나 되시나요?",
+				"subject": "inquirySatisfaction-1",
+				"comment": "만족도설문_구매문의_전화",
+				"dataKey": "normal_buy_inquiry_call_10_30",
+				"eventName": "enquiryReceivedCall",
+				"createdAt": 1739371671000,
+				"questions": [
+					{
+						"id": 1,
+						"question": "1.판매자(딜러)",
+						"questionType": "OBJECTIVE",
+						"conditions": [
+							{
+								"id": "AAA1",
+								"answerType": "MULTIPLE_CHOICE",
+								"score": [
+									0,
+									1,
+									2
+								],
+								"options": [
+									{
+										"id": 1,
+										"title": "딜러가 불친절했어요.",
+										"sort": 1
+									},
+									{
+										"id": 2,
+										"title": "딜러의 무응답이나 답변이 늦어요.",
+										"sort": 2
+									},
+									{
+										"id": 3,
+										"title": "허위매물이 의심돼요.",
+										"sort": 3
+									},
+									{
+										"id": 6,
+										"title": "기타",
+										"sort": 4
+									}
+								]
+							},
+							{
+								"id": "AAA3",
+								"answerType": "SHORT_TEXT",
+								"score": [
+									3,
+									4,
+									5
+								]
+							}
+						]
+					},
+					{
+						"id": 2,
+						"question": "2.엔카닷컴",
+						"questionType": "OBJECTIVE",
+						"conditions": [
+							{
+								"id": "BBB2",
+								"answerType": "SHORT_TEXT",
+								"score": [
+									3,
+									4,
+									5
+								]
+							},
+							{
+								"id": "BBB3",
+								"answerType": "MULTIPLE_CHOICE",
+								"score": [
+									0,
+									1,
+									2
+								],
+								"options": [
+									{
+										"id": 7,
+										"title": "문의하기가 불편해요.",
+										"sort": 1
+									},
+									{
+										"id": 8,
+										"title": "원하는 차를 찾기가 어려워요.",
+										"sort": 2
+									},
+									{
+										"id": 9,
+										"title": "차량 정보가 부족하거나 정확하지 않아요.",
+										"sort": 3
+									},
+									{
+										"id": 10,
+										"title": "기타",
+										"sort": 4
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		"GET /report/satisfaction/survey/events/*/reference/*": {
+			"body": {
+				"enquiryDate": 1796090400000,
+				"dealer": {
+					"id": "mockdealer",
+					"name": "홍길동",
+					"companyName": "엔카상사",
+					"userType": "DEALER"
+				},
+				"car": {
+					"carId": 10000001,
+					"price": 2950,
+					"manufacturerNm": "현대",
+					"modelGroupNm": "그랜저",
+					"modelNm": "디 올 뉴 그랜저",
+					"badgeNm": "가솔린 2.5 프리미엄",
+					"photo": "/carpicture/mock/car-1.jpg"
+				}
+			}
+		},
+		"IMAGE /carpicture/mock/car-1.jpg": {
+			"label": "차량 사진"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "설문 첫 화면",
+			"when": "구매 문의 후 알림톡으로 받은 만족도 설문 링크를 열었을 때. 문의한 딜러·차량 카드와 점수 슬라이더가 보인다",
+			"note": "진입: /landing/nps-survey/:eventId?deliveryKey=... (pages/landing/LandingPage.js:101-104). eventId 1·2·3은 v3로 리다이렉트(NpsSurveyPage.js:122, constants/npsSurvey.js V3_REDIRECT_EVENTS)되므로 v1 화면을 보려고 eventId 4를 썼다(실제 v1 eventId는 확인 못함). API: 유효성(api-report.ts:56-61) → 설문(api-report.ts:151-163, v1은 pages 없이 questions) → eventName=enquiryReceivedCall이면 딜러 정보(api-report.ts:165-182, NpsSurveyPage.js:78). 설문 본문은 리포의 mockData/npsSurvey.js NPS_SURVEY_V1_MOCK_DATA(id만 4로 변경). 슬라이더는 0~10인데 이 목 데이터의 조건 점수는 0~5만 있다(원본 그대로)."
+		},
+		{
+			"id": "low-score",
+			"title": "딜러 점수를 낮게 줬을 때 · 불만 사유 선택",
+			"when": "첫 문항 '판매자(딜러)'에서 1점을 눌러 불만 사유 선택지(불친절, 무응답, 허위매물 의심, 기타)가 나온 상태",
+			"note": "점수가 조건 score 배열에 들면 그 조건의 옵션 노출(NpsSurvey/hooks/useSurveyForm.js:86-88). 1점은 MULTIPLE_CHOICE 조건(AAA1).",
+			"group": "입력",
+			"steps": [
+				{
+					"scroll": "#npsDealerInfoCard"
+				},
+				{
+					"click": "li:first-child .rc-slider-mark-text >> text=\"1\""
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "expired",
+			"title": "만료된 설문 링크",
+			"when": "응답 기한이 지난 설문 링크를 열었을 때 '설문이 만료되었습니다.' 얼럿이 뜬다(확인 후 홈으로 이동)",
+			"note": "valid 응답 expired=true → handleError(EXPIRED) → alert 후 history.push('/') (NpsSurveyPage.js:21-27,49-52).",
+			"group": "오류·얼럿",
+			"alert": "show",
+			"mocks": {
+				"GET /report/satisfaction/survey/events/answers/valid": {
+					"body": {
+						"expired": true,
+						"alreadyAnswered": false
+					}
+				}
+			}
+		},
+		{
+			"id": "already-answered",
+			"title": "이미 응답한 설문",
+			"when": "이미 응답을 제출한 설문 링크를 다시 열었을 때 '이미 응답한 설문입니다.' 얼럿이 뜬다",
+			"note": "valid 응답 alreadyAnswered=true → ERROR_CODES.ALREADY_RESPONDED (NpsSurveyPage.js:55-58).",
+			"group": "오류·얼럿",
+			"alert": "show",
+			"mocks": {
+				"GET /report/satisfaction/survey/events/answers/valid": {
+					"body": {
+						"expired": false,
+						"alreadyAnswered": true
+					}
+				}
+			}
+		}
+	]
+}

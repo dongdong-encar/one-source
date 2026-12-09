@@ -1,0 +1,109 @@
+{
+	"service": "fem",
+	"route": "/join/simple/form/dealer",
+	"entry": "/join/simple/certification?type=dealer",
+	"source": "services/fem/src/pages/join/JoinFormDealerPage.js",
+	"title": "간편가입 · 매매회원 정보입력",
+	"session": {
+		"join_data": {
+			"social": {
+				"platform": "KAKAO",
+				"token": "mock-sns-token"
+			},
+			"form": {
+				"name": "홍길동",
+				"email": "hong@example.com"
+			},
+			"terms": {
+				"allTerms": true,
+				"useInfo": true,
+				"adCollection": true,
+				"adReceive": true,
+				"adNoMember": true,
+				"cleanEncarInfo": true
+			},
+			"agreements": [
+				{
+					"agreementType": "USE",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_COLLECTION_INFORMATION",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_RECEIVE_INFORMATION",
+					"agreed": true
+				},
+				{
+					"agreementType": "MARKETING_NONMEMBER",
+					"agreed": true
+				},
+				{
+					"agreementType": "CLEAN_ENCAR",
+					"agreed": true
+				}
+			]
+		},
+		"identify_temp_data": {
+			"id": "mock-identity-0001",
+			"name": "홍길동",
+			"birthDate": "1985-01-01",
+			"gender": "MALE",
+			"phoneNumber": "01000000000"
+		}
+	},
+	"mocks": {
+		"GET /user/socials/*/me": {
+			"body": {
+				"site": "KAKAO",
+				"name": "홍길동",
+				"email": "hong@example.com"
+			}
+		},
+		"POST /user/sign/identity/encoding": {
+			"body": {
+				"encodedData": "mock-encoded"
+			}
+		},
+		"POST /user/sign-up/validations": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "정보를 입력하기 전",
+			"when": "SNS 간편가입(매매회원) 중 약관 동의와 본인인증을 마치고 정보입력 화면에 처음 들어왔을 때. 이름·생년월일·휴대전화번호는 본인인증 결과로 채워져 고칠 수 없고, 간편가입이라 비밀번호 칸이 없다",
+			"note": "진입: 간편가입은 SNS 로그인 뒤 가입 대상일 때 sessionStorage join_data.social{platform,token}·form을 남기고 들어오는 흐름(hook/login/useLogin.js:122, containers/join/JoinSnsConnectContainer.js:89)이라 이 저장 값을 미리 넣어 재현. /join/simple/* 은 join_data.social이 없으면 /login으로 보냄(pages/join/JoinPage.js:41-43, hook/join/useJoin.js:58-60). 본인인증은 외부 사이트를 거쳐 /callback/identify가 sessionStorage identify_temp_data를 남기고 /join/simple/certification?type=dealer로 돌려보냄(hook/identify/useIdentify.js:82-94). 그 화면이 POST /user/sign-up/validations(identityKey 중복 확인) 성공 시 identify_data로 옮기고 /join/simple/form/dealer로 이동(containers/join/JoinIdentifyContainer.js:13, 20-25) → 이 값과 약관 동의값(join_data.terms·agreements)을 미리 넣어 재현. identify_data가 없으면 '본인인증이 필요합니다.'(hook/join/useJoin.js:31-38). 인증 결과 필드는 name·birthDate·gender·phoneNumber·id만 읽음(containers/join/JoinCommonFormRepeatDealerContainer.js:47-58). 비밀번호 칸은 회원가입(basic)에서만 그림(같은 파일 :48, :478). 본인인증 키 POST /user/sign/identity/encoding은 encodedData만 읽음(hook/identify/useIdentify.js:44-55). SNS 토큰 확인 GET /user/socials/{platform}/me(packages/api/src/common/api-gateway/api-user.ts:130-133)는 성공 여부만 봄(hook/join/useJoin.js:40-62). 응답 필드 site·name·email은 SNS 콜백에서 읽는 값(hook/login/useLogin.js:111-125).",
+			"steps": [
+				{
+					"scroll": "#email"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"id": "empty-submit",
+			"title": "필수 항목을 비워 두고 다음을 눌렀을 때 (입력 오류 안내)",
+			"when": "이메일은 SNS 정보로 채워진 채 아이디를 입력하지 않고 '다음'을 눌러 입력 오류 문구가 뜬 상태",
+			"note": "containers/join/JoinCommonFormRepeatDealerContainer.js:227-259에서 항목별 검사 문구를 세팅하고 첫 오류 칸에 포커스. 간편가입은 비밀번호 검사를 건너뜀(:244).",
+			"steps": [
+				{
+					"scroll": "#email"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

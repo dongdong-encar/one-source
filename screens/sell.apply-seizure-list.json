@@ -1,0 +1,79 @@
+{
+  "service": "sell",
+  "route": "/apply/seizure-list",
+  "source": "services/sell/src/pages/apply/seizure-list/index.tsx",
+  "title": "비교견적 · 압류 내역",
+  "query": {
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/vehicle/seizure": {
+      "body": {
+        "carNumber": "12가3456",
+        "seizureCount": 2,
+        "seizureLastRetrievedDtm": 1764900000000,
+        "registrationHistories": [
+          {
+            "registrationHistoryId": 1,
+            "mainNo": "1",
+            "subNo": "1",
+            "content": "압류등록 (서울특별시 강남구청)",
+            "registrationRegNo": "R1",
+            "registrationRegDate": "2024-03-15"
+          },
+          {
+            "registrationHistoryId": 2,
+            "mainNo": "2",
+            "subNo": "1",
+            "content": "압류등록 (국민건강보험공단)",
+            "registrationRegNo": "R2",
+            "registrationRegDate": "2024-06-01"
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "압류 2건",
+      "when": "차량에 압류가 있을 때 압류 내역을 열어 본 화면",
+      "note": "주소의 seqnum(신청번호)으로 GET /estimate/vehicle/seizure?estimateId=를 부릅니다(packages/api/src/common/api-gateway/api-estimate.ts:1237). 응답 모양은 페이지 파일의 SeizureInfoProps(seizure-list/index.tsx:13-27). 화면에는 carNumber, seizureCount, seizureLastRetrievedDtm, registrationHistories[].content만 쓰입니다. content의 실제 문구 형식은 확인하지 못해 예시 값입니다. 이 화면으로 이어지는 링크는 모노레포 안에서 찾지 못했습니다."
+    },
+    {
+      "id": "empty",
+      "title": "압류 없음",
+      "when": "차량에 압류가 없을 때 (표에 '압류 내역이 없습니다.' 노출)",
+      "mocks": {
+        "GET /estimate/vehicle/seizure": {
+          "body": {
+            "carNumber": "12가3456",
+            "seizureCount": 0,
+            "seizureLastRetrievedDtm": 1764900000000,
+            "registrationHistories": []
+          }
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 압류내역 조회 실패",
+      "when": "압류 내역 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/vehicle/seizure": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

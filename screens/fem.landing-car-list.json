@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/landing/car-list",
+	"source": "services/fem/src/pages/landing/CarListPage/index.js",
+	"title": "ENCARlist 인기 차량 마케팅 페이지",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "세컨카 인기 차량 목록",
+			"when": "마케팅 링크로 들어와 '세컨카를 찾고 있다면 엔카 인기 차량 확인' 타이틀과 인기 차량 이미지 목록이 보이는 상태",
+			"note": "API 호출 없음. 쿼리 page(second/first/change)에 따라 타이틀 이미지만 바뀌고 없으면 second(statics/landing/CarList/CarListStatic.js:15-21). 차량 목록은 Math.random으로 섞이며(CarListStatic.js:113-122) 캡처 도구의 고정 난수로 순서가 고정됨. 헤더 없음(useHeader=false)."
+		}
+	]
+}

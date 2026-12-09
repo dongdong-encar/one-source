@@ -1,0 +1,979 @@
+{
+  "service": "fem",
+  "route": "/estimate/pro/progress",
+  "source": "services/fem/src/pages/estimate/ProProgressPage/index.js",
+  "title": "비교견적 믿고 · 진행상황",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "id": "U1",
+    "temporaryId": "T1"
+  },
+  "mocks": {
+    "GET /estimate/read/front/seller/progress/*/*": {
+      "body": {
+        "isDisplayed": true,
+        "isInstantOffer": false,
+        "isReInquiry": false,
+        "isReInquirySource": false,
+        "isReservationModifiable": false,
+        "salesMethod": null,
+        "instantPurchaseType": null,
+        "instantOfferEligibilityResponse": null,
+        "promotionResponse": null,
+        "buyNowMetadata": null,
+        "auctionExtend": {
+          "periodExtendCount": 0
+        },
+        "meta": {
+          "category": "BIDDING",
+          "status": {
+            "name": "PRO_IN_AUCTION",
+            "estimateProresultType": {
+              "value": "BIDDING"
+            }
+          }
+        },
+        "estimateProDetail": {
+          "now": "2026-12-04T10:00:00",
+          "sellerId": null,
+          "sellerName": "홍길동",
+          "plusInquiry": false,
+          "inspectCompleteAt": "2026-12-02T15:00:00",
+          "car": {
+            "estimateId": 1001,
+            "carNumber": "12가3456",
+            "carFrontPicture": "",
+            "inspectId": null,
+            "manufacturer": "현대",
+            "model": "그랜저 IG",
+            "badge": "2.4",
+            "badgeDetail": "프리미엄"
+          },
+          "inspector": {
+            "inspectorName": "김평가",
+            "profileImageURL": null
+          },
+          "meeting": {
+            "date": "2026-12-07",
+            "time": "14:00",
+            "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+            "centerId": null,
+            "sidoCode": null,
+            "sigunguCode": null
+          },
+          "bidding": {
+            "auctionId": 501,
+            "biddingStartDateTime": "2026-12-03T10:00:00",
+            "biddingEndDateTime": "2026-12-05T10:00:00",
+            "biddingClosedDateTime": null,
+            "biddingList": [
+              {
+                "dealerId": "dealer01",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2150,
+                "bidDateTime": "2026-12-04T09:30:00"
+              },
+              {
+                "dealerId": "dealer02",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2100,
+                "bidDateTime": "2026-12-04T09:10:00"
+              },
+              {
+                "dealerId": "dealer03",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2050,
+                "bidDateTime": "2026-12-03T18:20:00"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "AUTHENTICATED",
+        "remainingSeconds": 0
+      }
+    },
+    "GET /estimate/auction/*/extend-end-time": {
+      "body": {}
+    },
+    "GET /m.encar.com/biddingDetail@x86": {
+      "body": {}
+    },
+    "GET /estimate-pro/by-seller/settlement/statement": {
+      "body": {
+        "status": "COMPLETE",
+        "details": [
+          {
+            "accountHolderType": "SELLER"
+          }
+        ]
+      }
+    },
+    "GET /estimate-pro/banks": {
+      "body": [
+        {
+          "bankCode": "001",
+          "bankFullName": "엔카은행"
+        },
+        {
+          "bankCode": "002",
+          "bankFullName": "가나은행"
+        }
+      ]
+    },
+    "GET /estimate/by-seller/vehicle/owner-names/*": {
+      "body": {
+        "ownerNames": [
+          "홍길동"
+        ]
+      }
+    },
+    "GET /estimate/by-seller/vehicle/is-corporate/*": {
+      "body": "FALSE"
+    },
+    "GET /estimate-pro/ownership/*/business-status/": {
+      "body": {
+        "ownershipBusinessType": {
+          "hometaxBusinessTypeList": []
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "경쟁입찰 중 · 받은 견적 3건",
+      "when": "차량 진단이 끝나 경매가 진행 중이고 딜러 견적이 3건 들어왔을 때"
+    },
+    {
+      "id": "inspect-reserved",
+      "title": "차량진단 예약 완료",
+      "when": "평가사 방문 진단을 예약했고 방문일이 3일 남았을 때 (예약 변경·취소 가능 기간)",
+      "mocks": {
+        "GET /estimate/read/front/seller/progress/*/*": {
+          "body": {
+            "isDisplayed": true,
+            "isInstantOffer": false,
+            "isReInquiry": false,
+            "isReInquirySource": false,
+            "isReservationModifiable": true,
+            "salesMethod": null,
+            "instantPurchaseType": null,
+            "instantOfferEligibilityResponse": null,
+            "promotionResponse": null,
+            "buyNowMetadata": null,
+            "auctionExtend": {
+              "periodExtendCount": 0
+            },
+            "meta": {
+              "category": "INSPECT",
+              "status": {
+                "name": "PRO_RESERVATION_COMPLETE",
+                "estimateProresultType": {
+                  "value": "SENDING"
+                }
+              }
+            },
+            "estimateProDetail": {
+              "now": "2026-12-04T10:00:00",
+              "sellerId": null,
+              "sellerName": "홍길동",
+              "plusInquiry": false,
+              "inspectCompleteAt": "2026-12-02T15:00:00",
+              "car": {
+                "estimateId": 1001,
+                "carNumber": "12가3456",
+                "carFrontPicture": "",
+                "inspectId": null,
+                "manufacturer": "현대",
+                "model": "그랜저 IG",
+                "badge": "2.4",
+                "badgeDetail": "프리미엄"
+              },
+              "inspector": {
+                "inspectorName": "김평가",
+                "profileImageURL": null
+              },
+              "meeting": {
+                "date": "2026-12-07",
+                "time": "14:00",
+                "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+                "centerId": null,
+                "sidoCode": null,
+                "sigunguCode": null
+              },
+              "bidding": {
+                "auctionId": 501,
+                "biddingStartDateTime": "2026-12-03T10:00:00",
+                "biddingEndDateTime": "2026-12-05T10:00:00",
+                "biddingClosedDateTime": null,
+                "biddingList": []
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "inspect-complete",
+      "title": "차량진단 완료 · 심사 중",
+      "when": "차량 진단이 끝나 경매 시작 전 심사 중일 때",
+      "mocks": {
+        "GET /estimate/read/front/seller/progress/*/*": {
+          "body": {
+            "isDisplayed": true,
+            "isInstantOffer": false,
+            "isReInquiry": false,
+            "isReInquirySource": false,
+            "isReservationModifiable": false,
+            "salesMethod": null,
+            "instantPurchaseType": null,
+            "instantOfferEligibilityResponse": null,
+            "promotionResponse": null,
+            "buyNowMetadata": null,
+            "auctionExtend": {
+              "periodExtendCount": 0
+            },
+            "meta": {
+              "category": "INSPECT",
+              "status": {
+                "name": "PRO_INSPECT_COMPLETE",
+                "estimateProresultType": {
+                  "value": "SENDING"
+                }
+              }
+            },
+            "estimateProDetail": {
+              "now": "2026-12-04T10:00:00",
+              "sellerId": null,
+              "sellerName": "홍길동",
+              "plusInquiry": false,
+              "inspectCompleteAt": "2026-12-02T15:00:00",
+              "car": {
+                "estimateId": 1001,
+                "carNumber": "12가3456",
+                "carFrontPicture": "",
+                "inspectId": null,
+                "manufacturer": "현대",
+                "model": "그랜저 IG",
+                "badge": "2.4",
+                "badgeDetail": "프리미엄"
+              },
+              "inspector": {
+                "inspectorName": "김평가",
+                "profileImageURL": null
+              },
+              "meeting": {
+                "date": "2026-12-07",
+                "time": "14:00",
+                "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+                "centerId": null,
+                "sidoCode": null,
+                "sigunguCode": null
+              },
+              "bidding": {
+                "auctionId": 501,
+                "biddingStartDateTime": "2026-12-03T10:00:00",
+                "biddingEndDateTime": "2026-12-05T10:00:00",
+                "biddingClosedDateTime": null,
+                "biddingList": []
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "request-waiting",
+      "title": "판매요청 대기",
+      "when": "경매가 끝나 최고가로 판매할지 정해야 할 때 (판매요청 남은시간 노출)",
+      "mocks": {
+        "GET /estimate/read/front/seller/progress/*/*": {
+          "body": {
+            "isDisplayed": true,
+            "isInstantOffer": false,
+            "isReInquiry": false,
+            "isReInquirySource": false,
+            "isReservationModifiable": false,
+            "salesMethod": null,
+            "instantPurchaseType": null,
+            "instantOfferEligibilityResponse": null,
+            "promotionResponse": null,
+            "buyNowMetadata": null,
+            "auctionExtend": {
+              "periodExtendCount": 0
+            },
+            "meta": {
+              "category": "BIDDING_DONE",
+              "status": {
+                "name": "PRO_AUCTION_COMPLETE_NOT_CHOICE",
+                "estimateProresultType": {
+                  "value": "SENDING"
+                }
+              }
+            },
+            "estimateProDetail": {
+              "now": "2026-12-04T10:00:00",
+              "sellerId": null,
+              "sellerName": "홍길동",
+              "plusInquiry": false,
+              "inspectCompleteAt": "2026-12-02T15:00:00",
+              "car": {
+                "estimateId": 1001,
+                "carNumber": "12가3456",
+                "carFrontPicture": "",
+                "inspectId": null,
+                "manufacturer": "현대",
+                "model": "그랜저 IG",
+                "badge": "2.4",
+                "badgeDetail": "프리미엄"
+              },
+              "inspector": {
+                "inspectorName": "김평가",
+                "profileImageURL": null
+              },
+              "meeting": {
+                "date": "2026-12-07",
+                "time": "14:00",
+                "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+                "centerId": null,
+                "sidoCode": null,
+                "sigunguCode": null
+              },
+              "bidding": {
+                "auctionId": 501,
+                "biddingStartDateTime": "2026-12-01T10:00:00",
+                "biddingEndDateTime": "2026-12-03T10:00:00",
+                "biddingClosedDateTime": "2026-12-03T10:00:00",
+                "biddingList": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2150,
+                    "bidDateTime": "2026-12-04T09:30:00"
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2100,
+                    "bidDateTime": "2026-12-04T09:10:00"
+                  },
+                  {
+                    "dealerId": "dealer03",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2050,
+                    "bidDateTime": "2026-12-03T18:20:00"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "deal-complete",
+      "title": "판매 완료 · 이전 등록 완료",
+      "when": "명의 이전까지 끝나 거래가 완료됐을 때 (판매자 송금까지 끝나 송금확인증 버튼 노출)",
+      "mocks": {
+        "GET /estimate/read/front/seller/progress/*/*": {
+          "body": {
+            "isDisplayed": true,
+            "isInstantOffer": false,
+            "isReInquiry": false,
+            "isReInquirySource": false,
+            "isReservationModifiable": false,
+            "salesMethod": null,
+            "instantPurchaseType": null,
+            "instantOfferEligibilityResponse": null,
+            "promotionResponse": null,
+            "buyNowMetadata": null,
+            "auctionExtend": {
+              "periodExtendCount": 0
+            },
+            "meta": {
+              "category": "DONE",
+              "status": {
+                "name": "PRO_DEAL_COMPLETE",
+                "estimateProresultType": {
+                  "value": "SUCCESS"
+                }
+              }
+            },
+            "estimateProDetail": {
+              "now": "2026-12-04T10:00:00",
+              "sellerId": null,
+              "sellerName": "홍길동",
+              "plusInquiry": false,
+              "inspectCompleteAt": "2026-12-02T15:00:00",
+              "car": {
+                "estimateId": 1001,
+                "carNumber": "12가3456",
+                "carFrontPicture": "",
+                "inspectId": null,
+                "manufacturer": "현대",
+                "model": "그랜저 IG",
+                "badge": "2.4",
+                "badgeDetail": "프리미엄"
+              },
+              "inspector": {
+                "inspectorName": "김평가",
+                "profileImageURL": null
+              },
+              "meeting": {
+                "date": "2026-12-07",
+                "time": "14:00",
+                "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+                "centerId": null,
+                "sidoCode": null,
+                "sigunguCode": null
+              },
+              "bidding": {
+                "auctionId": 501,
+                "biddingStartDateTime": "2026-12-03T10:00:00",
+                "biddingEndDateTime": "2026-12-05T10:00:00",
+                "biddingClosedDateTime": null,
+                "biddingList": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2150,
+                    "bidDateTime": "2026-12-04T09:30:00"
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2100,
+                    "bidDateTime": "2026-12-04T09:10:00"
+                  },
+                  {
+                    "dealerId": "dealer03",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2050,
+                    "bidDateTime": "2026-12-03T18:20:00"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "canceled",
+      "title": "신청 취소됨",
+      "when": "평가 예약을 취소해 신청이 취소 처리됐을 때",
+      "mocks": {
+        "GET /estimate/read/front/seller/progress/*/*": {
+          "body": {
+            "isDisplayed": true,
+            "isInstantOffer": false,
+            "isReInquiry": false,
+            "isReInquirySource": false,
+            "isReservationModifiable": false,
+            "salesMethod": null,
+            "instantPurchaseType": null,
+            "instantOfferEligibilityResponse": null,
+            "promotionResponse": null,
+            "buyNowMetadata": null,
+            "auctionExtend": {
+              "periodExtendCount": 0
+            },
+            "meta": {
+              "category": "INSPECT_CANCELED",
+              "status": {
+                "name": "PRO_INSPECT_SELLER_CANCEL",
+                "estimateProresultType": {
+                  "value": "CANCEL"
+                }
+              }
+            },
+            "estimateProDetail": {
+              "now": "2026-12-04T10:00:00",
+              "sellerId": null,
+              "sellerName": "홍길동",
+              "plusInquiry": false,
+              "inspectCompleteAt": "2026-12-02T15:00:00",
+              "car": {
+                "estimateId": 1001,
+                "carNumber": "12가3456",
+                "carFrontPicture": "",
+                "inspectId": null,
+                "manufacturer": "현대",
+                "model": "그랜저 IG",
+                "badge": "2.4",
+                "badgeDetail": "프리미엄"
+              },
+              "inspector": {
+                "inspectorName": "김평가",
+                "profileImageURL": null
+              },
+              "meeting": {
+                "date": "2026-12-07",
+                "time": "14:00",
+                "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+                "centerId": null,
+                "sidoCode": null,
+                "sigunguCode": null
+              },
+              "bidding": {
+                "auctionId": 501,
+                "biddingStartDateTime": "2026-12-03T10:00:00",
+                "biddingEndDateTime": "2026-12-05T10:00:00",
+                "biddingClosedDateTime": null,
+                "biddingList": []
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "no-bid",
+      "title": "유찰 · 입찰한 딜러 없음",
+      "when": "경매가 끝났는데 입찰한 딜러가 한 명도 없을 때",
+      "mocks": {
+        "GET /estimate/read/front/seller/progress/*/*": {
+          "body": {
+            "isDisplayed": true,
+            "isInstantOffer": false,
+            "isReInquiry": false,
+            "isReInquirySource": false,
+            "isReservationModifiable": false,
+            "salesMethod": null,
+            "instantPurchaseType": null,
+            "instantOfferEligibilityResponse": null,
+            "promotionResponse": null,
+            "buyNowMetadata": null,
+            "auctionExtend": {
+              "periodExtendCount": 0
+            },
+            "meta": {
+              "category": "PRO_CANCELED",
+              "status": {
+                "name": "PRO_AUCTION_COMPLETE_NOT_TRY",
+                "estimateProresultType": {
+                  "value": "FINISHED_WITHOUT_SUCCESS"
+                }
+              }
+            },
+            "estimateProDetail": {
+              "now": "2026-12-04T10:00:00",
+              "sellerId": null,
+              "sellerName": "홍길동",
+              "plusInquiry": false,
+              "inspectCompleteAt": "2026-12-02T15:00:00",
+              "car": {
+                "estimateId": 1001,
+                "carNumber": "12가3456",
+                "carFrontPicture": "",
+                "inspectId": null,
+                "manufacturer": "현대",
+                "model": "그랜저 IG",
+                "badge": "2.4",
+                "badgeDetail": "프리미엄"
+              },
+              "inspector": {
+                "inspectorName": "김평가",
+                "profileImageURL": null
+              },
+              "meeting": {
+                "date": "2026-12-07",
+                "time": "14:00",
+                "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+                "centerId": null,
+                "sidoCode": null,
+                "sigunguCode": null
+              },
+              "bidding": {
+                "auctionId": 501,
+                "biddingStartDateTime": "2026-12-03T10:00:00",
+                "biddingEndDateTime": "2026-12-05T10:00:00",
+                "biddingClosedDateTime": null,
+                "biddingList": []
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "expired",
+      "title": "판매요청 기간 만료",
+      "when": "판매요청 기한 안에 판매를 요청하지 않아 만료됐을 때",
+      "mocks": {
+        "GET /estimate/read/front/seller/progress/*/*": {
+          "body": {
+            "isDisplayed": true,
+            "isInstantOffer": false,
+            "isReInquiry": false,
+            "isReInquirySource": false,
+            "isReservationModifiable": false,
+            "salesMethod": null,
+            "instantPurchaseType": null,
+            "instantOfferEligibilityResponse": null,
+            "promotionResponse": null,
+            "buyNowMetadata": null,
+            "auctionExtend": {
+              "periodExtendCount": 0
+            },
+            "meta": {
+              "category": "PRO_CANCELED",
+              "status": {
+                "name": "PRO_AUCTION_COMPLETE_NOT_CHOICE_FINISH",
+                "estimateProresultType": {
+                  "value": "FINISHED_WITHOUT_SUCCESS"
+                }
+              }
+            },
+            "estimateProDetail": {
+              "now": "2026-12-04T10:00:00",
+              "sellerId": null,
+              "sellerName": "홍길동",
+              "plusInquiry": false,
+              "inspectCompleteAt": "2026-12-02T15:00:00",
+              "car": {
+                "estimateId": 1001,
+                "carNumber": "12가3456",
+                "carFrontPicture": "",
+                "inspectId": null,
+                "manufacturer": "현대",
+                "model": "그랜저 IG",
+                "badge": "2.4",
+                "badgeDetail": "프리미엄"
+              },
+              "inspector": {
+                "inspectorName": "김평가",
+                "profileImageURL": null
+              },
+              "meeting": {
+                "date": "2026-12-07",
+                "time": "14:00",
+                "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+                "centerId": null,
+                "sidoCode": null,
+                "sigunguCode": null
+              },
+              "bidding": {
+                "auctionId": 501,
+                "biddingStartDateTime": "2026-12-03T10:00:00",
+                "biddingEndDateTime": "2026-12-05T10:00:00",
+                "biddingClosedDateTime": null,
+                "biddingList": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2150,
+                    "bidDateTime": "2026-12-04T09:30:00"
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2100,
+                    "bidDateTime": "2026-12-04T09:10:00"
+                  },
+                  {
+                    "dealerId": "dealer03",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2050,
+                    "bidDateTime": "2026-12-03T18:20:00"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "not-found",
+      "title": "얼럿 · 차량을 찾을 수 없음",
+      "when": "삭제된 차량의 진행상황 주소로 들어왔을 때",
+      "mocks": {
+        "GET /estimate/read/front/seller/progress/*/*": {
+          "body": {
+            "isDisplayed": false,
+            "isInstantOffer": false,
+            "isReInquiry": false,
+            "isReInquirySource": false,
+            "isReservationModifiable": false,
+            "salesMethod": null,
+            "instantPurchaseType": null,
+            "instantOfferEligibilityResponse": null,
+            "promotionResponse": null,
+            "buyNowMetadata": null,
+            "auctionExtend": {
+              "periodExtendCount": 0
+            },
+            "meta": {
+              "category": "BIDDING",
+              "status": {
+                "name": "PRO_IN_AUCTION",
+                "estimateProresultType": {
+                  "value": "BIDDING"
+                }
+              }
+            },
+            "estimateProDetail": {
+              "now": "2026-12-04T10:00:00",
+              "sellerId": null,
+              "sellerName": "홍길동",
+              "plusInquiry": false,
+              "inspectCompleteAt": "2026-12-02T15:00:00",
+              "car": {
+                "estimateId": 1001,
+                "carNumber": "12가3456",
+                "carFrontPicture": "",
+                "inspectId": null,
+                "manufacturer": "현대",
+                "model": "그랜저 IG",
+                "badge": "2.4",
+                "badgeDetail": "프리미엄"
+              },
+              "inspector": {
+                "inspectorName": "김평가",
+                "profileImageURL": null
+              },
+              "meeting": {
+                "date": "2026-12-07",
+                "time": "14:00",
+                "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+                "centerId": null,
+                "sidoCode": null,
+                "sigunguCode": null
+              },
+              "bidding": {
+                "auctionId": 501,
+                "biddingStartDateTime": "2026-12-03T10:00:00",
+                "biddingEndDateTime": "2026-12-05T10:00:00",
+                "biddingClosedDateTime": null,
+                "biddingList": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2150,
+                    "bidDateTime": "2026-12-04T09:30:00"
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2100,
+                    "bidDateTime": "2026-12-04T09:10:00"
+                  },
+                  {
+                    "dealerId": "dealer03",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2050,
+                    "bidDateTime": "2026-12-03T18:20:00"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-auth-pending",
+      "title": "얼럿 · 차량 실소유주 인증 대기",
+      "when": "차량 실소유주 인증이 아직 끝나지 않은 신청 건에 들어왔을 때 (닫으면 진행상황을 볼 수 있음)",
+      "mocks": {
+        "GET /estimate/owner-auth/*/status": {
+          "body": {
+            "status": "PENDING",
+            "remainingSeconds": 86400
+          }
+        }
+      }
+    },
+    {
+      "id": "delivery-form",
+      "title": "탁송 예약 · 입력 전",
+      "when": "판매를 요청해 낙찰이 확정되고, 탁송 주소·방문일·입금 계좌를 입력해야 할 때",
+      "mocks": {
+        "GET /estimate/read/front/seller/progress/*/*": {
+          "body": {
+            "isDisplayed": true,
+            "isInstantOffer": false,
+            "isReInquiry": false,
+            "isReInquirySource": false,
+            "isReservationModifiable": false,
+            "salesMethod": null,
+            "instantPurchaseType": null,
+            "instantOfferEligibilityResponse": null,
+            "promotionResponse": null,
+            "buyNowMetadata": null,
+            "auctionExtend": {
+              "periodExtendCount": 0
+            },
+            "meta": {
+              "category": "SETTLEMENT",
+              "status": {
+                "name": "PRO_APPROVE_ESTIMATE",
+                "estimateProresultType": {
+                  "value": "SUCCESS"
+                }
+              }
+            },
+            "estimateProDetail": {
+              "now": "2026-12-04T10:00:00",
+              "sellerId": null,
+              "sellerName": "홍길동",
+              "plusInquiry": false,
+              "inspectCompleteAt": "2026-12-02T15:00:00",
+              "car": {
+                "estimateId": 1001,
+                "carNumber": "12가3456",
+                "carFrontPicture": "",
+                "inspectId": null,
+                "manufacturer": "현대",
+                "model": "그랜저 IG",
+                "badge": "2.4",
+                "badgeDetail": "프리미엄"
+              },
+              "inspector": {
+                "inspectorName": "김평가",
+                "profileImageURL": null
+              },
+              "meeting": {
+                "date": "2026-12-07",
+                "time": "14:00",
+                "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+                "centerId": null,
+                "sidoCode": null,
+                "sigunguCode": null
+              },
+              "bidding": {
+                "auctionId": 501,
+                "biddingStartDateTime": "2026-12-03T10:00:00",
+                "biddingEndDateTime": "2026-12-05T10:00:00",
+                "biddingClosedDateTime": null,
+                "biddingList": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2150,
+                    "bidDateTime": "2026-12-04T09:30:00"
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2100,
+                    "bidDateTime": "2026-12-04T09:10:00"
+                  },
+                  {
+                    "dealerId": "dealer03",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2050,
+                    "bidDateTime": "2026-12-03T18:20:00"
+                  }
+                ],
+                "choiceBidPrice": 2150
+              },
+              "delivery": {
+                "dueDateTime": "2026-12-07T10:00:00"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "delivery-booked",
+      "title": "탁송 예약 완료 · 서류 준비 안내",
+      "when": "탁송 예약을 마쳐 탁송일까지 필요 서류를 준비해야 할 때 (사업자 여부 조회 전이라 조회 안내 말풍선 노출)",
+      "mocks": {
+        "GET /estimate/read/front/seller/progress/*/*": {
+          "body": {
+            "isDisplayed": true,
+            "isInstantOffer": false,
+            "isReInquiry": false,
+            "isReInquirySource": false,
+            "isReservationModifiable": false,
+            "salesMethod": null,
+            "instantPurchaseType": null,
+            "instantOfferEligibilityResponse": null,
+            "promotionResponse": null,
+            "buyNowMetadata": null,
+            "auctionExtend": {
+              "periodExtendCount": 0
+            },
+            "meta": {
+              "category": "SETTLEMENT",
+              "status": {
+                "name": "PRO_DELIVERY_RESERVATION",
+                "estimateProresultType": {
+                  "value": "SUCCESS"
+                }
+              }
+            },
+            "estimateProDetail": {
+              "now": "2026-12-04T10:00:00",
+              "sellerId": null,
+              "sellerName": "홍길동",
+              "plusInquiry": false,
+              "inspectCompleteAt": "2026-12-02T15:00:00",
+              "car": {
+                "estimateId": 1001,
+                "carNumber": "12가3456",
+                "carFrontPicture": "",
+                "inspectId": null,
+                "manufacturer": "현대",
+                "model": "그랜저 IG",
+                "badge": "2.4",
+                "badgeDetail": "프리미엄"
+              },
+              "inspector": {
+                "inspectorName": "김평가",
+                "profileImageURL": null
+              },
+              "meeting": {
+                "date": "2026-12-07",
+                "time": "14:00",
+                "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+                "centerId": null,
+                "sidoCode": null,
+                "sigunguCode": null
+              },
+              "bidding": {
+                "auctionId": 501,
+                "biddingStartDateTime": "2026-12-03T10:00:00",
+                "biddingEndDateTime": "2026-12-05T10:00:00",
+                "biddingClosedDateTime": null,
+                "biddingList": [
+                  {
+                    "dealerId": "dealer01",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2150,
+                    "bidDateTime": "2026-12-04T09:30:00"
+                  },
+                  {
+                    "dealerId": "dealer02",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2100,
+                    "bidDateTime": "2026-12-04T09:10:00"
+                  },
+                  {
+                    "dealerId": "dealer03",
+                    "dealerProfileImageURL": null,
+                    "biddingPrice": 2050,
+                    "bidDateTime": "2026-12-03T18:20:00"
+                  }
+                ],
+                "choiceBidPrice": 2150
+              },
+              "delivery": {
+                "dueDateTime": "2026-12-07T10:00:00",
+                "meetingDateTime": "2026-12-08T14:00:00",
+                "place": "서울 강남구 테헤란로 000"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

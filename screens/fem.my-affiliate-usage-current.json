@@ -1,0 +1,258 @@
+{
+  "service": "fem",
+  "route": "/my/affiliate/usage/current",
+  "source": "services/fem/src/pages/my/affiliate/AffiliateUsageNowPage.js",
+  "title": "상사제휴 · 이번달 이용 현황",
+  "now": "2026-12-15T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /legacy/user/admin/server/time": {
+      "body": "2026-12-15T10:00:00+09:00"
+    },
+    "GET /v2/partnership/calculate/maintenance": {
+      "body": {
+        "inMaintenance": false,
+        "nextStartDateTime": "2026-12-15T23:30:00",
+        "nextEndDateTime": "2026-12-16T00:30:00"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "name": "홍길동",
+        "grade": "DEALER"
+      }
+    },
+    "GET /legacy/user/info/encar/simple": {
+      "body": [
+        {
+          "firmCd": "F001",
+          "firmNm": "가짜모터스",
+          "affiliationType": "FIRM"
+        }
+      ]
+    },
+    "GET /legacy/cooperation/firm/bill/summary/*/*": {
+      "body": {
+        "mainuserid": "mockuser",
+        "firmnm": "가짜모터스",
+        "firmcd": "F001",
+        "noShowCount": 0
+      }
+    },
+    "GET /legacy/cooperation/firm/bill/usage/*/*/dealers": {
+      "body": [
+        {
+          "id": "mockuser",
+          "mainUser": true,
+          "name": "홍길동",
+          "usageCount": 2,
+          "paymentAmount": 110000,
+          "status": "COMPLETE"
+        },
+        {
+          "id": "dealer02",
+          "mainUser": false,
+          "name": "김딜러",
+          "usageCount": 1,
+          "paymentAmount": 55000,
+          "status": "READY"
+        },
+        {
+          "id": "dealer03",
+          "mainUser": false,
+          "name": "이딜러",
+          "usageCount": 1,
+          "paymentAmount": 55000,
+          "status": "UNCONFIRM"
+        }
+      ]
+    },
+    "GET /v2/partnership/firm/*": {
+      "body": {
+        "diagnosis2PlusUseFlag": false
+      }
+    },
+    "GET /legacy/cooperation/firm/bill/targets/*/*/cars-grouping": {
+      "body": {
+        "list": [
+          {
+            "carId": 38000001,
+            "id": "mockuser",
+            "name": "홍길동",
+            "carType": "C",
+            "carNo": "12가3456",
+            "manufacturerNm": "현대",
+            "modelNm": "쏘나타 (DN8)",
+            "prodnm": "엔카진단 일반",
+            "carPrice": 24500000,
+            "payamt": 55000,
+            "webresStat": "신규",
+            "frstrgsdtString": "2026-12-03",
+            "issuedateString": "2026-12-03"
+          },
+          {
+            "carId": 38000002,
+            "id": "dealer02",
+            "name": "김딜러",
+            "carType": "C",
+            "carNo": "34나5678",
+            "manufacturerNm": "기아",
+            "modelNm": "K5 3세대",
+            "prodnm": "엔카진단 일반",
+            "carPrice": 21000000,
+            "payamt": 55000,
+            "webresStat": "신규",
+            "frstrgsdtString": "2026-12-08",
+            "issuedateString": "2026-12-08"
+          },
+          {
+            "carId": 38000003,
+            "id": "mockuser",
+            "name": "홍길동",
+            "carType": "C",
+            "carNo": "56다7890",
+            "manufacturerNm": "제네시스",
+            "modelNm": "G80 (RG3)",
+            "prodnm": "엔카진단 일반",
+            "carPrice": 52000000,
+            "payamt": 55000,
+            "webresStat": "신규",
+            "frstrgsdtString": "2026-12-11",
+            "issuedateString": "2026-12-11"
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "상사 대표가 볼 때 · 전체 딜러 이용내역",
+      "when": "상사 대표(주 계정)가 이번 달 이용 현황을 열었을 때. 이용기간과 등록대수·금액 합계, 딜러 선택 상자, 딜러 이름이 붙은 차량별 이용내역이 보인다",
+      "note": "상사 제휴 딜러 로그인 필요(pages/my/affiliate/AffiliateUsageNowPage.js checkAuth·unAuthToLogin). 진입 시 GET /legacy/user/info/encar/simple의 [0].firmCd·firmNm·affiliationType(FIRM/SHIP가 아니면 '제휴된 상사 소속이 아닙니다.' 얼럿)으로 상사를 찾고, GET /legacy/cooperation/firm/bill/summary/{상사}/{년월}?isCurrentMonth=true(mainuserid·firmnm·noShowCount), …/usage/{상사}/{년월}/dealers(딜러 목록), GET /v2/partnership/firm/{상사}(diagnosis2PlusUseFlag), …/targets/{상사}/{년월}/cars-grouping(list[])을 부른다(containers/my/affiliate/UsageCurrentContainer.js initData). 응답 모양은 같은 API를 쓰는 services/partner/src/api/types/affiliate.ts의 GetFirmBillSummaryResponse·GetFirmUsageDealerResponse·GetFirmBillTargetsByCarResponse를 따랐다. 차량 행의 webresStat(등록구분 문구) 값은 코드에 예시가 없어 '신규'로 넣었다(추측). 기준 시각은 GET /legacy/user/admin/server/time(hook/common/useNow.js)으로 2026-12-15에 고정. 점검 여부 GET /v2/partnership/calculate/maintenance(inMaintenance:false). 대표 여부는 summary의 mainuserid와 로그인 아이디 비교."
+    },
+    {
+      "id": "dealer",
+      "title": "소속 딜러가 볼 때 · 내 이용내역만",
+      "when": "상사 대표가 아닌 소속 딜러가 열었을 때. '상사명 딜러명님 이번달 이용 내역입니다'로 바뀌고 딜러 선택 상자 없이 자기 차량만 보인다",
+      "note": "summary의 mainuserid가 로그인 아이디와 다르면 대표가 아니다. 이때 차량 목록은 id=로그인 아이디로 조회한다(UsageCurrentContainer.js initData).",
+      "mocks": {
+        "GET /legacy/cooperation/firm/bill/summary/*/*": {
+          "body": {
+            "mainuserid": "boss01",
+            "firmnm": "가짜모터스",
+            "firmcd": "F001",
+            "noShowCount": 0
+          }
+        },
+        "GET /legacy/cooperation/firm/bill/targets/*/*/cars-grouping": {
+          "body": {
+            "list": [
+              {
+                "carId": 38000001,
+                "id": "mockuser",
+                "name": "홍길동",
+                "carType": "C",
+                "carNo": "12가3456",
+                "manufacturerNm": "현대",
+                "modelNm": "쏘나타 (DN8)",
+                "prodnm": "엔카진단 일반",
+                "carPrice": 24500000,
+                "payamt": 55000,
+                "webresStat": "신규",
+                "frstrgsdtString": "2026-12-03",
+                "issuedateString": "2026-12-03"
+              },
+              {
+                "carId": 38000003,
+                "id": "mockuser",
+                "name": "홍길동",
+                "carType": "C",
+                "carNo": "56다7890",
+                "manufacturerNm": "제네시스",
+                "modelNm": "G80 (RG3)",
+                "prodnm": "엔카진단 일반",
+                "carPrice": 52000000,
+                "payamt": 55000,
+                "webresStat": "신규",
+                "frstrgsdtString": "2026-12-11",
+                "issuedateString": "2026-12-11"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "no-show",
+      "title": "No-Show 탭",
+      "when": "진단 후 광고 등록을 하지 않아 No-Show로 처리된 차량이 있는 달에 'No-Show' 탭을 누른 상태. No-Show 처리 기준 안내와 차량별 No-Show 금액이 보인다",
+      "note": "summary의 noShowCount가 0보다 크면 GET /v1/partnership/calculate/histories(noShowFlag=Y)를 불러 탭과 목록을 만든다. 응답 모양은 기존 screens/fem.my-affiliate-complex-usage-list.json과 같은 partnershipCalculateReadResponses·partnershipCalculatePageResponse. 금액은 noShowTotalAmount ÷ noShowTotalElements(components/my/affiliate/UsageNoShowCarList).",
+      "mocks": {
+        "GET /legacy/cooperation/firm/bill/summary/*/*": {
+          "body": {
+            "mainuserid": "mockuser",
+            "firmnm": "가짜모터스",
+            "firmcd": "F001",
+            "noShowCount": 1
+          }
+        },
+        "GET /v1/partnership/calculate/histories": {
+          "body": {
+            "partnershipCalculateReadResponses": [
+              {
+                "vehicleId": 38000011,
+                "issueDate": "2026-12-09",
+                "dealerId": "dealer02",
+                "dealerName": "김딜러",
+                "manufacturerName": "쉐보레(GM대우)",
+                "modelName": "트랙스 크로스오버",
+                "vehicleNumber": "78라9012",
+                "adjustmentStatus": null
+              }
+            ],
+            "partnershipCalculatePageResponse": {
+              "totalElements": 1,
+              "size": 10,
+              "number": 0,
+              "noShowTotalAmount": 55000,
+              "noShowTotalElements": 1
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"No-Show\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "title": "이번 달 이용내역이 없을 때",
+      "when": "이번 달 제휴상품을 아직 이용하지 않은 경우. 등록대수 0대, '제휴상품 이용내역이 없습니다.'가 보인다",
+      "mocks": {
+        "GET /legacy/cooperation/firm/bill/targets/*/*/cars-grouping": {
+          "body": {
+            "list": []
+          }
+        }
+      }
+    }
+  ]
+}

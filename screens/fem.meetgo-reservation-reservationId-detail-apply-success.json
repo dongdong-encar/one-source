@@ -1,0 +1,371 @@
+{
+	"service": "fem",
+	"route": "/meetgo/reservation/[reservationId]/detail/apply/success",
+	"entry": "/meetgo/reservation/2001/detail/apply/success",
+	"source": "services/fem/src/pages/meetgo/walkin-reservation/ApplySuccessPage.js",
+	"title": "믿고 방문예약 · 예약신청 완료(진행 현황)",
+	"now": "2026-12-01T10:00:00+09:00",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser"
+			}
+		},
+		"GET /reservation/sales-agent/reservation/*": {
+			"body": {
+				"salesAgentReservationId": 2001,
+				"salesAgentStatusType": "RESERVATION_REQUEST",
+				"vehicleId": 10000001,
+				"serviceAdvertisementId": 10000002,
+				"vehiclePhotoPath": "/mock/car-1.jpg",
+				"manufacturerName": "현대",
+				"modelName": "그랜저 IG",
+				"gradeDetailName": "프리미엄",
+				"modelYear": "2019",
+				"modelYearMonth": "2018-10",
+				"mileage": 68000,
+				"finalPrice": 1850,
+				"advertisementPrice": 1850,
+				"vehicleNo": "12가3456",
+				"customerName": "홍길동",
+				"customerMobilePhoneNumber": "01000000000",
+				"customerUserId": "mockuser",
+				"useDate": "2026-12-05",
+				"useStartTime": "14:00",
+				"useEndTime": "15:00",
+				"centerCode": "7001",
+				"centerName": "가짜수원믿고센터",
+				"centerAddress": "경기 수원시 권선구 가짜로 11",
+				"centerPhoneNumber": "031-000-0011",
+				"reservationRequestDatetime": "2026-12-01T09:30:00"
+			}
+		},
+		"GET /reservation/vehicle/*": {
+			"body": {
+				"manager": {
+					"employeeName": "김엔카",
+					"employeePhotoPath": "/mock/manager-1.jpg",
+					"vehicleSafetyPhoneNumber": "050-0000-0000"
+				},
+				"center": {
+					"centerName": "가짜수원믿고센터",
+					"centerAddress": "경기 수원시 권선구 가짜로 11",
+					"centerPhoneNumber": "031-000-0011"
+				}
+			}
+		},
+		"GET /v1/readside/vehicle/*": {
+			"body": {
+				"vehicleId": 10000001,
+				"vehicleType": "CAR",
+				"vehicleNo": "12가3456",
+				"category": {
+					"domestic": true,
+					"importType": null,
+					"originPrice": 3112,
+					"warranty": null,
+					"manufacturerCd": "001",
+					"manufacturerName": "현대",
+					"manufacturerEnglishName": "Hyundai",
+					"modelGroupCd": "004",
+					"modelGroupName": "그랜저",
+					"modelGroupEnglishName": "Grandeur",
+					"modelCd": "106",
+					"modelName": "그랜저 IG",
+					"gradeCd": "001",
+					"gradeName": "가솔린 2.4",
+					"gradeDetailCd": "001",
+					"gradeDetailName": "프리미엄",
+					"formYear": "2019",
+					"yearMonth": "201810"
+				},
+				"spec": {
+					"mileage": 68000,
+					"fuelCd": "001",
+					"fuelName": "가솔린",
+					"transmissionName": "오토",
+					"colorName": "흰색",
+					"bodyName": "대형차",
+					"tradeType": null,
+					"tradeOwnerType": null,
+					"tradeCompanyName": null
+				},
+				"advertisement": {
+					"status": "ADVERTISE",
+					"salesStatus": null,
+					"advertisementType": "NORMAL",
+					"price": 1850,
+					"oneLineText": null,
+					"trust": [
+						"Meetgo"
+					],
+					"hotMark": [],
+					"encarCheck": false,
+					"directInspected": false,
+					"deemedExtendWarranty": false,
+					"verification": {
+						"reportExists": false,
+						"reportVersion": null
+					},
+					"innerPanorama": {
+						"available": false,
+						"thumbnail": null,
+						"photos": []
+					},
+					"underBodyPhotos": []
+				},
+				"contact": {
+					"userId": "dealer01",
+					"userType": "DEALER",
+					"contactType": null,
+					"no": "050-0000-0000",
+					"address": "경기 수원시 권선구 000",
+					"isVerifyOwner": false
+				},
+				"manage": {
+					"dummy": false,
+					"dummyVehicleId": null,
+					"firstAdvertisedDateTime": "2026-11-20T10:00:00"
+				},
+				"condition": {
+					"accident": {
+						"recordView": true,
+						"resumeView": false
+					},
+					"inspection": {
+						"formats": []
+					}
+				},
+				"options": {
+					"standard": [
+						"010",
+						"032",
+						"058",
+						"022",
+						"034",
+						"085"
+					],
+					"choice": [],
+					"tuning": []
+				},
+				"photos": [],
+				"partnership": {
+					"brand": false,
+					"certifiedBrand": null,
+					"rent": null,
+					"lease": null,
+					"testdrive": null,
+					"dealer": {
+						"visitReservation": false,
+						"firm": {
+							"diag2Partnered": false,
+							"meetgoCenters": [
+								{
+									"code": "7001",
+									"name": "가짜수원믿고센터",
+									"major": true
+								}
+							]
+						}
+					}
+				},
+				"view": {
+					"encarDiagnosis": null,
+					"encarMeetGo": null
+				}
+			}
+		},
+		"GET /reservation/sales-agent/reservation/*/add-reservation": {
+			"body": {
+				"availableAddReservation": true
+			}
+		},
+		"IMAGE /mock/car-1.jpg": {
+			"label": "차량 사진"
+		},
+		"IMAGE /mock/manager-1.jpg": {
+			"label": "매니저"
+		},
+		"POST /indicator/call": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "방문 예약을 신청한 직후",
+			"when": "로그인한 회원이 믿고 방문예약을 신청했고 아직 확정 전일 때. 방문 희망일, 예약 차량, 예약자, 방문 장소, 담당 매니저와 예약변경·예약취소·차량 추가 예약 버튼이 보인다",
+			"note": "로그인 필수(ApplySuccessPage.js:19-20 unAuthToLogin·checkAuth), 예약의 customerUserId와 로그인 아이디가 같아야 열림(hook/meetgo/useMeetgoAuth.js:53-58). 예약 상태가 RESERVATION_REQUEST일 때만 이 주소에 머묾(hook/meetgo/useReservationStatusCheck.js:27-29). 예약 상세 필드는 containers/meetgo/walkin-reservation/ApplySuccessContainer.js:108-131과 components/meetgo/reservation/Detail/Reservation/CenterMap/CenterMap.js가 읽는 것만 채움. 담당 매니저는 GET /reservation/vehicle/*의 manager(components/meetgo/reservation/CenterInfoWithManager/CenterInfoWithManager.js:15-19) — 매니저가 배정된 경우로 가정. 예약변경·취소 버튼은 방문 1시간 전까지만 보임(ReservationBtn.js:24-29), 차량 추가 예약 버튼은 add-reservation의 availableAddReservation=true일 때(ReservationBtn.js:90-94). 방문 장소 지도(카카오맵)는 외부 스크립트 차단으로 빈 칸. 시계 2026-12-01 10:00 고정."
+		},
+		{
+			"id": "safety-zone",
+			"title": "엔카 믿고거래존 차량일 때",
+			"when": "예약한 차량이 진단2.0 제휴 딜러의 믿고 차량(엔카 믿고거래존)인 경우. 담당 안내 영역 제목과 하단 버튼 문구가 '믿고거래존' 기준으로 바뀐다",
+			"note": "차량 기본 정보의 advertisement.trust에 Meetgo가 있고 partnership.dealer.firm.diag2Partnered=true이면 믿고거래존(hook/meetgo/useEncarSafetyZone.js:9-12). 문구 분기는 CenterInfoWithManager.js:42-83, BottomBtn.js:10-15.",
+			"mocks": {
+				"GET /v1/readside/vehicle/*": {
+					"body": {
+						"vehicleId": 10000001,
+						"vehicleType": "CAR",
+						"vehicleNo": "12가3456",
+						"category": {
+							"domestic": true,
+							"importType": null,
+							"originPrice": 3112,
+							"warranty": null,
+							"manufacturerCd": "001",
+							"manufacturerName": "현대",
+							"manufacturerEnglishName": "Hyundai",
+							"modelGroupCd": "004",
+							"modelGroupName": "그랜저",
+							"modelGroupEnglishName": "Grandeur",
+							"modelCd": "106",
+							"modelName": "그랜저 IG",
+							"gradeCd": "001",
+							"gradeName": "가솔린 2.4",
+							"gradeDetailCd": "001",
+							"gradeDetailName": "프리미엄",
+							"formYear": "2019",
+							"yearMonth": "201810"
+						},
+						"spec": {
+							"mileage": 68000,
+							"fuelCd": "001",
+							"fuelName": "가솔린",
+							"transmissionName": "오토",
+							"colorName": "흰색",
+							"bodyName": "대형차",
+							"tradeType": null,
+							"tradeOwnerType": null,
+							"tradeCompanyName": null
+						},
+						"advertisement": {
+							"status": "ADVERTISE",
+							"salesStatus": null,
+							"advertisementType": "NORMAL",
+							"price": 1850,
+							"oneLineText": null,
+							"trust": [
+								"Meetgo"
+							],
+							"hotMark": [],
+							"encarCheck": false,
+							"directInspected": false,
+							"deemedExtendWarranty": false,
+							"verification": {
+								"reportExists": false,
+								"reportVersion": null
+							},
+							"innerPanorama": {
+								"available": false,
+								"thumbnail": null,
+								"photos": []
+							},
+							"underBodyPhotos": []
+						},
+						"contact": {
+							"userId": "dealer01",
+							"userType": "DEALER",
+							"contactType": null,
+							"no": "050-0000-0000",
+							"address": "경기 수원시 권선구 000",
+							"isVerifyOwner": false
+						},
+						"manage": {
+							"dummy": false,
+							"dummyVehicleId": null,
+							"firstAdvertisedDateTime": "2026-11-20T10:00:00"
+						},
+						"condition": {
+							"accident": {
+								"recordView": true,
+								"resumeView": false
+							},
+							"inspection": {
+								"formats": []
+							}
+						},
+						"options": {
+							"standard": [
+								"010",
+								"032",
+								"058",
+								"022",
+								"034",
+								"085"
+							],
+							"choice": [],
+							"tuning": []
+						},
+						"photos": [],
+						"partnership": {
+							"brand": false,
+							"certifiedBrand": null,
+							"rent": null,
+							"lease": null,
+							"testdrive": null,
+							"dealer": {
+								"visitReservation": false,
+								"firm": {
+									"diag2Partnered": true,
+									"meetgoCenters": [
+										{
+											"code": "7001",
+											"name": "가짜수원믿고센터",
+											"major": true
+										}
+									]
+								}
+							}
+						},
+						"view": {
+							"encarDiagnosis": null,
+							"encarMeetGo": null
+						}
+					}
+				}
+			},
+			"steps": [
+				{
+					"scroll": "h2:has-text(\"엔카 믿고거래존\")"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "more-reservation-none",
+			"title": "바텀시트 · 추가 예약할 수 있는 차량이 없을 때",
+			"when": "'차량 추가 예약하기'를 눌렀는데 같은 일정에 추가로 예약할 수 있는 믿고 차량이 없는 경우",
+			"note": "add-available-vehicle의 vehicleList가 빈 배열이면 안내 바텀시트(hook/meetgo/useReservationLogic.js:139-145, components/meetgo/reservation/BottomSheet/MoreReservationNotPossible/MoreReservationNotPossible.js).",
+			"mocks": {
+				"GET /reservation/sales-agent/reservation/*/add-available-vehicle": {
+					"body": {
+						"vehicleList": []
+					}
+				}
+			},
+			"steps": [
+				{
+					"click": "button:has-text(\"차량 추가 예약하기\")"
+				},
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

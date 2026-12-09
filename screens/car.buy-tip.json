@@ -1,0 +1,16 @@
+{
+  "service": "car",
+  "route": "/buy/tip",
+  "source": "services/car/src/pages/buy/tip/index.tsx",
+  "title": "차량 구매 가이드 (내 차 사기 꿀팁)",
+  "note": "중고차 구매 요령을 안내하는 정적 화면입니다. API 호출이 없습니다.",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "차량 구매 가이드를 열었을 때"
+    }
+  ]
+}

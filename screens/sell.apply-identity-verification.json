@@ -1,0 +1,63 @@
+{
+  "service": "sell",
+  "route": "/apply/identity-verification",
+  "source": "services/sell/src/pages/apply/identity-verification/index.tsx",
+  "title": "믿고 신청 · 소유주 본인 인증 수단 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "serviceType": "self",
+    "successUrl": "/apply/complete?temporaryId=T1&seqnum=1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "인증 수단 선택",
+      "when": "소유주 인증이 필요한 신청 건에서 본인 인증 화면에 들어왔을 때"
+    },
+    {
+      "id": "invalid-access",
+      "title": "얼럿 · 올바르지 않은 접속",
+      "when": "휴대폰 인증을 눌렀는데 인증 키 발급 응답에 값이 없을 때",
+      "mocks": {
+        "POST /user/sign/identity/encoding": {
+          "body": {
+            "encodedData": ""
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=휴대폰 인증"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

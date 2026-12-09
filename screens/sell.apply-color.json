@@ -1,0 +1,150 @@
+{
+  "service": "sell",
+  "route": "/apply/color",
+  "source": "services/sell/src/pages/apply/color/index.tsx",
+  "title": "믿고 신청 · 외관 색상 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/read/common/v2/code": {
+      "body": {
+        "colors": [
+          {
+            "code": "WHITE",
+            "displayName": "흰색",
+            "hex": [
+              "#FFFFFF",
+              "#FFFFFF"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "BLACK",
+            "displayName": "검정색",
+            "hex": [
+              "#111111",
+              "#111111"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "SILVER",
+            "displayName": "은색",
+            "hex": [
+              "#C0C0C0",
+              "#C0C0C0"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "GRAY",
+            "displayName": "쥐색",
+            "hex": [
+              "#6B6B6B",
+              "#6B6B6B"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "BLUE",
+            "displayName": "청색",
+            "hex": [
+              "#1F4E9C",
+              "#1F4E9C"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "RED",
+            "displayName": "빨간색",
+            "hex": [
+              "#C8202F",
+              "#C8202F"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "direct_input",
+            "displayName": "직접입력",
+            "hex": [],
+            "type": "COLOR"
+          }
+        ],
+        "seatColors": []
+      }
+    },
+    "PUT /estimate/inquiry/temporary": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "외관 색상 선택 화면에 처음 들어왔을 때 (색상 목록만 보이고 다음 버튼 없음)"
+    },
+    {
+      "id": "selected",
+      "title": "색상 선택",
+      "when": "색상(흰색)을 골랐을 때 (세부 색상 입력창과 다음 버튼 노출)",
+      "steps": [
+        {
+          "click": "input#WHITE"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "id": "saved",
+      "title": "저장된 색상 있음",
+      "when": "이전에 색상과 세부 색상을 저장한 상태로 다시 들어왔을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "vehicleOption": {
+              "color": "검정색",
+              "customColor": "미드나잇 블랙"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

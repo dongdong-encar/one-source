@@ -1,0 +1,94 @@
+{
+  "service": "sell",
+  "route": "/apply/exterior-status/external-scratch",
+  "source": "services/sell/src/pages/apply/exterior-status/external-scratch/index.tsx",
+  "title": "믿고 신청 · 외판 스크래치 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "외관 상태 입력의 첫 단계로 들어왔을 때 (항목을 누르면 저장 후 휠 스크래치 화면으로 이동)"
+    },
+    {
+      "id": "saved",
+      "title": "저장된 값이 선택됨",
+      "when": "이전에 '1~2판에 있어요'를 선택해 둔 신청 건으로 다시 들어왔을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "panelScratchCount": "ONE_TO_TWO"
+          }
+        }
+      }
+    },
+    {
+      "id": "from-legacy",
+      "title": "수정 모드 · 저장 버튼",
+      "when": "신청 완료 후 정보 수정으로 들어왔을 때 (from=legacy, 예시보기 대신 저장 버튼 노출)",
+      "query": {
+        "from": "legacy"
+      },
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "panelScratchCount": "ONE_TO_TWO"
+          }
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

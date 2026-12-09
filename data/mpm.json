@@ -1,0 +1,1556 @@
+{
+	"fetchedAt": "2026-12-01",
+	"source": "Confluence C2X · MPM 통합본 (pageId 105644046) v216",
+	"totalScreennames": 72,
+	"screens": {
+		"내차팔기_엔카홈": {
+			"displayOrder": "1~3",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "7.3 사이드바 메뉴 번호판 배너 → 컨텐츠 전환",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-20"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "7.4 내차팔기 이탈 고객 재랜딩 4가지 시나리오",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-21"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "7.5 내차고1) 상태 flag 14가지",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-22"
+				}
+			]
+		},
+		"비교견적신청_소유자확인": {
+			"displayOrder": "4~6",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "3. 차량 등록은 어떻게 하나요?",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-04"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "3.1 차량번호 입력",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-05"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "3.2 소유자명 입력",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-06"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "8.5 판매자 가이드 FAQ (엔카 공식 안내 문구)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-26"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "부록 C. 에러·알림 메시지",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-28"
+				},
+				{
+					"mpm": "MPM-13",
+					"title": "1. 개요",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157451955#s-13-01"
+				},
+				{
+					"mpm": "MPM-13",
+					"title": "2.1 회원/소유주명별 인증 대상자 구분",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157451955#s-13-02"
+				},
+				{
+					"mpm": "MPM-13",
+					"title": "2.2 인증 SKIP 조건 및 서비스별 유효기한",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157451955#s-13-03"
+				},
+				{
+					"mpm": "MPM-13",
+					"title": "2.4 인증 수단",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157451955#s-13-05"
+				},
+				{
+					"mpm": "MPM-13",
+					"title": "2.6 본인/타인 인증 SKIP·분기 판정",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157451955#s-13-06"
+				}
+			]
+		},
+		"비교견적신청_정보확인중": {
+			"displayOrder": "7~17",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "5.4 비교견적 신청에 필요한 데이터 출처",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-11"
+				},
+				{
+					"mpm": "MPM-13",
+					"title": "2.3 인포텍(TS/원부) 조회 여부별 처리",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157451955#s-13-04"
+				}
+			]
+		},
+		"내차고_엔카홈": {
+			"displayOrder": "101~160",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "1. 내차고가 무엇인가요?",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-01"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "2. 누가 내차고를 쓸 수 있나요?",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-02"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "2.2 본인인증을 먼저 하여야 합니다",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-03"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "4. 내 차 시세는 어디서 받아오나요?",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-07"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "7.4 내차팔기 이탈 고객 재랜딩 4가지 시나리오",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-21"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "8.2 평가 취소 규칙",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-24"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "8.4 비회원 차량 등록 정보 보존",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-25"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "8.5 판매자 가이드 FAQ (엔카 공식 안내 문구)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-26"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "8.6 내차고 판매자 가이드 노출 정책",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-27"
+				}
+			]
+		},
+		"엔카등록홈": {
+			"displayOrder": "161~166",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "2.2 본인인증을 먼저 하여야 합니다",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-03"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "5.5 판매준비하기 입력값 → 직거래 신청 자동 매핑",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-12"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "6.1 데이터 흐름은 한 방향입니다",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-13"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "6.4 차량사진 자동 호출 로직",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-16"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "6.5 옵션 정보는 jato1) 기준",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-17"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "6.6 내차고1) 하단 플로팅 버튼",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-18"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "8.1 본인인증 에러 메시지 모음",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-23"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "부록 C. 에러·알림 메시지",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-28"
+				}
+			]
+		},
+		"비교견적신청리스트": {
+			"displayOrder": "201~205",
+			"sections": []
+		},
+		"비교견적판매준비하기": {
+			"displayOrder": "206~220",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "5.1 내 차 정보입력 정의",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-08"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "5.2 현재 공식 명칭은 \"내 차 정보입력\"",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-09"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "5.3 임시저장 데이터 13개 항목",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-10"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "5.4 비교견적 신청에 필요한 데이터 출처",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-11"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "5.5 판매준비하기 입력값 → 직거래 신청 자동 매핑",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-12"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "6.6 내차고1) 하단 플로팅 버튼",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-18"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "8.4 비회원 차량 등록 정보 보존",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-25"
+				}
+			]
+		},
+		"비교견적판매준비하기_차량정보": {
+			"displayOrder": "221~225",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "5.3 임시저장 데이터 13개 항목",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-10"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "5.4 비교견적 신청에 필요한 데이터 출처",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-11"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "5.5 판매준비하기 입력값 → 직거래 신청 자동 매핑",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-12"
+				}
+			]
+		},
+		"비교견적판매준비하기_지역": {
+			"displayOrder": "226~227",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "5.3 임시저장 데이터 13개 항목",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-10"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "5.5 판매준비하기 입력값 → 직거래 신청 자동 매핑",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-12"
+				}
+			]
+		},
+		"비교견적신청_사진": {
+			"displayOrder": "301~302",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "5.4 비교견적 신청에 필요한 데이터 출처",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-11"
+				},
+				{
+					"mpm": "MPM-04",
+					"title": "3.2 사진 등록 단계 (필수 5장)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667#s-04-01"
+				},
+				{
+					"mpm": "MPM-04",
+					"title": "3.3 사진 AI 인식 (차량번호·사진 분류·주행거리)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667#s-04-02"
+				},
+				{
+					"mpm": "MPM-04",
+					"title": "9.1 사진 AI 인식 실패 팝업",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667#s-04-08"
+				},
+				{
+					"mpm": "MPM-04",
+					"title": "9.3 이탈·종료 팝업",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667#s-04-10"
+				}
+			]
+		},
+		"비교견적신청_차량정보": {
+			"displayOrder": "303~315",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "5.4 비교견적 신청에 필요한 데이터 출처",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-11"
+				},
+				{
+					"mpm": "MPM-04",
+					"title": "3.4 정보입력 원페이지 (거래지역·색상·주행거리·차량상태)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667#s-04-03"
+				},
+				{
+					"mpm": "MPM-04",
+					"title": "3.5 주행거리 Pre-filled 정책",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667#s-04-04"
+				},
+				{
+					"mpm": "MPM-04",
+					"title": "4.1 차량상태 입력 (직접입력 vs 잘 모르겠어요)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667#s-04-05"
+				},
+				{
+					"mpm": "MPM-04",
+					"title": "9.2 정보입력 원페이지 유효성 체크",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667#s-04-09"
+				},
+				{
+					"mpm": "MPM-04",
+					"title": "9.3 이탈·종료 팝업",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667#s-04-10"
+				}
+			]
+		},
+		"비교견적신청추가입력": {
+			"displayOrder": "316~316",
+			"sections": []
+		},
+		"비교견적신청_신청자정보": {
+			"displayOrder": "317~317",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "5.4 비교견적 신청에 필요한 데이터 출처",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-11"
+				},
+				{
+					"mpm": "MPM-13",
+					"title": "2.4 인증 수단",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157451955#s-13-05"
+				}
+			]
+		},
+		"비교견적신청_신청완료": {
+			"displayOrder": "318~318",
+			"sections": [
+				{
+					"mpm": "MPM-04",
+					"title": "5.1 경매 시작·종료 조건",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667#s-04-07"
+				},
+				{
+					"mpm": "MPM-13",
+					"title": "3.1 인증 시점별 경매장 진입",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157451955#s-13-08"
+				}
+			]
+		},
+		"비교견적신청_프로신청": {
+			"displayOrder": "401~411",
+			"sections": [
+				{
+					"mpm": "MPM-05",
+					"title": "2.1 신청 자격",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-01"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "2.2 매물 요건 (평가 불가 차량)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-02"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "3.1 신청 퍼널1) (큰 흐름)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-03"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "9.1 평가 불가 얼럿",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-10"
+				},
+				{
+					"mpm": "MPM-10",
+					"title": "3.1 직거래 믿고 프로세스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157713959#s-10-03"
+				}
+			]
+		},
+		"비교견적신청_프로주소입력": {
+			"displayOrder": "412~416",
+			"sections": [
+				{
+					"mpm": "MPM-05",
+					"title": "3.1 신청 퍼널1) (큰 흐름)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-03"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "3.2 출장 진단 불가 지역이면 진단센터로 전환",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-04"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "6.1 평가사 멀티배정 (2025.02)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-09"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "9.1 평가 불가 얼럿",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-10"
+				}
+			]
+		},
+		"센터로방문하기_비교견적신청_프로주소입력": {
+			"displayOrder": "417~427",
+			"sections": [
+				{
+					"mpm": "MPM-05",
+					"title": "3.1 신청 퍼널1) (큰 흐름)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-03"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "3.2 출장 진단 불가 지역이면 진단센터로 전환",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-04"
+				}
+			]
+		},
+		"비교견적신청_프로방문일시": {
+			"displayOrder": "428~429",
+			"sections": [
+				{
+					"mpm": "MPM-05",
+					"title": "3.1 신청 퍼널1) (큰 흐름)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-03"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "4.1 예약 가능일 (일반 예약)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-05"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "4.2 당일 예약 (2026.03 신설)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-06"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "4.3 초과 예약 (관리자 등록 기반)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-07"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "6.1 평가사 멀티배정 (2025.02)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-09"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "부록 C. 에러·알림 메시지",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-11"
+				},
+				{
+					"mpm": "MPM-05",
+					"title": "4.5 예약 변경·취소·거래취소 (판매자)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-08"
+				},
+				{
+					"mpm": "MPM-10",
+					"title": "3.1 직거래 믿고 프로세스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157713959#s-10-03"
+				}
+			]
+		},
+		"비교견적신청_프로신청완료": {
+			"displayOrder": "430~430",
+			"sections": [
+				{
+					"mpm": "MPM-05",
+					"title": "3.1 신청 퍼널1) (큰 흐름)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158728568#s-05-03"
+				}
+			]
+		},
+		"DA광고페이지": {
+			"displayOrder": "431~433",
+			"sections": []
+		},
+		"비교견적플러스신청_견적첨부": {
+			"displayOrder": "501~502",
+			"sections": [
+				{
+					"mpm": "MPM-06",
+					"title": "2.2 견적서 요건 (신청 가능·불가)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-01"
+				},
+				{
+					"mpm": "MPM-06",
+					"title": "3.1 신청 퍼널1) (큰 흐름)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-02"
+				},
+				{
+					"mpm": "MPM-06",
+					"title": "3.2 타사 견적서 업로드 스펙",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-03"
+				},
+				{
+					"mpm": "MPM-06",
+					"title": "4.1 심사 결과 4가지 상태값",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-05"
+				},
+				{
+					"mpm": "MPM-06",
+					"title": "4.2 심사 검증 단계 (1~7단계)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-06"
+				},
+				{
+					"mpm": "MPM-06",
+					"title": "4.3 심사 결과 상세 정의 (상태 No. 1~8)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-07"
+				},
+				{
+					"mpm": "MPM-06",
+					"title": "4.5 심사 기준 변경 이력 (2026.02·2026.04)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-08"
+				}
+			]
+		},
+		"비교견적인스턴트오퍼_즉시거래제안": {
+			"displayOrder": "503~511",
+			"sections": [
+				{
+					"mpm": "MPM-08",
+					"title": "2.1 인스턴트오퍼 5개 케이스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-01"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "3.2 인스턴트오퍼 대상 (믿고+·믿고 재견적·경매 종료 전)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-03"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "5.3 믿고+ AI 심사 통과 시 인스턴트오퍼 (a.k.a. 플신인) (IO-1, 2025.10 도입)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-06"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "5.3.1 희망가 정책",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-07"
+				}
+			]
+		},
+		"비교견적인스턴트오퍼_신청": {
+			"displayOrder": "512~570",
+			"sections": [
+				{
+					"mpm": "MPM-06",
+					"title": "5.3 탁송예약 조건",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-10"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "5.3 믿고+ AI 심사 통과 시 인스턴트오퍼 (a.k.a. 플신인) (IO-1, 2025.10 도입)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-06"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "5.3.3 탁송예약 조건",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-09"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "7.3 IO-1 희망가 < 딜러 최소 입찰가 변경",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-10"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "7.5 바로낙찰 신청 시 유효성 체크",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-11"
+				}
+			]
+		},
+		"비교견적인스턴트오퍼_진행상황": {
+			"displayOrder": "571~578",
+			"sections": [
+				{
+					"mpm": "MPM-06",
+					"title": "5.3 탁송예약 조건",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-10"
+				}
+			]
+		},
+		"비교견적플러스신청_차량정보": {
+			"displayOrder": "579~589",
+			"sections": [
+				{
+					"mpm": "MPM-06",
+					"title": "3.3 차량번호·신청정보 입력",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-04"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "3.1 바로낙찰 신청 대상·조건",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-02"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "5.3 믿고+ AI 심사 통과 시 인스턴트오퍼 (a.k.a. 플신인) (IO-1, 2025.10 도입)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-06"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "5.3.2 인스턴트오퍼·믿고+ 원페이지 차량정보 등록 정책",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-08"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "7.5 바로낙찰 신청 시 유효성 체크",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-11"
+				}
+			]
+		},
+		"비교견적플러스신청_신청완료": {
+			"displayOrder": "590~592",
+			"sections": [
+				{
+					"mpm": "MPM-06",
+					"title": "3.1 신청 퍼널1) (큰 흐름)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-02"
+				},
+				{
+					"mpm": "MPM-06",
+					"title": "5.1 경매 시작 시점",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583767#s-06-09"
+				}
+			]
+		},
+		"비교견적신청상세": {
+			"displayOrder": "601~611",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "6.7 판매자-딜러 일정 조율 (셀프 판매신청 이후)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-19"
+				},
+				{
+					"mpm": "MPM-04",
+					"title": "4.3 신청상세 수정 시 자동매핑 초기화",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157681667#s-04-06"
+				},
+				{
+					"mpm": "MPM-13",
+					"title": "2.8 신청완료 후 인증 N 상태에서 관리자 취소 처리",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157451955#s-13-07"
+				}
+			]
+		},
+		"비교견적프로_진행상황": {
+			"displayOrder": "612~612",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "6.6 내차고1) 하단 플로팅 버튼",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-18"
+				}
+			]
+		},
+		"비교견적재견적_희망가입력": {
+			"displayOrder": "613~615",
+			"sections": [
+				{
+					"mpm": "MPM-07",
+					"title": "2.2 재견적 버튼 노출 조건",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695794#s-07-01"
+				},
+				{
+					"mpm": "MPM-07",
+					"title": "3.1 재견적 프로세스·UI 개편 (2026.01)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695794#s-07-02"
+				},
+				{
+					"mpm": "MPM-07",
+					"title": "4.1 믿고 재견적 (2024.11 구축)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695794#s-07-03"
+				},
+				{
+					"mpm": "MPM-07",
+					"title": "4.2 믿고+ 재견적 (2024.10 구축)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695794#s-07-04"
+				},
+				{
+					"mpm": "MPM-07",
+					"title": "5. 믿고 재견적 시 인스턴트오퍼 제안 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695794#s-07-05"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "3.1 바로낙찰 신청 대상·조건",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-02"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "4.1 신청 흐름 (판매자)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-04"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "5.2 믿고 재견적 시 인스턴트오퍼 (a.k.a. 믿재인) (IO-2, 2026.03 신설)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-05"
+				}
+			]
+		},
+		"비교견적재견적_주행거리": {
+			"displayOrder": "616~618",
+			"sections": [
+				{
+					"mpm": "MPM-07",
+					"title": "3.1 재견적 프로세스·UI 개편 (2026.01)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695794#s-07-02"
+				},
+				{
+					"mpm": "MPM-07",
+					"title": "4.1 믿고 재견적 (2024.11 구축)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695794#s-07-03"
+				},
+				{
+					"mpm": "MPM-07",
+					"title": "4.2 믿고+ 재견적 (2024.10 구축)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695794#s-07-04"
+				},
+				{
+					"mpm": "MPM-08",
+					"title": "5.2 믿고 재견적 시 인스턴트오퍼 (a.k.a. 믿재인) (IO-2, 2026.03 신설)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157583783#s-08-05"
+				}
+			]
+		},
+		"엔카등록_기본정보검증": {
+			"displayOrder": "701~709",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "2.2 본인인증을 먼저 하여야 합니다",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-03"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "3. 차량 등록은 어떻게 하나요?",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-04"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "3.1 차량번호 입력",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-05"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "3.2 소유자명 입력",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-06"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "8.1 본인인증 에러 메시지 모음",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-23"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "8.5 판매자 가이드 FAQ (엔카 공식 안내 문구)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-26"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "부록 C. 에러·알림 메시지",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-28"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "2.1 신청 대상·자격",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-03"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "2.2 내차고 → 직거래 연동 진입",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-04"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "6.1 신청 유효성 체크",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-13"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "6.2 직거래 신청 불가 에러 케이스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-14"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "7.1 차량 등록 제한",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-15"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "7.2 이용 제한 회원",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-16"
+				}
+			]
+		},
+		"엔카등록_차량정보조회": {
+			"displayOrder": "710~713",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "6.2 데이터 저장 시점",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-14"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "4.1 데이터 자동 연동",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-06"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "4.2 차량 기본 정보",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-07"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "6.2 직거래 신청 불가 에러 케이스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-14"
+				}
+			]
+		},
+		"엔카등록_소유상태": {
+			"displayOrder": "714~720",
+			"sections": [
+				{
+					"mpm": "MPM-09",
+					"title": "1.1 서비스 개요",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-01"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "1.3 차량 소유 상태",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-02"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "2.1 신청 대상·자격",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-03"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "6.2 직거래 신청 불가 에러 케이스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-14"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "7.3 리스/렌트 차량",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-17"
+				}
+			]
+		},
+		"엔카등록_차량정보입력": {
+			"displayOrder": "721~737",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "5.3 임시저장 데이터 13개 항목",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-10"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "5.5 판매준비하기 입력값 → 직거래 신청 자동 매핑",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-12"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "6.1 데이터 흐름은 한 방향입니다",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-13"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "6.3 믿고1) 신청 이력 여부에 따라 직거래 퍼널이 달라집니다",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-15"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "4.1 데이터 자동 연동",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-06"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "4.3 거래 정보 · 차량 상세 정보",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-08"
+				}
+			]
+		},
+		"엔카등록_차량기본옵션수정": {
+			"displayOrder": "738~740",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "6.5 옵션 정보는 jato1) 기준",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-17"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "4.2 차량 기본 정보",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-07"
+				}
+			]
+		},
+		"엔카등록_출고옵션수정": {
+			"displayOrder": "741~747",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "6.5 옵션 정보는 jato1) 기준",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-17"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "4.2 차량 기본 정보",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-07"
+				}
+			]
+		},
+		"엔카등록_연동정보없음": {
+			"displayOrder": "748~751",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "6.5 옵션 정보는 jato1) 기준",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-17"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "6.2 직거래 신청 불가 에러 케이스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-14"
+				}
+			]
+		},
+		"엔카등록_주소입력": {
+			"displayOrder": "752~757",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "5.5 판매준비하기 입력값 → 직거래 신청 자동 매핑",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-12"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "4.3 거래 정보 · 차량 상세 정보",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-08"
+				}
+			]
+		},
+		"엔카등록_이미지등록": {
+			"displayOrder": "758~769",
+			"sections": [
+				{
+					"mpm": "MPM-03",
+					"title": "6.2 데이터 저장 시점",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-14"
+				},
+				{
+					"mpm": "MPM-03",
+					"title": "6.4 차량사진 자동 호출 로직",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157813441#s-03-16"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "3. 신청 ~ 광고 등록 프로세스 (4단계)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-05"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "4.4 차량 사진 (최대 20장)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-09"
+				}
+			]
+		},
+		"엔카등록_결제옵션": {
+			"displayOrder": "801~809",
+			"sections": [
+				{
+					"mpm": "MPM-09",
+					"title": "1.1 서비스 개요",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-01"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "3. 신청 ~ 광고 등록 프로세스 (4단계)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-05"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "5. 상품 패키지 구성·가격 정책",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-10"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "5.1 패키지별 가격 (PC/MW/APP iOS)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-11"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "5.2 패키지별 가격 (APP Android)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-12"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "7.5 직거래 광고 재등록",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-19"
+				}
+			]
+		},
+		"엔카등록_결제옵션확인": {
+			"displayOrder": "810~811",
+			"sections": []
+		},
+		"엔카결제페이지": {
+			"displayOrder": "812~815",
+			"sections": [
+				{
+					"mpm": "MPM-09",
+					"title": "7.4 직거래 셀프 광고 구매/적용",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-18"
+				}
+			]
+		},
+		"엔카등록_결제오류": {
+			"displayOrder": "816~816",
+			"sections": []
+		},
+		"엔카등록_결제완료": {
+			"displayOrder": "817~827",
+			"sections": [
+				{
+					"mpm": "MPM-09",
+					"title": "3. 신청 ~ 광고 등록 프로세스 (4단계)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-05"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "7.4 직거래 셀프 광고 구매/적용",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-18"
+				},
+				{
+					"mpm": "MPM-09",
+					"title": "7.6 직거래 광고 환불",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/158695810#s-09-20"
+				}
+			]
+		},
+		"직거래믿고신청_평가예약상태": {
+			"displayOrder": "901~916",
+			"sections": [
+				{
+					"mpm": "MPM-10",
+					"title": "2.1 신청 대상·자격",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157713959#s-10-01"
+				},
+				{
+					"mpm": "MPM-10",
+					"title": "2.2 직거래 믿고 횟수 제한",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157713959#s-10-02"
+				},
+				{
+					"mpm": "MPM-10",
+					"title": "3.1 직거래 믿고 프로세스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157713959#s-10-03"
+				},
+				{
+					"mpm": "MPM-10",
+					"title": "3.2 직거래 믿고 (기신청) 프로세스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157713959#s-10-04"
+				}
+			]
+		},
+		"비교견적_딜러_인덱스": {
+			"displayOrder": "",
+			"sections": []
+		},
+		"비교견적_딜러_로그인": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "3.1 가입 심사 6단계",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-01"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "3.4 2024년 11월 통합약관 개정",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-02"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "7.7 입찰 정지 조건",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-17"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "8.1 가입 불가 케이스 (얼럿 4종)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-19"
+				}
+			]
+		},
+		"마이페이지": {
+			"displayOrder": "",
+			"sections": []
+		},
+		"비교견적_소개": {
+			"displayOrder": "",
+			"sections": []
+		},
+		"프로보상기준": {
+			"displayOrder": "",
+			"sections": []
+		},
+		"엔카파트너홈": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.7 매입 완료 후 엔카파트너 앱 즉시광고등록·진단 간편예약 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-09"
+				}
+			]
+		},
+		"탭바": {
+			"displayOrder": "",
+			"sections": []
+		},
+		"입찰가능차량_전체": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.2 해시태그 노출 조건",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-04"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "5.6 차량 모델 필터 추가 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-08"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.1 차량번호 직접 검색",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-10"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.3 딜러 필터/검색 요소 (2025.12 개편)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-12"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "8.3 이용정지(무기한) 적용 케이스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-20"
+				}
+			]
+		},
+		"입찰가능차량": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.2 해시태그 노출 조건",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-04"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "5.6 차량 모델 필터 추가 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-08"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.1 차량번호 직접 검색",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-10"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.3 딜러 필터/검색 요소 (2025.12 개편)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-12"
+				}
+			]
+		},
+		"입찰가능차량_관심차량": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "6.2 관심차량 등록 (기본 10개 저장)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-11"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.3 딜러 필터/검색 요소 (2025.12 개편)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-12"
+				}
+			]
+		},
+		"관심차량": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "6.2 관심차량 등록 (기본 10개 저장)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-11"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.3 딜러 필터/검색 요소 (2025.12 개편)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-12"
+				}
+			]
+		},
+		"관심차량편집": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "6.2 관심차량 등록 (기본 10개 저장)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-11"
+				}
+			]
+		},
+		"바로거래차량_전체": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.6 차량 모델 필터 추가 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-08"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.3 딜러 필터/검색 요소 (2025.12 개편)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-12"
+				},
+				{
+					"mpm": "MPM-02",
+					"title": "4.1 진단광고 차량의 상사간안심거래 노출 기간 (30일)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/159186955#s-02-01"
+				}
+			]
+		},
+		"바로거래차량": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.6 차량 모델 필터 추가 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-08"
+				}
+			]
+		},
+		"찜한차량": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "6.3 딜러 필터/검색 요소 (2025.12 개편)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-12"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.4 딜러 앱 상세페이지 UX (2025.10 개편)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-13"
+				}
+			]
+		},
+		"검색필터": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.6 차량 모델 필터 추가 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-08"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.1 차량번호 직접 검색",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-10"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.2 관심차량 등록 (기본 10개 저장)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-11"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.3 딜러 필터/검색 요소 (2025.12 개편)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-12"
+				}
+			]
+		},
+		"입찰상세": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.1믿고1) 입찰 기본 규칙",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-03"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "5.3 믿고-믿고+ 최소 입찰가 유효성",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-05"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "5.4 믿고1) 딜러 유의사항",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-06"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "6.4 딜러 앱 상세페이지 UX (2025.10 개편)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-13"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "7.7 입찰 정지 조건",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-17"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "8.3 이용정지(무기한) 적용 케이스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-20"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "9.6 수수료 정산 지연",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-27"
+				},
+				{
+					"mpm": "MPM-02",
+					"title": "5.4 경매 종료 조건 3가지",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/159186955#s-02-02"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "5.5 입찰한 차량·낙찰받은 차량 리스트 UX (2026.01)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-07"
+				}
+			]
+		},
+		"입찰완료": {
+			"displayOrder": "",
+			"sections": []
+		},
+		"입찰한차량_경매중": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.1믿고1) 입찰 기본 규칙",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-03"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "5.5 입찰한 차량·낙찰받은 차량 리스트 UX (2026.01)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-07"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "5.6 차량 모델 필터 추가 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-08"
+				}
+			]
+		},
+		"입찰한차량_선택대기": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.1믿고1) 입찰 기본 규칙",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-03"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "5.5 입찰한 차량·낙찰받은 차량 리스트 UX (2026.01)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-07"
+				}
+			]
+		},
+		"입찰한차량_종료": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.1믿고1) 입찰 기본 규칙",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-03"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "5.5 입찰한 차량·낙찰받은 차량 리스트 UX (2026.01)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-07"
+				}
+			]
+		},
+		"낙찰받은차량_거래진행중": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.5 입찰한 차량·낙찰받은 차량 리스트 UX (2026.01)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-07"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "5.6 차량 모델 필터 추가 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-08"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "9.2 탁송예약요청 지연",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-23"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "9.3 차량대금 입금 지연",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-24"
+				}
+			]
+		},
+		"거래진행상세": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "9.1 오견적 신고",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-22"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "9.2 탁송예약요청 지연",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-23"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "9.3 차량대금 입금 지연",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-24"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "9.4 명의이전 지연",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-25"
+				},
+				{
+					"mpm": "MPM-02",
+					"title": "6.1 탁송예약 절차",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/159186955#s-02-03"
+				}
+			]
+		},
+		"거래신고": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "6.5 딜러 프로필 거래·감가내역 (2024.01)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-14"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "7.1 성사수수료1) 테이블 (일반·믿고2)·믿고+)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-15"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "7.6 가상계좌1) 유효기간 (2025.02.04 개편)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-16"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "7.8 지출증빙 방식",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-18"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "8.4 가상계좌1) 수수료 변경 케이스",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-21"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "9.5 거래결과 신고 지연",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-26"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "9.6 수수료 정산 지연",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-27"
+				},
+				{
+					"mpm": "MPM-02",
+					"title": "9.2 AI 문서 검증 에러 처리 (명의 이전 자동차등록증)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/159186955#s-02-04"
+				}
+			]
+		},
+		"거래취소": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.4 믿고1) 딜러 유의사항",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-06"
+				}
+			]
+		},
+		"낙찰받은차량_거래이력": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.6 차량 모델 필터 추가 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-08"
+				}
+			]
+		},
+		"낙찰받은차량_매입완료": {
+			"displayOrder": "",
+			"sections": [
+				{
+					"mpm": "MPM-01",
+					"title": "5.6 차량 모델 필터 추가 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-08"
+				},
+				{
+					"mpm": "MPM-01",
+					"title": "5.7 매입 완료 후 엔카파트너 앱 즉시광고등록·진단 간편예약 (2026.03)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/157647859#s-01-09"
+				},
+				{
+					"mpm": "MPM-02",
+					"title": "9.2 AI 문서 검증 에러 처리 (명의 이전 자동차등록증)",
+					"url": "https://encar.atlassian.net/wiki/spaces/C2X/pages/159186955#s-02-04"
+				}
+			]
+		}
+	}
+}

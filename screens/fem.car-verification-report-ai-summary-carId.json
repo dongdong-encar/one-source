@@ -1,0 +1,266 @@
+{
+  "service": "fem",
+  "route": "/car-verification/report/ai-summary/[carId]",
+  "entry": "/car-verification/report/ai-summary/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationReport/CarVerificationReportAiSummaryPage.js",
+  "title": "차량리포트 · AI 리포트 요약",
+  "now": "2026-12-04T10:00:00+09:00",
+  "mocks": {
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [],
+          "tuning": []
+        },
+        "photos": [],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    },
+    "GET /v2/verification/*/report-analysis/performance-inspection": {
+      "body": {
+        "available": true,
+        "detail": {
+          "accidentParts": [],
+          "repairParts": [
+            {
+              "part": "후드",
+              "repairType": "교환"
+            },
+            {
+              "part": "프론트 펜더(좌)",
+              "repairType": "판금/용접"
+            }
+          ],
+          "oilLeakParts": [],
+          "minorOilLeakParts": [
+            {
+              "device": "원동기",
+              "part": "실린더 커버(로커암 커버)"
+            }
+          ],
+          "inspectorComment": "운전석 도어 하단 생활 흠집 있음"
+        }
+      }
+    },
+    "GET /v2/verification/*/report-analysis/insurance-history": {
+      "body": {
+        "available": true,
+        "summary": {
+          "ownerChangedCount": 1,
+          "myAccidentCount": 1
+        },
+        "detail": {
+          "ownerChangedList": [
+            {
+              "changedDate": "2022.03.15"
+            }
+          ],
+          "useLoan": false,
+          "useBusiness": false,
+          "useGovernment": false,
+          "accidentList": [
+            {
+              "accidentDate": "2023-05-10",
+              "repairCost": 1250000,
+              "partCost": 600000,
+              "laborCost": 350000,
+              "paintingCost": 300000
+            }
+          ],
+          "nonInsurancePeriod": null
+        }
+      }
+    },
+    "GET /v2/verification/*/report-analysis/options": {
+      "body": {
+        "available": true,
+        "summary": {
+          "hasChoiceOptions": true,
+          "choiceOptionTotalPrice": 2300000,
+          "standardOptionCount": 32
+        },
+        "detail": {
+          "choiceOptions": [
+            {
+              "options": [
+                {
+                  "optionNm": "파노라마 선루프",
+                  "price": 1100000
+                },
+                {
+                  "optionNm": "헤드업 디스플레이",
+                  "price": 1200000
+                }
+              ]
+            }
+          ],
+          "preferredOptions": []
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "성능점검 탭",
+      "when": "차량리포트에서 AI 요약 '자세히 보기'를 눌러 들어온 첫 화면. 사고이력 없음, 단순 수리 2건, 미세누유 1건, 점검자 의견이 있는 차량",
+      "note": "로그인·열람권 검사 없음(페이지 파일 주석). 진입 직후 2초는 'AI가 정보를 분석하고 있어요' 로딩이라 기다린 뒤 찍는다(CarVerificationReportAiSummaryContainer.js 30~35행). 세 API를 한꺼번에 부르고 available:true인 탭만 만든다(hook/carVerification/useAiReportAnalysis.js). 응답 필드는 components/carVerification/ReportAiSummary/ReportAiSummary.js의 build* 함수가 읽는 것만 채웠다(별도 타입 파일 없음). 차량번호는 차량 기본정보 vehicleNo.",
+      "steps": [
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "id": "insurance",
+      "title": "보험이력 탭",
+      "when": "쿼리 tab=insurance로 들어오거나 보험이력 탭을 눌렀을 때. 소유자 변경 1회, 용도 변경 없음, 내차 피해 1건",
+      "note": "쿼리 tab 값이 초기 탭이 된다(페이지 파일 19행). 사고일자는 YYYY.MM.DD로, 금액은 원 단위로 표시(buildInsuranceSections). changedDate는 그대로 출력되어 형식은 추정.",
+      "query": {
+        "tab": "insurance"
+      },
+      "steps": [
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "id": "option",
+      "title": "차량옵션 탭 · 유료옵션 있음",
+      "when": "쿼리 tab=option으로 들어오거나 차량옵션 탭을 눌렀을 때. 출고 시 선택 옵션이 있는 차량",
+      "note": "summary.hasChoiceOptions가 true면 선택 옵션 목록과 합계(만원)를 보여 준다(buildOption).",
+      "query": {
+        "tab": "option"
+      },
+      "steps": [
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "title": "분석 조회 실패 얼럿",
+      "when": "AI 분석 조회가 하나라도 실패했을 때 뜨는 얼럿. 확인을 누르면 이전 화면으로 돌아간다",
+      "note": "세 API 중 하나라도 실패하면 부분 노출 없이 얼럿(CarVerificationReportAiSummaryContainer.js 50~53행). 상태 코드 500은 임의. 실제 얼럿은 로딩 문구 위에 뜨지만, 캡처 도구의 얼럿은 화면을 멈추지 않아 배경에 '제공되지 않아요' 문구가 보인다.",
+      "alert": "show",
+      "mocks": {
+        "GET /v2/verification/*/report-analysis/performance-inspection": {
+          "status": 500,
+          "body": {
+            "code": "ERROR"
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 2500
+        }
+      ]
+    }
+  ]
+}

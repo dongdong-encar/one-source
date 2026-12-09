@@ -1,0 +1,143 @@
+{
+  "service": "fem",
+  "route": "/ohmycall/sms/preview/card/[carId]",
+  "entry": "/ohmycall/sms/preview/card/10000001?userId=testdealer&relaxNumber=05000000000&customerNumber=01000000000",
+  "source": "services/fem/src/pages/ohmycall/sms/PreviewSmsCardPage.js",
+  "title": "오마이콜 문자 미리보기 - 명함 보내기",
+  "now": "2026-12-04T10:00:00+09:00",
+  "mocks": {
+    "GET /user/mycall/lead/call/recent/*": {
+      "body": {
+        "callStartDtm": "2026-12-04T09:40:00"
+      }
+    },
+    "GET /user/mycall/namecard/*": {
+      "body": {
+        "userId": "testdealer",
+        "userName": "홍길동",
+        "comment": "정직하게 상담해 드리겠습니다.",
+        "address": "서울특별시 중구 가상로 1",
+        "companyList": [
+          {
+            "companyName": "가상모터스"
+          }
+        ],
+        "salesStatus": {
+          "extendWarrantSales": {
+            "domestic": 12,
+            "imported": 3
+          }
+        },
+        "userProfile": {
+          "profileImagePath": "/mock/profile.jpg",
+          "extendWarrantDealerLevel": {
+            "domestic": "GOLD"
+          }
+        },
+        "compensateDealer": {
+          "safeSaleStartDate": "2026-06-01T00:00:00"
+        },
+        "firmDealer": true,
+        "loanDealer": true,
+        "usedCar": {
+          "category": {
+            "manufacturerName": "현대",
+            "modelName": "그랜저 IG",
+            "gradeName": "가솔린 2.4",
+            "gradeDetailName": "프리미엄",
+            "formYear": "2019",
+            "yearMonth": "201810"
+          },
+          "spec": {
+            "mileage": 68000,
+            "fuelName": "가솔린"
+          },
+          "advertisement": {
+            "price": 1850,
+            "advertisementType": "NORMAL"
+          },
+          "photos": [
+            {
+              "code": "001",
+              "path": "/mock/car-1.jpg",
+              "updateDateTime": "2026-12-01T10:00:00"
+            }
+          ]
+        }
+      }
+    },
+    "IMAGE /mock/car-1.jpg": {
+      "label": "차량 사진"
+    },
+    "IMAGE /mock/profile.jpg": {
+      "label": "프로필",
+      "width": 160,
+      "height": 160
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "보낼 명함 미리보기 (제휴 딜러)",
+      "when": "판매자가 방금 통화한 고객에게 보낼 명함 이미지와 문자 내용을 확인하는 상태. 상사 소속이고 엔카보증·헛걸음보상·상사·금융 제휴 딜러인 경우",
+      "note": "진입: 오마이콜(판매자 앱의 통화 후 문자 보내기)에서 웹뷰로 여는 미리보기. 쿼리 userId·relaxNumber(판매자 안심번호)·customerNumber(고객 번호)가 있어야 불러온다(containers/ohmycall/Preview*Container.js). 앱 특정 버전 이상이면 쿼리를 Base64로 받지만(libs/ohMyCallUtil.js) 브라우저 캡처는 원래 값 그대로 쓴다. 통화 정보 GET /user/mycall/lead/call/recent/{relaxNumber}(api-gateway/api-user.js:107)는 callStartDtm만 읽는다. 명함: GET /user/mycall/namecard/{userId}?carId(api-user.js:116)의 userName, comment, address, companyList[0].companyName, salesStatus.extendWarrantSales, userProfile(profileImagePath, extendWarrantDealerLevel.domestic), compensateDealer.safeSaleStartDate, firmDealer, loanDealer, usedCar(category, spec.mileage/fuelName, advertisement, photos code 001)(components/ohmycall/PreviewSmsCard/PreviewSmsCard.js). firmDealer·loanDealer 값의 실제 타입은 코드에서 참/거짓으로만 쓰여 true로 둠."
+    },
+    {
+      "id": "no-partnership",
+      "title": "제휴 없는 개인 판매자 명함",
+      "when": "상사 소속·제휴가 없고 한마디·주소도 없는 판매자의 명함 미리보기",
+      "note": "companyList가 비고 제휴 값이 모두 없으면 제휴 목록과 '오시는 길'이 빠진다(PreviewSmsCard.js). 프로필 사진이 없으면 기본 이미지.",
+      "mocks": {
+        "GET /user/mycall/namecard/*": {
+          "body": {
+            "userId": "testdealer",
+            "userName": "홍길동",
+            "comment": null,
+            "address": null,
+            "companyList": [],
+            "salesStatus": {
+              "extendWarrantSales": {
+                "domestic": 0,
+                "imported": 0
+              }
+            },
+            "userProfile": {
+              "profileImagePath": null,
+              "extendWarrantDealerLevel": {
+                "domestic": null
+              }
+            },
+            "compensateDealer": null,
+            "firmDealer": false,
+            "loanDealer": false,
+            "usedCar": {
+              "category": {
+                "manufacturerName": "현대",
+                "modelName": "그랜저 IG",
+                "gradeName": "가솔린 2.4",
+                "gradeDetailName": "프리미엄",
+                "formYear": "2019",
+                "yearMonth": "201810"
+              },
+              "spec": {
+                "mileage": 68000,
+                "fuelName": "가솔린"
+              },
+              "advertisement": {
+                "price": 1850,
+                "advertisementType": "NORMAL"
+              },
+              "photos": [
+                {
+                  "code": "001",
+                  "path": "/mock/car-1.jpg",
+                  "updateDateTime": "2026-12-01T10:00:00"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "service": "fem",
+  "route": "/escrow/cash-pay/[encryptApplicationId]/account-list",
+  "entry": "/escrow/cash-pay/mockEncId/account-list",
+  "source": "services/fem/src/pages/escrow/cashpay/EscrowCashPayAccountListPage.js",
+  "title": "홈서비스 방문픽업 결제 · 입금 계좌 안내",
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {
+    "GET /escrow/applications/*/payment/cash/possibility": {
+      "body": {}
+    },
+    "GET /escrow/v1/applications/*": {
+      "body": {
+        "id": 3001,
+        "car": {
+          "carId": 10000001,
+          "plate": "12가3456"
+        },
+        "applicant": {
+          "userId": "mockuser",
+          "name": "홍길동",
+          "phone": "01000000000",
+          "email": "mock@example.com"
+        },
+        "estimate": {
+          "carPrice": 18500000,
+          "userFee": 92500,
+          "transferCost": 1200000,
+          "sellingCost": 330000,
+          "transferAgencyFee": 0,
+          "extendedWarrantyCost": 0
+        },
+        "extendedWarranty": {
+          "type": "A",
+          "code": "E01"
+        },
+        "payment": {
+          "paymentV2": {
+            "orderId": "mock-order-1",
+            "transactionId": "mock-tx-1"
+          }
+        }
+      }
+    },
+    "GET /v2/orders/*": {
+      "body": {
+        "id": "mock-order-1",
+        "orderProducts": [
+          {
+            "product": {
+              "code": "001",
+              "name": "이전관리비",
+              "price": 1530000
+            },
+            "quantity": 1
+          },
+          {
+            "product": {
+              "code": "002",
+              "name": "이용권",
+              "price": 92500
+            },
+            "quantity": 1
+          },
+          {
+            "product": {
+              "code": "003",
+              "name": "차량구매비",
+              "price": 18500000
+            },
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    "GET /v2/orders/transactions/*": {
+      "body": {
+        "id": "mock-tx-1",
+        "orderId": "mock-order-1",
+        "status": "CREATED",
+        "payments": [
+          {
+            "paymentMethod": "VIRTUAL_ACCOUNT",
+            "status": "WAIT",
+            "amount": 20122500,
+            "deadline": "2026-12-08T23:59:00",
+            "account": {
+              "bank": "가짜은행",
+              "number": "000-000-000000"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "발급된 입금 계좌 안내",
+      "when": "입금 계좌를 만든 직후. 입금 필요 금액·계좌번호·은행·입금 기한과 '계좌 재발급' 버튼이 보인다"
+    },
+    {
+      "id": "unissued",
+      "title": "일부만 계좌 발급된 상태(미발급 잔금 있음)",
+      "when": "나눠서 입금하면서 결제 필요 금액 일부만 계좌를 만들었을 때. 남은 잔금이 '미발급 계좌'로 보이고 '계좌 발급' 버튼이 있다",
+      "mocks": {
+        "GET /v2/orders/transactions/*": {
+          "body": {
+            "id": "mock-tx-1",
+            "orderId": "mock-order-1",
+            "status": "CREATED",
+            "payments": [
+              {
+                "paymentMethod": "VIRTUAL_ACCOUNT",
+                "status": "WAIT",
+                "amount": 10000000,
+                "deadline": "2026-12-08T23:59:00",
+                "account": {
+                  "bank": "가짜은행",
+                  "number": "000-000-000000"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "paid",
+      "title": "입금 완료",
+      "when": "발급받은 계좌에 전액 입금이 끝난 뒤 다시 들어왔을 때. '입금 완료' 목록만 보이고 재발급 버튼이 없다",
+      "mocks": {
+        "GET /v2/orders/transactions/*": {
+          "body": {
+            "id": "mock-tx-1",
+            "orderId": "mock-order-1",
+            "status": "CREATED",
+            "payments": [
+              {
+                "paymentMethod": "VIRTUAL_ACCOUNT",
+                "status": "COMPLETE",
+                "amount": 20122500,
+                "account": {
+                  "bank": "가짜은행",
+                  "number": "000-000-000000"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "note": "containers/escrow/cashpay/EscrowCashPayAccountListContainer.js. 신청 정보의 payment.paymentV2.orderId/transactionId로 /v2/orders/{orderId}, /v2/orders/transactions/{id} 조회(api/api-gateway/api-payment-v2.js, store/modules/orders.js). 잔액 = orderProducts[].product.price 합 − COMPLETE 결제 합(hook/orders/useOrders.js), 결제 상태값은 constants/orders.js. 은행 이름 형식은 기존 fem.encar-pay-method-* 정의를 따라 '가짜은행'(실제 값 형식 미확인)."
+}

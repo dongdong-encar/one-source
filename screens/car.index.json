@@ -1,0 +1,1289 @@
+{
+	"service": "car",
+	"route": "/",
+	"source": "services/car/src/pages/index.tsx",
+	"title": "엔카 홈 · 내차사기(추천)",
+	"mocks": {
+		"GET /mobile/index/v2/banners/main": {
+			"body": {
+				"mainBanners": [
+					{
+						"imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22300%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2260%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EB%A9%94%EC%9D%B8%20%EB%B0%B0%EB%84%88%3C%2Ftext%3E%3C%2Fsvg%3E",
+						"link": "/static/event-ev",
+						"ordering": 1
+					}
+				]
+			}
+		},
+		"GET /mobile/index/v2/banners/quick-buttons": {
+			"body": {
+				"quickButtonBanners": [
+					{
+						"imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23eef1f5%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2219%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%97%94%EC%B9%B4%3C%2Ftext%3E%3C%2Fsvg%3E",
+						"link": "/brand-certified",
+						"ordering": 1,
+						"title": "엔카믿고",
+						"type": "NORMAL",
+						"bannerId": 1,
+						"action": ""
+					},
+					{
+						"imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23eef1f5%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2219%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%97%94%EC%B9%B4%3C%2Ftext%3E%3C%2Fsvg%3E",
+						"link": "/diagnosis/intro",
+						"ordering": 2,
+						"title": "엔카진단",
+						"type": "NORMAL",
+						"bannerId": 2,
+						"action": ""
+					},
+					{
+						"imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23eef1f5%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2219%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EB%82%B4%EC%B0%A8%3C%2Ftext%3E%3C%2Fsvg%3E",
+						"link": "/sell-my-car",
+						"ordering": 3,
+						"title": "내차팔기",
+						"type": "NORMAL",
+						"bannerId": 3,
+						"action": ""
+					},
+					{
+						"imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23eef1f5%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2219%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EB%A6%AC%EC%8A%A4%3C%2Ftext%3E%3C%2Fsvg%3E",
+						"link": "/lease-rent-affiliation",
+						"ordering": 4,
+						"title": "리스·렌트",
+						"type": "NORMAL",
+						"bannerId": 4,
+						"action": ""
+					}
+				]
+			}
+		},
+		"GET /mobile/index/v2/vehicles/cheaper-than-standard-price": {
+			"body": {
+				"vehicles": [
+					{
+						"vehicleId": 90000001,
+						"ordering": "1",
+						"lowerPriceRate": 5
+					},
+					{
+						"vehicleId": 90000002,
+						"ordering": "2",
+						"lowerPriceRate": 6
+					},
+					{
+						"vehicleId": 90000003,
+						"ordering": "3",
+						"lowerPriceRate": 7
+					},
+					{
+						"vehicleId": 90000004,
+						"ordering": "4",
+						"lowerPriceRate": 8
+					}
+				]
+			}
+		},
+		"POST /mobile/index/v2/vehicles/bespoke": {
+			"body": {
+				"vehicleIds": [
+					{
+						"vehicleId": 90000001,
+						"ordering": "1"
+					},
+					{
+						"vehicleId": 90000002,
+						"ordering": "2"
+					},
+					{
+						"vehicleId": 90000003,
+						"ordering": "3"
+					},
+					{
+						"vehicleId": 90000004,
+						"ordering": "4"
+					}
+				]
+			}
+		},
+		"GET /v1/readside/vehicles/view": {
+			"body": [
+				{
+					"manage": {
+						"dummy": false,
+						"dummyVehicleId": null
+					},
+					"category": {
+						"manufacturerName": "현대",
+						"yearMonth": "202203",
+						"formYear": "2022",
+						"modelName": "더 뉴 그랜저 IG",
+						"gradeName": "2.5 익스클루시브",
+						"gradeDetailName": null
+					},
+					"advertisement": {
+						"status": "ADVERTISE",
+						"price": 2450,
+						"trust": [],
+						"advertisementType": "NORMAL",
+						"salesStatus": null,
+						"verification": {
+							"reportExists": false
+						}
+					},
+					"encarDiagnosis": -1,
+					"encarMeetGo": -1,
+					"contact": {
+						"address": "서울 강서구"
+					},
+					"leaseRentInfo": null,
+					"spec": {
+						"mileage": 38200,
+						"fuelName": "가솔린"
+					},
+					"photos": [],
+					"partnership": {
+						"brand": null
+					},
+					"vehicleId": 90000001,
+					"vehicleType": "CAR"
+				},
+				{
+					"manage": {
+						"dummy": false,
+						"dummyVehicleId": null
+					},
+					"category": {
+						"manufacturerName": "기아",
+						"yearMonth": "202203",
+						"formYear": "2022",
+						"modelName": "쏘렌토 4세대",
+						"gradeName": "디젤 2.2 시그니처",
+						"gradeDetailName": null
+					},
+					"advertisement": {
+						"status": "ADVERTISE",
+						"price": 3120,
+						"trust": [],
+						"advertisementType": "NORMAL",
+						"salesStatus": null,
+						"verification": {
+							"reportExists": false
+						}
+					},
+					"encarDiagnosis": -1,
+					"encarMeetGo": -1,
+					"contact": {
+						"address": "서울 강서구"
+					},
+					"leaseRentInfo": null,
+					"spec": {
+						"mileage": 51400,
+						"fuelName": "가솔린"
+					},
+					"photos": [],
+					"partnership": {
+						"brand": null
+					},
+					"vehicleId": 90000002,
+					"vehicleType": "CAR"
+				},
+				{
+					"manage": {
+						"dummy": false,
+						"dummyVehicleId": null
+					},
+					"category": {
+						"manufacturerName": "제네시스",
+						"yearMonth": "202203",
+						"formYear": "2022",
+						"modelName": "G80 (RG3)",
+						"gradeName": "2.5T AWD",
+						"gradeDetailName": null
+					},
+					"advertisement": {
+						"status": "ADVERTISE",
+						"price": 4380,
+						"trust": [],
+						"advertisementType": "NORMAL",
+						"salesStatus": null,
+						"verification": {
+							"reportExists": false
+						}
+					},
+					"encarDiagnosis": 0,
+					"encarMeetGo": -1,
+					"contact": {
+						"address": "서울 강서구"
+					},
+					"leaseRentInfo": null,
+					"spec": {
+						"mileage": 27900,
+						"fuelName": "가솔린"
+					},
+					"photos": [],
+					"partnership": {
+						"brand": null
+					},
+					"vehicleId": 90000003,
+					"vehicleType": "CAR"
+				},
+				{
+					"manage": {
+						"dummy": false,
+						"dummyVehicleId": null
+					},
+					"category": {
+						"manufacturerName": "현대",
+						"yearMonth": "202203",
+						"formYear": "2022",
+						"modelName": "아반떼 (CN7)",
+						"gradeName": "1.6 인스퍼레이션",
+						"gradeDetailName": null
+					},
+					"advertisement": {
+						"status": "ADVERTISE",
+						"price": 1890,
+						"trust": [],
+						"advertisementType": "NORMAL",
+						"salesStatus": null,
+						"verification": {
+							"reportExists": false
+						}
+					},
+					"encarDiagnosis": -1,
+					"encarMeetGo": -1,
+					"contact": {
+						"address": "서울 강서구"
+					},
+					"leaseRentInfo": null,
+					"spec": {
+						"mileage": 44100,
+						"fuelName": "가솔린"
+					},
+					"photos": [],
+					"partnership": {
+						"brand": null
+					},
+					"vehicleId": 90000004,
+					"vehicleType": "CAR"
+				}
+			]
+		},
+		"GET /mobile/index/v2/vehicles/top-interest": {
+			"body": {
+				"vehicleModels": [
+					{
+						"vehicleId": "90000001",
+						"eventType": "UP",
+						"manufacturerName": "현대",
+						"modelName": "그랜저",
+						"lowestPrice": "1,950",
+						"action": "",
+						"imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22150%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2230%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EA%B7%B8%EB%9E%9C%EC%A0%80%3C%2Ftext%3E%3C%2Fsvg%3E"
+					},
+					{
+						"vehicleId": "90000002",
+						"eventType": "UP",
+						"manufacturerName": "기아",
+						"modelName": "쏘렌토",
+						"lowestPrice": "2,480",
+						"action": "",
+						"imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22150%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2230%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%8F%98%EB%A0%8C%ED%86%A0%3C%2Ftext%3E%3C%2Fsvg%3E"
+					},
+					{
+						"vehicleId": "90000003",
+						"eventType": "UP",
+						"manufacturerName": "제네시스",
+						"modelName": "G80",
+						"lowestPrice": "3,690",
+						"action": "",
+						"imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22150%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2230%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3EG80%3C%2Ftext%3E%3C%2Fsvg%3E"
+					}
+				]
+			}
+		},
+		"GET /mobile/service/recommend/cars": {
+			"body": {
+				"recommendCars": [
+					{
+						"manufacturerNm": "현대",
+						"modelNm": "그랜저",
+						"priceMin": 1950,
+						"priceMax": 4200,
+						"modelImage": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22150%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2230%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EA%B7%B8%EB%9E%9C%EC%A0%80%3C%2Ftext%3E%3C%2Fsvg%3E",
+						"action": ""
+					},
+					{
+						"manufacturerNm": "기아",
+						"modelNm": "쏘렌토",
+						"priceMin": 2480,
+						"priceMax": 4600,
+						"modelImage": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22150%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2230%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%8F%98%EB%A0%8C%ED%86%A0%3C%2Ftext%3E%3C%2Fsvg%3E",
+						"action": ""
+					},
+					{
+						"manufacturerNm": "현대",
+						"modelNm": "아반떼",
+						"priceMin": 1200,
+						"priceMax": 2600,
+						"modelImage": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22150%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2230%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%95%84%EB%B0%98%EB%96%BC%3C%2Ftext%3E%3C%2Fsvg%3E",
+						"action": ""
+					}
+				]
+			}
+		},
+		"GET /RealMedia/ads/adstream_sx.ads/m.encar.com/*": {
+			"body": ""
+		},
+		"POST /pass/user/verify": {
+			"body": {
+				"status": "VERIFIED"
+			}
+		},
+		"GET /legacy/user/mobile/index/event": {
+			"body": []
+		},
+		"GET /global-web/validate-request-ip": {
+			"body": {
+				"isKoreanIp": true
+			}
+		},
+		"GET /search/car/list/mobile": {
+			"body": {
+				"Count": 0,
+				"SearchResults": []
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "로그인 전 첫 방문",
+			"when": "로그인하지 않고 홈에 처음 들어왔을 때. 메인 배너·퀵 메뉴·추천 차량이 나오고 광고는 없는 상태"
+		},
+		{
+			"id": "recommend-cars",
+			"title": "추천 차량 영역",
+			"when": "홈을 아래로 내려 추천 차량 목록이 보일 때",
+			"steps": [
+				{
+					"scroll": "text=이런 차량을 찾고 있나요?"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "ranking",
+			"title": "가장 많이 본 차량·인기 상승 TOP",
+			"when": "홈을 더 내려 가장 많이 본 차량과 지난 주 인기 상승 TOP이 보일 때",
+			"steps": [
+				{
+					"scroll": "text=이런 차량을 찾고 있나요?"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"scroll": "text=가장 많이 본 차량"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "api-fail",
+			"title": "배너·추천 응답 실패",
+			"group": "오류·얼럿",
+			"when": "배너와 추천 차량 API가 모두 실패했을 때 (검색창과 하단 정보만 남음)",
+			"mocks": {
+				"GET /mobile/index/v2/banners/main": {
+					"status": 500,
+					"body": {}
+				},
+				"GET /mobile/index/v2/banners/quick-buttons": {
+					"status": 500,
+					"body": {}
+				},
+				"GET /mobile/index/v2/vehicles/cheaper-than-standard-price": {
+					"status": 500,
+					"body": {}
+				},
+				"POST /mobile/index/v2/vehicles/bespoke": {
+					"status": 500,
+					"body": {}
+				},
+				"GET /v1/readside/vehicles/view": {
+					"status": 500,
+					"body": {}
+				},
+				"GET /mobile/index/v2/vehicles/top-interest": {
+					"status": 500,
+					"body": {}
+				},
+				"GET /mobile/service/recommend/cars": {
+					"status": 500,
+					"body": {}
+				}
+			}
+		},
+		{
+			"id": "side-menu",
+			"title": "사이드 메뉴 · 내차사기 탭",
+			"group": "사이드 메뉴",
+			"when": "로그인하지 않고 왼쪽 위 메뉴(≡)를 눌러 사이드 메뉴를 열었을 때 (내차 시세 확인 영역과 내차사기 메뉴가 보임)",
+			"note": "사이드 메뉴는 여러 화면이 함께 쓰는 공용 메뉴입니다(packages/design/src/components/layout/AsideMenu/AsideMenu.tsx). 공지 새 글 여부(noticeRevision)는 임의 값 1입니다.",
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "side-menu-sell",
+			"title": "사이드 메뉴 · 내차팔기 탭",
+			"group": "사이드 메뉴",
+			"when": "사이드 메뉴를 열고 '내차팔기' 탭을 눌렀을 때 ('비교견적 판매'를 누르면 비교견적 홈으로 이동)",
+			"note": "'비교견적 판매'는 fem /estimate로 가는 링크입니다(AsideMenu.tsx:372). 누르면 지표 이름 '비교견적', 묶음 '드로워메뉴', 위치 mWeb_SideMenu가 기록됩니다.",
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"click": "aside button:has-text('내차팔기'), [class*=aside] button:has-text('내차팔기')"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-01",
+			"title": "사이드 메뉴 · 로그인 · 차량 저장",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '차량 저장'일 때 사이드 메뉴를 열면: 카드 없이 내 차 시세 조회 영역이 보임 (차량 등록 전과 같은 모습). 누르면 차량번호 입력 화면으로 이동",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "차량 저장",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-02",
+			"title": "사이드 메뉴 · 로그인 · 거래 완료",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '거래 완료'일 때 사이드 메뉴를 열면: 카드 없이 내 차 시세 조회 영역이 보임 (차량 등록 전과 같은 모습). 누르면 차량번호 입력 화면으로 이동",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "거래 완료",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-03",
+			"title": "사이드 메뉴 · 로그인 · 정보 입력 중",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '정보 입력 중'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '이어서 하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "정보 입력 중",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-04",
+			"title": "사이드 메뉴 · 로그인 · 평가 예약",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '평가 예약'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '이어서 하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "평가 예약",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-05",
+			"title": "사이드 메뉴 · 로그인 · 평가 완료",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '평가 완료'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '이어서 하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "평가 완료",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-06",
+			"title": "사이드 메뉴 · 로그인 · 입찰 대기중",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '입찰 대기중'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '이어서 하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "입찰 대기중",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-07",
+			"title": "사이드 메뉴 · 로그인 · 입찰 진행중",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '입찰 진행중'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '이어서 하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "입찰 진행중",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-08",
+			"title": "사이드 메뉴 · 로그인 · 입찰 종료",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '입찰 종료'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '이어서 하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "입찰 종료",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-09",
+			"title": "사이드 메뉴 · 로그인 · 판매 요청 필요",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '판매 요청 필요'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '이어서 하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "판매 요청 필요",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-10",
+			"title": "사이드 메뉴 · 로그인 · 탁송 예약 필요",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '탁송 예약 필요'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '이어서 하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "탁송 예약 필요",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-11",
+			"title": "사이드 메뉴 · 로그인 · 탁송 예약 완료",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '탁송 예약 완료'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '이어서 하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "탁송 예약 완료",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-12",
+			"title": "사이드 메뉴 · 로그인 · 평가 취소",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '평가 취소'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '다시 신청하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "평가 취소",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-13",
+			"title": "사이드 메뉴 · 로그인 · 평가 불가",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '평가 불가'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '다시 신청하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "평가 불가",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-status-14",
+			"title": "사이드 메뉴 · 로그인 · 거래 취소",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했고 최근 내 차의 상태가 '거래 취소'일 때 사이드 메뉴를 열면: 차량번호·차종·상태 뱃지 카드와 '다시 신청하기' 버튼이 보임",
+			"note": "상태 글자는 지표 정의 그림(사이드바메뉴 - 내차팔기 컨텐츠 노출 케이스)에 적힌 표기를 그대로 썼습니다. 회원 정보·차량번호·차종은 임의 값입니다.",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "12가3456",
+						"vehicleModelName": "현대 그랜저 IG",
+						"status": "거래 취소",
+						"frontUri": "/carpicture/mock/front.jpg"
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-login-none",
+			"title": "사이드 메뉴 · 로그인 · 진행 중인 차 없음",
+			"group": "사이드 메뉴",
+			"when": "개인회원으로 로그인했지만 진행 중인 차가 없을 때 (로그인 전과 같은 내 차 시세 조회 영역이 보임). 상태가 '차량 저장'·'거래 완료'일 때도 같은 모습",
+			"note": "최근 차량 응답의 carNumber가 비어 있는 경우로 찍었습니다(임의 값).",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "INDIVIDUAL"
+					}
+				},
+				"GET /estimate/read/front/seller/my-car/recent-vehicle/for-side-bar": {
+					"body": {
+						"carNumber": "",
+						"vehicleModelName": "",
+						"status": "",
+						"frontUri": ""
+					}
+				},
+				"IMAGE /carpicture/mock/*": {
+					"label": "차량 사진"
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"id": "side-menu-dealer",
+			"title": "사이드 메뉴 · 로그인 · 딜러 회원",
+			"group": "사이드 메뉴",
+			"when": "개인회원이 아닌 회원(딜러 등)으로 로그인했을 때 (내 차 영역이 아예 나오지 않음)",
+			"note": "회원 등급 grade는 DEALER로 두었습니다(임의 값). 개인회원(INDIVIDUAL)이 아니면 숨기는 조건입니다(AsideMenu.tsx:80).",
+			"cookies": {
+				"X-Auth-Token-Encar": "mock-session",
+				"ENID_ACCESS_TOKEN": "mock-token"
+			},
+			"mocks": {
+				"GET /legacy/user/notice/revision": {
+					"body": {
+						"noticeRevision": 1
+					}
+				},
+				"GET /site": {
+					"body": {
+						"siteUser": {
+							"id": "tester01"
+						}
+					}
+				},
+				"GET /user/v2/me/details": {
+					"body": {
+						"id": "tester01",
+						"name": "홍길동",
+						"grade": "DEALER"
+					}
+				}
+			},
+			"steps": [
+				{
+					"click": "[data-testid=btnAside]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		}
+	],
+	"note": "메인 배너는 1장만 둡니다. 2장 이상이면 자동으로 넘어가서 찍는 순간에 따라 글자(1 / 2, 2 / 2)가 달라지고, 변경 감지가 틀리게 울립니다."
+}

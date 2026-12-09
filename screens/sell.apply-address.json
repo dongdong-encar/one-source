@@ -1,0 +1,130 @@
+{
+  "service": "sell",
+  "route": "/apply/address",
+  "source": "services/sell/src/pages/apply/address/index.tsx",
+  "title": "믿고 신청 · 선호 거래 지역 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /location/code/sido": {
+      "body": [
+        {
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "abbreviationNm": "서울",
+          "active": true
+        },
+        {
+          "sidoCd": "SD002",
+          "sidoNm": "경기",
+          "abbreviationNm": "경기",
+          "active": true
+        },
+        {
+          "sidoCd": "SD003",
+          "sidoNm": "부산",
+          "abbreviationNm": "부산",
+          "active": true
+        }
+      ]
+    },
+    "GET /location/code/sigungu": {
+      "body": [
+        {
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        },
+        {
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG002",
+          "sigunguNm": "서초구"
+        },
+        {
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG003",
+          "sigunguNm": "송파구"
+        }
+      ]
+    },
+    "PUT /estimate/by-seller/init/inquiry/location/*/*": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "선호 거래 지역 선택 화면에 처음 들어왔을 때 (시·도 목록만 보이고 다음 버튼 비활성)"
+    },
+    {
+      "id": "sido-open",
+      "title": "시·도 펼침",
+      "when": "시·도(서울)를 눌러 시·군·구 목록이 펼쳐졌을 때 (다음 버튼은 아직 비활성)",
+      "steps": [
+        {
+          "click": "button:has-text(\"서울\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "selected",
+      "title": "시·군·구 선택 완료",
+      "when": "시·도와 시·군·구(서울 강남구)를 모두 골라 다음 버튼이 활성화됐을 때",
+      "steps": [
+        {
+          "click": "button:has-text(\"서울\")"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "button:text-is(\"강남구\")"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

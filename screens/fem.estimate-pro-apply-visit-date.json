@@ -1,0 +1,350 @@
+{
+  "service": "fem",
+  "route": "/estimate/pro/apply/visit-date",
+  "entry": "/estimate/pro/confirm-info",
+  "source": "services/fem/src/pages/estimate/ProApplyVisitDatePage/index.js",
+  "title": "비교견적 믿고 신청 · 방문 일시 선택",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "estimateId": "1001",
+    "temporaryId": "T1",
+    "carNumber": "12가3456"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {}
+    },
+    "GET /legacy/user/admin/server/time": {
+      "body": "2026-12-04T10:00:00+09:00"
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "name": "홍길동",
+        "phone": "010-0000-0000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /estimate-pro/third-party/reservation/*/exists": {
+      "body": false
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "AUTHENTICATED",
+        "remainingSeconds": 0
+      }
+    },
+    "GET /location/search/*": {
+      "body": [
+        {
+          "buildingCd": "B0000000001",
+          "postCd": "06236",
+          "address": "서울 강남구 테헤란로 000 (역삼동, 가나빌딩)",
+          "landAddress": "서울 강남구 역삼동 000-0",
+          "roadPart": "서울 강남구 테헤란로 000",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        },
+        {
+          "buildingCd": "B0000000002",
+          "postCd": "06237",
+          "address": "서울 강남구 테헤란로 001 (역삼동, 다라타워)",
+          "landAddress": "서울 강남구 역삼동 000-1",
+          "roadPart": "서울 강남구 테헤란로 001",
+          "sidoCd": "SD001",
+          "sidoNm": "서울",
+          "sigunguCd": "SG001",
+          "sigunguNm": "강남구"
+        }
+      ]
+    },
+    "GET /estimate-pro/reservation/check-possible-inquiry/by-area": {
+      "body": {
+        "reservationCheckType": "CHECK_OK"
+      }
+    },
+    "GET /estimate/read/front/seller/reservation/v2/possible-time": {
+      "body": {
+        "result": {
+          "2026-12-05": [],
+          "2026-12-07": [
+            "10:00",
+            "11:00",
+            "14:00",
+            "15:00",
+            "16:00"
+          ],
+          "2026-12-08": [
+            "09:00",
+            "10:00",
+            "13:00",
+            "17:00"
+          ],
+          "2026-12-10": [
+            "11:00",
+            "15:00"
+          ]
+        }
+      }
+    },
+    "GET /estimate/read/front/seller/reservation/v2/check-availability": {
+      "body": true
+    },
+    "GET /estimate/dayoff": {
+      "body": []
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "방문 일시 선택 (가장 빠른 가능일 자동 선택)",
+      "when": "믿고 신청 화면에서 출장 주소를 고른 뒤 '날짜 입력'을 눌러 들어왔을 때",
+      "note": "앞 단계에서 고른 주소(시도·시군구 코드)가 저장 상태에 있어야 열리므로 /estimate/pro/confirm-info 에서 주소 입력까지 실제로 눌러 진입한다(ProApplyVisitDateContainer.js:76-89, 진입 ProConfirmInfoContainer.js:245). 주소 없이 직접 열면 '일시적인 오류가 있습니다. 정보를 다시 입력해주세요' 모달. 가능 시간: GET /estimate/read/front/seller/reservation/v2/possible-time → result{날짜:[시간]} (store/modules/estimate.js:301-313). 오늘 포함 9일을 보여 주고 가능 시간이 없는 날은 비활성(ProApplyDatePicker.js). 시계는 2026-12-04(금) 고정.",
+      "steps": [
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "button:has-text(\"지번, 도로명, 건물명으로 검색\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "#addressList button >> nth=0"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#detailPart",
+            "101호"
+          ]
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "button:has-text(\"날짜 입력\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "time-selected",
+      "title": "시간 선택 (확인 버튼 활성)",
+      "when": "날짜가 고른 상태에서 오후 2시를 눌렀을 때",
+      "steps": [
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "button:has-text(\"지번, 도로명, 건물명으로 검색\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "#addressList button >> nth=0"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#detailPart",
+            "101호"
+          ]
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "button:has-text(\"날짜 입력\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"14:00\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "booked",
+      "title": "이미 예약된 시간 안내 레이어",
+      "when": "시간을 고르고 확인을 눌렀는데 그 사이 다른 사람이 그 시간을 예약했을 때",
+      "group": "오류·얼럿",
+      "note": "GET /estimate/read/front/seller/reservation/v2/check-availability 가 false → isBooked 레이어 (ProApplyVisitDateContainer.js:128-146).",
+      "mocks": {
+        "GET /estimate/read/front/seller/reservation/v2/check-availability": {
+          "body": false
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "button:has-text(\"지번, 도로명, 건물명으로 검색\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "#addressList button >> nth=0"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#detailPart",
+            "101호"
+          ]
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "button:has-text(\"날짜 입력\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"14:00\")"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "load-error",
+      "title": "가능 일시 조회 실패 모달",
+      "when": "방문 가능 일시를 불러오지 못했을 때",
+      "group": "오류·얼럿",
+      "note": "possible-time 조회 실패 → Modal.Declare '일시적인 오류가 있습니다. 잠시후 다시 시도해주세요.' 확인 시 뒤로 (ProApplyVisitDateContainer.js:91-116).",
+      "mocks": {
+        "GET /estimate/read/front/seller/reservation/v2/possible-time": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "button:has-text(\"지번, 도로명, 건물명으로 검색\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#address",
+            "테헤란로"
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "#addressList button >> nth=0"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "fill": [
+            "#detailPart",
+            "101호"
+          ]
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "button:has-text(\"날짜 입력\")"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ]
+}

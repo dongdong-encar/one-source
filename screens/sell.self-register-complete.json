@@ -1,0 +1,40 @@
+{
+  "service": "sell",
+  "route": "/self-register/complete",
+  "source": "services/sell/src/pages/self-register/complete/index.tsx",
+  "title": "직거래 믿고 · 광고 결제 완료",
+  "query": {
+    "carId": "40000001",
+    "serviceType": "MEETGO",
+    "seqnum": "1"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "결제 완료",
+      "when": "직거래 믿고 광고 상품 결제를 마친 직후 (진행 단계 안내, 차량 설명글 입력·진행 상황 보기 버튼)",
+      "note": "getServerSideProps는 validateCarId(utils/serverSideProps.ts:97)로 carId 쿼리만 검사. 화면 내용은 정적이고 serviceType·seqnum은 통계 전송에만 쓰임."
+    },
+    {
+      "id": "progress-error",
+      "title": "진행 상황 보기 실패 얼럿",
+      "when": "'진행 상황 보기'를 눌렀는데 신청 정보 조회가 실패했을 때 (서버 오류 안내)",
+      "note": "getInspectIdentification(GET /estimate/read/third-party/inspect/identification/{carId}) 실패 시 Layer.alert (pages/self-register/complete/index.tsx:44-50).",
+      "mocks": {
+        "GET /estimate/read/third-party/inspect/identification/*": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "click": "text=진행 상황 보기"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

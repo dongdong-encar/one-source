@@ -1,0 +1,178 @@
+{
+  "service": "sell",
+  "route": "/apply/market-price",
+  "source": "services/sell/src/pages/apply/market-price/index.tsx",
+  "title": "믿고 신청 · 내 차 시세 확인",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "model": {
+            "code": "1001",
+            "value": "그랜저 IG"
+          },
+          "badge": {
+            "code": "201",
+            "value": "가솔린 2.4"
+          }
+        }
+      }
+    },
+    "GET /estimate/read/es/bids/*/final-list": {
+      "body": {
+        "modelDetailName": "그랜저 IG",
+        "badgeName": "가솔린 2.4",
+        "minFinalPrice": 2250,
+        "maxFinalPrice": 2450,
+        "estimateFinalDetailList": [
+          {
+            "carYear": "2203",
+            "badgeDetailName": "프리미엄",
+            "mileage": 31000,
+            "accidentType": "N",
+            "finalDate": 20261101,
+            "bidCount": 6,
+            "finalPrice": 2450,
+            "frontImageUrl": "/mock/car-1.jpg",
+            "firstRegDate": "2022-01-01",
+            "accidentCount": 0
+          },
+          {
+            "carYear": "2201",
+            "badgeDetailName": "프리미엄",
+            "mileage": 42000,
+            "accidentType": "Y",
+            "finalDate": 20261102,
+            "bidCount": 7,
+            "finalPrice": 2380,
+            "frontImageUrl": "/mock/car-2.jpg",
+            "firstRegDate": "2022-02-01",
+            "accidentCount": 1
+          },
+          {
+            "carYear": "2112",
+            "badgeDetailName": "프리미엄",
+            "mileage": 48000,
+            "accidentType": "N",
+            "finalDate": 20261103,
+            "bidCount": 8,
+            "finalPrice": 2300,
+            "frontImageUrl": "/mock/car-3.jpg",
+            "firstRegDate": "2022-03-01",
+            "accidentCount": 0
+          },
+          {
+            "carYear": "2110",
+            "badgeDetailName": "프리미엄",
+            "mileage": 55000,
+            "accidentType": "Y",
+            "finalDate": 20261104,
+            "bidCount": 9,
+            "finalPrice": 2250,
+            "frontImageUrl": "/mock/car-4.jpg",
+            "firstRegDate": "2022-04-01",
+            "accidentCount": 2
+          }
+        ],
+        "totalCounts": 4,
+        "vehicleTitle": "현대 그랜저 IG 가솔린 2.4"
+      }
+    },
+    "POST /estimate/by-seller/*/owner-auth/exposure": {
+      "body": {
+        "isPopupExposed": false,
+        "isFloatingExposed": false,
+        "sellerInputOwnerName": "홍길동"
+      }
+    },
+    "POST /ab/v1/tester/bucketing": {
+      "body": {
+        "type": "A"
+      }
+    },
+    "IMAGE /mock/car-1.jpg": {
+      "label": "차량 사진"
+    },
+    "IMAGE /mock/car-2.jpg": {
+      "label": "차량 사진"
+    },
+    "IMAGE /mock/car-3.jpg": {
+      "label": "차량 사진"
+    },
+    "IMAGE /mock/car-4.jpg": {
+      "label": "차량 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "시세 있음",
+      "when": "신청 흐름에서 시세 화면에 들어왔고, 최근 3개월 비슷한 차량 견적이 2건 이상 있을 때"
+    },
+    {
+      "id": "no-price",
+      "title": "시세 확인이 어려운 차량",
+      "when": "비슷한 차량 견적 데이터가 2건 미만일 때",
+      "mocks": {
+        "GET /estimate/read/es/bids/*/final-list": {
+          "body": {
+            "modelDetailName": null,
+            "badgeName": null,
+            "minFinalPrice": null,
+            "maxFinalPrice": null,
+            "estimateFinalDetailList": null,
+            "totalCounts": 0,
+            "vehicleTitle": null
+          }
+        }
+      }
+    },
+    {
+      "id": "similar-sheet",
+      "title": "바텀시트 · 비슷한 차량의 견적결과",
+      "when": "'비슷한 차량 견적 결과 보기'를 눌렀을 때",
+      "steps": [
+        {
+          "click": "text=비슷한 차량 견적 결과 보기"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "owner-auth-sheet",
+      "title": "바텀시트 · 소유주 인증 안내 자동 노출",
+      "when": "소유주 인증 유도 대상인 신청 건으로 들어왔을 때 (바텀시트가 저절로 열리고 플로팅 배너도 노출)",
+      "mocks": {
+        "POST /estimate/by-seller/*/owner-auth/exposure": {
+          "body": {
+            "isPopupExposed": true,
+            "isFloatingExposed": true,
+            "sellerInputOwnerName": "홍길동"
+          }
+        }
+      }
+    }
+  ]
+}

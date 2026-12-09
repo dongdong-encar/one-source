@@ -1,0 +1,31 @@
+{
+	"service": "fem",
+	"route": "/join/terms",
+	"query": {
+		"type": "client"
+	},
+	"source": "services/fem/src/pages/join/JoinTermsPage/index.js",
+	"title": "회원가입 · 약관동의",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "약관에 아직 동의하지 않은 첫 화면",
+			"when": "회원 유형 선택에서 개인회원을 고르고 넘어온 2단계 약관동의 화면. 필수 약관 동의 전이라 '다음' 버튼이 비활성",
+			"note": "API 호출 없음. 쿼리 type(client/repeat/dealer)이 없으면 404로 넘김(containers/join/JoinTermsContainer.js:189-196). type은 다음 단계 경로만 바꾸고 화면 모양은 같음(JoinTermsContainer.js:122-133). 약관 항목은 components/join/JoinTermList/JoinTermList.js에 고정."
+		},
+		{
+			"id": "marketing-sheet",
+			"title": "마케팅 동의 유도 바텀시트",
+			"when": "필수 약관(이용약관·클린엔카 규정)만 체크하고 '다음'을 눌러, 마케팅 수신 동의를 권하는 바텀시트가 뜬 상태",
+			"note": "선택 약관 중 마케팅 목적 수집·광고성 정보 수신 중 하나라도 미동의면 바텀시트를 엶(JoinTermsContainer.js:177-185). 문구는 components/join/MarketingBenefitBottomSheet/MarketingBenefitBottomSheet.js.",
+			"steps": [
+				{ "click": "label[for=\"useInfo\"]" },
+				{ "click": "label[for=\"cleanEncarInfo\"]" },
+				{ "click": "button:has-text(\"다음\")" },
+				{ "scroll": "text=다음에 할게요" },
+				{ "wait": 600 }
+			]
+		}
+	]
+}

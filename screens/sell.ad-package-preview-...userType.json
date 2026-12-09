@@ -1,0 +1,378 @@
+{
+  "service": "sell",
+  "route": "/ad-package/preview/[[...userType]]",
+  "source": "services/sell/src/pages/ad-package/preview/[[...userType]].tsx",
+  "title": "광고화면 미리보기",
+  "entry": "/ad-package/preview/individual",
+  "query": {
+    "type": "package",
+    "tab": "베이직"
+  },
+  "mocks": {
+    "POST /v2/products/packages/search": {
+      "body": {
+        "data": [
+          {
+            "key": {
+              "packageId": "7",
+              "siteCode": "ENCAR_PC",
+              "productCode": "",
+              "optionCode": null
+            },
+            "productCode": "",
+            "packageName": "베이직",
+            "productName": "베이직",
+            "productDisplayName": "베이직",
+            "listPrice": 50000,
+            "discount": 5000,
+            "netPrice": 45000,
+            "products": [
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "005",
+                  "optionCode": "001"
+                },
+                "productCode": "005",
+                "productName": "자동업데이트 라이트",
+                "productDisplayName": "자동업데이트 라이트",
+                "listPrice": 30000,
+                "discount": 0,
+                "netPrice": 30000
+              },
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "017",
+                  "optionCode": null
+                },
+                "productCode": "017",
+                "productName": "모바일 강조형",
+                "productDisplayName": "모바일 강조형",
+                "listPrice": 20000,
+                "discount": 0,
+                "netPrice": 20000
+              }
+            ]
+          },
+          {
+            "key": {
+              "packageId": "8",
+              "siteCode": "ENCAR_PC",
+              "productCode": "",
+              "optionCode": null
+            },
+            "productCode": "",
+            "packageName": "프로",
+            "productName": "프로",
+            "productDisplayName": "프로",
+            "listPrice": 162000,
+            "discount": 47000,
+            "netPrice": 115000,
+            "products": [
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "003",
+                  "optionCode": null
+                },
+                "productCode": "003",
+                "productName": "우대등록",
+                "productDisplayName": "우대등록",
+                "listPrice": 72000,
+                "discount": 0,
+                "netPrice": 72000
+              },
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "005",
+                  "optionCode": "002"
+                },
+                "productCode": "005",
+                "productName": "자동업데이트 스탠다드",
+                "productDisplayName": "자동업데이트 스탠다드",
+                "listPrice": 50000,
+                "discount": 0,
+                "netPrice": 50000
+              },
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "017",
+                  "optionCode": null
+                },
+                "productCode": "017",
+                "productName": "모바일 강조형",
+                "productDisplayName": "모바일 강조형",
+                "listPrice": 20000,
+                "discount": 0,
+                "netPrice": 20000
+              },
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "004",
+                  "optionCode": null
+                },
+                "productCode": "004",
+                "productName": "핫마크",
+                "productDisplayName": "핫마크",
+                "listPrice": 10000,
+                "discount": 0,
+                "netPrice": 10000
+              }
+            ]
+          },
+          {
+            "key": {
+              "packageId": "9",
+              "siteCode": "ENCAR_PC",
+              "productCode": "",
+              "optionCode": null
+            },
+            "productCode": "",
+            "packageName": "슈퍼",
+            "productName": "슈퍼",
+            "productDisplayName": "슈퍼",
+            "listPrice": 344000,
+            "discount": 152000,
+            "netPrice": 192000,
+            "products": [
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "002",
+                  "optionCode": null
+                },
+                "productCode": "002",
+                "productName": "사진우대",
+                "productDisplayName": "사진우대",
+                "listPrice": 72000,
+                "discount": 0,
+                "netPrice": 72000
+              },
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "005",
+                  "optionCode": "002"
+                },
+                "productCode": "005",
+                "productName": "자동업데이트 스탠다드",
+                "productDisplayName": "자동업데이트 스탠다드",
+                "listPrice": 50000,
+                "discount": 0,
+                "netPrice": 50000
+              },
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "017",
+                  "optionCode": null
+                },
+                "productCode": "017",
+                "productName": "모바일 강조형",
+                "productDisplayName": "모바일 강조형",
+                "listPrice": 20000,
+                "discount": 0,
+                "netPrice": 20000
+              },
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "008",
+                  "optionCode": null
+                },
+                "productCode": "008",
+                "productName": "모바일 프리미엄",
+                "productDisplayName": "모바일 프리미엄",
+                "listPrice": 110000,
+                "discount": 0,
+                "netPrice": 110000
+              },
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "004",
+                  "optionCode": null
+                },
+                "productCode": "004",
+                "productName": "핫마크",
+                "productDisplayName": "핫마크",
+                "listPrice": 10000,
+                "discount": 0,
+                "netPrice": 10000
+              },
+              {
+                "key": {
+                  "siteCode": "ENCAR_PC",
+                  "productCode": "003",
+                  "optionCode": null
+                },
+                "productCode": "003",
+                "productName": "우대등록",
+                "productDisplayName": "우대등록",
+                "listPrice": 72000,
+                "discount": 0,
+                "netPrice": 72000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "POST /v2/products/search": {
+      "body": {
+        "data": [
+          {
+            "key": {
+              "siteCode": "ENCAR_PC",
+              "productCode": "008",
+              "optionCode": null
+            },
+            "productCode": "008",
+            "productName": "모바일 프리미엄",
+            "productDisplayName": "모바일 프리미엄",
+            "listPrice": 110000,
+            "discount": 0,
+            "netPrice": 110000
+          },
+          {
+            "key": {
+              "siteCode": "ENCAR_PC",
+              "productCode": "013",
+              "optionCode": null
+            },
+            "productCode": "013",
+            "productName": "모바일 우대",
+            "productDisplayName": "모바일 우대",
+            "listPrice": 50000,
+            "discount": 0,
+            "netPrice": 50000
+          },
+          {
+            "key": {
+              "siteCode": "ENCAR_PC",
+              "productCode": "017",
+              "optionCode": null
+            },
+            "productCode": "017",
+            "productName": "모바일 강조형",
+            "productDisplayName": "모바일 강조형",
+            "listPrice": 20000,
+            "discount": 0,
+            "netPrice": 20000
+          },
+          {
+            "key": {
+              "siteCode": "ENCAR_PC",
+              "productCode": "003",
+              "optionCode": null
+            },
+            "productCode": "003",
+            "productName": "우대등록",
+            "productDisplayName": "우대등록",
+            "listPrice": 72000,
+            "discount": 0,
+            "netPrice": 72000
+          },
+          {
+            "key": {
+              "siteCode": "ENCAR_PC",
+              "productCode": "002",
+              "optionCode": null
+            },
+            "productCode": "002",
+            "productName": "사진우대",
+            "productDisplayName": "사진우대",
+            "listPrice": 72000,
+            "discount": 0,
+            "netPrice": 72000
+          },
+          {
+            "key": {
+              "siteCode": "ENCAR_PC",
+              "productCode": "005",
+              "optionCode": "001"
+            },
+            "productCode": "005",
+            "productName": "자동업데이트 라이트",
+            "productDisplayName": "자동업데이트 라이트",
+            "listPrice": 30000,
+            "discount": 0,
+            "netPrice": 30000
+          },
+          {
+            "key": {
+              "siteCode": "ENCAR_PC",
+              "productCode": "005",
+              "optionCode": "002"
+            },
+            "productCode": "005",
+            "productName": "자동업데이트 스탠다드",
+            "productDisplayName": "자동업데이트 스탠다드",
+            "listPrice": 50000,
+            "discount": 0,
+            "netPrice": 50000
+          },
+          {
+            "key": {
+              "siteCode": "ENCAR_PC",
+              "productCode": "005",
+              "optionCode": "003"
+            },
+            "productCode": "005",
+            "productName": "자동업데이트 맥스",
+            "productDisplayName": "자동업데이트 맥스",
+            "listPrice": 70000,
+            "discount": 0,
+            "netPrice": 70000
+          },
+          {
+            "key": {
+              "siteCode": "ENCAR_PC",
+              "productCode": "004",
+              "optionCode": null
+            },
+            "productCode": "004",
+            "productName": "핫마크",
+            "productDisplayName": "핫마크",
+            "listPrice": 10000,
+            "discount": 0,
+            "netPrice": 10000
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "패키지 미리보기 · 베이직 개요",
+      "when": "개인 판매자가 광고 상품 화면에서 '광고화면 미리보기'를 눌러 베이직 패키지 개요를 볼 때",
+      "note": "셀프등록 광고상품 화면이 /ad-package/preview/individual?type=package&tab=베이직 로 연다(pages/self-register/ad-product/index.tsx:261). 패키지 POST /v2/products/packages/search, 단품 POST /v2/products/search (query/cannon-api-product/types.ts PostSearchPackageResponse/PostSearchProductResponse, 응답 body.data). 패키지 id 7·8·9(constants/ad-package.ts PREVIEW_PACKAGE_IDS)의 이름·가격·구성은 자리 값."
+    },
+    {
+      "id": "single-product",
+      "title": "단품 미리보기 · 모바일 프리미엄",
+      "when": "전체 광고상품 목록에서 모바일 프리미엄 단품을 골랐을 때",
+      "query": {
+        "tab": "모바일 프리미엄"
+      }
+    },
+    {
+      "id": "product-sheet",
+      "title": "바텀시트 · 전체 광고상품",
+      "when": "상단 상품명을 눌러 전체 광고상품 목록을 열었을 때",
+      "steps": [
+        {
+          "click": "button:text-is(\"베이직\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

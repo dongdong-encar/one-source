@@ -1,0 +1,45 @@
+{
+	"service": "fem",
+	"route": "/landing/nps-survey-complete",
+	"source": "services/fem/src/pages/landing/NpsSurveyCompletePage/index.js",
+	"title": "만족도 설문 응답 완료",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "설문을 제출했을 때",
+			"when": "알림톡 등으로 받은 만족도 설문을 제출한 뒤 보이는 감사 안내 화면",
+			"note": "설문 제출 성공 시 push('/landing/nps-survey-complete?showReport=...') (components/landing/NpsSurvey/NpsSurvey.js:71, NpsSurveyV2/NpsSurvey.js:80, NpsSurveyV3/hooks/useSubmitSurvey.js:82-86). API 호출 없음. 화면은 components/landing/NpsSurvey/SurveyComplete/SurveyComplete.js.",
+			"query": {
+				"showReport": "false"
+			}
+		},
+		{
+			"id": "show-report",
+			"title": "딜러 점수를 낮게 준 경우 · 허위매물 신고 안내",
+			"when": "판매자(딜러) 문항에 낮은 점수를 주고 제출해, 감사 문구 아래 '허위 매물은 꼭 신고해주세요' 안내와 신고 링크가 함께 보이는 상태",
+			"note": "쿼리 showReport=true 일 때 report_area 노출(SurveyComplete.js:18,29). 값은 제출 화면의 getShowReportFlag(answers) 결과.",
+			"group": "상태",
+			"query": {
+				"showReport": "true"
+			}
+		},
+		{
+			"id": "interview-terms",
+			"title": "인터뷰 참여 의사 묻기 (CES 설문 완료)",
+			"when": "인터뷰 참여 동의 절차가 있는 설문(CES)을 제출한 뒤, '서비스 개선 인터뷰에 참여해 주실 수 있나요?' 바텀시트가 열린 상태",
+			"note": "쿼리 terms=INTERVIEW 이면 InterviewTermsBottomSheet가 열린 채로 시작(SurveyComplete.js:20). v3 useSubmitSurvey.js:81-85가 meta.terms=INTERVIEW 설문 제출 시 terms·deliveryKey를 쿼리로 넘긴다. 시트 여는 시점엔 API 호출 없음.",
+			"group": "바텀시트",
+			"query": {
+				"showReport": "false",
+				"terms": "INTERVIEW",
+				"deliveryKey": "mock-delivery-key"
+			},
+			"steps": [
+				{
+					"wait": 800
+				}
+			]
+		}
+	]
+}

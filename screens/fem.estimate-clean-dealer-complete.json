@@ -1,0 +1,90 @@
+{
+  "service": "fem",
+  "route": "/estimate/clean-dealer/complete",
+  "source": "services/fem/src/pages/estimate/CleanDealerCompletePage/index.js",
+  "title": "비교견적 제휴딜러 · 엔카 감가보상 딜러 신청 완료",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "GET /estimate/user/dealer": {
+      "body": {
+        "goodDealerStatus": {
+          "code": "APPLICATION"
+        }
+      }
+    },
+    "GET /m.encar.com/all@Top3": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "신청 완료",
+      "when": "감가보상 딜러 신청 화면에서 약관 동의 후 신청을 마친 직후. 입금 계좌 문자 안내와 확인 버튼이 나온다",
+      "note": "신청 화면이 PUT /estimate/good-dealer/{id}/applicant 후 이 주소로 push(CleanDealerContainer.js handleRequest). 로그인 필요(Layout checkAuth unAuthToLogin). 들어오면 GET /estimate/user/dealer로 딜러 정보를 받는데, 판정식(CleanDealerCompleteContainer.js)이 항상 통과하는 모양이라 응답이 오기만 하면 완료 화면이 나온다. 신청 상태(APPLICATION)로 둠. 광고 호출은 빈 응답으로 막음."
+    },
+    {
+      "id": "error",
+      "title": "얼럿 · 비정상적인 접근",
+      "when": "딜러 정보를 불러오지 못한 경우(로그인 정보 오류 등). 확인 후 비교견적 홈으로 이동한다",
+      "note": "GET /estimate/user/dealer 실패 시 catch에서 얼럿 후 /estimate로 이동.",
+      "alert": "show",
+      "mocks": {
+        "GET /estimate/user/dealer": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    }
+  ]
+}

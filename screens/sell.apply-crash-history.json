@@ -1,0 +1,70 @@
+{
+  "service": "sell",
+  "route": "/apply/crash-history",
+  "source": "services/sell/src/pages/apply/crash-history/index.tsx",
+  "title": "믿고 신청 · 사고 이력 선택",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "선택 전",
+      "when": "차량 정보 입력 중 사고 이력 항목을 눌러 들어왔을 때 (아무것도 선택하지 않은 상태)"
+    },
+    {
+      "id": "none-selected",
+      "title": "'없어요' 선택",
+      "when": "'없어요'를 눌렀을 때 (화면에 머물며, 완료를 누르면 저장 후 이전 화면으로 돌아감)",
+      "steps": [
+        {
+          "click": "label:has-text(\"없어요\")"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "link-account",
+      "title": "확인창 · 현재 로그인 계정에 연결하기",
+      "when": "비회원으로 신청한 건에 로그인한 상태로 들어왔을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+          "body": false
+        }
+      }
+    }
+  ]
+}

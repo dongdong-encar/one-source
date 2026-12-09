@@ -1,0 +1,495 @@
+{
+  "service": "car",
+  "route": "/car-report/paid/[carId]/photos/[section]",
+  "source": "services/car/src/pages/car-report/paid/[carId]/photos/[section].tsx",
+  "title": "차량리포트 유료 · 사진 자세히보기",
+  "note": "유료 리포트에서 사진을 누르면 열리는 화면입니다. 주소 끝의 섹션(detail-photo·check-point·required-documents·car-key)에 따라 보여 주는 사진이 달라지고 잠금은 없습니다. 본문과 같은 진입 조건·같은 조회를 씁니다(libs/carReport/guards/photos/index.ts). 캡처는 유료 리포트 본문을 먼저 연 뒤 해당 사진을 눌러 들어갑니다. now 는 열람 지표(braze)에 현재 시각이 실려 고정했습니다.",
+  "now": "2026-12-01T10:00:00+09:00",
+  "entry": "/car-report/paid/90000001",
+  "query": {
+    "inflow": "PAID_CUSTOMER"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-session",
+    "ENID_ACCESS_TOKEN": "mock-token"
+  },
+  "mocks": {
+    "GET /verification/*/report-version": {
+      "body": {
+        "reportVersion": "2.0"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 90000001,
+        "vehicleNo": "12가3456",
+        "category": {
+          "manufacturerName": "현대",
+          "modelName": "더 뉴 그랜저 IG",
+          "gradeName": "2.5 익스클루시브",
+          "yearMonth": "202203",
+          "formYear": "2022"
+        },
+        "spec": {
+          "mileage": 38200,
+          "fuelName": "가솔린"
+        },
+        "photos": [
+          {
+            "type": "OUTER",
+            "code": "001",
+            "path": "/mock/car-1.jpg"
+          },
+          {
+            "type": "OUTER",
+            "code": "002",
+            "path": "/mock/car-2.jpg"
+          },
+          {
+            "type": "INNER",
+            "code": "007",
+            "path": "/mock/car-3.jpg"
+          }
+        ],
+        "advertisement": {
+          "status": "ADVERTISE",
+          "trust": [
+            "Meetgo"
+          ]
+        }
+      }
+    },
+    "GET /v2/verification/*/unified-report/paid": {
+      "body": {
+        "reportVersion": "2.0",
+        "verificationReport": {
+          "verificationVersion": "V4",
+          "centerCode": "MOCK01",
+          "blurred": false,
+          "detailPhoto": [
+            {
+              "optionId": 360,
+              "subCategory": "FRONT",
+              "photoCount": 5,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-front-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-front-2.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-front-3.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-front-4.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-front-5.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 368,
+              "subCategory": "LEFT_SIDE",
+              "photoCount": 4,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-left-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-left-2.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-left-3.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-left-4.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 361,
+              "subCategory": "REAR",
+              "photoCount": 4,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-rear-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-rear-2.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-rear-3.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-rear-4.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 369,
+              "subCategory": "RIGHT_SIDE",
+              "photoCount": 4,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-right-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-right-2.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-right-3.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-right-4.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 362,
+              "subCategory": "INTERIOR_ALL",
+              "photoCount": 5,
+              "photos": [
+                {
+                  "key": "/mock/report/detail-interior-1.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-interior-2.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-interior-3.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-interior-4.jpg"
+                },
+                {
+                  "key": "/mock/report/detail-interior-5.jpg"
+                }
+              ]
+            }
+          ],
+          "managementState": {
+            "carKey": {
+              "optionId": 344,
+              "count": {
+                "optionId": 345,
+                "name": "CAR_KEY_COUNT",
+                "value": "2"
+              },
+              "photoCount": 1,
+              "photos": [
+                {
+                  "key": "/mock/report/key-1.jpg"
+                }
+              ]
+            },
+            "interiorSmell": {
+              "optionId": 347,
+              "state": "FAULT",
+              "faultOption": "SMOKE",
+              "note": {
+                "optionId": 348,
+                "name": "INTERIOR_SMELL_NOTE",
+                "value": "차량 실내에서 약한 담배 냄새가 확인됩니다."
+              }
+            },
+            "tires": [
+              {
+                "groupId": 1,
+                "subCategory": "LEFT_SIDE",
+                "position": "FRONT",
+                "state": "GOOD",
+                "attributes": [
+                  {
+                    "optionId": 371,
+                    "value": "금호타이어"
+                  },
+                  {
+                    "optionId": 372,
+                    "value": "3224"
+                  },
+                  {
+                    "optionId": 373,
+                    "value": "6"
+                  }
+                ]
+              },
+              {
+                "groupId": 2,
+                "subCategory": "LEFT_SIDE",
+                "position": "REAR",
+                "state": "NORMAL",
+                "attributes": [
+                  {
+                    "optionId": 375,
+                    "value": "금호타이어"
+                  },
+                  {
+                    "optionId": 376,
+                    "value": "3224"
+                  },
+                  {
+                    "optionId": 377,
+                    "value": "4"
+                  }
+                ]
+              },
+              {
+                "groupId": 3,
+                "subCategory": "RIGHT_SIDE",
+                "position": "FRONT",
+                "state": "GOOD",
+                "attributes": [
+                  {
+                    "optionId": 379,
+                    "value": "금호타이어"
+                  },
+                  {
+                    "optionId": 380,
+                    "value": "3224"
+                  },
+                  {
+                    "optionId": 381,
+                    "value": "6"
+                  }
+                ]
+              },
+              {
+                "groupId": 4,
+                "subCategory": "RIGHT_SIDE",
+                "position": "REAR",
+                "state": "NEEDS_CHECK",
+                "attributes": [
+                  {
+                    "optionId": 383,
+                    "value": "한국타이어"
+                  },
+                  {
+                    "optionId": 384,
+                    "value": "0000"
+                  },
+                  {
+                    "optionId": 385,
+                    "value": "1.5"
+                  }
+                ]
+              }
+            ]
+          },
+          "requiredDocuments": [
+            {
+              "optionId": 351,
+              "exists": true,
+              "photoCount": 3,
+              "photos": [
+                {
+                  "key": "/mock/report/doc-inspection-1.jpg"
+                },
+                {
+                  "key": "/mock/report/doc-inspection-2.jpg"
+                },
+                {
+                  "key": "/mock/report/doc-inspection-3.jpg"
+                }
+              ]
+            },
+            {
+              "optionId": 353,
+              "exists": true,
+              "photoCount": 1,
+              "photos": [
+                {
+                  "key": "/mock/report/doc-maintenance-1.jpg"
+                }
+              ]
+            }
+          ],
+          "checkPoint": [
+            {
+              "optionId": 363,
+              "subCategory": "FRONT",
+              "photoCount": 3,
+              "photos": [
+                {
+                  "key": "/mock/report/check-front-1.jpg",
+                  "available": true,
+                  "comment": "앞 범퍼 하단에 생활 스크래치가 확인됩니다."
+                },
+                {
+                  "key": "/mock/report/check-front-2.jpg",
+                  "available": true,
+                  "comment": "앞 범퍼 하단에 생활 스크래치가 확인됩니다."
+                },
+                {
+                  "key": "/mock/report/check-front-3.jpg",
+                  "available": true,
+                  "comment": "앞 범퍼 하단에 생활 스크래치가 확인됩니다."
+                }
+              ]
+            },
+            {
+              "optionId": 367,
+              "subCategory": "INTERIOR_ALL",
+              "photoCount": 1,
+              "photos": [
+                {
+                  "key": "/mock/report/check-interior-1.jpg",
+                  "available": true,
+                  "comment": "운전석 시트 측면에 주름과 눌림 자국이 확인됩니다."
+                }
+              ]
+            }
+          ],
+          "verificationAt": "2026-11-20T10:30:00",
+          "reportIssuedAt": "2026-11-25T14:05:00"
+        },
+        "aiReport": {
+          "summary": {
+            "performance": {
+              "available": true,
+              "accidentHistory": false,
+              "repairHistory": true,
+              "oilLeakCount": 0,
+              "minorOilLeakCount": 1
+            },
+            "insuranceHistory": {
+              "available": true,
+              "ownerChangedCount": 1,
+              "usageChanged": false,
+              "myAccidentCount": 1,
+              "myAccidentCost": 850000
+            },
+            "options": {
+              "hasChoiceOptions": true,
+              "choiceOptionTotalPrice": 3200000
+            }
+          },
+          "marketPrice": {
+            "carId": 90000001,
+            "available": true,
+            "blurred": false,
+            "competitiveness": "MIDDLE",
+            "price": 2850,
+            "lowScore": 2650,
+            "highScore": 3100
+          },
+          "mileageInfo": {
+            "carId": 90000001,
+            "available": true,
+            "blurred": false,
+            "mileageLevel": "NORMAL",
+            "mileageLevelMessage": "보통",
+            "annualMileage": 8500,
+            "totalMileage": 38200,
+            "year": "2022"
+          },
+          "carHistoryAvailable": true
+        }
+      }
+    },
+    "GET /legacy/user/branches/*": {
+      "body": {
+        "code": "MOCK01",
+        "centerName": "엔카 진단센터 테스트점",
+        "roadAddress": "서울특별시 가상구 테스트로 1"
+      }
+    },
+    "GET /reservation/vehicle/*/sales-agent/purchase-proceed": {
+      "body": {
+        "salesCompleteStatus": false
+      }
+    },
+    "IMAGE /carpicture/mock/car-*": {
+      "label": "차량 사진"
+    },
+    "IMAGE /mock/report/detail-*": {
+      "label": "상세사진"
+    },
+    "IMAGE /mock/report/check-*": {
+      "label": "체크포인트 사진"
+    },
+    "IMAGE /mock/report/doc-*": {
+      "label": "서류 사진"
+    },
+    "IMAGE /mock/report/key-*": {
+      "label": "차량 키 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "상세사진",
+      "when": "유료 리포트의 상세사진(전면)을 눌렀을 때",
+      "steps": [
+        {
+          "scroll": "img[alt=\"전면 사진 1\"]"
+        },
+        {
+          "click": "img[alt=\"전면 사진 1\"]"
+        },
+        {
+          "wait": 3000
+        }
+      ]
+    },
+    {
+      "id": "check-point",
+      "title": "체크포인트",
+      "when": "유료 리포트의 체크포인트 사진을 눌렀을 때. 사진마다 진단 매니저 코멘트가 보임",
+      "steps": [
+        {
+          "scroll": "img[alt=\"전면 체크포인트 사진 1\"]"
+        },
+        {
+          "click": "img[alt=\"전면 체크포인트 사진 1\"]"
+        },
+        {
+          "wait": 3000
+        }
+      ]
+    },
+    {
+      "id": "required-documents",
+      "title": "필수서류",
+      "when": "유료 리포트의 필수서류 사진(성능 기록부)을 눌렀을 때",
+      "steps": [
+        {
+          "scroll": "img[alt=\"성능 기록부 사진 1\"]"
+        },
+        {
+          "click": "img[alt=\"성능 기록부 사진 1\"]"
+        },
+        {
+          "wait": 3000
+        }
+      ]
+    },
+    {
+      "id": "car-key",
+      "title": "차량 키",
+      "when": "유료 리포트의 차량 키 사진을 눌렀을 때",
+      "steps": [
+        {
+          "scroll": "img[alt=\"차량 키 사진 1\"]"
+        },
+        {
+          "click": "img[alt=\"차량 키 사진 1\"]"
+        },
+        {
+          "wait": 3000
+        }
+      ]
+    }
+  ]
+}

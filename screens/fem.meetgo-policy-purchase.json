@@ -1,0 +1,16 @@
+{
+	"service": "fem",
+	"route": "/meetgo/policy/purchase",
+	"source": "services/fem/src/pages/meetgo/policy/PrivacyPurchasePage.js",
+	"title": "엔카 믿고 - 구매 신청 개인정보 수집·이용 동의",
+	"query": {},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "동의서 본문",
+			"when": "믿고 구매 신청서(결제 정보 입력)의 약관 동의에서 개인정보 수집 및 이용 동의 보기를 눌렀을 때",
+			"note": "진입 링크: components/escrow-v2/EscrowForm/EscrowForm.js:654,661. 본문은 statics/meetgo/policy/PrivacyPurchase. API 호출 없음."
+		}
+	]
+}

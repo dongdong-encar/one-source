@@ -1,0 +1,47 @@
+{
+	"service": "sell",
+	"route": "/self-register/check-meetgo",
+	"source": "services/sell/src/pages/self-register/check-meetgo/index.tsx",
+	"title": "셀프등록 · 비교견적 정보로 직거래 차량 생성(경유)",
+	"query": {
+		"temporaryId": "T1",
+		"seqnum": "1"
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car/simple": {
+			"body": []
+		},
+		"GET /usedcar/v1/users/possibility": {
+			"body": {
+				"possibility": true
+			}
+		},
+		"POST /usedcar/v1/vehicles/estimate-bridge/direct/*": {
+			"status": 500,
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "create-fail",
+			"title": "얼럿 · 차량 생성 실패",
+			"when": "소유 확인 화면에서 넘어와 직거래 차량을 만드는 중 API가 실패했을 때 (확인을 누르면 이전 화면으로)",
+			"note": "경유 화면이다. 정상일 때는 로딩 점만 잠깐 보이고 곧바로 소유주 인증 확인(/apply/owner-verification/self-register/check)으로 넘어가므로(check-meetgo/index.tsx:74-97) 머무는 상태인 실패 얼럿만 담았다. 진입: self-register/ownership/index.tsx:186. 호출: POST /usedcar/v1/vehicles/estimate-bridge/direct/{temporaryId} (usedcar.ts createSelfRegisterFromEstimate)."
+		}
+	]
+}

@@ -1,0 +1,656 @@
+{
+  "service": "fem",
+  "route": "/car-verification/forms/state/[carId]",
+  "entry": "/car-verification/forms/state/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationForms/CarVerificationFormsStatePage.js",
+  "title": "차량검수 등록 · 휠타이어",
+  "now": "2026-12-04T10:00:00+09:00",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동"
+      }
+    },
+    "GET /verification/*/completed": {
+      "body": {}
+    },
+    "GET /verification/*/conditions": {
+      "body": {
+        "carUpdateProgress": true,
+        "carSale": true,
+        "completedVerification": false
+      }
+    },
+    "GET /legacy/usedcar/sale/car/*/simple": {
+      "body": {
+        "id": "mockuser",
+        "manufacturerNm": "현대",
+        "modelNm": "그랜저 IG",
+        "badgeNm": "가솔린 2.4",
+        "carNo": "12가3456",
+        "year": "201810",
+        "mileage": 68000
+      }
+    },
+    "GET /verification/option": {
+      "body": [
+        {
+          "id": 80,
+          "category": "STATE",
+          "subCategory": "운전석 (앞)",
+          "optionName": "운전석 (앞) 휠",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 85,
+          "category": "STATE",
+          "subCategory": "운전석 (앞)",
+          "optionName": "운전석 (앞) 휠 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 86,
+          "category": "STATE",
+          "subCategory": "운전석 (앞)",
+          "optionName": "운전석 (앞) 휠 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 81,
+          "category": "STATE",
+          "subCategory": "운전석 (앞)",
+          "optionName": "운전석 (앞) 제조사",
+          "dataType": "TEXT",
+          "defaultValue": null
+        },
+        {
+          "id": 82,
+          "category": "STATE",
+          "subCategory": "운전석 (앞)",
+          "optionName": "운전석 (앞) 생산일",
+          "dataType": "TEXT",
+          "defaultValue": null
+        },
+        {
+          "id": 83,
+          "category": "STATE",
+          "subCategory": "운전석 (앞)",
+          "optionName": "운전석 (앞) 트레드 잔량",
+          "dataType": "NUMBER",
+          "defaultValue": null
+        },
+        {
+          "id": 327,
+          "category": "STATE",
+          "subCategory": "운전석 (앞)",
+          "optionName": "운전석 (앞) 트레드 잔량",
+          "dataType": "NUMBER",
+          "defaultValue": null
+        },
+        {
+          "id": 84,
+          "category": "STATE",
+          "subCategory": "운전석 (앞)",
+          "optionName": "운전석 (앞) 휠하우스 커버",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 333,
+          "category": "STATE",
+          "subCategory": "운전석 (앞)",
+          "optionName": "운전석 (앞) 휠하우스 커버 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 339,
+          "category": "STATE",
+          "subCategory": "운전석 (앞)",
+          "optionName": "운전석 (앞) 휠하우스 커버 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 87,
+          "category": "STATE",
+          "subCategory": "운전석 (뒤)",
+          "optionName": "운전석 (뒤) 휠",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 92,
+          "category": "STATE",
+          "subCategory": "운전석 (뒤)",
+          "optionName": "운전석 (뒤) 휠 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 93,
+          "category": "STATE",
+          "subCategory": "운전석 (뒤)",
+          "optionName": "운전석 (뒤) 휠 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 88,
+          "category": "STATE",
+          "subCategory": "운전석 (뒤)",
+          "optionName": "운전석 (뒤) 제조사",
+          "dataType": "TEXT",
+          "defaultValue": null
+        },
+        {
+          "id": 89,
+          "category": "STATE",
+          "subCategory": "운전석 (뒤)",
+          "optionName": "운전석 (뒤) 생산일",
+          "dataType": "TEXT",
+          "defaultValue": null
+        },
+        {
+          "id": 90,
+          "category": "STATE",
+          "subCategory": "운전석 (뒤)",
+          "optionName": "운전석 (뒤) 트레드 잔량",
+          "dataType": "NUMBER",
+          "defaultValue": null
+        },
+        {
+          "id": 328,
+          "category": "STATE",
+          "subCategory": "운전석 (뒤)",
+          "optionName": "운전석 (뒤) 트레드 잔량",
+          "dataType": "NUMBER",
+          "defaultValue": null
+        },
+        {
+          "id": 91,
+          "category": "STATE",
+          "subCategory": "운전석 (뒤)",
+          "optionName": "운전석 (뒤) 휠하우스 커버",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 334,
+          "category": "STATE",
+          "subCategory": "운전석 (뒤)",
+          "optionName": "운전석 (뒤) 휠하우스 커버 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 340,
+          "category": "STATE",
+          "subCategory": "운전석 (뒤)",
+          "optionName": "운전석 (뒤) 휠하우스 커버 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 94,
+          "category": "STATE",
+          "subCategory": "동승석 (뒤)",
+          "optionName": "동승석 (뒤) 휠",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 99,
+          "category": "STATE",
+          "subCategory": "동승석 (뒤)",
+          "optionName": "동승석 (뒤) 휠 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 100,
+          "category": "STATE",
+          "subCategory": "동승석 (뒤)",
+          "optionName": "동승석 (뒤) 휠 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 95,
+          "category": "STATE",
+          "subCategory": "동승석 (뒤)",
+          "optionName": "동승석 (뒤) 제조사",
+          "dataType": "TEXT",
+          "defaultValue": null
+        },
+        {
+          "id": 96,
+          "category": "STATE",
+          "subCategory": "동승석 (뒤)",
+          "optionName": "동승석 (뒤) 생산일",
+          "dataType": "TEXT",
+          "defaultValue": null
+        },
+        {
+          "id": 97,
+          "category": "STATE",
+          "subCategory": "동승석 (뒤)",
+          "optionName": "동승석 (뒤) 트레드 잔량",
+          "dataType": "NUMBER",
+          "defaultValue": null
+        },
+        {
+          "id": 329,
+          "category": "STATE",
+          "subCategory": "동승석 (뒤)",
+          "optionName": "동승석 (뒤) 트레드 잔량",
+          "dataType": "NUMBER",
+          "defaultValue": null
+        },
+        {
+          "id": 98,
+          "category": "STATE",
+          "subCategory": "동승석 (뒤)",
+          "optionName": "동승석 (뒤) 휠하우스 커버",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 336,
+          "category": "STATE",
+          "subCategory": "동승석 (뒤)",
+          "optionName": "동승석 (뒤) 휠하우스 커버 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 342,
+          "category": "STATE",
+          "subCategory": "동승석 (뒤)",
+          "optionName": "동승석 (뒤) 휠하우스 커버 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 101,
+          "category": "STATE",
+          "subCategory": "동승석 (앞)",
+          "optionName": "동승석 (앞) 휠",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 106,
+          "category": "STATE",
+          "subCategory": "동승석 (앞)",
+          "optionName": "동승석 (앞) 휠 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 107,
+          "category": "STATE",
+          "subCategory": "동승석 (앞)",
+          "optionName": "동승석 (앞) 휠 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        },
+        {
+          "id": 102,
+          "category": "STATE",
+          "subCategory": "동승석 (앞)",
+          "optionName": "동승석 (앞) 제조사",
+          "dataType": "TEXT",
+          "defaultValue": null
+        },
+        {
+          "id": 103,
+          "category": "STATE",
+          "subCategory": "동승석 (앞)",
+          "optionName": "동승석 (앞) 생산일",
+          "dataType": "TEXT",
+          "defaultValue": null
+        },
+        {
+          "id": 104,
+          "category": "STATE",
+          "subCategory": "동승석 (앞)",
+          "optionName": "동승석 (앞) 트레드 잔량",
+          "dataType": "NUMBER",
+          "defaultValue": null
+        },
+        {
+          "id": 330,
+          "category": "STATE",
+          "subCategory": "동승석 (앞)",
+          "optionName": "동승석 (앞) 트레드 잔량",
+          "dataType": "NUMBER",
+          "defaultValue": null
+        },
+        {
+          "id": 105,
+          "category": "STATE",
+          "subCategory": "동승석 (앞)",
+          "optionName": "동승석 (앞) 휠하우스 커버",
+          "dataType": "SELECT",
+          "defaultValue": "PASS",
+          "expectedValue": "PASS,CHECK"
+        },
+        {
+          "id": 335,
+          "category": "STATE",
+          "subCategory": "동승석 (앞)",
+          "optionName": "동승석 (앞) 휠하우스 커버 사진",
+          "dataType": "PICTURE",
+          "defaultValue": null
+        },
+        {
+          "id": 341,
+          "category": "STATE",
+          "subCategory": "동승석 (앞)",
+          "optionName": "동승석 (앞) 휠하우스 커버 내용",
+          "dataType": "TEXTAREA",
+          "defaultValue": null
+        }
+      ]
+    },
+    "GET /verification/*/state": {
+      "body": {
+        "carId": 10000001,
+        "car": null,
+        "verifier": {
+          "type": "CAM",
+          "userId": "inspector01",
+          "userName": "김검수"
+        },
+        "updatedAt": "2026-12-01T10:00:00",
+        "state": [
+          {
+            "option": {
+              "id": 80
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 84
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 87
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 91
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 94
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 98
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 101
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 105
+            },
+            "value": "PASS",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 81
+            },
+            "value": "가나타이어",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 82
+            },
+            "value": "2424",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 327
+            },
+            "value": "6",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 88
+            },
+            "value": "가나타이어",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 89
+            },
+            "value": "2424",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 328
+            },
+            "value": "6",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 95
+            },
+            "value": "가나타이어",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 96
+            },
+            "value": "2424",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 329
+            },
+            "value": "6",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 102
+            },
+            "value": "가나타이어",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 103
+            },
+            "value": "2424",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          },
+          {
+            "option": {
+              "id": 330
+            },
+            "value": "6",
+            "faultOptionValue": null,
+            "faultStatusValue": null
+          }
+        ],
+        "itemPictures": [
+          {
+            "optionId": 85,
+            "attachments": [
+              {
+                "id": 3001,
+                "key": "/mock/verification/wheel-fl.jpg",
+                "name": "wheel-fl.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 92,
+            "attachments": [
+              {
+                "id": 3002,
+                "key": "/mock/verification/wheel-rl.jpg",
+                "name": "wheel-rl.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 99,
+            "attachments": [
+              {
+                "id": 3003,
+                "key": "/mock/verification/wheel-rr.jpg",
+                "name": "wheel-rr.jpg"
+              }
+            ]
+          },
+          {
+            "optionId": 106,
+            "attachments": [
+              {
+                "id": 3004,
+                "key": "/mock/verification/wheel-fr.jpg",
+                "name": "wheel-fr.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "IMAGE /mock/verification/wheel-fl.jpg": {
+      "label": "운전석 앞 휠"
+    },
+    "IMAGE /mock/verification/wheel-rl.jpg": {
+      "label": "운전석 뒤 휠"
+    },
+    "IMAGE /mock/verification/wheel-rr.jpg": {
+      "label": "동승석 뒤 휠"
+    },
+    "IMAGE /mock/verification/wheel-fr.jpg": {
+      "label": "동승석 앞 휠"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "등록 화면 (항목 접힘)",
+      "when": "검수가 아직 완료되지 않은 차량의 검수 등록 화면에서 휠타이어 탭을 처음 열었을 때. 항목 묶음이 모두 접혀 있다",
+      "note": "진입 조건: 로그인 쿠키 + GET /verification/*/conditions 의 carUpdateProgress·carSale이 true이고 completedVerification이 false면 등록 화면(임시저장/등록 버튼), true면 수정 화면(취소/수정 버튼)이다(hook/carVerification/useCarVerificationPage.js isVerifierFormPage·isVerifierUpdatePage, components/carVerification/BottomSection). 항목·값 가짜 응답은 같은 API를 쓰는 조회 화면 정의(fem.car-verification-details-state-carId.json)의 것을 그대로 썼다(GET /verification/option, GET /verification/*/state; store/modules/carVerification.js). 항목 이름(optionName)은 서버 값이라 실제 표기와 다를 수 있다. 값은 임시저장해 둔 내용이 내려오는 경우로 만들었다. 한 번도 저장하지 않은 차량에 이 API가 무엇을 돌려주는지는 프런트 코드에 없어 확인하지 못했다. 실제로는 검수 담당자가 진단앱(웹뷰)에서 /car-verification/redirect 를 거쳐 들어오는 경우(CAM)가 있는데, 캡처는 브라우저에 로그인한 판매자(SELLER) 진입이다. 진단앱에서는 상단 헤더가 없고 기본정보 탭 하단에 '검수 데이터 초기화' 버튼이 더 보인다. 선택 항목의 선택지는 옵션 응답의 expectedValue(쉼표 구분, 첫 값이 켜짐 쪽)에서 온다(hook/carVerification/useCarVerificationForm.js getOptions, components/carVerification/ToggleStatus). 값 목록은 서버 값이라 프런트 상수(constants/carVerificationType.js의 통과/알림, 있음/없음, 1~3개, 양호/알림)로 채웠고 순서는 추정이다. 항목별 필수 표시(required)와 결함 선택지(faultOption)도 서버 값인데 알 수 없어 넣지 않았다."
+    },
+    {
+      "id": "open",
+      "title": "첫 항목 묶음을 펼쳤을 때",
+      "when": "휠타이어 탭에서 첫 번째 항목 묶음의 '자세히보기'를 눌러 입력 항목을 펼친 상태",
+      "steps": [
+        {
+          "click": "button:has-text(\"자세히보기\") >> nth=0"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "펼침은 components/carVerification/CarVerificationAccordion. 나머지 묶음도 같은 방식으로 펼친다."
+    },
+    {
+      "id": "update",
+      "title": "수정 화면 (하단 최종 수정 정보)",
+      "when": "검수가 완료된 차량의 휠타이어 내용을 수정하러 들어와 화면 아래쪽을 볼 때. 최종 수정일·수정자가 보이고 하단 버튼이 취소/수정으로 바뀐다",
+      "steps": [
+        {
+          "scroll": "text=최종 수정일"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "mocks": {
+        "GET /verification/*/conditions": {
+          "body": {
+            "carUpdateProgress": true,
+            "carSale": true,
+            "completedVerification": true
+          }
+        }
+      },
+      "note": "completedVerification이 true인 경우(components/carVerification/BottomSection). 항목 묶음의 모양은 등록 화면과 같다. 알림 값이 있는 상태는 넣지 않았다: 알림을 고르면 나오는 '결함 항목' 선택지는 서버 옵션 응답의 faultOption에서 오는데 그 목록이 프런트 코드에 없다."
+    }
+  ]
+}

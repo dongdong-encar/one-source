@@ -1,0 +1,113 @@
+{
+  "service": "sell",
+  "route": "/apply/progress/wish-price",
+  "source": "services/sell/src/pages/apply/progress/wish-price/index.tsx",
+  "title": "믿고 진행현황 · 판매 희망가 입력·수정",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1",
+    "from": "progress"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/by-seller/auction/*/buy-now-price": {
+      "body": {
+        "buyNowPriceInfo": {
+          "hopePrice": null,
+          "hasHopePriceInput": false
+        }
+      }
+    },
+    "GET /estimate/by-seller/*/hope-price/form": {
+      "body": {
+        "previousAuctionMaxBidPrice": 2300,
+        "thirdEstimatePrice": null,
+        "salesMethod": "AUCTION"
+      }
+    },
+    "PUT /estimate/by-seller/auction/*/buy-now-price": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "희망가 선택 (기준 금액 있음)",
+      "when": "진행현황에서 \"내 희망가 입력하기\"를 눌러 들어왔고, 이전 견적 최고가(2,300만원)가 있을 때. 기준 금액의 +1%·2%·3% 금액과 직접 입력 중에서 고른다",
+      "note": "진입: fem 진행현황의 moveToWishPrice(services/fem/src/hook/estimate/useWishPrice.js:18)가 from=progress(기준 금액 있음)/progressNoBase(없음)로 보낸다. 응답에서 읽는 필드는 buyNowPriceInfo.hopePrice·hasHopePriceInput, previousAuctionMaxBidPrice·thirdEstimatePrice·salesMethod뿐이다(index.tsx:158-161). 응답 타입 선언은 없어 금액 단위(만원)는 화면 표기(WishPriceSelector.tsx)에서 읽었다. salesMethod는 INSTANT_PURCHASE인지만 비교하므로 그 밖의 값 \"AUCTION\"은 임의 값이다."
+    },
+    {
+      "id": "no-base",
+      "title": "희망가 직접 입력 (기준 금액 없음)",
+      "when": "이전 견적가·타사 견적가가 없는 신청 건에서 이미 저장한 희망가(2,400만원)를 수정하러 들어왔을 때 (버튼 문구가 \"수정\")",
+      "query": {
+        "from": "progressNoBase"
+      },
+      "mocks": {
+        "GET /estimate/by-seller/auction/*/buy-now-price": {
+          "body": {
+            "buyNowPriceInfo": {
+              "hopePrice": "2400",
+              "hasHopePriceInput": true
+            }
+          }
+        },
+        "GET /estimate/by-seller/*/hope-price/form": {
+          "body": {
+            "previousAuctionMaxBidPrice": null,
+            "thirdEstimatePrice": null,
+            "salesMethod": "AUCTION"
+          }
+        }
+      }
+    },
+    {
+      "id": "dealer-bid-higher",
+      "title": "모달 · 희망가보다 높게 입찰한 딜러 있음",
+      "when": "희망가를 골라 저장했는데 그보다 높은 금액으로 입찰한 딜러가 이미 있을 때 (판매요청하기를 누르면 그 딜러에게 판매 요청)",
+      "note": "저장 API가 exceptionType=BUY_NOW_PRICE_SMALLER_THAN_BID_PRICE, message=\"딜러ID:입찰가\"를 돌려주는 경우다(index.tsx:74-79). 입찰가는 화면에서 \"원\"을 붙여 그대로 보여 주므로 원 단위로 넣었지만, 실제 서버 값의 단위는 확인하지 못했다.",
+      "mocks": {
+        "PUT /estimate/by-seller/auction/*/buy-now-price": {
+          "status": 400,
+          "body": {
+            "exceptionType": "BUY_NOW_PRICE_SMALLER_THAN_BID_PRICE",
+            "message": "dealer01:23500000"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "label:has-text(\"2,325만원\")"
+        },
+        {
+          "click": "button:text-is(\"저장\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "load-fail",
+      "title": "얼럿 · 희망가 정보 조회 실패",
+      "when": "희망가 정보 조회 API가 실패했을 때 (확인을 누르면 이전 화면으로)",
+      "mocks": {
+        "GET /estimate/by-seller/*/hope-price/form": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    }
+  ]
+}

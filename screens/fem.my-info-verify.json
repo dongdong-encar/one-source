@@ -1,0 +1,206 @@
+{
+  "service": "fem",
+  "route": "/my/info/verify",
+  "source": "services/fem/src/pages/my/info/MyInfoAccessVerifyPage.js",
+  "title": "회원정보수정 · 회원확인",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "비밀번호로 확인 (SNS 연결 없는 계정)",
+      "when": "로그인한 회원이 회원정보수정에 들어가려 할 때 먼저 뜨는 화면. SNS를 연결하지 않은 계정은 '엔카 계정 확인' 탭이 먼저 열려 비밀번호를 입력한다",
+      "note": "로그인 상태는 쿠키 X-Auth-Token-Encar(hook/common/useAuth.js)와 GET /site, GET /user/v2/me/details 응답으로 만든다. socials가 비어 있으면 엔카 계정 탭이 기본(MyInfoAccessVerifyContainer.js 31행)."
+    },
+    {
+      "id": "sns",
+      "title": "SNS 계정으로 확인 (카카오·네이버 연결 계정)",
+      "when": "SNS를 연결한 계정으로 들어온 경우. 'SNS 계정으로 확인' 탭이 먼저 열리고 연결된 SNS마다 확인 버튼이 나온다",
+      "note": "버튼은 외부 SNS 로그인으로 넘어가므로 누르지 않는다.",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "body": {
+            "id": "mockuser",
+            "grade": "INDIVIDUAL",
+            "identified": true,
+            "name": "홍길동",
+            "email": "hong@example.com",
+            "birth": "1990-01-01",
+            "gender": "MALE",
+            "phone": "01000000000",
+            "contact": "",
+            "address": {},
+            "openSellerInformation": true,
+            "hasPassword": true,
+            "socials": [
+              {
+                "socialSite": "KAKAO"
+              },
+              {
+                "socialSite": "NAVER"
+              }
+            ],
+            "hasMarketingV2": true,
+            "agreements": [
+              {
+                "agreementType": "MARKETING_COLLECTION_INFORMATION",
+                "agreed": true
+              }
+            ],
+            "terms": [
+              {
+                "termsType": "SMS",
+                "agreed": true
+              },
+              {
+                "termsType": "EMAIL",
+                "agreed": false
+              },
+              {
+                "termsType": "APP-PUSH",
+                "agreed": false
+              }
+            ],
+            "lastModifiedAt": "2026-12-01T10:00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrong-password",
+      "title": "오류 · 비밀번호 불일치",
+      "when": "비밀번호를 틀리게 입력하고 '확인'을 누른 경우",
+      "note": "POST /user/sign-in이 401일 때(MyInfoAccessVerifyContainer.js handleSubmit).",
+      "mocks": {
+        "POST /user/sign-in": {
+          "status": 401,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#password",
+            "mockpassword1"
+          ]
+        },
+        {
+          "click": "button[type=submit]"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "no-password",
+      "title": "비밀번호를 설정하지 않은 SNS 가입 계정",
+      "when": "SNS로만 가입해 엔카 비밀번호가 없는 계정이 '엔카 계정 확인' 탭을 누른 경우. SNS 계정으로 확인하라고 안내한다",
+      "note": "회원 정보의 hasPassword가 false일 때.",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "body": {
+            "id": "mockuser",
+            "grade": "INDIVIDUAL",
+            "identified": true,
+            "name": "홍길동",
+            "email": "hong@example.com",
+            "birth": "1990-01-01",
+            "gender": "MALE",
+            "phone": "01000000000",
+            "contact": "",
+            "address": {},
+            "openSellerInformation": true,
+            "hasPassword": false,
+            "socials": [
+              {
+                "socialSite": "KAKAO"
+              }
+            ],
+            "hasMarketingV2": true,
+            "agreements": [
+              {
+                "agreementType": "MARKETING_COLLECTION_INFORMATION",
+                "agreed": true
+              }
+            ],
+            "terms": [
+              {
+                "termsType": "SMS",
+                "agreed": true
+              },
+              {
+                "termsType": "EMAIL",
+                "agreed": false
+              },
+              {
+                "termsType": "APP-PUSH",
+                "agreed": false
+              }
+            ],
+            "lastModifiedAt": "2026-12-01T10:00:00"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "text=엔카 계정 확인"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ]
+}

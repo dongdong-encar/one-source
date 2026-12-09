@@ -1,0 +1,89 @@
+{
+	"service": "fem",
+	"route": "/home-service/affiliate-activity-agreement",
+	"source": "services/fem/src/pages/hs/AffiliateActivityAgreementPage.js",
+	"title": "홈서비스 제휴 활동 동의서 (딜러)",
+	"query": {
+		"dealerId": "mockuser"
+	},
+	"now": "2026-12-07T10:00:00+09:00",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser",
+				"name": "홍길동"
+			}
+		},
+		"PUT /v2/partnership/dealer/agreement/me": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "동의서 본문",
+			"when": "제휴 상사 소속 딜러가 로그인한 상태로, 홈서비스 광고이용권 이용을 위해 받은 동의서 링크(?dealerId=본인 아이디)를 열었을 때",
+			"note": "진입 조건: ?dealerId 필수(없으면 alert 후 창 닫기, AffiliateActivityAgreementPage.js:116-121), 로그인 필요, 로그인 사용자 id === dealerId 여야 본문이 보인다(같은 파일 43-49, 124-135). 로그인 판단은 쿠키 X-Auth-Token-Encar + GET /site + GET /user/v2/me/details(hook/common/useAuth.js:30-50, store/modules/auth.js). 하단 날짜는 오늘 날짜(components/hs/AffiliateActivityAgreement/AffiliateActivityAgreement.js:87)라 now로 고정."
+		},
+		{
+			"id": "agreed",
+			"title": "동의 완료 얼럿",
+			"when": "'동의하고 다음'을 눌러 동의가 저장되었을 때",
+			"note": "PUT /v2/partnership/dealer/agreement/me 성공 시 안내 모달(AffiliateActivityAgreementPage.js:52-60). 응답 본문은 읽지 않는다. 확인을 누르면 창을 닫는다.",
+			"steps": [
+				{
+					"click": "button:has-text(\"동의하고 다음\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "agree-failed",
+			"title": "동의 실패 얼럿",
+			"when": "'동의하고 다음'을 눌렀지만 저장에 실패했을 때",
+			"note": "PUT 실패 시 catch 분기 모달(AffiliateActivityAgreementPage.js:61-73).",
+			"mocks": {
+				"PUT /v2/partnership/dealer/agreement/me": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"steps": [
+				{
+					"click": "button:has-text(\"동의하고 다음\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "close-confirm",
+			"title": "닫기 시 동의 권유 확인창",
+			"when": "동의하지 않고 왼쪽 위 닫기(X)를 눌렀을 때",
+			"note": "Layout onClose → onClickPrev 모달('동의하기'/'다음에 하기', AffiliateActivityAgreementPage.js:79-105).",
+			"steps": [
+				{
+					"click": "header button:has-text(\"닫기\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		}
+	]
+}

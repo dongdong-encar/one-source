@@ -1,0 +1,194 @@
+{
+  "service": "sell",
+  "route": "/apply/save-garage",
+  "source": "services/sell/src/pages/apply/save-garage/index.tsx",
+  "title": "믿고 신청 · 내차고 저장·차량 검증(경유)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "next": "SELF"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/vehicle/*/detail": {
+      "body": {
+        "businessType": "PERSONAL",
+        "isProduct": false
+      }
+    },
+    "PUT /estimate/by-seller/init/inquiry/owner/*/*": {
+      "body": {}
+    },
+    "PUT /estimate/read/front/seller/my-car-top3/*": {
+      "body": {}
+    },
+    "PUT /estimate/by-seller/init/inquiry/auction/NORMAL/*/*": {
+      "body": {}
+    },
+    "GET /estimate/by-seller/v2/init/inquiry/ongoing": {
+      "body": {
+        "ongoingInquiryType": "NOT_INQUIRY",
+        "sellerUniqueId": "U1",
+        "estimateId": "1",
+        "temporaryId": "T1",
+        "selfInquiryInfoFillType": "NONE"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "product-car",
+      "title": "모달 · 상품용 차량은 매매회원 로그인 필요",
+      "when": "개인회원이 상품용으로 등록된 차량으로 신청을 진행했을 때 (확인을 누르면 내차고로 이동)",
+      "note": "이 화면은 로딩만 보여 주고 다음 단계로 넘기는 경유 화면입니다. 화면에 머무는 상태는 아래 모달·얼럿·오류 화면뿐입니다.",
+      "mocks": {
+        "GET /estimate/vehicle/*/detail": {
+          "body": {
+            "businessType": "PERSONAL",
+            "isProduct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "corporate-car",
+      "title": "모달 · 법인 차량은 셀프등록만 가능",
+      "when": "개인회원이 법인 명의 차량으로 신청을 진행했을 때 (확인을 누르면 내차팔기 탭으로 이동)",
+      "mocks": {
+        "GET /estimate/vehicle/*/detail": {
+          "body": {
+            "businessType": "CORPORATE",
+            "isProduct": false
+          }
+        }
+      }
+    },
+    {
+      "id": "dealer-corporate-self",
+      "title": "모달 · 매매회원은 법인 차량 셀프 신청 불가",
+      "when": "매매회원이 법인 명의 차량으로 비교견적 셀프를 신청했을 때 (확인을 누르면 시세 화면으로 이동)",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "body": {
+            "id": "tester01",
+            "name": "홍길동",
+            "phone": "01000000000",
+            "grade": "DEALER"
+          }
+        },
+        "GET /estimate/vehicle/*/detail": {
+          "body": {
+            "businessType": "CORPORATE",
+            "isProduct": false
+          }
+        }
+      }
+    },
+    {
+      "id": "dealer-meetgo-plus",
+      "title": "모달 · 매매회원은 믿고+ 신청 불가",
+      "when": "매매회원이 비교견적 믿고+를 신청했을 때 (확인을 누르면 시세 화면으로 이동)",
+      "query": {
+        "next": "MEETGO_PLUS"
+      },
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "body": {
+            "id": "tester01",
+            "name": "홍길동",
+            "phone": "01000000000",
+            "grade": "DEALER"
+          }
+        }
+      }
+    },
+    {
+      "id": "ongoing-temporary",
+      "title": "얼럿 · 저장된 입력 내용 있음",
+      "when": "같은 차량으로 작성하던 임시저장 건이 있을 때 (확인을 누르면 이전 입력을 이어서 작성)",
+      "mocks": {
+        "GET /estimate/by-seller/v2/init/inquiry/ongoing": {
+          "body": {
+            "ongoingInquiryType": "ONGOING_TEMPORARY_INQUIRY",
+            "sellerUniqueId": "U1",
+            "estimateId": "2",
+            "temporaryId": "T2",
+            "selfInquiryInfoFillType": "NONE"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify-fail",
+      "title": "얼럿 · 차량 검증 실패",
+      "when": "차량 검증 정보(상품용·법인 여부) 조회 API가 실패했을 때 (확인을 누르면 내차고로 이동)",
+      "mocks": {
+        "GET /estimate/vehicle/*/detail": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    },
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 계정 연결 실패",
+      "when": "신청 건에 로그인 계정을 연결하는 API가 실패했을 때 (서버가 문구를 주면 그 문구, 없으면 기본 문구를 보여 주고 확인을 누르면 이전 화면으로)",
+      "mocks": {
+        "PUT /estimate/by-seller/init/inquiry/owner/*/*": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    },
+    {
+      "id": "already-applied",
+      "title": "얼럿 · 이미 신청 완료",
+      "when": "이미 신청이 끝난 건으로 다시 들어왔을 때 (확인을 누르면 내차팔기 홈으로 이동)",
+      "mocks": {
+        "GET /estimate/*/registration-possibility": {
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    },
+    {
+      "id": "no-temporary-id",
+      "title": "오류 화면 · 잘못된 접근",
+      "when": "주소에 temporaryId 없이 들어왔을 때",
+      "query": {
+        "temporaryId": ""
+      }
+    }
+  ]
+}

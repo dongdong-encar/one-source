@@ -1,0 +1,187 @@
+{
+  "service": "fem",
+  "route": "/cars/service/question/[carId]",
+  "entry": "/cars/service/question/10000001",
+  "source": "services/fem/src/pages/cars/HomeServiceQuestionPage.js",
+  "title": "홈서비스 자주 묻는 질문",
+  "mocks": {
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [
+            "C01",
+            "C02"
+          ],
+          "tuning": [],
+          "etc": [
+            "블랙박스",
+            "하이패스"
+          ]
+        },
+        "photos": [],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "차량상세의 엔카믿고(홈서비스) 영역에서 '자주 묻는 질문'을 눌러 들어온 직후. '자주 묻는 질문' 탭의 질문 목록이 접힌 채 보인다",
+      "note": "라우트 pages/cars/CarsPage.js:82 (/cars/service/question/:carId?). 질문·답변은 API가 아니라 constants/homeServiceFAQ 상수. 차량 기본정보(GET /v1/readside/vehicle/*, hook/cars/useCars.js getBaseInfo)가 성공해야 하단 '엔카믿고 배송 신청' 버튼이 보인다(components/cars/HomeServiceQuestion/HomeServiceQuestion.js needCarInfo). Layout checkAuth+isPassAuth라 비로그인도 열린다."
+    },
+    {
+      "id": "answer-open",
+      "title": "질문을 펼쳤을 때",
+      "when": "목록의 첫 질문을 눌러 답변이 펼쳐진 상태",
+      "group": "상태",
+      "steps": [
+        {
+          "click": "button:has-text(\"주말 상담 가능한가요?\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "category-tab",
+      "title": "다른 분류 탭을 골랐을 때 (결제)",
+      "when": "상단 탭에서 '결제'를 눌러 그 분류의 질문 목록이 보이는 상태",
+      "group": "상태",
+      "note": "분류·하위 분류는 constants/homeServiceFAQ categoryNameList.",
+      "steps": [
+        {
+          "click": "text=\"결제\""
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "no-car-info",
+      "title": "차량 정보를 못 불러왔을 때",
+      "when": "차량 정보 조회가 실패한 경우. 하단에 '엔카믿고 배송 신청' 버튼 없이 '고객센터 연결'만 보인다",
+      "group": "상태",
+      "note": "pages/cars/HomeServiceQuestionPage.js: getBaseInfo 실패 시 needCarInfo가 true로 남는다.",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "scroll": "text=고객센터 연결"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ]
+}

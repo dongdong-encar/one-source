@@ -1,0 +1,201 @@
+{
+  "service": "fem",
+  "route": "/estimate/pro/remittance-receipt",
+  "entry": "/estimate/pro/progress",
+  "source": "services/fem/src/pages/estimate/ProRemittanceReceiptPage/index.js",
+  "title": "비교견적 믿고 · 송금확인증",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "id": "U1",
+    "temporaryId": "T1"
+  },
+  "mocks": {
+    "GET /estimate/read/front/seller/progress/*/*": {
+      "body": {
+        "isDisplayed": true,
+        "isInstantOffer": false,
+        "isReInquiry": false,
+        "isReInquirySource": false,
+        "isReservationModifiable": false,
+        "salesMethod": null,
+        "instantPurchaseType": null,
+        "instantOfferEligibilityResponse": null,
+        "promotionResponse": null,
+        "buyNowMetadata": null,
+        "auctionExtend": {
+          "periodExtendCount": 0
+        },
+        "meta": {
+          "category": "DONE",
+          "status": {
+            "name": "PRO_DEAL_COMPLETE",
+            "estimateProresultType": {
+              "value": "SUCCESS"
+            }
+          }
+        },
+        "estimateProDetail": {
+          "now": "2026-12-04T10:00:00",
+          "sellerId": null,
+          "sellerName": "홍길동",
+          "plusInquiry": false,
+          "inspectCompleteAt": "2026-12-02T15:00:00",
+          "car": {
+            "estimateId": 1001,
+            "carNumber": "12가3456",
+            "carFrontPicture": "",
+            "inspectId": null,
+            "manufacturer": "현대",
+            "model": "그랜저 IG",
+            "badge": "2.4",
+            "badgeDetail": "프리미엄"
+          },
+          "inspector": {
+            "inspectorName": "김평가",
+            "profileImageURL": null
+          },
+          "meeting": {
+            "date": "2026-12-07",
+            "time": "14:00",
+            "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+            "centerId": null,
+            "sidoCode": null,
+            "sigunguCode": null
+          },
+          "bidding": {
+            "auctionId": 501,
+            "biddingStartDateTime": "2026-12-03T10:00:00",
+            "biddingEndDateTime": "2026-12-05T10:00:00",
+            "biddingClosedDateTime": null,
+            "biddingList": [
+              {
+                "dealerId": "dealer01",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2150,
+                "bidDateTime": "2026-12-04T09:30:00"
+              },
+              {
+                "dealerId": "dealer02",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2100,
+                "bidDateTime": "2026-12-04T09:10:00"
+              },
+              {
+                "dealerId": "dealer03",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2050,
+                "bidDateTime": "2026-12-03T18:20:00"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "AUTHENTICATED",
+        "remainingSeconds": 0
+      }
+    },
+    "GET /estimate/auction/*/extend-end-time": {
+      "body": {}
+    },
+    "GET /m.encar.com/biddingDetail@x86": {
+      "body": {}
+    },
+    "GET /estimate-pro/by-seller/settlement/statement": {
+      "body": {
+        "status": "COMPLETE",
+        "totalAmount": 21500000,
+        "details": [
+          {
+            "accountHolderType": "SELLER",
+            "bankCode": "001",
+            "accountNo": "000000000000",
+            "accountHolder": "홍길동",
+            "settlementAt": "2026-12-03T15:30:00"
+          }
+        ]
+      }
+    },
+    "GET /estimate-pro/banks": {
+      "body": [
+        {
+          "bankCode": "001",
+          "bankFullName": "엔카은행"
+        },
+        {
+          "bankCode": "002",
+          "bankFullName": "가나은행"
+        }
+      ]
+    },
+    "GET /estimate/by-seller/vehicle/owner-names/*": {
+      "body": {
+        "ownerNames": [
+          "홍길동"
+        ]
+      }
+    },
+    "GET /estimate/by-seller/vehicle/is-corporate/*": {
+      "body": "FALSE"
+    },
+    "GET /estimate-pro/ownership/*/business-status/": {
+      "body": {
+        "ownershipBusinessType": {
+          "hometaxBusinessTypeList": []
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "송금확인증",
+      "when": "판매 완료 후 차량 대금이 송금된 상태에서 진행상황 화면의 '송금확인증'을 눌렀을 때",
+      "note": "진행상황에서 받은 견적 정보가 메모리에 있어야 열리므로 /estimate/pro/progress(판매 완료 상태)에서 버튼을 눌러 진입(ProProgressConfirmation.js:27-29). 직접 열면 '올바르지 않은 접속입니다.' 얼럿 후 뒤로. 정산 조회의 details 중 accountHolderType=SELLER 항목에서 settlementAt, accountHolder, bankCode, accountNo, 그리고 totalAmount 를 읽고 은행 이름은 은행 목록에서 찾는다(ProRemittanceReceiptContainer.js:15-35). 예금주·출금계좌는 코드에 고정된 값. 하단 날짜는 오늘(시계 2026-12-04 고정).",
+      "steps": [
+        {
+          "click": "button:has-text(\"송금확인증\")"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "id": "installment",
+      "title": "분할 송금 안내 문구 포함",
+      "when": "저당이 있어 차량 대금이 판매자와 저당사에 나뉘어 송금됐을 때",
+      "note": "details 가 2건 이상이면 '차량대금은 고객의 요청에 따라 저당사에 분할 송금될 수 있습니다.' 문구 추가(ProRemittanceReceiptContainer.js:32, ProRemittanceReceipt.js). 두 번째 항목의 accountHolderType 값 'MORTGAGE'는 코드에 없는 임의 값(SELLER가 아닌 항목이면 됨).",
+      "mocks": {
+        "GET /estimate-pro/by-seller/settlement/statement": {
+          "body": {
+            "status": "COMPLETE",
+            "totalAmount": 21500000,
+            "details": [
+              {
+                "accountHolderType": "SELLER",
+                "bankCode": "001",
+                "accountNo": "000000000000",
+                "accountHolder": "홍길동",
+                "settlementAt": "2026-12-03T15:30:00"
+              },
+              {
+                "accountHolderType": "MORTGAGE"
+              }
+            ]
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"송금확인증\")"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    }
+  ]
+}

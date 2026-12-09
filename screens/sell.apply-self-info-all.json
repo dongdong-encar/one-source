@@ -1,0 +1,742 @@
+{
+  "service": "sell",
+  "route": "/apply/self-info-all",
+  "source": "services/sell/src/pages/apply/self-info-all/index.tsx",
+  "title": "믿고 신청 · 차량정보",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1",
+    "from": "self"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01012345678"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "estimateProcessType": "MANUAL"
+      }
+    },
+    "GET /estimate/vehicle/*/detail": {
+      "body": {
+        "mileage": 45200,
+        "mileageCheckDate": "2026-09-14"
+      }
+    },
+    "GET /estimate/read/common/v2/code": {
+      "body": {
+        "colors": [
+          {
+            "code": "WHITE",
+            "displayName": "흰색",
+            "hex": [
+              "#FFFFFF",
+              "#FFFFFF"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "BLACK",
+            "displayName": "검정색",
+            "hex": [
+              "#111111",
+              "#111111"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "SILVER",
+            "displayName": "은색",
+            "hex": [
+              "#C0C0C0",
+              "#C0C0C0"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "GRAY",
+            "displayName": "쥐색",
+            "hex": [
+              "#6B6E73",
+              "#6B6E73"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "BLUE",
+            "displayName": "청색",
+            "hex": [
+              "#1F4E9C",
+              "#1F4E9C"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "RED",
+            "displayName": "빨간색",
+            "hex": [
+              "#C8242B",
+              "#C8242B"
+            ],
+            "type": "COLOR"
+          },
+          {
+            "code": "direct_input",
+            "displayName": "직접입력",
+            "hex": [],
+            "type": "COLOR"
+          }
+        ],
+        "seatColors": []
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "empty",
+      "title": "입력 전",
+      "when": "저장된 값이 없고 계기판 사진으로 주행거리를 읽지 못했을 때 (신청하기 비활성)"
+    },
+    {
+      "id": "filled",
+      "title": "모두 입력됨",
+      "when": "주행거리·색상·거래 지역·사고 이력·차량 상태가 모두 저장돼 있을 때 (신청하기 활성)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "MANUAL",
+            "drivenDistance": "46000",
+            "mileageByAi": 45980,
+            "vehicleOption": {
+              "color": "흰색",
+              "customColor": "",
+              "list": [
+                {
+                  "code": "OPT001",
+                  "value": "선루프"
+                }
+              ]
+            },
+            "sidoName": "서울",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "exchangeType": "NO",
+            "smartKeyCount": "TWO",
+            "panelScratchCount": "NONE",
+            "wheelScratchCount": "NONE",
+            "badTireStatusType": "NONE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ai-mileage-toast",
+      "note": "토스트만 뜨고 주행거리 입력란은 비어 있습니다.",
+      "title": "토스트 · 등록한 사진으로 주행거리를 불러왔어요",
+      "when": "차량 이력 주행거리와 계기판 사진 인식 주행거리가 모두 있고, 주행거리가 아직 저장되지 않았을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "MANUAL",
+            "mileageByAi": 45980
+          }
+        }
+      }
+    },
+    {
+      "id": "ai-shorter",
+      "title": "계기판 사진 주행거리가 차량 이력보다 짧음",
+      "when": "계기판 사진에서 읽은 주행거리(41,000km)가 차량 이력 기준(45,200km)보다 작을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "MANUAL",
+            "drivenDistance": "46000",
+            "mileageByAi": 41000,
+            "vehicleOption": {
+              "color": "흰색",
+              "customColor": "",
+              "list": [
+                {
+                  "code": "OPT001",
+                  "value": "선루프"
+                }
+              ]
+            },
+            "sidoName": "서울",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "exchangeType": "NO",
+            "smartKeyCount": "TWO",
+            "panelScratchCount": "NONE",
+            "wheelScratchCount": "NONE",
+            "badTireStatusType": "NONE"
+          }
+        }
+      }
+    },
+    {
+      "id": "no-history",
+      "title": "차량 이력 주행거리 없음",
+      "when": "차량 이력 주행거리 조회 API가 실패했을 때 (기준 주행거리 줄 미노출)",
+      "mocks": {
+        "GET /estimate/vehicle/*/detail": {
+          "status": 500
+        }
+      }
+    },
+    {
+      "id": "mileage-below",
+      "title": "입력 오류 · 주행거리가 차량 이력보다 작음",
+      "when": "차량 이력 기준(45,200km)보다 작은 값을 입력했을 때",
+      "steps": [
+        {
+          "fill": [
+            "#mileage",
+            "30000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mileage-confirm",
+      "title": "확인창 · 주행거리 다시 확인",
+      "when": "100km 이하이거나 30만km 이상을 입력하고 입력란을 벗어났을 때",
+      "steps": [
+        {
+          "fill": [
+            "#mileage",
+            "350000"
+          ]
+        },
+        {
+          "click": "text=차량 정보를 입력하고"
+        }
+      ]
+    },
+    {
+      "id": "mileage-saved",
+      "title": "토스트 · 저장되었어요",
+      "when": "주행거리를 입력하고 입력란을 벗어나 저장에 성공했을 때",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary": {
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#mileage",
+            "46000"
+          ]
+        },
+        {
+          "mock": {
+            "GET /estimate/inquiry/temporary/*": {
+              "body": {
+                "temporaryId": "T1",
+                "estimateId": 1,
+                "estimateCarInfo": {
+                  "plateNumber": "12가3456"
+                },
+                "estimateProcessType": "MANUAL",
+                "drivenDistance": "46000"
+              }
+            }
+          }
+        },
+        {
+          "click": "text=차량 정보를 입력하고"
+        }
+      ]
+    },
+    {
+      "id": "history-sheet",
+      "title": "바텀시트 · 차량 이력 기준 주행거리란?",
+      "when": "차량 이력 기준 주행거리 옆 물음표를 눌렀을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "MANUAL",
+            "drivenDistance": "46000",
+            "mileageByAi": 45980,
+            "vehicleOption": {
+              "color": "흰색",
+              "customColor": "",
+              "list": [
+                {
+                  "code": "OPT001",
+                  "value": "선루프"
+                }
+              ]
+            },
+            "sidoName": "서울",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "exchangeType": "NO",
+            "smartKeyCount": "TWO",
+            "panelScratchCount": "NONE",
+            "wheelScratchCount": "NONE",
+            "badTireStatusType": "NONE"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "[data-enlog-dt-eventname=\"주행거리설명\"]"
+        }
+      ]
+    },
+    {
+      "id": "ai-sheet",
+      "title": "바텀시트 · 계기판 사진 기준 주행거리란?",
+      "when": "계기판 사진 기준 주행 거리 옆 물음표를 눌렀을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "MANUAL",
+            "drivenDistance": "46000",
+            "mileageByAi": 45980,
+            "vehicleOption": {
+              "color": "흰색",
+              "customColor": "",
+              "list": [
+                {
+                  "code": "OPT001",
+                  "value": "선루프"
+                }
+              ]
+            },
+            "sidoName": "서울",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "exchangeType": "NO",
+            "smartKeyCount": "TWO",
+            "panelScratchCount": "NONE",
+            "wheelScratchCount": "NONE",
+            "badTireStatusType": "NONE"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "[data-enlog-dt-eventname=\"계기판설명\"]"
+        }
+      ]
+    },
+    {
+      "id": "color-saved",
+      "title": "토스트 · 색상 저장되었어요",
+      "when": "색상 버튼을 눌러 저장에 성공했을 때 (세부 색상 입력란이 나타남)",
+      "mocks": {
+        "PUT /estimate/inquiry/temporary": {
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "mock": {
+            "GET /estimate/inquiry/temporary/*": {
+              "body": {
+                "temporaryId": "T1",
+                "estimateId": 1,
+                "estimateCarInfo": {
+                  "plateNumber": "12가3456"
+                },
+                "estimateProcessType": "MANUAL",
+                "vehicleOption": {
+                  "color": "검정색",
+                  "customColor": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "click": "#btn_BLACK"
+        }
+      ]
+    },
+    {
+      "id": "color-detail",
+      "title": "색상 · 세부 색상 입력됨",
+      "when": "색상(흰색)과 세부 색상(펄 화이트)이 함께 저장돼 있을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "MANUAL",
+            "drivenDistance": "46000",
+            "mileageByAi": 45980,
+            "vehicleOption": {
+              "color": "흰색",
+              "customColor": "펄 화이트",
+              "list": [
+                {
+                  "code": "OPT001",
+                  "value": "선루프"
+                }
+              ]
+            },
+            "sidoName": "서울",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "exchangeType": "NO",
+            "smartKeyCount": "TWO",
+            "panelScratchCount": "NONE",
+            "wheelScratchCount": "NONE",
+            "badTireStatusType": "NONE"
+          }
+        }
+      }
+    },
+    {
+      "id": "color-direct",
+      "note": "눌러도 화면에는 변화가 없습니다(입력란 미노출, 버튼 선택 표시 없음). 세부 색상 입력란은 색상 버튼을 고른 뒤에만 나타납니다.",
+      "title": "색상 · 직접입력 누름",
+      "when": "저장된 색상이 없는 상태에서 직접입력 버튼을 눌렀을 때",
+      "steps": [
+        {
+          "click": "#btn_direct_input"
+        }
+      ]
+    },
+    {
+      "id": "color-custom-only",
+      "title": "색상 · 세부 색상만 저장됨",
+      "when": "색상 버튼 값 없이 세부 색상(펄 화이트)만 저장돼 있을 때",
+      "note": "직접입력 버튼이 선택 표시되지만 세부 색상 입력란은 보이지 않습니다.",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "MANUAL",
+            "drivenDistance": "46000",
+            "mileageByAi": 45980,
+            "vehicleOption": {
+              "color": "",
+              "customColor": "펄 화이트",
+              "list": [
+                {
+                  "code": "OPT001",
+                  "value": "선루프"
+                }
+              ]
+            },
+            "sidoName": "서울",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "exchangeType": "NO",
+            "smartKeyCount": "TWO",
+            "panelScratchCount": "NONE",
+            "wheelScratchCount": "NONE",
+            "badTireStatusType": "NONE"
+          }
+        }
+      },
+      "steps": [
+        {
+          "scroll": "#btn_direct_input"
+        }
+      ]
+    },
+    {
+      "id": "status-partial",
+      "title": "차량 상태 · 직접 입력 일부 (50%)",
+      "when": "차량 상태 4개 항목 중 2개만 저장돼 있고 사고 이력이 교환/판금 있음일 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "MANUAL",
+            "drivenDistance": "46000",
+            "mileageByAi": 45980,
+            "vehicleOption": {
+              "color": "흰색",
+              "customColor": "",
+              "list": [
+                {
+                  "code": "OPT001",
+                  "value": "선루프"
+                }
+              ]
+            },
+            "sidoName": "서울",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "exchangeType": "YES",
+            "smartKeyCount": "TWO",
+            "panelScratchCount": "NONE",
+            "wheelScratchCount": null,
+            "badTireStatusType": null
+          }
+        }
+      }
+    },
+    {
+      "id": "status-unknown",
+      "title": "차량 상태 · 잘 모르겠어요",
+      "when": "차량 상태를 잘 모르겠어요(최고가/무감가 견적)로 골랐고 사고 이력도 잘 모르겠어요일 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "HIGHEST_PRICE",
+            "drivenDistance": "46000",
+            "mileageByAi": 45980,
+            "vehicleOption": {
+              "color": "흰색",
+              "customColor": "",
+              "list": [
+                {
+                  "code": "OPT001",
+                  "value": "선루프"
+                }
+              ]
+            },
+            "sidoName": "서울",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "exchangeType": "UNKNOWN",
+            "smartKeyCount": "TWO",
+            "panelScratchCount": "NONE",
+            "wheelScratchCount": "NONE",
+            "badTireStatusType": "NONE"
+          }
+        }
+      }
+    },
+    {
+      "id": "ready",
+      "title": "판매 준비하기에서 진입",
+      "when": "판매 준비하기 화면에서 들어왔을 때 (from=ready, 버튼이 등록 완료)",
+      "query": {
+        "from": "ready"
+      },
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "MANUAL",
+            "drivenDistance": "46000",
+            "mileageByAi": null,
+            "vehicleOption": {
+              "color": "흰색",
+              "customColor": "",
+              "list": [
+                {
+                  "code": "OPT001",
+                  "value": "선루프"
+                }
+              ]
+            },
+            "sidoName": "서울",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "exchangeType": "NO",
+            "smartKeyCount": "TWO",
+            "panelScratchCount": "NONE",
+            "wheelScratchCount": "NONE",
+            "badTireStatusType": "NONE"
+          }
+        }
+      }
+    },
+    {
+      "id": "back-modal",
+      "title": "모달 · 이전 단계로 이동하시겠어요?",
+      "when": "헤더의 뒤로가기를 눌렀을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "MANUAL",
+            "drivenDistance": "46000",
+            "mileageByAi": 45980,
+            "vehicleOption": {
+              "color": "흰색",
+              "customColor": "",
+              "list": [
+                {
+                  "code": "OPT001",
+                  "value": "선루프"
+                }
+              ]
+            },
+            "sidoName": "서울",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "exchangeType": "NO",
+            "smartKeyCount": "TWO",
+            "panelScratchCount": "NONE",
+            "wheelScratchCount": "NONE",
+            "badTireStatusType": "NONE"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "header button"
+        }
+      ]
+    },
+    {
+      "id": "save-fail",
+      "note": "실패 얼럿과 함께 \"검정색 저장되었어요.\" 토스트도 뜹니다.",
+      "title": "얼럿 · 저장 실패",
+      "when": "색상을 눌렀는데 저장 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "body": {
+            "temporaryId": "T1",
+            "estimateId": 1,
+            "estimateCarInfo": {
+              "plateNumber": "12가3456"
+            },
+            "estimateProcessType": "MANUAL",
+            "drivenDistance": "46000",
+            "mileageByAi": 45980,
+            "vehicleOption": {
+              "color": "흰색",
+              "customColor": "",
+              "list": [
+                {
+                  "code": "OPT001",
+                  "value": "선루프"
+                }
+              ]
+            },
+            "sidoName": "서울",
+            "sigunguName": "강남구",
+            "sidoCode": "SD001",
+            "sigunguCode": "SG001",
+            "exchangeType": "NO",
+            "smartKeyCount": "TWO",
+            "panelScratchCount": "NONE",
+            "wheelScratchCount": "NONE",
+            "badTireStatusType": "NONE"
+          }
+        },
+        "PUT /estimate/inquiry/temporary": {
+          "status": 500
+        }
+      },
+      "steps": [
+        {
+          "click": "#btn_BLACK"
+        }
+      ]
+    },
+    {
+      "id": "link-account",
+      "title": "확인창 · 현재 로그인 계정에 연결하기",
+      "when": "비회원으로 신청한 건에 로그인한 상태로 들어왔을 때",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "already-applied",
+      "title": "얼럿 · 이미 신청 완료",
+      "when": "신청이 끝난 건으로 재진입했을 때 (신청 퍼널 공통)",
+      "mocks": {
+        "GET /estimate/*/registration-possibility": {
+          "body": false
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "회원 신청건 여부 조회 또는 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

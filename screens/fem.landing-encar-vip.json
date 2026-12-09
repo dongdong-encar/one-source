@@ -1,0 +1,60 @@
+{
+	"service": "fem",
+	"route": "/landing/encar-vip",
+	"source": "services/fem/src/pages/landing/EncarVipPage/index.js",
+	"title": "엔카 VIP 초이스 (추천 차량 3대)",
+	"query": { "pcId": "mock-pcid" },
+	"mocks": {
+		"GET /legacy/view/vip/recommend/beta": {
+			"body": [
+				{
+					"carId": 10000001,
+					"vehicleNo": "12가3456",
+					"copyWriting": "무사고 1인 신조, 관리 상태가 좋은 차량",
+					"keyPoint": "정기 점검 이력이 꼼꼼하게 남아 있는 차량입니다.",
+					"thumbnail": { "path": "/mock/car-1.jpg" },
+					"advertisement": { "carId": 10000001, "price": 2450, "trust": ["Warranty"], "hotMarkTag": ["무사고", "1인소유"] },
+					"category": { "manufacturerName": "현대", "modelName": "그랜저 IG", "gradeName": "2.4 프리미엄", "yearMonth": "201905", "formYear": "2019" },
+					"spec": { "mileage": 52000 }
+				},
+				{
+					"carId": 10000002,
+					"vehicleNo": "34나5678",
+					"copyWriting": "주행거리가 짧은 패밀리 SUV",
+					"keyPoint": "실내 상태가 깨끗하고 옵션이 풍부합니다.",
+					"thumbnail": { "path": "/mock/car-2.jpg" },
+					"advertisement": { "carId": 10000002, "price": 2980, "trust": [], "hotMarkTag": ["저주행"] },
+					"category": { "manufacturerName": "기아", "modelName": "쏘렌토 MQ4", "gradeName": "2.2 디젤 프레스티지", "yearMonth": "202103", "formYear": "2021" },
+					"spec": { "mileage": 31000 }
+				},
+				{
+					"carId": 10000003,
+					"vehicleNo": "56다7890",
+					"copyWriting": "합리적인 가격의 첫 차 추천",
+					"keyPoint": "연비가 좋아 출퇴근용으로 알맞습니다.",
+					"thumbnail": { "path": "/mock/car-3.jpg" },
+					"advertisement": { "carId": 10000003, "price": 1350, "trust": ["Warranty"], "hotMarkTag": [] },
+					"category": { "manufacturerName": "현대", "modelName": "아반떼 AD", "gradeName": "1.6 스마트", "yearMonth": "201807", "formYear": "2019" },
+					"spec": { "mileage": 68000 }
+				}
+			]
+		},
+		"IMAGE /mock/car-1.jpg": { "label": "추천 차량 1" },
+		"IMAGE /mock/car-2.jpg": { "label": "추천 차량 2" },
+		"IMAGE /mock/car-3.jpg": { "label": "추천 차량 3" }
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "VIP 초이스 추천 차량 목록",
+			"when": "VIP 초이스 안내(문자·푸시 링크, pcId 포함)로 들어왔을 때. 엔카가 고른 추천 차량 3대가 보인다",
+			"note": "GET /legacy/view/vip/recommend/beta?pcId= (services/fem/src/api/api-gateway/legacy-user.js:75, 응답 타입 없음). 읽는 필드는 components/landing/EncarVip/EncarVip.js:29-84 기준(advertisement.hotMarkTag/price/trust/carId, category, thumbnail.path, copyWriting, spec.mileage, vehicleNo, keyPoint). trust에 Warranty가 있으면 \"진단\" 표시. 값의 형식(trust 배열 등)은 사용처로 추정."
+		},
+		{
+			"id": "third",
+			"title": "아래로 내렸을 때 · 추천 3",
+			"when": "목록을 내려 세 번째 추천 차량의 키포인트와 \"자세히 보기\" 버튼을 보는 상태",
+			"steps": [{ "scroll": "text=56다7890" }, { "wait": 500 }]
+		}
+	]
+}

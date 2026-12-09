@@ -1,0 +1,14 @@
+{
+  "service": "fem",
+  "route": "/cars/report/diagnosis-range/grade",
+  "source": "services/fem/src/pages/cars/diagnosisCompensate/CompensateGradePage.js",
+  "title": "등급 보상 범위",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "등급 보상 범위 안내",
+      "when": "보상 범위 안내에서 등급 보상 범위 옆의 범위보기를 눌렀을 때"
+    }
+  ]
+}

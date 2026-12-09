@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/policy/marketing",
+  "source": "services/fem/src/pages/policy/MarketingPage.js",
+  "title": "약관·정책 · 마케팅 정보 수신 및 활용 동의 (선택)",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "회원가입·회원정보 수정 등에서 마케팅 동의 약관 보기를 눌러 연 상태",
+      "note": "API 호출이 없는 고정 문구 화면(statics/policy/TermsComm 의 MarketingTerms). 버전 선택과 상단 탭이 없다."
+    }
+  ]
+}

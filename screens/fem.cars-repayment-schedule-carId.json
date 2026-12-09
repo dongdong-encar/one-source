@@ -1,0 +1,322 @@
+{
+  "service": "fem",
+  "route": "/cars/repayment-schedule/[carId]",
+  "entry": "/cars/repayment-schedule/10000001",
+  "source": "services/fem/src/pages/cars/RepaymentSchedulePage.js",
+  "title": "상환 스케줄표",
+  "now": "2026-12-04T10:00:00+09:00",
+  "mocks": {
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "OPERATING_LEASE",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [],
+          "tuning": []
+        },
+        "photos": [],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    },
+    "GET /legacy/usedcar/lease/car/succession": {
+      "body": [
+        {
+          "carId": 10000001,
+          "companyNo": 1,
+          "company": {
+            "companyNm": "가나캐피탈"
+          },
+          "acquisitionCost": 500,
+          "monthLeaseFee": 65,
+          "leaseTermFrom": "20241101",
+          "leaseTermTo": "20281031",
+          "depositAmt": 300,
+          "residualValue": 1200,
+          "principalAmt": 2600,
+          "leaseResidualMonthCount": 23,
+          "totalLeaseMonthCount": 48,
+          "succession": 0,
+          "partnershipAdvertisementFlag": false,
+          "consultationAvailableFlag": false,
+          "image": {
+            "imagefullPath": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='720' height='960'><rect width='100%' height='100%' fill='%23dfe5ec'/><text x='50%' y='50%' font-size='40' fill='%23556' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif'>상환 스케줄표</text></svg>"
+          }
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "리스 매물 상환 스케줄표",
+      "when": "리스 승계 매물의 차량상세에서 상환 스케줄표 보기를 눌렀을 때 (판매자가 올린 스케줄표 이미지 한 장)"
+    },
+    {
+      "id": "rent",
+      "title": "장기렌트 매물 상환 스케줄표",
+      "when": "장기렌트 매물에서 상환 스케줄표를 열었을 때",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "vehicleType": "CAR",
+            "vehicleNo": "12가3456",
+            "category": {
+              "domestic": true,
+              "importType": null,
+              "originPrice": 3112,
+              "warranty": null,
+              "manufacturerCd": "001",
+              "manufacturerName": "현대",
+              "manufacturerEnglishName": "Hyundai",
+              "modelGroupCd": "004",
+              "modelGroupName": "그랜저",
+              "modelGroupEnglishName": "Grandeur",
+              "modelCd": "106",
+              "modelName": "그랜저 IG",
+              "gradeCd": "001",
+              "gradeName": "가솔린 2.4",
+              "gradeDetailCd": "001",
+              "gradeDetailName": "프리미엄",
+              "formYear": "2019",
+              "yearMonth": "201810"
+            },
+            "spec": {
+              "mileage": 68000,
+              "fuelCd": "001",
+              "fuelName": "가솔린",
+              "transmissionName": "오토",
+              "colorName": "흰색",
+              "bodyName": "대형차",
+              "tradeType": null,
+              "tradeOwnerType": null,
+              "tradeCompanyName": null
+            },
+            "advertisement": {
+              "status": "ADVERTISE",
+              "salesStatus": null,
+              "advertisementType": "RENT_CAR",
+              "price": 1850,
+              "oneLineText": null,
+              "trust": [],
+              "hotMark": [],
+              "encarCheck": false,
+              "directInspected": false,
+              "deemedExtendWarranty": false,
+              "verification": {
+                "reportExists": false,
+                "reportVersion": null
+              },
+              "innerPanorama": {
+                "available": false,
+                "thumbnail": null,
+                "photos": []
+              },
+              "underBodyPhotos": []
+            },
+            "contact": {
+              "userId": "dealer01",
+              "userType": "DEALER",
+              "contactType": null,
+              "no": "050-0000-0000",
+              "address": "경기 수원시 권선구 000",
+              "isVerifyOwner": false
+            },
+            "manage": {
+              "dummy": false,
+              "dummyVehicleId": null,
+              "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+            },
+            "condition": {
+              "accident": {
+                "recordView": false,
+                "resumeView": false
+              },
+              "inspection": {
+                "formats": []
+              }
+            },
+            "options": {
+              "standard": [
+                "010",
+                "032",
+                "058",
+                "022",
+                "034",
+                "085"
+              ],
+              "choice": [],
+              "tuning": []
+            },
+            "photos": [],
+            "partnership": {
+              "brand": false,
+              "certifiedBrand": null,
+              "rent": null,
+              "lease": null,
+              "testdrive": null,
+              "dealer": {
+                "visitReservation": false,
+                "firm": {
+                  "diag2Partnered": false,
+                  "meetgoCenters": []
+                }
+              }
+            },
+            "view": {
+              "encarDiagnosis": null,
+              "encarMeetGo": null
+            }
+          }
+        },
+        "GET /legacy/usedcar/rent/cars/*": {
+          "body": {
+            "carId": 10000001,
+            "company": {
+              "name": "가나렌터카",
+              "use": false
+            },
+            "advancePrice": 500,
+            "depositPrice": 500,
+            "monthlyAmount": {
+              "advances": [
+                {
+                  "amount": 45,
+                  "month": 36
+                },
+                {
+                  "amount": 42,
+                  "month": 48
+                }
+              ],
+              "deposits": [
+                {
+                  "amount": 55,
+                  "month": 36
+                },
+                {
+                  "amount": 52,
+                  "month": 48
+                }
+              ],
+              "residuals": [
+                {
+                  "amount": 1300,
+                  "month": 36
+                },
+                {
+                  "amount": 1100,
+                  "month": 48
+                }
+              ]
+            },
+            "image": {
+              "imagefullPath": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='720' height='960'><rect width='100%' height='100%' fill='%23dfe5ec'/><text x='50%' y='50%' font-size='40' fill='%23556' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif'>상환 스케줄표</text></svg>"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

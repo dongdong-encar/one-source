@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/landing/show-room/pohang",
+  "source": "services/fem/src/pages/landing/ShowRoomPage/PohangShowRoomPage/index.js",
+  "title": "엔카 포항점 쇼룸 안내",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "쇼룸 안내",
+      "when": "검색 리스트의 포항 쇼룸 팝업 등에서 들어와 포항점 쇼룸 소개·전화 예약·찾아오시는 길을 보는 화면",
+      "note": "정적 화면(statics/landing/ShowRoom/PohangShowRoom/PohangShowRoomStatic.js), API 호출 없음. 지도는 카카오 지도(components/common/KakaoMap)라 외부 스크립트 차단으로 빈 칸으로 찍힘."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "service": "fem",
+  "route": "/escrow/cash-pay/[encryptApplicationId]/request",
+  "entry": "/escrow/cash-pay/mockEncId/request",
+  "source": "services/fem/src/pages/escrow/cashpay/EscrowCashPayRequestPage.js",
+  "title": "홈서비스 방문픽업 결제 · 입금 방법 선택",
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {
+    "GET /escrow/applications/*/payment/cash/possibility": {
+      "body": {}
+    },
+    "GET /escrow/v1/applications/*": {
+      "body": {
+        "id": 3001,
+        "car": {
+          "carId": 10000001,
+          "plate": "12가3456"
+        },
+        "applicant": {
+          "userId": "mockuser",
+          "name": "홍길동",
+          "phone": "01000000000",
+          "email": "mock@example.com"
+        },
+        "estimate": {
+          "carPrice": 18500000,
+          "userFee": 92500,
+          "transferCost": 1200000,
+          "sellingCost": 330000,
+          "transferAgencyFee": 0,
+          "extendedWarrantyCost": 0
+        },
+        "extendedWarranty": {
+          "type": "A",
+          "code": "E01"
+        },
+        "payment": {
+          "paymentV2": {
+            "orderId": null,
+            "transactionId": null
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "입금 방법 고르기 전",
+      "when": "구매 방법 안내에서 '구매 신청'을 누른 직후. 결제 필요 금액과 '한 번에/나눠서 입금' 선택지가 보이고 다음 버튼은 꺼져 있다"
+    },
+    {
+      "id": "split-selected",
+      "title": "'나눠서 입금할게요'를 골랐을 때",
+      "when": "입금 방법으로 나눠서 입금을 골라 다음 버튼이 켜진 상태",
+      "steps": [
+        {
+          "click": "button:has-text(\"나눠서 입금할게요\")"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "already-created",
+      "title": "모달 · 이미 계좌가 생성됨",
+      "when": "같은 창에서 이미 입금 계좌를 만든 뒤 다시 이 화면에 왔을 때. 다시 접속하라는 안내가 뜬다",
+      "session": {
+        "escrow_cash_pay": "\"created\""
+      }
+    }
+  ],
+  "note": "components/escrow/cashpay/CashPayRequest/CashPayRequest.js. 결제 필요 금액 = estimate의 transferCost+sellingCost+transferAgencyFee+userFee+carPrice (hook/escrow/useCashPay.js). 이미 생성 모달은 sessionStorage escrow_cash_pay === 'created'(constants/escrow.js:40, 계좌 생성 성공 시 저장). 가짜 응답은 구매 방법 안내 화면과 같음."
+}

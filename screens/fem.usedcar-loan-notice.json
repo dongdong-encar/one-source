@@ -1,0 +1,289 @@
+{
+  "service": "fem",
+  "route": "/usedcar-loan/notice",
+  "entry": "/usedcar-loan/notice?carId=10000001",
+  "source": "services/fem/src/pages/usedCarLoan/UsedCarLoanNoticePage.js",
+  "title": "중고차론 안내 (엔카금융 게이트웨이)",
+  "now": "2026-12-07T11:00:00+09:00",
+  "mocks": {
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [
+            "Warranty"
+          ],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [],
+          "tuning": []
+        },
+        "photos": [],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    },
+    "GET /recommender/vehicles/subventions": {
+      "body": {
+        "subventionVehicles": []
+      }
+    },
+    "GET /home-service/holiday": {
+      "body": []
+    },
+    "GET /encar-pay/financials": {
+      "body": [
+        {
+          "inflowType": "MOBILE_ENCAR_PAY_FAST",
+          "financialCompany": "HYUNDAICAPITAL"
+        },
+        {
+          "inflowType": "MOBILE_ENCAR_PAY",
+          "financialCompany": "HYUNDAICAPITAL"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "엔카진단 차량에서 들어왔을 때 (대출 방법 3가지)",
+      "when": "차량상세에서 대출 안내로 들어왔고, 엔카진단 차량이라 다이렉트 대출·금리 비교·상담 신청 세 가지가 보인다",
+      "note": "carId 쿼리로 진입(UsedCarLoanNoticePage.js). statics/usedcarLoan/UsedCarNoticeStatic.js 가 4개 API를 동시에 부른다: GET /v1/readside/vehicle/{carId}(useCars.getBaseInfo, 차량 본문은 fem.cars-detail.json 것을 재사용), GET /recommender/vehicles/subventions(data.subventionVehicles[0], 링크 쿼리에만 영향), GET /home-service/holiday(ResponseHomeServiceHoliday = {holiday}[], packages/api/src/common/api-gateway/api-biz-homeservice.ts:222), GET /encar-pay/financials(배열의 inflowType 이 MOBILE_ENCAR_PAY_FAST 면 다이렉트 카드). 문구는 AB_TEST_DATA.C 고정. useUsedCarNotice.js: 화물차가 아니고(또는 믿고) 리스/렌트가 아니며 advertisement.trust 에 Warranty 가 있으면 isEnableEncarpayLimitCheck. 평일 11시로 고정."
+    },
+    {
+      "id": "normal-car",
+      "title": "일반 차량에서 들어왔을 때 (대출 방법 2가지)",
+      "when": "엔카진단이 아닌 일반 차량이라 다이렉트 대출 카드 없이 금리 비교·상담 신청만 보인다",
+      "note": "advertisement.trust 빈 배열 → isEnableEncarpayLimitCheck=false (hook/usedCar/useUsedCarNotice.js).",
+      "mocks": {
+        "GET /v1/readside/vehicle/*": {
+          "body": {
+            "vehicleId": 10000001,
+            "vehicleType": "CAR",
+            "vehicleNo": "12가3456",
+            "category": {
+              "domestic": true,
+              "importType": null,
+              "originPrice": 3112,
+              "warranty": null,
+              "manufacturerCd": "001",
+              "manufacturerName": "현대",
+              "manufacturerEnglishName": "Hyundai",
+              "modelGroupCd": "004",
+              "modelGroupName": "그랜저",
+              "modelGroupEnglishName": "Grandeur",
+              "modelCd": "106",
+              "modelName": "그랜저 IG",
+              "gradeCd": "001",
+              "gradeName": "가솔린 2.4",
+              "gradeDetailCd": "001",
+              "gradeDetailName": "프리미엄",
+              "formYear": "2019",
+              "yearMonth": "201810"
+            },
+            "spec": {
+              "mileage": 68000,
+              "fuelCd": "001",
+              "fuelName": "가솔린",
+              "transmissionName": "오토",
+              "colorName": "흰색",
+              "bodyName": "대형차",
+              "tradeType": null,
+              "tradeOwnerType": null,
+              "tradeCompanyName": null
+            },
+            "advertisement": {
+              "status": "ADVERTISE",
+              "salesStatus": null,
+              "advertisementType": "NORMAL",
+              "price": 1850,
+              "oneLineText": null,
+              "trust": [],
+              "hotMark": [],
+              "encarCheck": false,
+              "directInspected": false,
+              "deemedExtendWarranty": false,
+              "verification": {
+                "reportExists": false,
+                "reportVersion": null
+              },
+              "innerPanorama": {
+                "available": false,
+                "thumbnail": null,
+                "photos": []
+              },
+              "underBodyPhotos": []
+            },
+            "contact": {
+              "userId": "dealer01",
+              "userType": "DEALER",
+              "contactType": null,
+              "no": "050-0000-0000",
+              "address": "경기 수원시 권선구 000",
+              "isVerifyOwner": false
+            },
+            "manage": {
+              "dummy": false,
+              "dummyVehicleId": null,
+              "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+            },
+            "condition": {
+              "accident": {
+                "recordView": false,
+                "resumeView": false
+              },
+              "inspection": {
+                "formats": []
+              }
+            },
+            "options": {
+              "standard": [
+                "010",
+                "032",
+                "058",
+                "022",
+                "034",
+                "085"
+              ],
+              "choice": [],
+              "tuning": []
+            },
+            "photos": [],
+            "partnership": {
+              "brand": false,
+              "certifiedBrand": null,
+              "rent": null,
+              "lease": null,
+              "testdrive": null,
+              "dealer": {
+                "visitReservation": false,
+                "firm": {
+                  "diag2Partnered": false,
+                  "meetgoCenters": []
+                }
+              }
+            },
+            "view": {
+              "encarDiagnosis": null,
+              "encarMeetGo": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "after-hours-modal",
+      "title": "영업시간 외 상담 신청 안내 모달",
+      "when": "엔카진단 차량에서 주말·공휴일이나 평일 09:30~18:30 밖에 '상담 신청하기'를 누르면 상담 연결 불가 안내가 뜬다",
+      "note": "UsedCarNoticeStatic.js goToHandler: isEnableEncarpayLimitCheck && (휴일 || 주말 || 영업시간 외)면 Modal.Declare. now 를 토요일(2026-12-05)로 고정.",
+      "now": "2026-12-05T11:00:00+09:00",
+      "steps": [
+        {
+          "click": "button[data-name=consulting]"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

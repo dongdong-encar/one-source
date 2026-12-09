@@ -1,0 +1,41 @@
+{
+	"service": "fem",
+	"route": "/escrow/contract/complete",
+	"source": "services/fem/src/pages/escrow/contract/ContractCompletePage.js",
+	"title": "안전거래 전자계약 · 계약완료",
+	"query": {
+		"key": "mock-contract-key",
+		"dkey": "mock-document-key",
+		"targetType": "MAIN_APPLICANT_NOMINEE",
+		"targetComplete": ""
+	},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "계약서 작성이 완료됐을 때",
+			"when": "계약내용 미리보기에서 서명 후 '작성완료'를 눌러 계약서가 접수된 직후(단독 명의)",
+			"note": "API 없음. 미리보기 화면이 저장 성공 후 window.location.href로 이 주소를 새로 연다(containers/escrow/contract/PreviewContainer.js:127). 단독 명의면 targetComplete가 빈 값이다. targetComplete 쿼리가 아예 없으면 toUpperCase에서 오류가 나므로(pages/escrow/contract/ContractCompletePage.js:19) 빈 값으로 넣었다."
+		},
+		{
+			"id": "main",
+			"title": "공동명의 대표명의자 작성완료",
+			"group": "상태",
+			"when": "공동명의 계약에서 대표 명의자(명의1)가 작성을 마쳤을 때",
+			"query": {
+				"targetComplete": "main"
+			},
+			"note": "공동명의이고 targetType이 MAIN_APPLICANT_NOMINEE면 targetComplete=main(PreviewContainer.js:123). 제목이 '작성완료'로 바뀐다(ContractCompletePage.js:21)."
+		},
+		{
+			"id": "fail",
+			"title": "계약서 생성 실패",
+			"group": "오류·얼럿",
+			"when": "'작성완료'를 눌렀는데 최종 계약서 저장이 실패했을 때",
+			"query": {
+				"targetComplete": "fail"
+			},
+			"note": "저장 API(POST /escrow/contracts/form)가 실패하면 targetComplete=fail로 넘어온다(PreviewContainer.js:131). 제목과 안내 문구가 실패용으로 바뀐다(ContractCompletePage.js:40)."
+		}
+	]
+}

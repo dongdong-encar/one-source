@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/policy/privacy-option",
+  "source": "services/fem/src/pages/policy/PrivacyOptionPage.js",
+  "title": "약관·정책 · 개인정보 수집 및 동의(선택)",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "약관 본문",
+      "when": "회원가입 등에서 '개인정보 수집 및 동의(선택)' 약관 본문을 연 상태",
+      "note": "statics/policy/TermsComm의 PrivacyOptionTerms 고정 문구. API 호출 없음."
+    }
+  ]
+}

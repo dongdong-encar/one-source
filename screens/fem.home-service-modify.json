@@ -1,0 +1,94 @@
+{
+  "service": "fem",
+  "route": "/home-service/modify",
+  "entry": "/home-service/modify/10000001",
+  "source": "services/fem/src/pages/hs/HomeserviceModifyPage.js",
+  "title": "홈서비스 재신청 · 신청 정보 수정",
+  "query": {
+    "carId": "10000001"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "session": {
+    "persist:homeservice.reapply": "{\"param\":\"\\\"U2FsdGVkX198iIidSMu18J1Y9IhX52u39KmJKe4a5W6zSiLXr9t1KB7+FiMQ7BGcOIDTGJEelorZROwB/Sgr1h7OslYK2Ykt4Ur7hPrsd3zFxfbeJvl3YW67A+RmMLbVOM4tC8wh4bJNsweklRQ2pQ3y/ksPwhWH7wp73rBbbTsmsDGI0nrWt16k5qCEEsFAqwnuGDrtvd3IBzr33qZMjW3g7zc9Jc64PFgQ0xvU/6nDT9C7/zG2bxvS0DomFph4mc8FmjDV1g6h+N4IX/3g86XUpE3wwbNhY+qJFLkdnfYRNrOCLiS1LeQe01U0i7bcxpL92Hl6qe6hcv2fFxUI+WXrpeF2b8vcn0CWD2Idl8FxkhV7/3kuXq8U8mwxc1vpCtxVB1OX018FFsP5XICjEGjLrV4+hpG8uGP2zLZs2XSmN/h8kRpU/IdrnTf1v/aanSNfokdILRBXMOEuE05Hvmerg5fyJrqbYF1bF52EiA+FQSxI1EUsQTfl79sR2uMT3E+TrHCuk8bmHgexE2zaDUti+5ROmMzs0ZyZNep57ZJZ5mb3bre5y65ekQTJYJ4PNdZlJbnnJ84QUyzOYsaHjVV3SWYY7h4aBm2LFmUdi0uCa3r+UD7RugiJnWCugz1vJyxW/WWpskOdls5EhXz88TiC9oON/xJJxgmqLa2NbZHa3bZFJ4rcf/KlTKtG8GZd8chvLQ0zhn9OdzAPUj81BbTh0mRPy3G4JYnvl9Pa7Zd58DmjzK5sYAIvNGrpYnjOQzrgqikAZ7EWQkBXZcIbFdcMEomy4dGpthrbP61wClvS+smLJlSGAaWOCH0tuVc60fNEmJGl4n9IXp4BjDjrohz/ioVIMNf4gD4jUq4cIB6sbHFFQe6KCCkHpD+B3vQvBQJJzKWY9pEyRkXy9U3VahEhkKBzRYu6RgxjR2U1LpuCw9Tmj1q9jXhUizSZYL3V7iMkL/zJmsKtevO76lvQpbLx86NER2VxN5c6JXp7/7x1vVgvsAp91FDLRC4DasOm98+v19WNe196rMJMImn39na9Qp3zuyg2gWmjcOllfwxG63g/LCt3FJvBTp75UdVOA8dHGDNexrwtYDo7pTto5+qB2AU9AQ1qZzqRgnLlC3gOroNWYwDtphRhRg1ti2pVsdvt6vLJQuqFQmLYaupUoGgmaPd/e6m5pw1lVf+GTDDYi8jsVY+LbJfO0nCmmt9aiZAHIrV3mjF/II8mjKjfqFRVThB1ot8J1F6Rn7aGNGN1APwYR80pRa7msEx3YOzx+gABD9oYbjc3Dy2ALh0ZKC0Mv5KQKbFLER/CXaA611xj3pYQvfJyi0mfs+I+H+FAZ4Cg/js0As8clEtxX3tFYbM0fKMh4ISBq21AvTtaoKnA+PVGvk9E71lb6Q/aaCs/YT+ARcvtHjs0W6BTmxmgdoMmotf+yfHCoTfaS87OB8/l7Z1Ff93SyurUh596UfnLry0dQisDarEa35bKClfOze4cE/tEsmcY0mmbC4erXfddKvs7XhnePabekETbiGrX9TiB6RSXrAfgoo/vSTK5qb59c4ATOhfIiDtR7oWC/hs8JERpZ2EJB5MfEt63jc9fG1AVizKwaqHhzG0VR6stcrLPQLROe/+RUQ7/NW6WrSmTMiz7WaEHE1PvmyhSCSP1inL1OPCKKaRn8OYD/lGG+Z3Bq41nrI94CBZlNXOD5RA2x3cdPTBtI3/R17cGCbsuNyWhS297FF6F/pZxuGQK8w==\\\"\",\"reapplyInfo\":\"\\\"U2FsdGVkX1+IQeGUfDjBwsUZqsmrvPeqioZAagxi3sxsFklvIW30/OAd/WY5DN8HX9aR4VMy6yj8pM6Q7k3c1Q==\\\"\",\"_persist\":\"\\\"U2FsdGVkX1/WcmtoJHnEuIc0dj9KCA4NoZT3kMi0oU3amRlz9ELGdQtdJrHBi5BWFDY7qN9qTcFDCBW0CB653A==\\\"\"}"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "이전 신청 정보가 채워진 수정 화면",
+      "when": "취소했던 홈서비스를 다시 신청하는 화면에서 '수정'을 눌러 신청자·명의자 정보를 고치러 들어온 직후. 아직 고친 것이 없어 '수정 완료'는 비활성",
+      "note": "진입: 재신청 화면(containers/hs/ReapplyContainer.js:424-427 handleGoModify)이 /home-service/modify/{carId}?{같은 쿼리}로 push한다(라우트는 /home-service/modify 접두 일치, pages/hs/HomeservicePage.js). 화면은 API 없이 재신청 화면이 store에 채운 신청 정보(store/modules/homeservice/reapply.js param: applicant, nominees)를 그대로 보여 준다. 이 store는 redux-persist로 sessionStorage에 암호화 저장되므로(libs/encryptPersistReducer.js, 비밀키=저장 키 이름) 'persist:homeservice.reapply'에 param·reapplyInfo를 같은 방식으로 암호화해 넣었다(재신청 화면 정의가 아직 없어 클릭 진입 대신 저장 값 사용). 주소 필드 의미는 components/hs/reapply/InfoApplicant/InfoApplicant.js handleSubmitAddress(zipCd=우편번호, addressDetail=도로명 주소, detail=상세 주소). 로그인 쿠키·GET /site·GET /user/v2/me/details는 fem.encar-pay-reapply-limit.json과 같다(Layout checkAuth isPassAuth, IsAvailableToApplyProvider 세션 확인)."
+    },
+    {
+      "id": "leave-confirm",
+      "title": "확인창 · 수정한 내용 저장할까요?",
+      "when": "상세 주소를 고친 뒤 저장하지 않고 왼쪽 위 이전 버튼을 누른 경우",
+      "steps": [
+        {
+          "fill": [
+            "input[name=\"shippingDetail\"]",
+            "102동 202호"
+          ]
+        },
+        {
+          "click": "button:has-text(\"이전 페이지\")"
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "note": "원래 값과 param이 다르면 ui.isAvailableModify=true(containers/hs/ModifyContainer.js), 이전 버튼에서 확인창(HomeserviceModifyPage.js handleOnPrev, blockLayerOpened)."
+    }
+  ]
+}

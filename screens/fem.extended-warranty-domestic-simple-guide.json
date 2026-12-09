@@ -1,0 +1,37 @@
+{
+  "service": "fem",
+  "route": "/extended-warranty/domestic/simple-guide",
+  "source": "services/fem/src/pages/ew/domestic/DomesticSimpleGuidePage.js",
+  "title": "엔카종합보증 가입방법",
+  "query": { "carid": "10000001", "mnfccd": "001", "mdlcd": "106" },
+  "mocks": {
+    "GET /legacy/usedcar/extend-warrant/possible-car/price/*/*": {
+      "body": { "priceWarrantTypeA": 540000 }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "가입비와 가입방법 안내",
+      "when": "차량상세의 보증 안내(WarrantyGraphInfo)에서 '가입방법'을 눌러 들어왔을 때. 제조사·모델 코드로 가입비를 조회해 보여 준다",
+      "note": "진입 쿼리 carid/mnfccd/mdlcd는 components/cars/WarrantyGraphInfo/WarrantyGraphInfo.js:46. 응답은 DomesticSimpleGuidePage.js:26-27이 읽는 priceWarrantTypeA만 채움(일 가입비 = /180). 가입비 금액은 임의 값"
+    },
+    {
+      "id": "btype",
+      "title": "엔카보증 이용방법 (B형)",
+      "when": "주소에 ewtype=btype가 붙어 '엔카보증 이용방법'으로 열렸을 때. 가입비 영역 없이 이용 절차만 보인다",
+      "query": { "ewtype": "btype", "carid": "10000001" },
+      "note": "ewtype=btype 분기는 DomesticSimpleGuideStatic.js:128. 모노레포 안에는 이 쿼리로 보내는 링크가 없어 외부(레거시) 진입으로 추정. 제조사·모델 코드가 없으면 btype은 얼럿 없이 가입비 조회를 건너뜀(DomesticSimpleGuidePage.js:19-21)"
+    },
+    {
+      "id": "price-fail",
+      "title": "가입비 조회 실패 얼럿",
+      "when": "가입비 조회 API가 실패했을 때 '가입비 정보를 불러오지 못했습니다.' 얼럿이 뜬다",
+      "alert": "show",
+      "mocks": {
+        "GET /legacy/usedcar/extend-warrant/possible-car/price/*/*": { "status": 500, "body": {} }
+      },
+      "note": "DomesticSimpleGuidePage.js:28-31 catch 분기"
+    }
+  ]
+}

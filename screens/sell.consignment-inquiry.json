@@ -1,0 +1,130 @@
+{
+  "service": "sell",
+  "route": "/consignment/inquiry",
+  "source": "services/sell/src/pages/consignment/inquiry/index.tsx",
+  "title": "ENCAR STUDIO 위탁판매 신청 (카카오 알림톡)",
+  "query": {
+    "temporaryId": "CT1"
+  },
+  "now": "2026-12-01T10:00:00+09:00",
+  "mocks": {
+    "POST /ab/v1/tester/bucketing": {
+      "body": {
+        "type": "A"
+      }
+    },
+    "GET /estimate/consignment/inquiry/temporary/*": {
+      "body": {
+        "id": 1,
+        "estimateId": 1,
+        "temporaryId": "CT1",
+        "status": "AVAILABLE",
+        "inquiryAt": "2026-11-30T13:15:00",
+        "expiredAt": "2026-12-07T13:15:00",
+        "consignmentId": null,
+        "createAt": "2026-11-30T13:15:00",
+        "createId": "tester01",
+        "updateAt": "2026-11-30T13:15:00",
+        "updateId": "tester01"
+      }
+    },
+    "GET /estimate/*/remake/origin-history": {
+      "body": []
+    },
+    "GET /estimate/inquiry/*/seller": {
+      "body": {
+        "carNumber": "12가3456"
+      }
+    },
+    "POST /estimate/consignment/inquiry/complete": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "서비스 소개 첫 화면",
+      "when": "견적 진행 고객이 카카오 알림톡 링크로 들어와, 처음 뜨는 얼럿을 닫은 뒤 서비스 소개를 볼 때",
+      "note": "주소의 temporaryId로 GET /estimate/consignment/inquiry/temporary/{id}(ConsignmentInfo), GET /estimate/{estimateId}/remake/origin-history(재견적 이력 배열), GET /estimate/inquiry/{estimateId}/seller(carNumber만 읽음)를 부릅니다(consignment/inquiry/index.tsx:84-98, 응답 타입 packages/api/src/common/api-gateway/api-estimate.ts:1028-1064). 기간 만료 판단이 현재 시각 기준(index.tsx:113)이고 16시 이후는 마감 임박 모달이 떠서 now를 오전 10시로 고정했습니다. 배경 영상(SalesAgentIntro)은 찍는 순간의 프레임이 나와 그림이 매번 조금 다를 수 있습니다(글자는 동일). A/B 테스트(POST /ab/v1/tester/bucketing)는 A형. 첫 렌더 때 주소 쿼리가 아직 비어 있어 '존재하는 않는 거래입니다' 얼럿이 먼저 뜹니다(index.tsx:100-103, router.isReady 확인 전에 alertError 호출). 이 케이스는 그 얼럿의 확인을 누른 뒤 상태입니다. 확인은 카카오 인앱 브라우저 닫기 스킴(utils/kakaoCloser.ts)으로 이동을 시도하므로 카카오톡 안에서는 창이 닫힐 수 있습니다.",
+      "steps": [
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "first-alert",
+      "title": "얼럿 · 존재하지 않는 거래 (첫 진입)",
+      "when": "링크로 들어온 직후, 주소 쿼리를 읽기 전에 '존재하는 않는 거래입니다' 얼럿이 먼저 뜬 상태",
+      "note": "정상 링크로 들어와도 매번 뜨는 얼럿입니다(index.tsx:100-103). 오류로 보이지만 master 코드 그대로의 동작입니다.",
+      "steps": [
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "complete",
+      "title": "신청 완료",
+      "when": "'ENCAR STUDIO 보내기' → '동의하고 내 차 보내기'를 눌러 신청을 마쳤을 때",
+      "note": "신청 API는 POST /estimate/consignment/inquiry/complete. 완료 문구의 차량번호는 seller 조회 응답의 carNumber를 sessionStorage에 넣어 읽습니다(index.tsx:91, Complete/Complete.tsx:17).",
+      "steps": [
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "#studioApplyBtn_A"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "#studioSubmitBtn_A"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "expired",
+      "title": "얼럿 · 신청 기간 만료",
+      "when": "신청 가능 기간(expiredAt)이 지난 뒤 링크로 들어왔을 때",
+      "mocks": {
+        "GET /estimate/consignment/inquiry/temporary/*": {
+          "body": {
+            "id": 1,
+            "estimateId": 1,
+            "temporaryId": "CT1",
+            "status": "EXPIRED",
+            "inquiryAt": "2026-11-20T13:15:00",
+            "expiredAt": "2026-11-27T13:15:00",
+            "consignmentId": null,
+            "createAt": "2026-11-20T13:15:00",
+            "createId": "tester01",
+            "updateAt": "2026-11-27T13:15:00",
+            "updateId": "tester01"
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 800
+        }
+      ],
+      "note": "만료 판단: 현재 시각이 expiredAt 이후이거나 status가 EXPIRED(index.tsx:113). 첫 진입 얼럿 위에 이 얼럿이 덮어씁니다."
+    }
+  ]
+}

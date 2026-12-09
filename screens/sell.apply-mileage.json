@@ -1,0 +1,148 @@
+{
+  "service": "sell",
+  "route": "/apply/mileage",
+  "source": "services/sell/src/pages/apply/mileage/index.tsx",
+  "title": "믿고 신청 · 주행거리 입력",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          },
+          "modelGroup": {
+            "code": "101",
+            "value": "그랜저"
+          },
+          "model": {
+            "code": "1001",
+            "value": "그랜저 IG"
+          },
+          "badge": {
+            "code": "2001",
+            "value": "가솔린 2.4"
+          },
+          "year": "201803"
+        }
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/encar-user/*": {
+      "body": true
+    },
+    "GET /estimate/by-seller/init/inquiry/*/match": {
+      "body": {}
+    },
+    "GET /estimate/vehicle/*/detail": {
+      "body": {
+        "mileage": 45200,
+        "mileageCheckDate": "2026-09-14"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "최근 주행거리가 채워진 상태",
+      "when": "차량 정보 확인 후 주행거리 입력 화면에 처음 들어왔을 때 (이력으로 조회된 최근 주행거리가 미리 입력됨)",
+      "note": "최근 주행거리는 getExternalDataDetailByTemporaryId 응답의 mileage입니다(mileage/index.tsx getPriorMileage). 입력창 초깃값은 임시저장 값 > 사진 인식 값과 최근 주행거리 중 큰 값 순입니다(MileageWrap.tsx initialMileage)."
+    },
+    {
+      "id": "shorter",
+      "title": "얼럿 · 최근 주행거리보다 짧음",
+      "when": "조회된 최근 주행거리보다 짧은 값을 넣고 다음을 눌렀을 때",
+      "steps": [
+        {
+          "fill": [
+            "#mileage",
+            "30000"
+          ]
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "title": "재견적 · 주행거리 재확인",
+      "when": "이미 견적을 받은 건을 재견적하려고 들어왔을 때 (제목이 바뀌고 거래 중단 안내 문구 노출)",
+      "query": {
+        "from": "retry",
+        "uniqueId": "U1"
+      },
+      "mocks": {
+        "GET /estimate/by-seller/*/inquiry/car": {
+          "body": {
+            "drivenDistance": 45200
+          }
+        },
+        "GET /estimate/by-seller/*/re-inquiry": {
+          "body": {
+            "hopePrice": 2400,
+            "previousEstimatePrice": 2350,
+            "seatColorName": "블랙",
+            "sidoCodeName": "서울"
+          }
+        }
+      },
+      "note": "재견적(from=retry)은 기존 신청번호로 getInquiryCar를 불러 drivenDistance를 최근 주행거리로 씁니다(mileage/index.tsx getMileageBySeqnumAndUniqueId)."
+    },
+    {
+      "id": "retry-check-sheet",
+      "title": "바텀시트 · 재견적 내용 확인",
+      "when": "재견적에서 다음을 눌렀을 때 (희망가·타사 견적가·주행거리·거래 지역·내장 시트를 확인하고 재견적 신청 완료)",
+      "query": {
+        "from": "retry",
+        "uniqueId": "U1"
+      },
+      "mocks": {
+        "GET /estimate/by-seller/*/inquiry/car": {
+          "body": {
+            "drivenDistance": 45200
+          }
+        },
+        "GET /estimate/by-seller/*/re-inquiry": {
+          "body": {
+            "hopePrice": 2400,
+            "previousEstimatePrice": 2350,
+            "seatColorName": "블랙",
+            "sidoCodeName": "서울"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "시트 내용은 getReEstimateTempInfo 응답입니다(MileageRetryCheckSheet.tsx, 응답 모양: packages/api api-estimate.ts GetReEstimateInfoResponse)."
+    }
+  ]
+}

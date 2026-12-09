@@ -1,0 +1,57 @@
+{
+  "service": "sell",
+  "route": "/dealer/b2b/apply/diagnosis-to-baro/complete",
+  "source": "services/sell/src/pages/dealer/b2b/apply/diagnosis-to-baro/complete/index.tsx",
+  "title": "상사 간 안심거래 · 신청 완료",
+  "query": {
+    "estimateId": "1",
+    "temporaryId": "T1",
+    "sellerUniqueId": "U1",
+    "carId": "1001"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        }
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /estimate/sign-up/validation/*": {
+      "body": {
+        "description": "최종승인",
+        "possibleSignUp": false,
+        "name": "APPROVED"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "신청 완료",
+      "when": "판매 정보 입력 후 '동의하고 신청 완료'로 신청을 마쳤을 때 (이미 비교견적 매입 딜러인 경우, '진행 현황 보기' 버튼만 노출)",
+      "note": "쿼리는 신청 API 응답(estimateId, temporaryId, sellerUniqueId)과 carId를 그대로 넘겨받습니다(diagnosis-to-baro/index.tsx:385-395). 로그인 사용자 id로 GET /estimate/sign-up/validation/{id}를 불러 possibleSignUp이 true일 때만 '매입 딜러로도 활동해 보시겠어요?'를 보여 줍니다(complete/index.tsx:835-849, 945; 응답 타입 packages/api/src/common/api-gateway/api-estimate.ts:2193-2197). 로그인 정보는 GET /site(siteUser), GET /user/v2/me/details(store/modules/auth/thunks.ts:25-31)."
+    },
+    {
+      "id": "dealer-recruit",
+      "title": "신청 완료 · 매입 딜러 가입 권유",
+      "when": "신청을 마친 사용자가 아직 비교견적 매입 딜러가 아니어서 가입할 수 있을 때 ('매입 딜러로도 활동해 보시겠어요?' 링크 노출)",
+      "mocks": {
+        "GET /estimate/sign-up/validation/*": {
+          "body": {
+            "description": "미신청",
+            "possibleSignUp": true,
+            "name": "NOT_REGISTERED"
+          }
+        }
+      }
+    }
+  ]
+}

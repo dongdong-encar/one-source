@@ -1,0 +1,30 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/terms/mobile-carrier",
+  "source": "services/fem/src/pages/encarpay/terms/EncarpayTermsMobileCarrierPage.js",
+  "title": "엔카페이 통신사 약관",
+  "query": {
+    "page": "1",
+    "financialCompany": "HYUNDAICAPITAL",
+    "mobileCarrier": "SKT"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "개인(신용)정보 수집·이용 동의 탭 · SKT",
+      "when": "엔카페이 한도조회 본인인증 중 통신사(SKT)를 고르고 통신사 약관의 '보기'를 눌러 새 창으로 연 직후(현대캐피탈 한도조회). 위에 약관 탭, 그 아래 NICE/KCB 탭이 보인다",
+      "note": "링크는 libs/encarpay.js MOBILE_CARRIER_LIST(createTermList)가 ?page=&financialCompany=&mobileCarrier=로 만든다. 현대/BNK는 statics/encarpay/EncarpayTerms/MobileCarrierTermDefault.js, JB는 MobileCarrierTermJB.js. mobileCarrier가 없으면 '올바르지 않은 통신사 입니다' 문구가 나온다. API 호출 없음."
+    },
+    {
+      "id": "jb",
+      "title": "JB우리캐피탈 통신사 약관",
+      "when": "JB우리캐피탈 한도조회 중 통신사 약관 '보기'를 눌러 연 경우. 탭 구성이 3개로 다르고 NICE/KCB 탭이 없다",
+      "query": {
+        "page": "1",
+        "financialCompany": "JBCAPITAL",
+        "mobileCarrier": "SKT"
+      }
+    }
+  ]
+}

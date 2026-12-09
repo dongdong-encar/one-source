@@ -1,0 +1,69 @@
+{
+	"service": "fem",
+	"route": "/association/info",
+	"source": "services/fem/src/pages/association/index.js",
+	"title": "상사/조합 정보",
+	"query": {
+		"carId": "10000001"
+	},
+	"mocks": {
+		"GET /legacy/usedcar/sale/car/*/simple": {
+			"body": {
+				"carId": 10000001,
+				"id": "dealer01"
+			}
+		},
+		"GET /legacy/user/info/encar/*": {
+			"body": {
+				"user": {
+					"type": "DEALER"
+				},
+				"company": [
+					{
+						"associationCd": "A001",
+						"name": "가나다모터스",
+						"contacts": {
+							"PHONE": [
+								"0200000000"
+							]
+						},
+						"address": {
+							"address": "경기 수원시 권선구 권선로 000",
+							"eupmyeondongEtc": "1층 101호"
+						}
+					}
+				]
+			}
+		},
+		"GET /legacy/associations/*": {
+			"body": {
+				"name": "경기도자동차매매사업조합",
+				"phone": "031-000-0000",
+				"address": "경기 수원시 권선구 권선로 000"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "상사와 조합 정보가 모두 있을 때",
+			"when": "차량 상세에서 판매 딜러의 상사/조합 정보를 열었고, 딜러의 소속 상사와 조합이 조회된 경우",
+			"note": "캡처 환경에서는 외부 지도(카카오) 스크립트를 막아 '찾아오시는 길' 지도 영역이 비어 보입니다."
+		},
+		{
+			"id": "no-data",
+			"title": "상사 정보를 찾을 수 없을 때",
+			"when": "판매자가 개인 회원이거나 소속 조합 정보가 없어 상사 정보를 보여줄 수 없는 경우",
+			"mocks": {
+				"GET /legacy/user/info/encar/*": {
+					"body": {
+						"user": {
+							"type": "CLIENT"
+						},
+						"company": []
+					}
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,89 @@
+{
+  "service": "fem",
+  "route": "/estimate/callback",
+  "source": "services/fem/src/pages/estimate/CallbackPage/index.js",
+  "title": "비교견적 · 외부 신청 연결(차량번호 확인)",
+  "query": {
+    "type": "apply",
+    "carNumber": "12가3456"
+  },
+  "mocks": {
+    "GET /estimate/vehicle/*/try-count": {
+      "body": {
+        "tryCount": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "same-car",
+      "title": "레이어 · 동일 차량 경매 진행 중",
+      "when": "입력한 차량번호의 차량이 이미 비교견적 경매 중인 경우",
+      "note": "경유 화면이다: PC 등 외부에서 /estimate/callback?type=apply&carNumber=… 로 들어오면(fem 안에서 이 주소로 보내는 링크는 찾지 못함) 신청 가능 여부를 확인하고 임시저장을 만든 뒤 곧바로 sell 서비스 /apply/owner로 넘어간다(pages/estimate/CallbackPage/CallbackPage.js). 화면에 머무는 상태는 오류 레이어뿐이다. 조회 제한 횟수 GET /estimate/vehicle/{차량번호}/try-count(api/api-gateway/api-estimate.js:139, tryCount만 읽고 실패 시 0), 신청 가능 여부 GET /estimate/id?carNumber&userId&channelType(api-estimate.js:95, 오류 응답의 code만 읽음). 로그인 확인 없음(비로그인이면 userId 'qlry'). 신청 가능 여부 응답이 code 40028이면 SAME.",
+      "mocks": {
+        "GET /estimate/id": {
+          "status": 400,
+          "body": {
+            "code": 40028
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "over-limit",
+      "title": "레이어 · 신청 횟수(3번) 초과",
+      "when": "같은 차량으로 30일 안에 비교견적을 3번 넘게 신청한 경우. 고객센터 번호와 운영 시간이 함께 나온다",
+      "note": "신청 가능 여부 응답이 code 40041이면 OVER. 로그인 상태면 제목 앞에 '{이름}고객님.'이 붙는다(비로그인으로 찍음).",
+      "mocks": {
+        "GET /estimate/id": {
+          "status": 400,
+          "body": {
+            "code": 40041
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "owner-fail",
+      "title": "레이어 · 소유자 확인 횟수 초과",
+      "when": "차량번호·소유자명 확인을 6번 이상 실패해 조회가 제한된 차량인 경우",
+      "note": "try-count의 tryCount가 6 이상이면 OWNER_FAIL_6_OVER(신청 가능 여부는 부르지 않음).",
+      "mocks": {
+        "GET /estimate/vehicle/*/try-count": {
+          "body": {
+            "tryCount": 6
+          }
+        }
+      },
+      "steps": [
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "format",
+      "title": "레이어 · 차량번호 형식 오류",
+      "when": "차량번호 형식이 맞지 않는 값으로 들어온 경우(예: 숫자만)",
+      "note": "libs/regEx.js testCarNumber를 통과하지 못하면 API 없이 FORM 레이어.",
+      "query": {
+        "carNumber": "1234"
+      },
+      "steps": [
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

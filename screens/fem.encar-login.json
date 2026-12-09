@@ -1,0 +1,104 @@
+{
+  "service": "fem",
+  "route": "/encar-login",
+  "source": "services/fem/src/pages/login/EncarLoginPage/index.js",
+  "title": "엔카 아이디 로그인",
+  "mocks": {
+    "POST /user/sign-up/validations": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "모바일 웹에서 엔카 아이디 로그인 화면에 들어온 직후. 아이디·비밀번호가 비어 있어 로그인 버튼이 회색이다"
+    },
+    {
+      "id": "filled",
+      "title": "아이디·비밀번호 입력 완료",
+      "when": "아이디와 비밀번호를 모두 입력해 로그인 버튼이 빨간색으로 활성화된 상태",
+      "steps": [
+        {
+          "fill": [
+            "#id",
+            "honggildong"
+          ]
+        },
+        {
+          "fill": [
+            "#password",
+            "mockpassword1"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "login-fail",
+      "title": "오류 · 아이디 또는 비밀번호 불일치",
+      "when": "로그인 버튼을 눌렀는데 아이디 또는 비밀번호가 틀려 로그인에 실패한 경우. 입력란이 빨갛게 표시되고 안내 문구가 나온다",
+      "mocks": {
+        "POST /user/sign-in": {
+          "status": 401,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#id",
+            "honggildong"
+          ]
+        },
+        {
+          "fill": [
+            "#password",
+            "mockpassword1"
+          ]
+        },
+        {
+          "click": "button:has-text(\"로그인\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "withdrawn",
+      "title": "오류 · 탈퇴 처리된 아이디",
+      "when": "탈퇴가 완료된 아이디로 로그인 버튼을 누른 경우",
+      "mocks": {
+        "POST /user/sign-up/validations": {
+          "status": 400,
+          "body": {
+            "code": "30014"
+          }
+        }
+      },
+      "steps": [
+        {
+          "fill": [
+            "#id",
+            "honggildong"
+          ]
+        },
+        {
+          "fill": [
+            "#password",
+            "mockpassword1"
+          ]
+        },
+        {
+          "click": "button:has-text(\"로그인\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ]
+}

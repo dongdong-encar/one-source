@@ -1,0 +1,92 @@
+{
+  "service": "fem",
+  "route": "/estimate/report/success/legacy",
+  "source": "services/fem/src/pages/estimate/SuccessTradePage/legacy/index.js",
+  "title": "내차팔기 비교견적 거래완료 (구버전 링크)",
+  "query": {
+    "estimateId": "ENC8390"
+  },
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {
+    "GET /estimate/secure/bid/success/*": {
+      "body": {
+        "estimateId": 8390,
+        "dealId": 5001,
+        "bidPrice": 1850,
+        "isDeal": true,
+        "dealPrice": 1820,
+        "carNumber": "12가3456",
+        "dealTransactionDate": "2026-12-01T10:00:00",
+        "estimateAddInfo": {
+          "frontImage": {
+            "imagePath": "/mock/estimate-front-1.jpg"
+          }
+        }
+      }
+    },
+    "IMAGE /mock/estimate-front-1.jpg": {
+      "label": "차량 사진"
+    },
+    "GET /estimate/deal/*/success/seller-report": {
+      "body": {}
+    },
+    "GET /estimate/deal/*/success/document": {
+      "body": [
+        {
+          "type": "VEHICLE_TRANSFER_REGISTRATION_CERTIFICATE",
+          "fileExtension": "png",
+          "fileBlob": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN89+7dfwAJLAPGRlTn7QAAAABJRU5ErkJggg=="
+        }
+      ]
+    },
+    "GET /estimate/review/seller/check-submit": {
+      "body": {}
+    },
+    "GET /estimate/decrypt/*": {
+      "body": 8390
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "판매완료 내역",
+      "when": "예전 알림톡의 거래확정 링크(confirm-deal/confirm-price)로 들어와 이 화면으로 넘어왔을 때. 낙찰가·가격 조정·최종 판매가가 보인다(감가 상세 내역은 구버전이라 없음)",
+      "note": "진입: EstimateConfirmDealPage.js:11, EstimateConfirmPricePage.js:11에서 estimateId(암호화 값)로 replace. 낙찰 응답은 SuccessTradeConverter.convertToTradeInfoForBid가 읽는 dealId·bidPrice·dealPrice·carNumber·estimateAddInfo.frontImage.imagePath·dealTransactionDate만 채움(mockData/estimate.js:418 BID 참고). 등록증 문서는 1x1 PNG 자리값"
+    },
+    {
+      "id": "reported",
+      "title": "신고완료 내역 레이어",
+      "when": "이미 신고를 접수한 거래에서 '신고완료'를 눌렀을 때 접수한 신고 내용이 보인다",
+      "mocks": {
+        "GET /estimate/deal/*/success/seller-report": {
+          "body": {
+            "sellerReportDtm": "2026-12-03T14:00:00",
+            "reportContent": "안내받은 감가 내용과 실제 정산 금액이 다릅니다."
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"신고완료\")"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "SuccessTradeConverter.convertToReportInfo: sellerReportDtm·reportContent"
+    },
+    {
+      "id": "load-fail",
+      "title": "거래 정보 조회 실패 얼럿",
+      "when": "거래 정보를 불러오지 못했을 때 오류 얼럿이 뜬다(확인 후 비교견적 홈으로 이동)",
+      "alert": "show",
+      "mocks": {
+        "GET /estimate/secure/bid/success/*": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "note": "SuccessTradeLegacyContainer.js catch: 응답 message가 없으면 '에러가 발생하였습니다.'"
+    }
+  ]
+}

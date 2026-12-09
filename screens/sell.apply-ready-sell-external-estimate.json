@@ -1,0 +1,97 @@
+{
+  "service": "sell",
+  "route": "/apply/ready-sell/external-estimate",
+  "source": "services/sell/src/pages/apply/ready-sell/external-estimate/index.tsx",
+  "title": "판매 준비하기 · 타사 견적서 등록",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "from": "ready"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+      "body": {
+        "previousEstimateImagePath": null,
+        "addImages": []
+      }
+    },
+    "GET /estimate/by-seller/init/inquiry/ongoing/*/price/THIRD_ESTIMATE": {
+      "body": ""
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "견적서 등록 전",
+      "when": "판매 준비하기에서 '타사 견적'을 눌러 들어왔고, 등록한 견적서가 없을 때 (등록 가이드 노출, 등록 완료 비활성)",
+      "note": "진입: ready-sell/index.tsx:168-170(from=ready). 견적서는 GET /estimate/by-seller/init/inquiry/{temporaryId}/previous-estimate/image의 previousEstimateImagePath(이미지 도메인을 앞에 붙임, hooks/apply/picture/useEstimateImgUpload.ts getEstimateImg), 타사 견적가는 GET …/ongoing/{temporaryId}/price/THIRD_ESTIMATE 응답 본문 그대로(external-estimate/index.tsx:197-201). 응답 타입 선언이 없어 견적가는 문자열(만원)로 넣었다. AI 심사 결과 안내는 이 화면에서 새로 올릴 때만 나와 찍지 않았다."
+    },
+    {
+      "id": "saved",
+      "title": "견적서·견적가 저장됨",
+      "when": "전에 등록한 견적서 캡처와 타사 견적가(2,350만원)가 있을 때 (등록 가이드 숨김, 등록 완료 활성)",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+          "body": {
+            "previousEstimateImagePath": "/mock/estimate-capture.jpg",
+            "addImages": []
+          }
+        },
+        "GET /estimate/by-seller/init/inquiry/ongoing/*/price/THIRD_ESTIMATE": {
+          "body": "2350"
+        },
+        "IMAGE /mock/estimate-capture.jpg": {
+          "label": "타사 견적서 캡처",
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "id": "guide-sheet",
+      "title": "바텀시트 · 견적서 첨부 안내",
+      "when": "견적서 추가(+) 버튼을 눌렀을 때 어떤 캡처 화면을 올려야 하는지 안내",
+      "steps": [
+        {
+          "click": "[data-enlog-dt-eventname=\"견적서첨부\"]"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "image-fail",
+      "title": "얼럿 · 견적서 이미지 조회 실패",
+      "when": "저장된 견적서 이미지 조회 API가 실패했을 때 (뒤 화면은 로딩 상태로 남음)",
+      "mocks": {
+        "GET /estimate/by-seller/init/inquiry/*/previous-estimate/image": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

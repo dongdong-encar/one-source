@@ -1,0 +1,271 @@
+{
+	"service": "fem",
+	"route": "/meetgo/walk-in/bridge",
+	"source": "services/fem/src/pages/meetgo/reservation/WalkInReservationBridgePage.js",
+	"title": "믿고 방문예약 · 방문 방식 선택",
+	"query": {
+		"carId": "10000001"
+	},
+	"mocks": {
+		"GET /v1/readside/vehicle/*": {
+			"body": {
+				"vehicleId": 10000001,
+				"vehicleType": "CAR",
+				"vehicleNo": "12가3456",
+				"category": {
+					"domestic": true,
+					"importType": null,
+					"originPrice": 3112,
+					"warranty": null,
+					"manufacturerCd": "001",
+					"manufacturerName": "현대",
+					"manufacturerEnglishName": "Hyundai",
+					"modelGroupCd": "004",
+					"modelGroupName": "그랜저",
+					"modelGroupEnglishName": "Grandeur",
+					"modelCd": "106",
+					"modelName": "그랜저 IG",
+					"gradeCd": "001",
+					"gradeName": "가솔린 2.4",
+					"gradeDetailCd": "001",
+					"gradeDetailName": "프리미엄",
+					"formYear": "2019",
+					"yearMonth": "201810"
+				},
+				"spec": {
+					"mileage": 68000,
+					"fuelCd": "001",
+					"fuelName": "가솔린",
+					"transmissionName": "오토",
+					"colorName": "흰색",
+					"bodyName": "대형차",
+					"tradeType": null,
+					"tradeOwnerType": null,
+					"tradeCompanyName": null
+				},
+				"advertisement": {
+					"status": "ADVERTISE",
+					"salesStatus": null,
+					"advertisementType": "NORMAL",
+					"price": 1850,
+					"oneLineText": null,
+					"trust": [
+						"Meetgo"
+					],
+					"hotMark": [],
+					"encarCheck": false,
+					"directInspected": false,
+					"deemedExtendWarranty": false,
+					"verification": {
+						"reportExists": false,
+						"reportVersion": null
+					},
+					"innerPanorama": {
+						"available": false,
+						"thumbnail": null,
+						"photos": []
+					},
+					"underBodyPhotos": []
+				},
+				"contact": {
+					"userId": "dealer01",
+					"userType": "DEALER",
+					"contactType": null,
+					"no": "050-0000-0000",
+					"address": "경기 수원시 권선구 000",
+					"isVerifyOwner": false
+				},
+				"manage": {
+					"dummy": false,
+					"dummyVehicleId": null,
+					"firstAdvertisedDateTime": "2026-11-20T10:00:00"
+				},
+				"condition": {
+					"accident": {
+						"recordView": true,
+						"resumeView": false
+					},
+					"inspection": {
+						"formats": []
+					}
+				},
+				"options": {
+					"standard": [
+						"010",
+						"032",
+						"058",
+						"022",
+						"034",
+						"085"
+					],
+					"choice": [],
+					"tuning": []
+				},
+				"photos": [],
+				"partnership": {
+					"brand": false,
+					"certifiedBrand": null,
+					"rent": null,
+					"lease": null,
+					"testdrive": null,
+					"dealer": {
+						"visitReservation": false,
+						"firm": {
+							"diag2Partnered": true,
+							"meetgoCenters": [
+								{
+									"code": "7001",
+									"name": "가짜수원믿고센터",
+									"major": true
+								}
+							]
+						}
+					}
+				},
+				"view": {
+					"encarDiagnosis": null,
+					"encarMeetGo": null,
+					"meetgoVisitAvailable": true
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "방문 방식 선택(국산차)",
+			"when": "차량 상세에서 믿고 방문예약을 눌러 새 창으로 들어왔을 때. '믿고 거래존 방문(무료)'이 선택된 상태이고 전문가 동행 가격은 국산차 기준으로 보인다",
+			"note": "쿼리 carId로 차량 기본 정보를 직접 조회(pages/meetgo/reservation/WalkInReservationBridgePage.js:21-33). 로그인 검사 없음. 가격은 category.domestic(국산/수입), 일반 방문 가능 여부는 view.meetgoVisitAvailable(containers/meetgo/reservation/WalkInReservationBridgeContainer.js:13-19, store/converter/cars/index.js:23)."
+		},
+		{
+			"id": "visit-disabled",
+			"title": "믿고 거래존 방문을 지원하지 않는 차량",
+			"when": "일반 방문이 안 되는 지점의 차량인 경우. '믿고 거래존 방문'이 비활성화되고 안내 문구가 보이며, 선택된 항목이 없다",
+			"note": "view.meetgoVisitAvailable=false(components/meetgo/reservation/WalkInReservationBridge/WalkInReservationBridge.js:30-36, 68).",
+			"mocks": {
+				"GET /v1/readside/vehicle/*": {
+					"body": {
+						"vehicleId": 10000001,
+						"vehicleType": "CAR",
+						"vehicleNo": "12가3456",
+						"category": {
+							"domestic": true,
+							"importType": null,
+							"originPrice": 3112,
+							"warranty": null,
+							"manufacturerCd": "001",
+							"manufacturerName": "현대",
+							"manufacturerEnglishName": "Hyundai",
+							"modelGroupCd": "004",
+							"modelGroupName": "그랜저",
+							"modelGroupEnglishName": "Grandeur",
+							"modelCd": "106",
+							"modelName": "그랜저 IG",
+							"gradeCd": "001",
+							"gradeName": "가솔린 2.4",
+							"gradeDetailCd": "001",
+							"gradeDetailName": "프리미엄",
+							"formYear": "2019",
+							"yearMonth": "201810"
+						},
+						"spec": {
+							"mileage": 68000,
+							"fuelCd": "001",
+							"fuelName": "가솔린",
+							"transmissionName": "오토",
+							"colorName": "흰색",
+							"bodyName": "대형차",
+							"tradeType": null,
+							"tradeOwnerType": null,
+							"tradeCompanyName": null
+						},
+						"advertisement": {
+							"status": "ADVERTISE",
+							"salesStatus": null,
+							"advertisementType": "NORMAL",
+							"price": 1850,
+							"oneLineText": null,
+							"trust": [
+								"Meetgo"
+							],
+							"hotMark": [],
+							"encarCheck": false,
+							"directInspected": false,
+							"deemedExtendWarranty": false,
+							"verification": {
+								"reportExists": false,
+								"reportVersion": null
+							},
+							"innerPanorama": {
+								"available": false,
+								"thumbnail": null,
+								"photos": []
+							},
+							"underBodyPhotos": []
+						},
+						"contact": {
+							"userId": "dealer01",
+							"userType": "DEALER",
+							"contactType": null,
+							"no": "050-0000-0000",
+							"address": "경기 수원시 권선구 000",
+							"isVerifyOwner": false
+						},
+						"manage": {
+							"dummy": false,
+							"dummyVehicleId": null,
+							"firstAdvertisedDateTime": "2026-11-20T10:00:00"
+						},
+						"condition": {
+							"accident": {
+								"recordView": true,
+								"resumeView": false
+							},
+							"inspection": {
+								"formats": []
+							}
+						},
+						"options": {
+							"standard": [
+								"010",
+								"032",
+								"058",
+								"022",
+								"034",
+								"085"
+							],
+							"choice": [],
+							"tuning": []
+						},
+						"photos": [],
+						"partnership": {
+							"brand": false,
+							"certifiedBrand": null,
+							"rent": null,
+							"lease": null,
+							"testdrive": null,
+							"dealer": {
+								"visitReservation": false,
+								"firm": {
+									"diag2Partnered": true,
+									"meetgoCenters": [
+										{
+											"code": "7001",
+											"name": "가짜수원믿고센터",
+											"major": true
+										}
+									]
+								}
+							}
+						},
+						"view": {
+							"encarDiagnosis": null,
+							"encarMeetGo": null,
+							"meetgoVisitAvailable": false
+						}
+					}
+				}
+			}
+		}
+	]
+}

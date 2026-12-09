@@ -1,0 +1,127 @@
+{
+	"service": "fem",
+	"route": "/home-service/confirm-process/dealer",
+	"source": "services/fem/src/pages/hs/confirmProcess/DealerConfirmProcessPage.js",
+	"title": "홈서비스 판매가능 여부 확인 (딜러)",
+	"query": {
+		"customerLeadApplicationUuid": "mock-application-uuid",
+		"sellerId": "mockdealer",
+		"carId": "10000001",
+		"key": "mock-key"
+	},
+	"mocks": {
+		"GET /home-service/applications/*": {
+			"body": {
+				"uuid": "mock-application-uuid",
+				"lastProgress": "WAIT_CONSULTATION",
+				"estimate": {
+					"carPrice": 18500000
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car": {
+			"body": [
+				{
+					"carId": 10000001,
+					"manufacturerNm": "현대",
+					"modelNm": "그랜저 IG",
+					"badgeNm": "가솔린 2.4",
+					"badgeDetailNm": "프리미엄",
+					"carNo": "12가3456",
+					"year": "201810",
+					"formYear": "2019",
+					"mileage": 68000
+				}
+			]
+		},
+		"GET /legacy/usedcar/sale/car/photo/*": {
+			"body": {
+				"carPhotoInfoList": [
+					{
+						"photoType": "001",
+						"photoPath": "/mock/car-1.jpg"
+					}
+				]
+			}
+		},
+		"IMAGE /carpicture/mock/car-1.jpg": {
+			"label": "차량 사진"
+		},
+		"GET /home/applications/*/available-sale/histories": {
+			"body": [
+				{
+					"key": "mock-key"
+				}
+			]
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "판매가능 여부 선택 화면",
+			"when": "딜러가 알림톡의 '판매가능 여부 확인' 링크를 열었을 때 (기본 선택: 판매 가능)",
+			"note": "진입: 알림톡 링크는 /confirm-process/identity?type=dealer&customerLeadApplicationUuid&sellerId&carId&key 로 열리고 곧바로 이 화면으로 바뀐다(containers/hs/confirmProcess/ConfirmProcessIdentityContainer.js:58-66). 로그인·본인확인 없음. 신청 정보 GET /home-service/applications/{uuid}?requesterType=SELLER (packages/api/src/common/api-gateway/api-biz-homeservice.ts:39) 중 estimate.carPrice, uuid, lastProgress를 읽고, 차량은 GET /legacy/usedcar/sale/car?carIds= 첫 항목과 사진 목록 첫 장(hook/hs/useConfirmProcess.js:55-93). 응답 이력 GET /home/applications/{uuid}/available-sale/histories 의 마지막 key가 링크 key와 다르면 '만료' 결과로, availableSaleType이 있으면 이미 응답한 결과로 넘어간다(DealerConfirmProcessContainer.js:96-125)."
+		},
+		{
+			"id": "check-sheet",
+			"title": "판매 가능 응답 전 확인 바텀시트",
+			"when": "'상사에서 매입한 차량이에요'를 고르고 '다음'을 눌렀을 때",
+			"note": "lastProgress가 WAIT_CONSULTATION·COMPLETE_APPLICATION·CANCEL_PURCHASE 중 하나여야 진행(hook/hs/useConfirmProcess.js:129-142), FIRM이면 확인 바텀시트(DealerConfirmProcessContainer.js:226-231).",
+			"steps": [
+				{
+					"click": "input[value=FIRM]"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "unavailable-options",
+			"title": "판매 불가 사유 선택",
+			"when": "'아니요, 불가능해요'를 눌러 판매 불가 사유 목록이 보일 때",
+			"steps": [
+				{
+					"click": "input[name=saleAvailability][value=N]"
+				},
+				{
+					"scroll": "text=불가능한 사유를 선택해 주세요"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "consulting-modal",
+			"title": "이미 상담 진행 중 안내",
+			"when": "사유를 고르고 '다음'을 눌렀는데 신청 건이 이미 상담·주문 단계로 넘어가 응답할 수 없을 때",
+			"note": "lastProgress가 응답 가능 단계가 아니면 consultingType 모달(DealerConfirmProcessContainer.js:218-221, components/hs/confirmProcess/DealerConfrimProcessLayer/DealerConfrimProcessLayer.js:30-47). 진입 시 조회와 '다음' 시 조회가 같은 API라 처음부터 IN_PROGRESS_CONSULTATION으로 응답한다(진입 화면은 lastProgress를 보지 않음).",
+			"mocks": {
+				"GET /home-service/applications/*": {
+					"body": {
+						"uuid": "mock-application-uuid",
+						"lastProgress": "IN_PROGRESS_CONSULTATION",
+						"estimate": {
+							"carPrice": 18500000
+						}
+					}
+				}
+			},
+			"steps": [
+				{
+					"click": "input[value=FIRM]"
+				},
+				{
+					"click": "button:has-text(\"다음\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		}
+	]
+}

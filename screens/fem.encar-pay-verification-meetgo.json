@@ -1,0 +1,40 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/verification/meetgo",
+  "source": "services/fem/src/pages/encarpay/verification/EncarpayVerificationMeetgoPage.js",
+  "title": "믿고 엔카페이 · 한도조회 안내",
+  "query": {
+    "carId": "10000001",
+    "inflow": "MOBILE_ENCAR_PAY_MEET_GO"
+  },
+  "mocks": {
+    "GET /v1/readside/vehicles": {
+      "body": [
+        {
+          "vehicleId": 10000001,
+          "vehicleNo": "12가3456"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "엔카믿고 신청 중 결제 수단 선택 화면에서 엔카페이 한도조회를 눌러 들어온 직후. 엔카페이 서비스 소개와 '시작하기' 버튼이 보인다"
+    },
+    {
+      "id": "terms-layer",
+      "title": "레이어 · 지불가능 여부 확인 약관 동의",
+      "when": "'시작하기'를 눌렀을 때 아래에서 올라오는 약관 동의 창",
+      "steps": [
+        {
+          "click": "button:has-text(\"시작하기\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ]
+}

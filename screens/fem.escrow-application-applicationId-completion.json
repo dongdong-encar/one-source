@@ -1,0 +1,99 @@
+{
+  "service": "fem",
+  "route": "/escrow/application/[applicationId]/completion",
+  "entry": "/escrow/application/3001/completion?carId=10000001",
+  "source": "services/fem/src/pages/escrow/application/EscrowApplicationCompletionPage.js",
+  "title": "홈서비스 방문 픽업 신청 완료",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "session": {
+    "persist:escrow.application": "{\"applicationInfo\":\"\\\"U2FsdGVkX18Eqh8k5ZRxEhsM1rtv6aMZt1rSt/+Q6EqJcbPGVODzKgrS5vS4/OhgmLRgk7bGHRBMwxwDgZvFqPzvDzAWe2fM+Tw5IMiK/o2XT8YyeXTge+1J1jReFeGkqe5O+kvpVEMd59G/XX3GnYTFAHJblUjzUjU767PAcYfltF9S/TFHqimbPRvMdaWId56YXIHzjPzHTQosthSCns920ziA2SgSViovMBlRWyX2JQbMrn8V4VR4zEPytCk/ov4vpHiyCxXH+IbS+1pXQRz7keUyJVQUwfifYvoipUMFa0Yd03dNeGKPH8Ctu5O7j/K/ucqWkuBkzL+ePz6+CQ1IL0BGZ4hJf1TengfAYFix1XIxQe4s0D3DdLI/iqY8+M+0i8mJsbeJaorLUX04ysWAneI43bJYu6n7tP+5Y6RpZcB/NPQSqhNKZarva/84mJJ9lGhomiYyZG6OU2ZIJcqtTk1Vm47U4MSs/scGKnO0myZpgARa91/HSk6og6NhTKGIBBHAKqsgQtkDBGFmPI6EcyUrl8nhgCtm6tWGvH8tOHHp3noNJguHdznH5BFsxeoHij6DzhOgC3rsxATvRqOoksdzijQ8kMs68BngnV9YpeJdBjHBhakwK5Tcgk0Zo5tD2TD4qPzAaGW3gPBbsTHgB3m+u6coMgcV4J4omyxiu9Dc2I8gabrGBiGjYlVvfTi+6jO4ltrskWa2rBPc31gvE6GkinYEq33dTtZ52zR1o8XABM4eBYQQ6BUUiaGbNxg1CO1swSmXvT+THZiI7oyx4pY8/D9IGhw8S5dtlEN8wW0XxATSIgIym5D/OAYY748qM0oLAaN2z8d5e+YV5oX2O8mly+ley0LEfB54hIG8Suj0QFnOmMEaL7kMW3hTQwMdjhyqYakzgeBt1ZIEkVe/msusXko4pe2m39q+xFwB2TfTKzK2batEJmos7YPC0vEUe8w445vxbsw4a1K4c3qjnwZ14i7zsaX9PQ0ocn4JoQ53Z9fLj+vDjWjCnciJrvWiXMypvnrfpN2W/IuU9I32vQiYD9Utg3kNL7sVu8uEhf42n8VtrHJWyBw/xBEsntCc6CpBavvh9Gx7DbJztg==\\\"\",\"_persist\":\"\\\"U2FsdGVkX19Si4GQVp34aN8amNNBRkASCLL3KGDNVMv4DsYuRxuG56wccmSObKjX0ESG2KVTE6jzvd1Tv4iTaA==\\\"\"}",
+    "persist:escrow.car": "{\"base\":\"\\\"U2FsdGVkX19u1sXVHk/iv83FEfUofRo1lEKHKMn0kjAC9AsGHFzsb+gEehLz0JYD\\\"\",\"_persist\":\"\\\"U2FsdGVkX1+sB0nS7IgbHNYVxtRbw5KKD7wenr+4dV4V9/BWhPiQ2zLnstspbtOJjDltp0+lwkl7NLDQfDHmhw==\\\"\"}"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /escrow/applications/*": {
+      "body": {
+        "id": 3001,
+        "applicant": {
+          "name": "홍길동",
+          "phone": "01000000000",
+          "email": "hong@example.com",
+          "refundAccount": {
+            "bank": "국민",
+            "name": "홍길동",
+            "number": "00000000000000"
+          },
+          "nominees": [
+            {
+              "name": "홍길동",
+              "phone": "01000000000",
+              "email": "hong@example.com",
+              "applicantType": "PERSONAL",
+              "postalAddress": {
+                "buildingCd": "1111010100100010000000001",
+                "detail": "101동 101호"
+              }
+            }
+          ]
+        },
+        "payment": {
+          "activePaymentMethods": "CASH"
+        },
+        "estimate": {
+          "carPrice": 18500000,
+          "userFee": 92500,
+          "transferCost": 1200000,
+          "sellingCost": 330000,
+          "transferAgencyFee": 0,
+          "extendedWarrantyCost": 0
+        }
+      }
+    },
+    "GET /location/*": {
+      "body": {
+        "postCd": "00000",
+        "address": "서울특별시 종로구 세종대로 1"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "전액 현금으로 신청을 마쳤을 때",
+      "when": "로그인한 회원이 홈서비스 방문 픽업 신청서를 제출한 직후. 신청자·명의자 정보, 결제방식(전액현금), 차량가격과 총 결제 금액이 보인다",
+      "note": "신청서 화면(containers/escrow/application/EscrowApplicationFormContainer.js 269행)이 남긴 redux-persist 저장값(sessionStorage 'persist:escrow.car'의 base.carId, 'persist:escrow.application'의 applicationInfo.phone)이 없으면 '잘못된 접근입니다' 얼럿(containers/escrow/application/EscrowApplicationCompletionContainer.js). 저장값은 libs/encryptPersistReducer.js 방식(키를 비밀키로 AES)으로 만든 값. 완료 정보 GET /escrow/applications/{id}(api/api-gateway/biz-transaction.js getEscrowCompletionInfo), 주소 GET /location/{buildingCd}(api-pay-env.js getAddress)는 components/escrow/application/EscrowApplicationCompletionInfo가 읽는 필드만 채웠다. 로그인 쿠키·/site·/user/v2/me/details는 fem.escrow-v2-meetgo-reservation-reservationId-options.json과 같다."
+    },
+    {
+      "id": "sell-layer",
+      "title": "레이어 · 내차팔기 권유",
+      "when": "완료 화면에서 '확인'을 눌렀을 때 뜨는 '엔카 내차팔기' 안내 창",
+      "steps": [
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ]
+}

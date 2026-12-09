@@ -1,0 +1,184 @@
+{
+	"service": "fem",
+	"route": "/self-register/landing/[estimateId]",
+	"entry": "/self-register/landing/1000001",
+	"source": "services/fem/src/pages/selfRegister/LandingPage.js",
+	"title": "직거래 전환 소개 (등록 준비 완료)",
+	"query": {
+		"vehicleNo": "12가3456",
+		"inflow": "mock"
+	},
+	"mocks": {
+		"GET /usedcar/estimate-transform/vehicles/preview/*": {
+			"body": {
+				"name": "홍길동",
+				"vehicleNo": "12가3456",
+				"isDisplayed": true,
+				"estimateImages": [
+					{
+						"imageType": "VEHICLE_FRONT",
+						"imagePath": "/mock/car-front.jpg"
+					}
+				],
+				"vehicleSpec": {
+					"manufacturerCd": "001",
+					"manufacturerNm": "현대",
+					"modelNm": "그랜저 IG",
+					"modelYear": "2019",
+					"modelYearMonth": "2018-10",
+					"fuelNm": "가솔린",
+					"mileage": 68000
+				},
+				"vehicleOption": {
+					"vehicleOptions": [
+						{
+							"optionCd": "005",
+							"optionNm": "내비게이션"
+						},
+						{
+							"optionCd": "010",
+							"optionNm": "선루프"
+						},
+						{
+							"optionCd": "029",
+							"optionNm": "헤드램프(LED)"
+						},
+						{
+							"optionCd": "014",
+							"optionNm": "가죽시트"
+						}
+					],
+					"vehicleEtcOption": ""
+				},
+				"vehicleSale": {
+					"vehicleSaleDetail": {
+						"price": 1850
+					}
+				}
+			}
+		},
+		"IMAGE /mock/car-front.jpg": {
+			"label": "차량 사진"
+		},
+		"GET /mobile/search": {
+			"body": {
+				"general": {
+					"searchResults": [
+						{
+							"badge": "가솔린 2.5 프리미엄",
+							"photos": [
+								{
+									"location": "/mock/recent-1.jpg"
+								}
+							],
+							"manufacturer": "기아",
+							"model": "K8",
+							"year": 202105,
+							"mileage": 42000,
+							"fuelType": "가솔린",
+							"price": 2950
+						}
+					]
+				}
+			}
+		},
+		"IMAGE /mock/recent-1.jpg": {
+			"label": "최근 본 차량"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "비교견적을 받은 고객이 직거래 전환 로딩 화면을 지나 도착한 소개 화면. 내 차 사진·가격과 직거래 광고 시작 버튼이 보인다",
+			"note": "진입: /self-register/loading/:estimateId 가 끝나면 ?vehicleNo=&inflow= 를 붙여 이동(containers/selfRegister/PreLandingContainer.js goToNextStep). 차량 정보는 api.getEstimateToSelfCar(api/api-gateway/usedcar.js:11), 읽는 필드는 components/selfRegister/Landing/Landing.js. 로그인 없이도 열린다(checkAuth+isPassAuth). 하단 버튼 문구는 GTM이 넣는 값이 없으면 약 2초 뒤 기본 문구가 나온다(hook/selfRegister/useDynamicDataStore.js)라서 기다린 뒤 찍는다. 사진은 1장만 넣어 자동 넘김이 돌지 않게 했다.",
+			"steps": [
+				{
+					"wait": 1800
+				}
+			]
+		},
+		{
+			"id": "recent-car",
+			"title": "최근 본 차량이 있을 때 (다음 차 추천 영역)",
+			"when": "엔카에서 최근에 본 차량이 있는 고객. '내 다음 차를 위해' 영역에 최근 본 차량과 내 차 판매가의 차액 문구가 추가로 보인다",
+			"note": "최근 본 차량은 쿠키 RecentViewCar(packages/shared/src/libs/recentViewCar.ts)로 판단하고 GET /mobile/search(api/api-gateway/api-mobile.js:31)의 general.searchResults를 쓴다. 화면 아래쪽이라 해당 영역으로 스크롤해 찍는다.",
+			"group": "상태",
+			"cookies": {
+				"RecentViewCar": "20000001"
+			},
+			"steps": [
+				{
+					"wait": 1800
+				},
+				{
+					"scroll": "text=내 다음 차를 위해"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "deleted-car",
+			"title": "차량을 찾을 수 없음 모달",
+			"when": "비교견적 차량이 삭제되어 더 이상 노출되지 않는 상태에서 들어온 경우. 확인을 누르면 내차팔기 홈으로 이동한다",
+			"note": "응답의 isDisplayed가 false면 모달을 띄운다(containers/selfRegister/LandingContainer.js deletedCarHandler).",
+			"mocks": {
+				"GET /usedcar/estimate-transform/vehicles/preview/*": {
+					"body": {
+						"name": "홍길동",
+						"vehicleNo": "12가3456",
+						"isDisplayed": false,
+						"estimateImages": [
+							{
+								"imageType": "VEHICLE_FRONT",
+								"imagePath": "/mock/car-front.jpg"
+							}
+						],
+						"vehicleSpec": {
+							"manufacturerCd": "001",
+							"manufacturerNm": "현대",
+							"modelNm": "그랜저 IG",
+							"modelYear": "2019",
+							"modelYearMonth": "2018-10",
+							"fuelNm": "가솔린",
+							"mileage": 68000
+						},
+						"vehicleOption": {
+							"vehicleOptions": [
+								{
+									"optionCd": "005",
+									"optionNm": "내비게이션"
+								},
+								{
+									"optionCd": "010",
+									"optionNm": "선루프"
+								},
+								{
+									"optionCd": "029",
+									"optionNm": "헤드램프(LED)"
+								},
+								{
+									"optionCd": "014",
+									"optionNm": "가죽시트"
+								}
+							],
+							"vehicleEtcOption": ""
+						},
+						"vehicleSale": {
+							"vehicleSaleDetail": {
+								"price": 1850
+							}
+						}
+					}
+				}
+			},
+			"steps": [
+				{
+					"wait": 600
+				}
+			]
+		}
+	]
+}

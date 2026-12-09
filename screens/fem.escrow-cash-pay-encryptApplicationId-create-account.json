@@ -1,0 +1,73 @@
+{
+  "service": "fem",
+  "route": "/escrow/cash-pay/[encryptApplicationId]/create-account",
+  "entry": "/escrow/cash-pay/mockEncId/create-account",
+  "source": "services/fem/src/pages/escrow/cashpay/EscrowCashPayCreateAccountPage.js",
+  "title": "홈서비스 방문픽업 결제 · 입금 정보 입력",
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {
+    "GET /escrow/applications/*/payment/cash/possibility": {
+      "body": {}
+    },
+    "GET /escrow/v1/applications/*": {
+      "body": {
+        "id": 3001,
+        "car": {
+          "carId": 10000001,
+          "plate": "12가3456"
+        },
+        "applicant": {
+          "userId": "mockuser",
+          "name": "홍길동",
+          "phone": "01000000000",
+          "email": "mock@example.com"
+        },
+        "estimate": {
+          "carPrice": 18500000,
+          "userFee": 92500,
+          "transferCost": 1200000,
+          "sellingCost": 330000,
+          "transferAgencyFee": 0,
+          "extendedWarrantyCost": 0
+        },
+        "extendedWarranty": {
+          "type": "A",
+          "code": "E01"
+        },
+        "payment": {
+          "paymentV2": {
+            "orderId": null,
+            "transactionId": null
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "한 번에 입금 · 입금 정보 입력",
+      "when": "입금 방법에서 '한 번에 입금할게요'를 고르고 다음을 누른 직후. 입금 금액이 결제 필요 금액으로 채워져 있고 은행을 고른다"
+    },
+    {
+      "id": "split",
+      "title": "나눠서 입금 · 입금 정보 입력",
+      "when": "'나눠서 입금할게요'로 들어왔을 때. 입금 계좌 1·2의 금액과 은행을 직접 넣는 칸이 보이고 '입금 정보 추가하기'로 계좌를 늘릴 수 있다",
+      "query": {
+        "paymentType": "split"
+      }
+    },
+    {
+      "id": "already-created",
+      "title": "모달 · 이미 계좌가 생성됨",
+      "when": "같은 창에서 이미 입금 계좌를 만든 뒤 다시 이 화면에 왔을 때",
+      "session": {
+        "escrow_cash_pay": "\"created\""
+      }
+    }
+  ],
+  "query": {
+    "paymentType": "all"
+  },
+  "note": "containers/escrow/cashpay/EscrowCashPayCreateAccountContainer.js. 입금 방식은 쿼리 paymentType=all|split. 주문이 없으면 결제 필요 금액 = estimate 합계(useCashPay). 은행 선택은 components/encarpay/CreateAccountForm. 다음(계좌 생성)은 주문·가상계좌 생성 API를 부르므로 누르지 않음."
+}

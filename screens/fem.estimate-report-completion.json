@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/estimate/report/completion",
+	"source": "services/fem/src/pages/estimate/CanceledTradeSubmitCompletionPage/index.js",
+	"title": "거래취소 불편신고 · 제출 완료",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "거래취소 불편신고 · 제출 완료",
+			"when": "거래취소 불편신고 양식을 제출해 정상 접수됐을 때",
+			"note": "CanceledTradeManagement 제출 성공 시 이동하는 정적 화면(containers/estimate/CanceledTradeManagementContainer.js:196). API 호출 없음."
+		}
+	]
+}

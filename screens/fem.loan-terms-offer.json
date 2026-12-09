@@ -1,0 +1,16 @@
+{
+  "service": "fem",
+  "route": "/loan/terms/offer",
+  "source": "services/fem/src/pages/lo/TermsOfferPage.js",
+  "title": "엔카금융 약관 - 개인정보 제3자 제공 동의",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "약관 본문",
+      "when": "대출 상담 신청 시 개인정보 제3자 제공 동의 약관을 열었을 때",
+      "note": "정적 약관(statics/lo/Terms/Offer.js). API 호출 없음."
+    }
+  ]
+}

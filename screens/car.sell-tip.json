@@ -1,0 +1,16 @@
+{
+  "service": "car",
+  "route": "/sell/tip",
+  "source": "services/car/src/pages/sell/tip/index.tsx",
+  "title": "차량 판매 가이드 (내 차 팔기 꿀팁)",
+  "note": "내 차를 파는 순서(시세 확인 → 판매 방식 → 등록 방법 → 판매 결정)와 최고가 판매 요령을 안내하는 정적 화면입니다(components/sell/Tip). API 호출이 없습니다.",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "차량 판매 가이드를 열었을 때"
+    }
+  ]
+}

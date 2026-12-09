@@ -1,0 +1,103 @@
+{
+  "service": "sell",
+  "route": "/apply/register-year",
+  "source": "services/sell/src/pages/apply/register-year/index.tsx",
+  "title": "믿고 신청 · 연식 선택 (수기 입력)",
+  "entry": "/apply/model",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          },
+          "modelGroup": {
+            "code": "101",
+            "value": "그랜저"
+          }
+        }
+      }
+    },
+    "GET /estimate/common/code/car/model": {
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "101",
+          "modelGroupNm": "그랜저",
+          "modelCd": "1001",
+          "modelNm": "그랜저 IG",
+          "makeStartYearMonth": "201611",
+          "makeEndYearMonth": "201910"
+        },
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "101",
+          "modelGroupNm": "그랜저",
+          "modelCd": "1002",
+          "modelNm": "더 뉴 그랜저 IG",
+          "makeStartYearMonth": "201911",
+          "makeEndYearMonth": "202210"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "연식 목록",
+      "when": "차량 정보를 직접 고르는 흐름에서 세부모델(그랜저 IG 16~19년)을 고른 직후. 연도를 누르면 월 목록이 펼쳐진다",
+      "note": "연도 목록은 세부모델 화면이 만들어 넘긴 값(생산 시작 전년도~종료 다음 해, pages/apply/model/index.tsx:62-83)이라 주소로 바로 열면 세부모델 화면으로 되돌아간다(register-year/index.tsx:67-76). 그래서 세부모델 화면에서 눌러 진입한다.",
+      "steps": [
+        {
+          "click": "text=그랜저 IG (16년~19년)"
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "id": "month-open",
+      "title": "연도 선택 · 월 목록 펼침",
+      "when": "연도(2018)를 눌러 1월~12월 목록이 펼쳐졌을 때 (월을 누르면 형식연도 선택으로 이동)",
+      "steps": [
+        {
+          "click": "text=그랜저 IG (16년~19년)"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button[data-value=\"2018\"]"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "service": "sell",
+  "route": "/consignment/guide",
+  "source": "services/sell/src/pages/consignment/guide/index.tsx",
+  "title": "위탁판매 서비스 소개",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "서비스 소개 첫 화면",
+      "when": "위탁판매(엔카 마스터) 안내 링크로 들어왔을 때",
+      "note": "API 호출 없는 정적 안내 화면입니다(components/consignment/Guide/Guide.tsx). 하단 '신청하기'는 외부 구글 설문(forms.gle)을 새 창으로 열어 캡처하지 않았습니다."
+    },
+    {
+      "id": "price-info",
+      "title": "하단 · 광고 등록비 안내와 문의처",
+      "when": "화면을 끝까지 내려 프리미엄 광고 등록비(185,000원 → 110,000원)와 문의 전화번호를 볼 때",
+      "steps": [
+        { "scroll": "text=지금 바로 신청해 보세요!" },
+        { "wait": 500 }
+      ]
+    }
+  ]
+}

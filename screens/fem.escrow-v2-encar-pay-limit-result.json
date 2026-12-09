@@ -1,0 +1,50 @@
+{
+  "service": "fem",
+  "route": "/escrow-v2/encar-pay/limit-result",
+  "source": "services/fem/src/pages/escrow-v2/EscrowEncarpayLimitResultPage.js",
+  "title": "엔카믿고 · 엔카페이 한도조회 결과",
+  "query": {
+    "encarpayAppId": "9001",
+    "inflow": "meetgo"
+  },
+  "session": {
+    "persist:encarpay.apply": "{\"applicationStorage\":\"\\\"U2FsdGVkX1+MIw34vGEdXrMBS4LarHGkCYY6Gha232bb8RUape5B/7W3Gs/S54moJQnvSh0UEuh/3bJ5E8mnQPn24NTCw6tqr5EWVufZo9tu6TqcbSppO9BsEIwPpdAIgHMkFi86fUYHlpaicnMqXD0L+ybyPN871Mr3OzNk7dA=\\\"\",\"_persist\":\"\\\"U2FsdGVkX1+GPlDTz/M9pWsIH6PDXrT/NzkvkPinI7quAC5nOWPCf2E+Q2DES/j02kp0KgwAZmyrEtE7H7bMKg==\\\"\"}"
+  },
+  "mocks": {
+    "GET /escrow/v2/cars/*/estimates": {
+      "body": {
+        "carPrice": 25000000,
+        "downPayment": 500000
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "한도가 차량 가격보다 충분할 때",
+      "when": "엔카믿고 신청 중 엔카페이 한도조회를 마치고 돌아왔는데, 승인 한도(3,000만원)가 차량 가격보다 커서 계약금만 내면 되는 경우",
+      "note": "앞 단계(금융사 한도조회)가 남긴 redux-persist 저장값(sessionStorage 'persist:encarpay.apply', libs/encryptPersistReducer.js가 키 'encarpay.apply'를 비밀키로 AES 암호화)의 applicationStorage[encarpayAppId]를 읽는다(containers/escrow-v2/EscrowEncarpayLimitResultContainer.js). 저장값은 { car.carId, judgement.status, judgement.carMaximumLimit }만 넣어 같은 방식으로 암호화해 만든 값. 없으면 '엔카페이 신청 정보를 찾을 수 없습니다' 얼럿. 견적 GET /escrow/v2/cars/{carId}/estimates(api/api-gateway/biz-transaction.js)는 carPrice, downPayment만 쓴다. 상태 판정은 hook/encarpay/useEncarpayLimitResult.js. fem 안에서 이 주소로 보내는 링크는 찾지 못했다."
+    },
+    {
+      "id": "partly",
+      "title": "한도가 차량 가격보다 부족할 때",
+      "when": "승인 한도(3,000만원)보다 차량 가격(3,500만원)이 커서 계약금과 한도 부족 금액을 함께 입금해야 하는 경우",
+      "mocks": {
+        "GET /escrow/v2/cars/*/estimates": {
+          "body": {
+            "carPrice": 35000000,
+            "downPayment": 500000
+          }
+        }
+      }
+    },
+    {
+      "id": "rejected",
+      "title": "한도조회 거절",
+      "when": "금융사 심사에서 거절되어 엔카페이를 쓸 수 없다고 안내하는 경우",
+      "session": {
+        "persist:encarpay.apply": "{\"applicationStorage\":\"\\\"U2FsdGVkX1+dg2iLFx7slK7B1SROS2WtEh3dDdBOfGK6bKDVJMVY/MlEQ727CgEH/B810qLlfYyosZlUrp8ZT7ZSYgf/luphAk9Z508nmOsS5s4L7BFUTcx7rYQJP2e+6Lk9VHU91XnmeqY8oU0VGuUPb9L2S0K7PF8BqqPlWMU=\\\"\",\"_persist\":\"\\\"U2FsdGVkX19NFC6fnw1jMtzyjf7otlFiaTD60QhS4Rgn4Qp54iLtdxz4yTu+eCd14eFMXhwGCXhvqxCA+Nxnfg==\\\"\"}"
+      }
+    }
+  ]
+}

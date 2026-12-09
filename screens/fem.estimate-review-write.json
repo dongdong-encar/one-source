@@ -1,0 +1,96 @@
+{
+  "service": "fem",
+  "route": "/estimate/review-write",
+  "source": "services/fem/src/pages/estimate/EstimateReviewWritePage/index.js",
+  "title": "내차팔기 비교견적 거래후기 작성",
+  "query": {
+    "estimateId": "ENC8390"
+  },
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {
+    "GET /estimate/secure/bid/success/*": {
+      "body": {
+        "estimateId": 8390,
+        "dealId": 5001,
+        "sellerUniqueId": "SELLER-UNIQUE-1",
+        "bidPrice": 1850,
+        "isDeal": true,
+        "dealPrice": 1820,
+        "dealTransactionDate": "2026-12-01T10:00:00",
+        "dealer": {
+          "dealerId": "dealer01",
+          "dealerName": "김엔카",
+          "profileImgDir": "/mock/dealer-profile-1.jpg"
+        }
+      }
+    },
+    "GET /estimate/review/*/*": {
+      "body": {
+        "reviewId": 62
+      }
+    },
+    "GET /estimate/review/seller/check-submit": {
+      "body": {}
+    },
+    "GET /estimate/deal/*/success/seller/*": {
+      "body": {
+        "encodeEstimateId": "ENC8390",
+        "dealId": 5001,
+        "carFrontImageUrl": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='420'><rect width='100%' height='100%' fill='%23d9dde3'/></svg>",
+        "bidPrice": 1850,
+        "dealPrice": 1820,
+        "carNumber": "12가3456",
+        "transferRegistrationCompleteDtm": "2026-12-01T10:00:00",
+        "reduction": []
+      }
+    },
+    "IMAGE /mock/dealer-profile-1.jpg": {
+      "label": "딜러 사진"
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "후기 작성 (별점·후기 입력 전)",
+      "when": "거래완료 화면의 '거래후기등록'이나 알림톡 링크로 들어와, 거래한 딜러에 대한 별점과 후기를 아직 입력하지 않았을 때",
+      "note": "진입: components/estimate/SuccessTrade/SuccessTrade.js의 redirectReviewWritePage(estimateId=암호화 값). 응답은 EstimateReviewWriteContainer.js가 읽는 필드만: secure bid(estimateId·dealId·sellerUniqueId·dealer.dealerId/dealerName/profileImgDir), GET /estimate/review/{dealerId}/{estimateId}의 reviewId, 거래 응답의 transferRegistrationCompleteDtm(만료 판정, SuccessTradeConverter.convertToReviewInfo). API 경로는 packages/api/src/common/api-gateway/api-estimate.ts. 등록 버튼은 window.confirm을 거쳐 케이스로 만들지 않음"
+    },
+    {
+      "id": "filled",
+      "title": "별점·후기를 입력한 상태",
+      "when": "별점 4점을 고르고 후기 내용을 입력해 등록 직전인 상태",
+      "steps": [
+        {
+          "click": "[data-testid=\"point4\"]"
+        },
+        {
+          "fill": [
+            "textarea[name=\"description\"]",
+            "친절하게 설명해 주셔서 편하게 거래했습니다."
+          ]
+        }
+      ],
+      "note": "StarPointInput의 data-testid=point4 클릭 + 후기 입력"
+    },
+    {
+      "id": "expired",
+      "title": "후기 작성 기간 만료",
+      "when": "이전 등록 완료 후 30일이 지나 후기를 쓸 수 없을 때",
+      "mocks": {
+        "GET /estimate/deal/*/success/seller/*": {
+          "body": {
+            "encodeEstimateId": "ENC8390",
+            "dealId": 5001,
+            "carFrontImageUrl": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='420'><rect width='100%' height='100%' fill='%23d9dde3'/></svg>",
+            "bidPrice": 1850,
+            "dealPrice": 1820,
+            "carNumber": "12가3456",
+            "transferRegistrationCompleteDtm": "2026-10-01T10:00:00",
+            "reduction": []
+          }
+        }
+      },
+      "note": "SuccessTradeConverter.convertToReviewInfo: 미등록이고 거래일로부터 30일 초과면 만료 → ReviewWriteExpired"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "service": "fem",
+  "route": "/encar-pay/callback",
+  "source": "services/fem/src/pages/encarpay/EncarpayCallbackPage.js",
+  "title": "엔카페이 한도조회 · 본인인증 후 이동 중",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "invalid-access",
+      "title": "얼럿 · 올바르지 않은 접속",
+      "when": "신청번호(applicationId) 없이 이 주소로 들어온 경우. '올바르지 않은 접속입니다.' 얼럿이 뜨고 로딩 표시에 머문다",
+      "note": "경유 화면이다: 본인인증·약관 동의를 마친 뒤 redirectUrl(/encar-pay/callback, statics/encarpay/EncarpayVerificationHomeService 등)로 들어와 신청 정보(getEncarpayApplicationsById)를 받으면 곧바로 /encar-pay/limit/{applicationId}(홈서비스 대출 유입은 /home-service/encarloan-limit-result)로 넘어간다. 화면에 머무는 상태는 쿼리에 applicationId가 없을 때의 얼럿뿐이다(EncarpayCallbackPage.js useEffect). API 호출 없음. 상위 IsAvailableToApplyProvider가 로그인 확인(GET /site)을 하므로 로그인 상태로 연다.",
+      "alert": "show"
+    }
+  ]
+}

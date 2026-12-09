@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/qa/nps",
+  "source": "services/fem/src/pages/qa/NpsQaPage/index.js",
+  "title": "NPS 설문 SDK 테스트 페이지(QA 전용)",
+  "note": "App.js에서 prod/staging 배포에서는 라우트가 등록되지 않는 QA 전용 화면. API 호출 없음. eventPageServer 칸에는 화면 서버 주소가 표시된다.",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "SDK 옵션 테스트 화면",
+      "when": "개발·QA 환경에서 NPS 설문 SDK 옵션을 시험할 때(운영·스테이징에는 없는 화면)"
+    }
+  ]
+}

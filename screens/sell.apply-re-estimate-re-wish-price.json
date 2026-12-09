@@ -1,0 +1,105 @@
+{
+  "service": "sell",
+  "route": "/apply/re-estimate/re-wish-price",
+  "source": "services/sell/src/pages/apply/re-estimate/re-wish-price/index.tsx",
+  "title": "비교견적 재견적 · 판매 희망가 입력",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "uniqueId": "U1",
+    "from": "retry"
+  },
+  "mocks": {
+    "GET /estimate/by-seller/auction/*/buy-now-price": {
+      "body": {
+        "buyNowPriceInfo": {
+          "hopePrice": null
+        }
+      }
+    },
+    "GET /estimate/by-seller/*/hope-price/form": {
+      "body": {
+        "maxBidPrice": 2300,
+        "thirdEstimatePrice": null
+      }
+    },
+    "PUT /estimate/by-seller/init/inquiry/*/hope-price": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "바텀시트 · 재견적 안내",
+      "when": "셀프 재견적을 시작해 희망가 화면에 처음 들어왔을 때 (재견적 안내 바텀시트가 희망가 선택 화면 위에 뜸)",
+      "note": "진입: from=retry(그 밖에 retryProToPro·retryFromKakao). 기준 금액은 hope-price/form 응답의 maxBidPrice·thirdEstimatePrice 중 큰 값, 저장된 희망가는 buy-now-price 응답 buyNowPriceInfo.hopePrice(re-wish-price/index.tsx:36-74). 응답 타입 선언이 없어 금액 단위(만원)는 WishPriceSelector.tsx 표기에서 읽었다."
+    },
+    {
+      "id": "selector",
+      "title": "희망가 선택 · 이전 견적 최고가가 기준",
+      "when": "안내 바텀시트를 닫은 뒤, 이전 견적 최고가(2,300만원)를 기준으로 +1%·2%·3% 금액과 직접 입력 중에서 고르는 화면",
+      "steps": [
+        {
+          "click": "button:text-is(\"계속하기\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "no-base",
+      "title": "희망가 직접 입력 · 기준 금액 없음",
+      "when": "이전 견적 최고가와 타사 견적가가 모두 없어 희망가를 직접 입력하는 화면 (안내 바텀시트를 닫은 뒤)",
+      "mocks": {
+        "GET /estimate/by-seller/*/hope-price/form": {
+          "body": {
+            "maxBidPrice": null,
+            "thirdEstimatePrice": null
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"계속하기\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "id": "over-limit",
+      "title": "얼럿 · 견적 최대금액 초과",
+      "when": "희망가를 직접 입력하는 화면에서 99,998만원을 넘는 금액(99,999만원)을 넣고 다음을 눌렀을 때",
+      "mocks": {
+        "GET /estimate/by-seller/*/hope-price/form": {
+          "body": {
+            "maxBidPrice": null,
+            "thirdEstimatePrice": null
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:text-is(\"계속하기\")"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "fill": [
+            "#hopePrice",
+            "99999"
+          ]
+        },
+        {
+          "click": "button:text-is(\"다음\")"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ]
+}

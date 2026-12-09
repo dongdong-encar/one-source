@@ -1,0 +1,131 @@
+{
+	"service": "fem",
+	"route": "/escrow/contract/certify",
+	"source": "services/fem/src/pages/escrow/contract/CertifyPage.js",
+	"title": "안전거래 전자계약 · 휴대폰 본인인증",
+	"query": {
+		"key": "mock-contract-key",
+		"dkey": "mock-document-key",
+		"targetType": "MAIN_APPLICANT_NOMINEE"
+	},
+	"mocks": {
+		"GET /escrow/contracts": {
+			"body": {
+				"lastProgress": "IN_PROGRESS_CONTRACT",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000"
+					}
+				],
+				"lastDocument": {
+					"key": "mock-document-key",
+					"useInspection": false,
+					"signatures": [
+						{
+							"id": 1,
+							"signature": null
+						}
+					],
+					"notifications": []
+				}
+			}
+		},
+		"GET /escrow/contracts/form/nominees": {
+			"body": {
+				"carNm": "현대 그랜저 IG 2.4 프리미엄",
+				"plate": "12가3456",
+				"namePlate": null,
+				"inspectSheetMobileUrl": "",
+				"nominees": [
+					{
+						"name": "홍길동",
+						"phone": "01000000000",
+						"applicantType": "PERSONAL",
+						"benefits": [],
+						"certifiedBuildingCd": "mock-building-1",
+						"certifiedDetail": "101동 101호",
+						"postalBuildingCd": "mock-building-1",
+						"postalDetail": "101동 101호",
+						"invoiceType": "CASH_RECEIPT",
+						"invoiceIssueRequest": false
+					}
+				]
+			}
+		},
+		"POST /user/sign/identity/encoding": {
+			"body": {
+				"encodedData": "mock-encoded-data"
+			}
+		},
+		"GET /location/*": {
+			"body": {
+				"address": "서울 중구 세종대로 1",
+				"postCd": "04500"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "처음 들어왔을 때",
+			"when": "담당자가 보낸 안전거래(엔카 홈서비스) 전자계약 작성 링크를 휴대폰에서 열었을 때. 계약서 작성 전 본인 명의 휴대전화로 본인인증을 요구한다",
+			"note": "쿼리 key(계약 키)·dkey(문서 키)·targetType(MAIN_APPLICANT_NOMINEE|SUB_APPLICANT_NOMINEE) 필수(pages/escrow/contract/CertifyPage.js:16). GET /escrow/contracts?key=(api/api-gateway/biz-transaction.js:100)의 lastProgress가 IN_PROGRESS_CONTRACT이고 lastDocument.key가 dkey와 같고 해당 명의자 서명이 비어 있고 탁송기사 알림(notifications targetType CONSIGNMENT_DRIVER)이 없어야 이 화면이 나온다(CertifyPage.js:40-70). lastDocument.notifications는 filter로 읽히므로 빈 배열을 넣었다. 본인인증 키 POST /user/sign/identity/encoding은 encodedData만 쓰인다. '휴대폰 본인인증' 버튼은 외부 인증 사이트로 폼을 보내므로 누르지 않는다. PC로 열면 '모바일에서만 계약서 작성이 가능합니다' 레이어가 뜬다."
+		},
+		{
+			"id": "layer-complete",
+			"title": "이미 계약이 완료된 계약서 레이어",
+			"group": "레이어·안내",
+			"when": "이미 서명을 마친 계약서의 링크를 다시 열었을 때",
+			"mocks": {
+				"GET /escrow/contracts": {
+					"body": {
+						"lastProgress": "IN_PROGRESS_CONTRACT",
+						"nominees": [
+							{
+								"name": "홍길동",
+								"phone": "01000000000"
+							}
+						],
+						"lastDocument": {
+							"key": "mock-document-key",
+							"useInspection": false,
+							"signatures": [
+								{
+									"id": 1,
+									"signature": "mock-signature"
+								}
+							],
+							"notifications": []
+						}
+					}
+				}
+			},
+			"note": "해당 명의자의 signatures[idx].signature가 있으면 COMPLETE_CONTRACT(공동명의의 대표명의자면 '작성 진행중인 계약서입니다') 레이어(CertifyPage.js:56-63). signature 값의 실제 모양은 코드에 없어 참/거짓으로만 쓰이는 것을 확인하고 가짜 문자열을 넣었다."
+		},
+		{
+			"id": "layer-withdrawal",
+			"title": "회수·파기된 계약서 레이어",
+			"group": "레이어·안내",
+			"when": "계약서 내용이 바뀌어 예전 링크가 더 이상 유효하지 않을 때",
+			"query": {
+				"dkey": "mock-document-key-old"
+			},
+			"note": "쿼리 dkey가 최신 문서 키(lastDocument.key)와 다르면 WITHDRAWAL 문구(CertifyPage.js:51). lastProgress가 CANCEL일 때도 같은 문구다."
+		},
+		{
+			"id": "alert-mismatch",
+			"title": "명의자 정보 불일치 얼럿",
+			"group": "오류·얼럿",
+			"alert": "show",
+			"when": "본인인증을 마치고 돌아왔는데 인증한 이름·휴대전화번호가 계약 명의자와 다를 때",
+			"session": {
+				"identify_temp_data": {
+					"name": "김철수",
+					"phoneNumber": "01011112222"
+				}
+			},
+			"note": "본인인증 복귀 화면이 sessionStorage identify_temp_data에 {name, phoneNumber}를 남기고 이 화면으로 돌려보낸다(hook/identify/useIdentify.js successIdentify·initIdentifyKey). 외부 인증 사이트를 거쳐야 해 저장 값으로 재현했다. 명의자와 다르면 '명의자 정보와 일치하지 않습니다.'(containers/escrow/contract/CertifyContainer.js:40), 같으면 주의사항 화면으로 넘어간다."
+		}
+	]
+}

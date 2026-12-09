@@ -1,0 +1,144 @@
+{
+	"service": "fem",
+	"route": "/callback/extended-warranty/imported/payment",
+	"source": "services/fem/src/pages/callback/EwImportedPaymentCallbackPage.js",
+	"title": "수입차 보증 결제 복귀 (경유 화면)",
+	"alert": "show",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "점검 예약 실패 얼럿",
+			"when": "수입차 보증 결제를 마치고 돌아왔는데 점검 예약 등록(서버)이 실패했을 때",
+			"group": "오류·얼럿",
+			"session": {
+				"extendedWarrantyApply": {
+					"carInfo": {
+						"carId": 10000001,
+						"carNo": "12가3456"
+					},
+					"formInfo": {
+						"name": "홍길동",
+						"certifiedPhoneInfo": {
+							"phone": "01000000000",
+							"key": "mock-cert-key"
+						}
+					},
+					"reservationInfo": {
+						"date": "2026-12-10"
+					},
+					"paymentInfo": {
+						"temporaryReservationId": 1,
+						"payMethod": "virtualAccount"
+					}
+				}
+			},
+			"mocks": {
+				"GET /legacy/payment/order": {
+					"body": {
+						"payNo": "PAY-0001",
+						"orderNo": "ORDER-0001"
+					}
+				},
+				"POST /meyle/inspections": {
+					"status": 500,
+					"body": {}
+				}
+			},
+			"note": "경유 화면이라 정상 흐름은 로딩만 보이고 곧바로 /extended-warranty/imported/apply/done 으로 넘어간다. 예약 등록이 실패하면 '죄송합니다. 점검 예약에 실패했습니다.' (EwImportedPaymentCallbackPage.js catch). 확인을 누르면 신용카드 결제는 환불 요청 후 /extended-warranty/imported/apply/product 로 돌아간다(PC는 창 닫기). 진입: 보증 가입 신청 단계에서 저장한 sessionStorage extendedWarrantyApply(carInfo·formInfo·reservationInfo·paymentInfo, hook/ew/useApply.js)가 있어야 한다. 코드가 읽는 필드(carId, carNo, name, certifiedPhoneInfo.phone/key, temporaryReservationId, payMethod)만 채웠고 reservationInfo는 있는지만 본다. 결제 조회 GET /legacy/payment/order(api/api-gateway/legacy-payment.js:11)는 payNo·orderNo만 읽는다. 예약은 POST /meyle/inspections(api/server/meyle.js:45)."
+		},
+		{
+			"id": "invalid-datetime",
+			"title": "유효하지 않은 예약시간 얼럿",
+			"when": "결제하는 사이 선택한 점검 예약 시간이 유효하지 않게 되었을 때",
+			"group": "오류·얼럿",
+			"session": {
+				"extendedWarrantyApply": {
+					"carInfo": {
+						"carId": 10000001,
+						"carNo": "12가3456"
+					},
+					"formInfo": {
+						"name": "홍길동",
+						"certifiedPhoneInfo": {
+							"phone": "01000000000",
+							"key": "mock-cert-key"
+						}
+					},
+					"reservationInfo": {
+						"date": "2026-12-10"
+					},
+					"paymentInfo": {
+						"temporaryReservationId": 1,
+						"payMethod": "virtualAccount"
+					}
+				}
+			},
+			"mocks": {
+				"GET /legacy/payment/order": {
+					"body": {
+						"payNo": "PAY-0001",
+						"orderNo": "ORDER-0001"
+					}
+				},
+				"POST /meyle/inspections": {
+					"status": 400,
+					"body": {
+						"code": "50007"
+					}
+				}
+			},
+			"note": "예약 등록 응답 code가 '50007'(constants/errors.js EwImported.INVALID_RESERVATION_DATETIME)이면 EW_INVALID_RESERVATION_DATETIME 문구. HTTP 상태값 400은 추정(코드는 code만 본다). 진입: 보증 가입 신청 단계에서 저장한 sessionStorage extendedWarrantyApply(carInfo·formInfo·reservationInfo·paymentInfo, hook/ew/useApply.js)가 있어야 한다. 코드가 읽는 필드(carId, carNo, name, certifiedPhoneInfo.phone/key, temporaryReservationId, payMethod)만 채웠고 reservationInfo는 있는지만 본다. 결제 조회 GET /legacy/payment/order(api/api-gateway/legacy-payment.js:11)는 payNo·orderNo만 읽는다. 예약은 POST /meyle/inspections(api/server/meyle.js:45)."
+		},
+		{
+			"id": "already-warranty",
+			"title": "이미 보증 가입된 차량 얼럿",
+			"when": "이미 보증에 가입된 차량으로 결제까지 진행했을 때",
+			"group": "오류·얼럿",
+			"session": {
+				"extendedWarrantyApply": {
+					"carInfo": {
+						"carId": 10000001,
+						"carNo": "12가3456"
+					},
+					"formInfo": {
+						"name": "홍길동",
+						"certifiedPhoneInfo": {
+							"phone": "01000000000",
+							"key": "mock-cert-key"
+						}
+					},
+					"reservationInfo": {
+						"date": "2026-12-10"
+					},
+					"paymentInfo": {
+						"temporaryReservationId": 1,
+						"payMethod": "virtualAccount"
+					}
+				}
+			},
+			"mocks": {
+				"GET /legacy/payment/order": {
+					"body": {
+						"payNo": "PAY-0001",
+						"orderNo": "ORDER-0001"
+					}
+				},
+				"POST /meyle/inspections": {
+					"status": 400,
+					"body": {
+						"code": "50032"
+					}
+				}
+			},
+			"note": "예약 등록 응답 code가 '50032'(ALREADY_WARRANTY_CAR)이면 EW_ALREADY_CAR 문구. HTTP 상태값 400은 추정. 진입: 보증 가입 신청 단계에서 저장한 sessionStorage extendedWarrantyApply(carInfo·formInfo·reservationInfo·paymentInfo, hook/ew/useApply.js)가 있어야 한다. 코드가 읽는 필드(carId, carNo, name, certifiedPhoneInfo.phone/key, temporaryReservationId, payMethod)만 채웠고 reservationInfo는 있는지만 본다. 결제 조회 GET /legacy/payment/order(api/api-gateway/legacy-payment.js:11)는 payNo·orderNo만 읽는다. 예약은 POST /meyle/inspections(api/server/meyle.js:45)."
+		},
+		{
+			"id": "invalid-access",
+			"title": "유효하지 않은 접근 얼럿",
+			"when": "보증 가입 신청 정보 없이 이 주소를 직접 열었을 때",
+			"group": "오류·얼럿",
+			"note": "sessionStorage extendedWarrantyApply의 네 정보 중 하나라도 없으면 '유효하지 않은 접근입니다.' 후 창을 닫는다(EwImportedPaymentCallbackPage.js reservationInspection 앞부분)."
+		}
+	]
+}

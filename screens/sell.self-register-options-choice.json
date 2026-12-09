@@ -1,0 +1,355 @@
+{
+	"service": "sell",
+	"route": "/self-register/options/choice",
+	"source": "services/sell/src/pages/self-register/options/choice/index.tsx",
+	"title": "엔카등록(셀프등록) · 출고옵션 수정",
+	"query": {
+		"carId": "40000001"
+	},
+	"mocks": {
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "tester01",
+				"name": "홍길동",
+				"phone": "01000000000",
+				"grade": "INDIVIDUAL"
+			}
+		},
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "tester01"
+				}
+			}
+		},
+		"GET /legacy/usedcar/sale/car/simple": {
+			"body": []
+		},
+		"GET /usedcar/v1/users/possibility": {
+			"body": {
+				"possibility": true
+			}
+		},
+		"GET /legacy/usedcar/option/code": {
+			"body": {
+				"carOptions": [
+					{
+						"optionCd": "010",
+						"optionNm": "선루프",
+						"optionTypeCd": "01",
+						"active": true
+					},
+					{
+						"optionCd": "G01",
+						"optionNm": "헤드램프",
+						"optionTypeCd": "01",
+						"active": false,
+						"componentType": "RADIO",
+						"subOptions": [
+							{
+								"optionCd": "029",
+								"optionNm": "헤드램프(HID)",
+								"optionTypeCd": "01",
+								"active": true,
+								"groupOptionNm": "HID"
+							},
+							{
+								"optionCd": "075",
+								"optionNm": "헤드램프(LED)",
+								"optionTypeCd": "01",
+								"active": true,
+								"groupOptionNm": "LED"
+							}
+						]
+					},
+					{
+						"optionCd": "024",
+						"optionNm": "전동접이 사이드 미러",
+						"optionTypeCd": "01",
+						"active": true
+					},
+					{
+						"optionCd": "017",
+						"optionNm": "알루미늄 휠",
+						"optionTypeCd": "01",
+						"active": true
+					},
+					{
+						"optionCd": "082",
+						"optionNm": "열선 스티어링 휠",
+						"optionTypeCd": "01",
+						"active": true
+					},
+					{
+						"optionCd": "001",
+						"optionNm": "에어백(운전석)",
+						"optionTypeCd": "02",
+						"active": true
+					},
+					{
+						"optionCd": "002",
+						"optionNm": "에어백(동승석)",
+						"optionTypeCd": "02",
+						"active": true
+					},
+					{
+						"optionCd": "026",
+						"optionNm": "후방 카메라",
+						"optionTypeCd": "02",
+						"active": true
+					},
+					{
+						"optionCd": "G02",
+						"optionNm": "주차감지센서",
+						"optionTypeCd": "02",
+						"active": false,
+						"componentType": "CHECK",
+						"subOptions": [
+							{
+								"optionCd": "085",
+								"optionNm": "주차감지센서(전방)",
+								"optionTypeCd": "02",
+								"active": true,
+								"groupOptionNm": "전방"
+							},
+							{
+								"optionCd": "032",
+								"optionNm": "주차감지센서(후방)",
+								"optionTypeCd": "02",
+								"active": true,
+								"groupOptionNm": "후방"
+							}
+						]
+					},
+					{
+						"optionCd": "058",
+						"optionNm": "차선이탈 경보 시스템(LDWS)",
+						"optionTypeCd": "02",
+						"active": true
+					},
+					{
+						"optionCd": "005",
+						"optionNm": "내비게이션",
+						"optionTypeCd": "03",
+						"active": true
+					},
+					{
+						"optionCd": "057",
+						"optionNm": "스마트키",
+						"optionTypeCd": "03",
+						"active": true
+					},
+					{
+						"optionCd": "068",
+						"optionNm": "크루즈 컨트롤",
+						"optionTypeCd": "03",
+						"active": true
+					},
+					{
+						"optionCd": "096",
+						"optionNm": "블루투스",
+						"optionTypeCd": "03",
+						"active": true
+					},
+					{
+						"optionCd": "014",
+						"optionNm": "가죽시트",
+						"optionTypeCd": "04",
+						"active": true
+					},
+					{
+						"optionCd": "022",
+						"optionNm": "열선시트(앞좌석)",
+						"optionTypeCd": "04",
+						"active": true
+					},
+					{
+						"optionCd": "034",
+						"optionNm": "통풍시트(운전석)",
+						"optionTypeCd": "04",
+						"active": true
+					}
+				]
+			}
+		},
+		"GET /usedcar/v1/vehicles/*": {
+			"body": {
+				"vehicleId": "40000001",
+				"vehicleType": "CAR",
+				"vehicleNo": "12가3456",
+				"vehicleNoType": "FULL_LICENSE",
+				"vehicleSpec": {
+					"manufacturer": {
+						"manufacturerCd": "001",
+						"manufacturerNm": "현대"
+					},
+					"modelGroup": {
+						"modelGroupCd": "010",
+						"modelGroupNm": "그랜저"
+					},
+					"model": {
+						"manufacturerCd": "001",
+						"modelCd": "100",
+						"modelNm": "그랜저 IG"
+					},
+					"badge": {
+						"badgeCd": "200",
+						"badgeNm": "2.4 가솔린"
+					},
+					"badgeDetail": {
+						"badgeDetailCd": "300",
+						"badgeDetailNm": "프리미엄"
+					},
+					"fuel": {
+						"fuelCd": "001",
+						"fuelNm": "가솔린"
+					},
+					"transmission": {
+						"transmissionCd": "001",
+						"transmissionNm": "오토"
+					},
+					"modelYear": "2019",
+					"modelYearMonth": "201905",
+					"displacement": "2359",
+					"color": {
+						"colorCd": "WHITE",
+						"colorNm": "흰색",
+						"customColor": ""
+					},
+					"seatColor": {
+						"colorCd": "",
+						"colorNm": "",
+						"customColor": ""
+					},
+					"mileage": "46000"
+				},
+				"vehicleTotalOption": {
+					"vehicleOptionCds": [
+						"010",
+						"075",
+						"001",
+						"026",
+						"058",
+						"005",
+						"014"
+					],
+					"vehicleChoiceOption": {
+						"jatoVehicleId": "J1",
+						"choiceOptionIds": [
+							"C1",
+							"C3"
+						]
+					}
+				},
+				"hopePrice": 0
+			}
+		},
+		"GET /usedcar/v1/options/jato": {
+			"body": {
+				"vehicleOptions": [],
+				"vehicleChoiceOption": {
+					"jatoVehicleId": "J1",
+					"options": [
+						{
+							"optionId": "C1",
+							"optionNm": "파노라마 선루프",
+							"price": 1100000,
+							"optionText": "앞좌석과 뒷좌석 천장까지 이어지는 대형 유리 선루프입니다."
+						},
+						{
+							"optionId": "C2",
+							"optionNm": "헤드업 디스플레이",
+							"price": 1000000,
+							"optionText": "주행 정보를 앞 유리에 표시해 주는 장치입니다."
+						},
+						{
+							"optionId": "C3",
+							"optionNm": "현대 스마트 센스 II",
+							"price": 1500000
+						},
+						{
+							"optionId": "C4",
+							"optionNm": "JBL 사운드 패키지",
+							"price": 1150000
+						}
+					]
+				}
+			}
+		},
+		"PUT /usedcar/v1/vehicles/*/options": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "출고옵션 선택",
+			"when": "차량 정보 화면에서 출고옵션 수정으로 들어왔을 때. 저장된 출고옵션 2개가 선택되어 있고 안내 말풍선이 보인다 (진입 직후 뜨는 '출고 옵션을 자동으로 불러왔어요!' 토스트가 사라진 뒤)",
+			"note": "진입: ?carId (hooks/self-register/useOptions.ts fetchByCarId). 응답 모양: 옵션 코드표 GET /legacy/usedcar/option/code = packages/api legacy-usedcar.ts:342 OptionItem, 차량 GET /usedcar/v1/vehicles/{id} = usedcar.ts:326 GetUsedCarVehiclesResponse, 출고옵션 GET /usedcar/v1/options/jato = usedcar.ts:199 GetUsedCarOptionsResponse. 옵션 이름·코드·가격은 예시 값. 진입 직후 토스트는 잠깐 떴다 사라지므로 사라진 뒤에 찍는다(options/choice/index.tsx:99).",
+			"steps": [
+				{
+					"wait": 4000
+				}
+			]
+		},
+		{
+			"id": "option-info",
+			"title": "바텀시트 · 출고옵션 설명",
+			"when": "출고옵션 이름 옆 물음표를 눌렀을 때 (설명 문구가 있는 옵션만 물음표가 보인다)",
+			"note": "ChoiceOptionsList.tsx:85, ChoiceOptionInfoSheet.tsx",
+			"steps": [
+				{
+					"wait": 4000
+				},
+				{
+					"click": "button[aria-label=\"tooltip_open\"] >> nth=1"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "back-confirm",
+			"title": "확인창 · 뒤로가기 시 저장 여부",
+			"when": "왼쪽 위 뒤로가기를 눌렀을 때 (저장을 누르면 저장 후 이동, 취소를 누르면 저장 없이 이전 화면)",
+			"note": "options/choice/index.tsx:76 onClickBack",
+			"steps": [
+				{
+					"wait": 4000
+				},
+				{
+					"click": "header button"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "save-fail",
+			"title": "얼럿 · 저장 실패",
+			"when": "저장을 눌렀는데 옵션 저장 API가 실패했을 때",
+			"note": "utils/self-register/handleSaveError.ts",
+			"mocks": {
+				"PUT /usedcar/v1/vehicles/*/options": {
+					"status": 500,
+					"body": {
+						"message": "Internal Server Error"
+					}
+				}
+			},
+			"steps": [
+				{
+					"wait": 4000
+				},
+				{
+					"click": "button:text-is(\"저장\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,250 @@
+{
+  "service": "fem",
+  "route": "/home-service/encarloan-limit-result",
+  "source": "services/fem/src/pages/hs/HomeServiceEncarLoanLimitResultPage/index.js",
+  "title": "홈서비스 대출 한도조회 결과 (금융 상담 신청)",
+  "query": {
+    "applicationId": "7001",
+    "carId": "10000001",
+    "customerLeadApplicationUuid": "mock-uuid-1"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "GET /home-service/applications/*/user-process": {
+      "body": {
+        "applicantUserId": "mockuser"
+      }
+    },
+    "GET /encar-pay/applications/*": {
+      "body": {
+        "id": 7001,
+        "inflow": "MOBILE_ENCAR_PAY_HOME_SERVICE_LOAN",
+        "financialCompany": "HYUNDAICAPITAL",
+        "financialCompanyName": "현대캐피탈",
+        "interestRate": 5.9,
+        "judgement": {
+          "id": 8001,
+          "status": "APPROVE"
+        },
+        "hyundaiCapitalJudgement": {
+          "carMaximumLimit": 30000000
+        },
+        "baseInterestRates": [
+          {
+            "financialCompany": "JBCAPITAL",
+            "financialCompanyName": "JB우리캐피탈",
+            "interestRate": 6.5
+          },
+          {
+            "financialCompany": "BNKCAPITAL",
+            "financialCompanyName": "BNK캐피탈",
+            "interestRate": 6.9
+          }
+        ],
+        "client": {
+          "name": "홍길동"
+        },
+        "car": {
+          "modelNm": "그랜저",
+          "price": 2500
+        }
+      }
+    },
+    "POST /home-service/applications/*/loans/encar-loan/limit": {
+      "body": {}
+    },
+    "GET /home-service/applications/*/estimates": {
+      "body": {
+        "carPrice": 25000000
+      }
+    },
+    "GET /v1/readside/vehicles": {
+      "body": [
+        {
+          "vehicleId": 10000001,
+          "category": {
+            "modelName": "그랜저 IG",
+            "gradeName": "가솔린 2.4",
+            "gradeDetailName": "프리미엄"
+          },
+          "photos": [
+            {
+              "code": "001",
+              "path": "/mock/car-1.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    "IMAGE /mock/car-1.jpg": {
+      "label": "차량 사진"
+    },
+    "GET /chat/channel-talks/key/external": {
+      "body": {
+        "channelTalk": {
+          "key": "mock-channel-key"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "전액 대출 가능",
+      "when": "홈서비스(엔카믿고) 구매 신청 중 대출로 결제하려고 한도조회를 마쳤고, 승인 한도(3,000만원)가 차량 가격(2,500만원)보다 커서 전액 대출이 가능한 경우. 금리 낮은 순 금융사 목록과 월 납입금 계산기가 보인다",
+      "note": "진입: 앞 단계가 붙여 주는 쿼리 applicationId(엔카페이 신청 id)·carId·customerLeadApplicationUuid. customerLeadApplicationUuid가 있으면 로그인·신청자 확인(hook/hs/useCustomerLead.js, GET /home-service/applications/{uuid}/user-process의 applicantUserId == 로그인 id)을 거친다. 로그인 쿠키·GET /site·GET /user/v2/me/details는 fem.encar-pay-reapply-limit.json과 같다. 페이지(pages/hs/HomeServiceEncarLoanLimitResultPage/HomeServiceEncarLoanLimitResultPage.js)가 GET /encar-pay/applications/{id}를 store(store/modules/encarpay/apply.js GET_ENCARPAY_APPLICATIONS_BY_ID: inflow, financialCompany(Name), interestRate, judgement.status, hyundaiCapitalJudgement.carMaximumLimit, baseInterestRates)에 넣고, directEnterType이 없으면 결과 저장 POST /home-service/applications/{uuid}/loans/encar-loan/limit(packages/api api-biz-homeservice.ts:84, 응답 안 읽음)을 보낸다. 컨테이너(containers/hs/HomeServiceEncarLoanLimitResultContainer.js)는 client.name, car.modelNm/price(만원), 견적 GET /home-service/applications/{uuid}/estimates의 carPrice(원), 차량 GET /v1/readside/vehicles의 category·photos(code 001)를 쓴다. 전액 여부는 carMaximumLimit - carPrice >= 0. 금리 목록은 libs/loan.js filterInterestInfo(낮은 순 3개, 현대캐피탈 포함). baseInterestRates의 금융사·금리는 지어낸 값. REJECT면 /loan/client/encarpay-limit-check/{id}로 넘어가므로 케이스 없음."
+    },
+    {
+      "id": "partly",
+      "title": "한도까지만 대출 가능",
+      "when": "승인 한도(3,000만원)가 차량 가격(3,500만원)보다 작아 '3,000만원까지 대출이 가능해요'로 안내되는 경우",
+      "mocks": {
+        "GET /home-service/applications/*/estimates": {
+          "body": {
+            "carPrice": 35000000
+          }
+        },
+        "GET /encar-pay/applications/*": {
+          "body": {
+            "id": 7001,
+            "inflow": "MOBILE_ENCAR_PAY_HOME_SERVICE_LOAN",
+            "financialCompany": "HYUNDAICAPITAL",
+            "financialCompanyName": "현대캐피탈",
+            "interestRate": 5.9,
+            "judgement": {
+              "id": 8001,
+              "status": "APPROVE"
+            },
+            "hyundaiCapitalJudgement": {
+              "carMaximumLimit": 30000000
+            },
+            "baseInterestRates": [
+              {
+                "financialCompany": "JBCAPITAL",
+                "financialCompanyName": "JB우리캐피탈",
+                "interestRate": 6.5
+              },
+              {
+                "financialCompany": "BNKCAPITAL",
+                "financialCompanyName": "BNK캐피탈",
+                "interestRate": 6.9
+              }
+            ],
+            "client": {
+              "name": "홍길동"
+            },
+            "car": {
+              "modelNm": "그랜저",
+              "price": 3500
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "judgement-error",
+      "title": "상담원 확인 필요 (심사 오류)",
+      "when": "한도조회는 끝났지만 금융사 심사 결과가 오류(ERROR)여서 대출 진행 전에 금융 상담원 확인이 필요하다고 안내하는 경우",
+      "mocks": {
+        "GET /encar-pay/applications/*": {
+          "body": {
+            "id": 7001,
+            "inflow": "MOBILE_ENCAR_PAY_HOME_SERVICE_LOAN",
+            "financialCompany": "HYUNDAICAPITAL",
+            "financialCompanyName": "현대캐피탈",
+            "interestRate": 5.9,
+            "judgement": {
+              "id": 8001,
+              "status": "ERROR"
+            },
+            "hyundaiCapitalJudgement": {
+              "carMaximumLimit": 30000000
+            },
+            "baseInterestRates": [
+              {
+                "financialCompany": "JBCAPITAL",
+                "financialCompanyName": "JB우리캐피탈",
+                "interestRate": 6.5
+              },
+              {
+                "financialCompany": "BNKCAPITAL",
+                "financialCompanyName": "BNK캐피탈",
+                "interestRate": 6.9
+              }
+            ],
+            "client": {
+              "name": "홍길동"
+            },
+            "car": {
+              "modelNm": "그랜저",
+              "price": 2500
+            }
+          }
+        }
+      },
+      "note": "judgement.status ERROR면 LimitCheckError(components/hs/HomeServiceEncarLoanLimitCheck/LimitCheckError)."
+    },
+    {
+      "id": "fail",
+      "title": "한도 조회 실패",
+      "when": "한도조회 결과를 불러오지 못한 경우(조회 API 오류). 다시 조회 버튼이 보인다",
+      "mocks": {
+        "GET /encar-pay/applications/*": {
+          "status": 500,
+          "body": {}
+        }
+      },
+      "note": "신청 조회가 실패하면 onFail → LimitCheckFail(components/hs/HomeServiceEncarLoanLimitCheck/LimitCheckFail). applicationId 쿼리가 없을 때도 같은 화면."
+    }
+  ]
+}

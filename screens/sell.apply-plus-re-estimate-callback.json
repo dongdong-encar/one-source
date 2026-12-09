@@ -1,0 +1,42 @@
+{
+  "service": "sell",
+  "route": "/apply/plus/re-estimate/callback",
+  "source": "services/sell/src/pages/apply/plus/re-estimate/callback.tsx",
+  "title": "믿고+ 재견적 · 알림톡 진입 처리",
+  "query": {
+    "estimateId": "1",
+    "sellerId": "U1",
+    "temporaryId": "T1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "POST /estimate/by-seller/plus/re-inquiry-init-request/*": {
+      "status": 500,
+      "body": {
+        "message": "Internal Server Error"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "얼럿 · 재견적 신청 생성 실패",
+      "when": "재견적 알림톡 링크로 들어왔는데 재견적 신청 생성 API가 실패했을 때 (확인을 누르면 내차팔기 진행현황으로 이동)",
+      "steps": [
+        {
+          "wait": 1000
+        }
+      ],
+      "note": "정상이면 서버 쪽에서 POST /estimate/by-seller/plus/re-inquiry-init-request/{estimateId}(packages/api/src/common/api-gateway/api-estimate.ts:1183)로 새 신청을 만들고 바로 사진 업로드 화면으로 넘어가는 경유 화면이라, 화면에 머무는 얼럿 상태만 찍습니다(callback.tsx:16-40, 44-70). 링크의 estimateId·sellerId·temporaryId가 빠졌을 때도 같은 얼럿이 뜹니다(callback.tsx:51-52)."
+    }
+  ]
+}

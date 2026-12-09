@@ -1,0 +1,10 @@
+{
+  "service": "fem",
+  "route": "/estimate/guide",
+  "source": "services/fem/src/pages/estimate/EstimateGuidePage/index.js",
+  "title": "비교견적 안내 (시범)",
+  "mocks": {},
+  "cases": [
+    { "id": "default", "title": "처음 들어왔을 때", "when": "가짜 응답을 아직 쓰지 않은 시범 캡처" }
+  ]
+}

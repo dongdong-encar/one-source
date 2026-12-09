@@ -1,0 +1,134 @@
+{
+	"service": "fem",
+	"route": "/home-service/cancel-reason/[applicationId]",
+	"entry": "/home-service/cancel-reason/mock-application-uuid",
+	"source": "services/fem/src/pages/hs/CancelReasonPage.js",
+	"title": "홈서비스(엔카믿고) 신청 취소 사유 선택",
+	"query": {
+		"carId": "38000000"
+	},
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser",
+				"name": "홍길동"
+			}
+		},
+		"GET /home-service/applications/*": {
+			"body": {
+				"applicant": {
+					"userId": "mockuser"
+				},
+				"homeServiceCar": {
+					"carId": 38000000
+				}
+			}
+		},
+		"GET /chat/channel-talks/key/external": {
+			"body": {
+				"channelTalk": {
+					"key": "mock-channel-key"
+				}
+			}
+		},
+		"POST /chat/channel-talks/user": {
+			"body": {}
+		},
+		"POST /home-service/applications/*/cancels": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "취소 전 상담 유도 팝업",
+			"when": "마이페이지에서 홈서비스 신청 '취소'를 눌러 이 화면에 처음 들어왔을 때 (항상 먼저 뜨는 팝업)",
+			"note": "팝업 상태 isCancelBlocked 초기값이 true라 진입 즉시 뜬다(containers/hs/CancelReasonContainer.js:37, components/hs/ModalBlockCancel/ModalBlockCancel.js). 신청서 GET /home-service/applications/{uuid}?requesterId&carId(packages/api/src/common/api-gateway/api-biz-homeservice.ts:39)는 applicant.userId, homeServiceCar.carId만 읽는다(CancelReasonContainer.js:144-175). applicant.userId가 로그인 아이디와 같아야 머문다(다르면 alert 후 마이페이지로). 채널톡 SDK는 외부 스크립트라 차단된다."
+		},
+		{
+			"id": "reason-form",
+			"title": "취소 사유 선택 화면",
+			"when": "상담 유도 팝업에서 '괜찮아요'를 눌러 사유 선택 화면이 보일 때",
+			"steps": [
+				{
+					"click": "button:has-text(\"괜찮아요\")"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "cancelled",
+			"title": "취소 완료 팝업",
+			"when": "사유('결제가 어려워요')를 고르고 '신청 취소'를 눌러 취소가 처리되었을 때",
+			"note": "POST /home-service/applications/{uuid}/cancels 성공 시 '취소되었습니다.' 모달(CancelReasonContainer.js:62-85, 207-219). 응답 본문은 읽지 않는다.",
+			"steps": [
+				{
+					"click": "button:has-text(\"괜찮아요\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"select": [
+						"#reason",
+						"PAYMENT"
+					]
+				},
+				{
+					"click": "button:has-text(\"신청 취소\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"id": "refund-account-mismatch",
+			"title": "환불 계좌 확인 요청 팝업",
+			"when": "취소 요청 시 서버가 환불 계좌 예금주 불일치(MISMATCH_ACCOUNT_NAME)를 돌려줬을 때",
+			"note": "에러 code === 'MISMATCH_ACCOUNT_NAME'이면 계좌 확인 모달(CancelReasonContainer.js:86-93, 196-206). 상태 코드 400은 가정.",
+			"mocks": {
+				"POST /home-service/applications/*/cancels": {
+					"status": 400,
+					"body": {
+						"code": "MISMATCH_ACCOUNT_NAME"
+					}
+				}
+			},
+			"steps": [
+				{
+					"click": "button:has-text(\"괜찮아요\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"select": [
+						"#reason",
+						"PAYMENT"
+					]
+				},
+				{
+					"click": "button:has-text(\"신청 취소\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,31 @@
+{
+	"service": "fem",
+	"route": "/home-service/confirm-process/identity",
+	"source": "services/fem/src/pages/hs/confirmProcess/ConfirmProcessIdentityPage.js",
+	"title": "홈서비스 진행 여부 확인 · 본인 확인 (구매 고객)",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "본인 확인 입력 화면",
+			"when": "홈서비스를 신청한 구매 고객이 문자로 받은 '진행 여부 확인' 링크를 열었을 때 (신청번호가 채워져 있고 이름·휴대전화 인증을 입력하는 화면)",
+			"note": "진입 쿼리: type=customer, userId, id(신청번호) 필수(containers/hs/confirmProcess/ConfirmProcessIdentityContainer.js:34-45). type=dealer는 바로 /confirm-process/dealer로 넘어가므로(같은 파일 53-66) 이 화면에 머무는 것은 고객용뿐이다. 카카오 인앱 브라우저에서만 신청 상태를 먼저 조회한다(70-72). 휴대전화 인증 이후 단계는 실제 인증 흐름이라 찍지 않았다.",
+			"query": {
+				"type": "customer",
+				"userId": "mockuser",
+				"id": "1234567"
+			}
+		},
+		{
+			"id": "invalid-access",
+			"title": "잘못된 접근 얼럿",
+			"when": "링크에 신청번호가 빠진 주소로 들어왔을 때 (필수 값 누락)",
+			"note": "필수 쿼리가 없으면 alert('잘못된 접근입니다.') 후 창 닫기/홈 이동(ConfirmProcessIdentityContainer.js:34-45). 얼럿 뒤 화면은 로딩 표시 상태.",
+			"query": {
+				"type": "customer",
+				"userId": "mockuser"
+			},
+			"alert": "show"
+		}
+	]
+}

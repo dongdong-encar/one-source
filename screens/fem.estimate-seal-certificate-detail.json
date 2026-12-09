@@ -1,0 +1,206 @@
+{
+	"service": "fem",
+	"now": "2026-12-04T10:00:00+09:00",
+	"entry": "/estimate/pro/progress",
+	"query": {
+		"id": "U1",
+		"temporaryId": "T1"
+	},
+	"route": "/estimate/seal-certificate-detail",
+	"source": "services/fem/src/pages/estimate/SealCertificateDetailPage/index.js",
+	"title": "비교견적 믿고 · 매매계약서 자세히 보기",
+	"mocks": {
+		"GET /estimate/read/front/seller/progress/*/*": {
+			"body": {
+				"isDisplayed": true,
+				"isInstantOffer": false,
+				"isReInquiry": false,
+				"isReInquirySource": false,
+				"isReservationModifiable": false,
+				"salesMethod": null,
+				"instantPurchaseType": null,
+				"instantOfferEligibilityResponse": null,
+				"promotionResponse": null,
+				"buyNowMetadata": null,
+				"auctionExtend": {
+					"periodExtendCount": 0
+				},
+				"meta": {
+					"category": "SETTLEMENT",
+					"status": {
+						"name": "PRO_DELIVERY_RESERVATION",
+						"estimateProresultType": {
+							"value": "SUCCESS"
+						}
+					}
+				},
+				"estimateProDetail": {
+					"now": "2026-12-04T10:00:00",
+					"sellerId": null,
+					"sellerName": "홍길동",
+					"plusInquiry": false,
+					"inspectCompleteAt": "2026-12-02T15:00:00",
+					"car": {
+						"estimateId": 1001,
+						"carNumber": "12가3456",
+						"carFrontPicture": "",
+						"inspectId": null,
+						"manufacturer": "현대",
+						"model": "그랜저 IG",
+						"badge": "2.4",
+						"badgeDetail": "프리미엄"
+					},
+					"inspector": {
+						"inspectorName": "김평가",
+						"profileImageURL": null
+					},
+					"meeting": {
+						"date": "2026-12-07",
+						"time": "14:00",
+						"detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+						"centerId": null,
+						"sidoCode": null,
+						"sigunguCode": null
+					},
+					"bidding": {
+						"auctionId": 501,
+						"biddingStartDateTime": "2026-12-03T10:00:00",
+						"biddingEndDateTime": "2026-12-05T10:00:00",
+						"biddingClosedDateTime": null,
+						"biddingList": [
+							{
+								"dealerId": "dealer01",
+								"dealerProfileImageURL": null,
+								"biddingPrice": 2150,
+								"bidDateTime": "2026-12-04T09:30:00"
+							},
+							{
+								"dealerId": "dealer02",
+								"dealerProfileImageURL": null,
+								"biddingPrice": 2100,
+								"bidDateTime": "2026-12-04T09:10:00"
+							},
+							{
+								"dealerId": "dealer03",
+								"dealerProfileImageURL": null,
+								"biddingPrice": 2050,
+								"bidDateTime": "2026-12-03T18:20:00"
+							}
+						],
+						"choiceBidPrice": 2150
+					},
+					"delivery": {
+						"dueDateTime": "2026-12-07T10:00:00",
+						"meetingDateTime": "2026-12-08T14:00:00",
+						"place": "서울 강남구 테헤란로 000"
+					},
+					"buyerCount": 1,
+					"buyerRegistType": null
+				}
+			}
+		},
+		"GET /estimate/owner-auth/*/status": {
+			"body": {
+				"status": "AUTHENTICATED",
+				"remainingSeconds": 0
+			}
+		},
+		"GET /estimate/auction/*/extend-end-time": {
+			"body": {}
+		},
+		"GET /m.encar.com/biddingDetail@x86": {
+			"body": {}
+		},
+		"GET /estimate-pro/by-seller/settlement/statement": {
+			"body": {
+				"status": "COMPLETE",
+				"details": [
+					{
+						"accountHolderType": "SELLER"
+					}
+				]
+			}
+		},
+		"GET /estimate-pro/banks": {
+			"body": [
+				{
+					"bankCode": "001",
+					"bankFullName": "엔카은행"
+				},
+				{
+					"bankCode": "002",
+					"bankFullName": "가나은행"
+				}
+			]
+		},
+		"GET /estimate/by-seller/vehicle/owner-names/*": {
+			"body": {
+				"ownerNames": [
+					"홍길동"
+				]
+			}
+		},
+		"GET /estimate/by-seller/vehicle/is-corporate/*": {
+			"body": "FALSE"
+		},
+		"GET /estimate-pro/ownership/*/business-status/": {
+			"body": {
+				"ownershipBusinessType": {
+					"hometaxBusinessTypeList": []
+				}
+			}
+		},
+		"GET /estimate/deal/sales-contract/exists": {
+			"body": {
+				"exists": true
+			}
+		},
+		"GET /estimate-pro/delivery/v2/*/verification/phone-number/*": {
+			"body": 1001
+		},
+		"GET /estimate/deal/sales-contract/basic": {
+			"body": {
+				"blob": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAGQCAAAAAAbmI75AAADFElEQVR42u3csQ3AMAwDQY/tEbNQes+QRjSYuxGELwWuDUHLCRAgAoRYgC8ECBABIkABIkAECAJEgCBABAgCRIAgQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAkSAIEAECAJEgCBABIgABYgAESAIEAGCABEgCBABggARIAgQAYIAESAIEAGCABEgCBABggBpDPCBDwSIABGgABEgAhQgAkSAAkSACFCACBABChABIkABcneA4B8QAYIAESAIEAGCABEgCBABggARIAgQAYIAESAIEAGCABEgCBABIkABIkAECAJEgCBABAgCRIAgQAQIAkSAMB+g2W2s5CNAECACBAEiQBAgAgQBIkAQIAJEgAKkJ0DwD4gAQYAIEASIAEGACBAEiABBgAgQBIgAQYAIEASIAEGACBAEiAARoAARIAIEASJAECACBAEiQBAgAgQBIkCYD9DsNlbyESAIEAGCABEgCBABggARIAgQASJAAdITIPgHRIAgQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAkSAIEAECAJEgAhQgAgQAYIAESAIEAGCABEgCBABggARIMwHaHYbK/kIEASIAEGACBAEiABBgAgQBIgAEaAA6QkQ/AMiQBAgAgQBIkAQIAIEASJAECACBAEiQBAgAgQBIkAQIAIEASJABChABIgAQYAIEASIAEGACBAEiABBgAgQ5gM0u42VfAQIAkSAIEAECAJEgCBABAgCRIAIUID0BAj+AREgCBABggARIAgQAYIAESAIEAGCABEgCBABggARIAgQAYIAESACFCACRIAgQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAkSACFCACBABggARIAgQAYIAESAIEAGCABEgCBABggARIAgQAYIAESAIEAGCABEgCBABggARIAgQAYIAESACFCACRIAgQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAkSACFCACBABOgUC5L8BQooAESAChIgD6ICTrxnZv0sAAAAASUVORK5CYII="
+			}
+		},
+		"GET /estimate/deal/sales-contract/detail": {
+			"body": {
+				"blob": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAOECAAAAAAUQN9dAAAG2ElEQVR42u3bwQnDQBAEQYWtEJ2Q/45BYDhNUxXC0s+d64aDLidAgAgQjgX4hQMEiAARoAARIAIEASJAECACBAEiQBAgAgQBIkAQIAIEASJAECACBAEiQBAgAgQBIkAQIAIEASJAECACRIACRIAIEASIAEGACBAEiABBgAgQBIgAQYAIEASIAEGACBAEiABBgBQD/MADAkSACFCACBABChABIkABIkAEKEAEiAAFiAARoAB5d4DgHxABggARIAgQAYIAESAIEAGCABEgCBABggARIAgQAYIAESAIkJ0ADQ2xC0aAIEAECAJEgCBABAgCRIAgQASIAAVIJ0DwD4gAQYAIEASIAEGACBAEiABBgAgQBIgAQYAIEASIAEGACBAEyE6AhobYBSNAECACBAEiQBAgAgQBIkAQIAJEgAKkEyD4B0SAIEAECAJEgCBABAgCRIAgQAQIAkSAIEAECAJEgCBABAgCZCdAQ0PsghEgCBABggARIAgQAYIAESAIEAEiQAHSCRD8AyJAECACBAEiQBAgAgQBIkAQIAIEASJAECACBAEiQBAgAgQBshOgoSF2wQgQBIgAQYAIEASIAEGACBAEiAARoADpBAj+AREgCBABggARIAgQAYIAESAIEAGCABEgCBABggARIAgQAYIA2QnQ0BC7YAQIAkSAIEAECAJEgCBABAgCRIAIUIB0AgT/gAgQBIgAQYAIEASIAEGACBAEiABBgAgQBIgAQYAIEASIAEGA7ARoaIhdMAIEASJAECACBAEiQBAgAgQBIkAEKEA6AYJ/QAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAkSAIEAECAJEgCBAdgI0NMQuGAGCABEgCBABggARIAgQAYIAESACFCCdAME/IAIEASJAECACBAEiQBAgAgQBIkAQIAIEASJAECACBAEiQBAgOwEaGmIXjABBgAgQBIgAQYAIEASIAEGACBABCpBOgOAfEAGCABEgCBABggARIAgQAYIAESAIEAGCABEgCBABggARIAiQnQANDbELRoAgQAQIAkSAIEAECAJEgCBABIgABUgnQPAPiABBgAgQBIgAQYAIEASIAEGACBAEiABBgAgQBIgAQYAIEATIToCGhtgFI0AQIAIEASJAECACBAEiQBAgAkSAAqQTIPgHRIAgQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAkSAIEAECAJkJ0BDQ+yCESAIEAGCABEgCBABggARIAgQASJAAdIJEPwDIkAQIAIEASJAECACBAEiQBAgAgQBIkAQIAIEASJAECACBAGyE6ChIXbBCBAEiABBgAgQBIgAQYAIEASIABGgAOkECP4BESAIEAGCABEgCBABggARIAgQAYIAESAIEAGCABEgCBABggDZCdDQELtgBAgCRIAgQAQIAkSAIEAECAJEgAhQgHQCBP+ACBAEiABBgAgQBIgAQYAIEASIAEGACBAEiABBgAgQBIgAQYDsBGhoiF0wAgQBIkAQIAIEASJAECACBAEiQAQoQDoBgn9ABAgCRIAgQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAkSAIEB2AjQ0xC4YAYIAESAIEAGCABEgCBABggARIAIUIJ0AwT8gAgQBIkAQIAIEASJAECACBAEiQBAgAgQBIkAQIAIEASJAECA7ARoaYheMAEGACBAEiABBgAgQBIgAQYAIEAEKkE6A4B8QAYIAESAIEAGCABEgCBABggARIAgQAYIAESAIEAGCABEgCJCdAA0NsQtGgCBABAgCRIAgQAQIAkSAIEAEiAAFSCdA8A+IAEGACBAEiABBgAgQBIgAQYAIEASIAEGACBAEiABBgAgQBMhOgIaG2AUjQBAgAgQBIkAQIAIEASJAECACRIACpBMg+AdEgCBABAgCRIAgQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAmQnQEND7IIRIAgQAYIAESAIEAGCABEgCBABIkAB0gkQ/AMiQBAgAgQBIkAQIAIEASJAECACBAEiQBAgAgQBIkAQIAIEAbIToKEhdsEIEASIAEGACBAEiABBgAgQBIgAEaAA6QQI/gERIAgQAYIAESAIEAGCABEgCBABggARIAgQAYIAESAIEAGCABEgAhQgAkSAIEAECAJEgCBABAgCRIAgQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAkSAIEAECAJEgAhQgAgQAYIAESAIEAGCABEgCBABggARIAgQAYIAESAIEAGCABEgCBABggARIAgQAYIAESAIEAGCABEgAhQgAkSAIEAECAJEgCBABAgCRIAgQAQIAkSA8K8A4RQBIkAECEf8AIToWzAUS3BtAAAAAElFTkSuQmCC"
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "매수인이 매매상사 대표(개인사업자)일 때",
+			"when": "매도용 인감증명서 발급방법 화면에서 \"자세히 보기\"를 눌러 매매계약서 전체 이미지를 보는 경우",
+			"note": "직접 주소로 열면 계약서 이미지가 스토어에 없어 뒤로 튕기므로(SealCertificate*Page.js useEffect), 진행상황 화면(탁송 예약 완료)에서 \"(매수인인적사항 확인)\" → 휴대전화번호 인증을 거쳐 들어온다(ProProgressConsignment/hooks/usePhoneVerify.js:43-56). 계약서 이미지는 GET /estimate/deal/sales-contract/{basic|detail}의 blob(base64 PNG)이며(hooks/useContractImages.js:15-18) 여기서는 회색 줄무늬 자리 그림이다. 실제로는 매수인 인적사항이 적힌 매매계약서 이미지가 보인다. 주의사항 문구는 진행상황 응답의 estimateProDetail.buyerCount/buyerRegistType으로 갈린다(SealCertificateSummary.js:12,33). 이 화면은 발급방법 화면의 \"자세히 보기\" 링크로 들어온다(SealCertificateSummary.js:26-31).",
+			"steps": [
+				{
+					"click": "button:has-text(\"매수인인적사항 확인\")"
+				},
+				{
+					"wait": 500
+				},
+				{
+					"fill": [
+						"#phoneNumber",
+						"01000000000"
+					]
+				},
+				{
+					"click": "button:text-is(\"확인\")"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"click": "a:has-text(\"자세히 보기\")"
+				},
+				{
+					"wait": 500
+				}
+			]
+		}
+	]
+}

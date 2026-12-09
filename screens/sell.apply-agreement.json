@@ -1,0 +1,93 @@
+{
+  "service": "sell",
+  "route": "/apply/agreement",
+  "source": "services/sell/src/pages/apply/agreement/index.tsx",
+  "title": "소유주 인증 · 확약서 동의",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1",
+    "serviceType": "self",
+    "successUrl": "/apply/complete?temporaryId=T1&seqnum=1"
+  },
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        },
+        "sellerInputOwnerName": "홍길동"
+      }
+    },
+    "PUT /estimate/owner-auth/*/agreement": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "확약서 동의 전",
+      "when": "소유주 인증 중 확약서 동의 화면에 들어왔을 때 (차량번호·소유주명·확약내용·오늘 날짜 노출)"
+    },
+    {
+      "id": "agree-done",
+      "title": "얼럿 · 소유주 인증 완료",
+      "when": "신청 전 사전 인증으로 들어와(주소에 serviceType 없음) 동의하기를 눌러 인증이 끝났을 때 (확인을 누르면 원래 화면으로 복귀)",
+      "query": {
+        "serviceType": ""
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"동의하기\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "agree-fail",
+      "title": "얼럿 · 소유주 정보 확인 실패",
+      "when": "동의하기를 눌렀는데 확약서 동의 API가 실패했을 때",
+      "mocks": {
+        "PUT /estimate/owner-auth/*/agreement": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"동의하기\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "no-temporary-id",
+      "title": "오류 화면 · 잘못된 접근",
+      "when": "주소에 temporaryId 없이 들어왔을 때",
+      "query": {
+        "temporaryId": ""
+      }
+    }
+  ]
+}

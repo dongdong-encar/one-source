@@ -1,0 +1,109 @@
+{
+  "service": "sell",
+  "route": "/estimate-pro/cancel-request",
+  "source": "services/sell/src/pages/estimate-pro/cancel-request/index.tsx",
+  "title": "믿고 진행상황 · 거래취소 사유 선택",
+  "query": {
+    "id": "U1",
+    "temporaryId": "T1"
+  },
+  "mocks": {
+    "GET /estimate/read/front/seller/progress/*/*": {
+      "body": {
+        "salesMethod": "AUCTION",
+        "meta": {
+          "phase": {
+            "name": "INSPECT_RESERVATION",
+            "description": "평가예약"
+          }
+        },
+        "estimateProDetail": {
+          "sellerId": "tester01",
+          "car": {
+            "estimateId": "1",
+            "reserveId": 101
+          }
+        }
+      }
+    },
+    "GET /estimate/read/third-party/inspect/encar-check": {
+      "body": false
+    },
+    "PUT /estimate-pro/seller/cancel": {
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "거래취소 · 선택 전",
+      "when": "진행상황에서 거래취소를 눌러 들어왔을 때 (사유 미선택, 확인 비활성)",
+      "note": "진행상황 조회 응답에서 읽는 필드: estimateProDetail.car.estimateId·reserveId, estimateProDetail.sellerId, meta.phase, salesMethod (페이지 파일 getProAuctionDetailData). 응답 타입 선언은 없어 값은 예시입니다."
+    },
+    {
+      "id": "reserve-etc",
+      "title": "예약취소 · 기타 사유 입력",
+      "when": "평가예약 단계에서 들어와(type=reserve) \"기타\"를 고르고 사유를 5자 이상 적었을 때 (안내 토스트 노출, 확인 활성)",
+      "query": {
+        "type": "reserve"
+      },
+      "steps": [
+        {
+          "click": "#ETC"
+        },
+        {
+          "fill": [
+            "textarea",
+            "다른 일정이 생겼습니다"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "encar-check",
+      "title": "직거래 믿고 신청 건",
+      "when": "직거래 믿고(엔카체크) 신청 건에서 들어와 사유를 골랐을 때 (환불 안내 문구와 \"직거래 믿고\" 토스트 노출)",
+      "mocks": {
+        "GET /estimate/read/third-party/inspect/encar-check": {
+          "body": true
+        }
+      },
+      "steps": [
+        {
+          "click": "#SIMPLE_CHANGE_OF_MIND"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "already-cancelled",
+      "title": "얼럿 · 이미 거래 취소됨",
+      "when": "확인을 눌렀는데 이미 취소된 건일 때 (오류 코드 4041, 확인을 누르면 이전 화면으로)",
+      "mocks": {
+        "PUT /estimate-pro/seller/cancel": {
+          "status": 400,
+          "body": {
+            "code": 4041,
+            "message": ""
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "#SIMPLE_CHANGE_OF_MIND"
+        },
+        {
+          "click": "button:text-is(\"확인\")"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

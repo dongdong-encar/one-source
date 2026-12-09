@@ -1,0 +1,98 @@
+{
+	"service": "fem",
+	"route": "/board/notice/list",
+	"source": "services/fem/src/pages/board/NoticeListPage.js",
+	"title": "공지사항 목록",
+	"mocks": {
+		"GET /legacy/user/notice/v2": {
+			"body": {
+				"notice": [
+					{
+						"regId": 1001,
+						"title": "[안내] 시스템 점검 안내 (12/10)",
+						"regDate": "2026-12-01T10:00:00",
+						"allview": true
+					},
+					{
+						"regId": 1000,
+						"title": "개인정보처리방침 개정 안내",
+						"regDate": "2026-11-24T10:00:00",
+						"allview": true
+					},
+					{
+						"regId": 999,
+						"title": "서비스 이용약관 개정 안내",
+						"regDate": "2026-11-17T10:00:00",
+						"allview": false
+					},
+					{
+						"regId": 998,
+						"title": "엔카 앱 업데이트 안내",
+						"regDate": "2026-11-03T10:00:00",
+						"allview": false
+					},
+					{
+						"regId": 997,
+						"title": "연말 고객센터 운영시간 안내",
+						"regDate": "2026-10-20T10:00:00",
+						"allview": false
+					},
+					{
+						"regId": 996,
+						"title": "엔카믿고 서비스 지역 확대 안내",
+						"regDate": "2026-10-06T10:00:00",
+						"allview": false
+					},
+					{
+						"regId": 995,
+						"title": "허위매물 신고 제도 안내",
+						"regDate": "2026-09-22T10:00:00",
+						"allview": false
+					},
+					{
+						"regId": 994,
+						"title": "엔카 홈서비스 환불 정책 변경 안내",
+						"regDate": "2026-09-08T10:00:00",
+						"allview": false
+					},
+					{
+						"regId": 993,
+						"title": "추석 연휴 배송 일정 안내",
+						"regDate": "2026-08-25T10:00:00",
+						"allview": false
+					},
+					{
+						"regId": 992,
+						"title": "중고차 거래 사기 주의 안내",
+						"regDate": "2026-08-11T10:00:00",
+						"allview": false
+					}
+				],
+				"totalCount": 23
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "공지 목록",
+			"when": "공지사항 목록을 처음 연 상태. 한 쪽에 10건씩, 상단 고정 글에는 '공지' 표시가 붙는다",
+			"note": "api.getNoticeList(api/api-gateway/legacy-user.js:64), 응답은 { notice[], totalCount }(store/modules/board.js). 항목에서 읽는 필드는 regId, title, regDate, allview(components/board/NoticeList/NoticeList.js). 전체 23건으로 두어 페이지 번호가 3개 나온다."
+		},
+		{
+			"id": "empty",
+			"title": "공지가 없을 때",
+			"when": "등록된 공지가 한 건도 없는 경우. 안내 문구 없이 빈 목록만 보인다",
+			"note": "빈 목록용 문구가 코드에 없다(같은 NoticeList.js).",
+			"group": "상태",
+			"mocks": {
+				"GET /legacy/user/notice/v2": {
+					"body": {
+						"notice": [],
+						"totalCount": 0
+					}
+				}
+			}
+		}
+	]
+}

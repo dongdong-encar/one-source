@@ -1,0 +1,16 @@
+{
+  "service": "sell",
+  "route": "/event/jikjin/terms/privacy",
+  "source": "services/sell/src/pages/event/jikjin/terms/privacy/index.tsx",
+  "title": "직진 이벤트 · 경품 지급용 개인정보 수집 및 이용 동의",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "기본",
+      "when": "이벤트 화면의 약관·유의사항 링크를 눌러 들어왔을 때",
+      "note": "고정 문구 화면(API 호출 없음). 문구는 components/event/Jikjin/Terms 아래 파일."
+    }
+  ]
+}

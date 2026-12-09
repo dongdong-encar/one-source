@@ -1,0 +1,24 @@
+{
+	"service": "fem",
+	"route": "/meetgo/policy/reservation",
+	"source": "services/fem/src/pages/meetgo/policy/PrivacyReservationPage.js",
+	"title": "엔카 믿고 - 예약 개인정보 수집·이용 동의",
+	"query": {},
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "방문예약 동의서",
+			"when": "믿고 방문예약 신청 중 '개인정보 수집/이용 동의' 보기를 눌렀을 때",
+			"note": "쿼리 type 필수: PrivacyReservationPage.js:27에서 type.toUpperCase()를 바로 부르므로 type 없이 열면 화면이 깨짐. type=walk_in이면 방문예약용 본문(statics/meetgo/policy/PrivacyReservation/PrivacyReservation.js:9-13). 진입 근거 constants/meetgo.js:1148 PRIVACY_TERM. API 호출 없음."
+		},
+		{
+			"id": "video-call",
+			"title": "화상상담 예약 동의서",
+			"when": "믿고 화상상담 예약용 개인정보 수집/이용 동의를 열었을 때",
+			"note": "type=video_call → VIDEO_CALL 본문(PrivacyReservation.js:9-13, constants/meetgo.js MEETGO_RESERVATION_TYPE). master 코드 안에서 이 쿼리로 여는 링크는 찾지 못함.",
+			"entry": "/meetgo/policy/reservation?type=video_call"
+		}
+	],
+	"entry": "/meetgo/policy/reservation?type=walk_in"
+}

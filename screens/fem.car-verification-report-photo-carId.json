@@ -1,0 +1,607 @@
+{
+  "service": "fem",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "fromAdType": "AD_NORMAL",
+    "reportType": "PAID"
+  },
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동"
+      }
+    },
+    "GET /v1/readside/vehicle/*": {
+      "body": {
+        "vehicleId": 10000001,
+        "vehicleType": "CAR",
+        "vehicleNo": "12가3456",
+        "category": {
+          "domestic": true,
+          "importType": null,
+          "originPrice": 3112,
+          "warranty": null,
+          "manufacturerCd": "001",
+          "manufacturerName": "현대",
+          "manufacturerEnglishName": "Hyundai",
+          "modelGroupCd": "004",
+          "modelGroupName": "그랜저",
+          "modelGroupEnglishName": "Grandeur",
+          "modelCd": "106",
+          "modelName": "그랜저 IG",
+          "gradeCd": "001",
+          "gradeName": "가솔린 2.4",
+          "gradeDetailCd": "001",
+          "gradeDetailName": "프리미엄",
+          "formYear": "2019",
+          "yearMonth": "201810"
+        },
+        "spec": {
+          "mileage": 68000,
+          "fuelCd": "001",
+          "fuelName": "가솔린",
+          "transmissionName": "오토",
+          "colorName": "흰색",
+          "bodyName": "대형차",
+          "tradeType": null,
+          "tradeOwnerType": null,
+          "tradeCompanyName": null
+        },
+        "advertisement": {
+          "status": "ADVERTISE",
+          "salesStatus": null,
+          "advertisementType": "NORMAL",
+          "price": 1850,
+          "oneLineText": null,
+          "trust": [
+            "Meetgo",
+            "HomeService"
+          ],
+          "hotMark": [],
+          "encarCheck": false,
+          "directInspected": false,
+          "deemedExtendWarranty": false,
+          "verification": {
+            "reportExists": false,
+            "reportVersion": null
+          },
+          "innerPanorama": {
+            "available": false,
+            "thumbnail": null,
+            "photos": []
+          },
+          "underBodyPhotos": []
+        },
+        "contact": {
+          "userId": "dealer01",
+          "userType": "DEALER",
+          "contactType": null,
+          "no": "050-0000-0000",
+          "address": "경기 수원시 권선구 000",
+          "isVerifyOwner": false
+        },
+        "manage": {
+          "dummy": false,
+          "dummyVehicleId": null,
+          "firstAdvertisedDateTime": "2026-11-20T10:00:00"
+        },
+        "condition": {
+          "accident": {
+            "recordView": false,
+            "resumeView": false
+          },
+          "inspection": {
+            "formats": []
+          }
+        },
+        "options": {
+          "standard": [
+            "010",
+            "032",
+            "058",
+            "022",
+            "034",
+            "085"
+          ],
+          "choice": [],
+          "tuning": []
+        },
+        "photos": [
+          {
+            "code": "001",
+            "path": "/mock/photo-001.jpg",
+            "type": "OUTER",
+            "updateDateTime": "2026-11-20T10:00:00",
+            "desc": null
+          },
+          {
+            "code": "002",
+            "path": "/mock/photo-002.jpg",
+            "type": "OUTER",
+            "updateDateTime": "2026-11-20T10:00:00",
+            "desc": null
+          },
+          {
+            "code": "003",
+            "path": "/mock/photo-003.jpg",
+            "type": "OUTER",
+            "updateDateTime": "2026-11-20T10:00:00",
+            "desc": null
+          },
+          {
+            "code": "007",
+            "path": "/mock/photo-007.jpg",
+            "type": "INNER",
+            "updateDateTime": "2026-11-20T10:00:00",
+            "desc": null
+          },
+          {
+            "code": "008",
+            "path": "/mock/photo-008.jpg",
+            "type": "INNER",
+            "updateDateTime": "2026-11-20T10:00:00",
+            "desc": null
+          },
+          {
+            "code": "015",
+            "path": "/mock/photo-015.jpg",
+            "type": "OPTION",
+            "updateDateTime": "2026-11-20T10:00:00",
+            "desc": null
+          },
+          {
+            "code": "016",
+            "path": "/mock/photo-016.jpg",
+            "type": "OPTION",
+            "updateDateTime": "2026-11-20T10:00:00",
+            "desc": null
+          }
+        ],
+        "partnership": {
+          "brand": false,
+          "certifiedBrand": null,
+          "rent": null,
+          "lease": null,
+          "testdrive": null,
+          "dealer": {
+            "visitReservation": false,
+            "firm": {
+              "diag2Partnered": false,
+              "meetgoCenters": []
+            }
+          }
+        },
+        "view": {
+          "encarDiagnosis": null,
+          "encarMeetGo": null
+        }
+      }
+    },
+    "IMAGE /mock/photo-001.jpg": {
+      "label": "차량 사진 001"
+    },
+    "IMAGE /mock/photo-002.jpg": {
+      "label": "차량 사진 002"
+    },
+    "IMAGE /mock/photo-003.jpg": {
+      "label": "차량 사진 003"
+    },
+    "IMAGE /mock/photo-007.jpg": {
+      "label": "차량 사진 007"
+    },
+    "IMAGE /mock/photo-008.jpg": {
+      "label": "차량 사진 008"
+    },
+    "IMAGE /mock/photo-015.jpg": {
+      "label": "차량 사진 015"
+    },
+    "IMAGE /mock/photo-016.jpg": {
+      "label": "차량 사진 016"
+    },
+    "IMAGE /mock/verification/*": {
+      "label": "현장 촬영 사진"
+    },
+    "GET /verification/*/report-version": {
+      "body": {
+        "reportVersion": "1.0"
+      }
+    },
+    "GET /verification/*/report/available": {
+      "body": {
+        "isAvailable": true,
+        "useLatestVersion": true
+      }
+    },
+    "GET /verification/*/unified-report/paid": {
+      "body": {
+        "aiReport": {
+          "carHistoryAvailable": true,
+          "summary": {
+            "performance": {
+              "available": true,
+              "accidentHistory": false,
+              "repairHistory": true,
+              "oilLeakCount": 0,
+              "minorOilLeakCount": 1
+            },
+            "insuranceHistory": {
+              "available": true,
+              "ownerChangedCount": 1,
+              "usageChanged": false,
+              "myAccidentCount": 1,
+              "myAccidentCost": 1250000
+            },
+            "options": {
+              "hasChoiceOptions": true,
+              "choiceOptionTotalPrice": 2300000,
+              "standardOptionCount": 32
+            }
+          },
+          "marketPrice": {
+            "available": true,
+            "price": 1850,
+            "lowScore": 1700,
+            "highScore": 2050,
+            "competitiveness": "MIDDLE"
+          },
+          "mileageInfo": {
+            "available": true,
+            "mileageLevel": "NORMAL",
+            "mileageLevelMessage": "보통",
+            "annualMileage": 8500,
+            "totalMileage": 68000
+          }
+        },
+        "verificationReport": {
+          "centerCd": "C001",
+          "verificationAt": "2026-11-20T14:00:00",
+          "reportIssuedAt": "2026-11-25T09:30:00",
+          "disabled": false,
+          "gradeUseFlag": false,
+          "grade": null,
+          "itemPictures": [
+            {
+              "optionId": 1,
+              "name": "전면사진",
+              "photoKeys": [
+                "/mock/verification/1-1.jpg"
+              ],
+              "photoCount": 1
+            },
+            {
+              "optionId": 6,
+              "name": "후면사진",
+              "photoKeys": [
+                "/mock/verification/6-1.jpg"
+              ],
+              "photoCount": 1
+            },
+            {
+              "optionId": 18,
+              "name": "틴팅(앞 유리)",
+              "photoKeys": [
+                "/mock/verification/18-1.jpg"
+              ],
+              "photoCount": 1
+            },
+            {
+              "optionId": 160,
+              "name": "운전석 1열시트",
+              "photoKeys": [
+                "/mock/verification/160-1.jpg"
+              ],
+              "photoCount": 1
+            },
+            {
+              "optionId": 223,
+              "name": "동승석 1열시트",
+              "photoKeys": [
+                "/mock/verification/223-1.jpg"
+              ],
+              "photoCount": 1
+            },
+            {
+              "optionId": 184,
+              "name": "트렁크내부",
+              "photoKeys": [
+                "/mock/verification/184-1.jpg"
+              ],
+              "photoCount": 1
+            },
+            {
+              "optionId": 85,
+              "name": "운전석앞 타이어",
+              "photoKeys": [
+                "/mock/verification/85-1.jpg"
+              ],
+              "photoCount": 1
+            },
+            {
+              "optionId": 92,
+              "name": "운전석뒤 타이어",
+              "photoKeys": [
+                "/mock/verification/92-1.jpg"
+              ],
+              "photoCount": 1
+            },
+            {
+              "optionId": 106,
+              "name": "동승석앞 타이어",
+              "photoKeys": [
+                "/mock/verification/106-1.jpg"
+              ],
+              "photoCount": 1
+            },
+            {
+              "optionId": 99,
+              "name": "동승석뒤 타이어",
+              "photoKeys": [
+                "/mock/verification/99-1.jpg"
+              ],
+              "photoCount": 1
+            },
+            {
+              "optionId": 235,
+              "name": "성능기록부",
+              "photoKeys": [
+                "/mock/verification/235-1.jpg",
+                "/mock/verification/235-2.jpg"
+              ],
+              "photoCount": 2
+            },
+            {
+              "optionId": 332,
+              "name": "차량키",
+              "photoKeys": [
+                "/mock/verification/332-1.jpg"
+              ],
+              "photoCount": 1
+            }
+          ],
+          "basic": [
+            {
+              "optionId": 10,
+              "name": "차량 키 수량",
+              "value": "2"
+            },
+            {
+              "optionId": 11,
+              "name": "제조사 매뉴얼",
+              "value": "INCLUDE"
+            },
+            {
+              "optionId": 16,
+              "name": "틴팅 (정면 유리)",
+              "value": "INCLUDE"
+            }
+          ],
+          "exterior": [
+            {
+              "optionId": 186,
+              "name": "리페어 장비",
+              "value": "INCLUDE"
+            },
+            {
+              "optionId": 189,
+              "name": "소화기",
+              "value": "NOT_INCLUDE"
+            },
+            {
+              "optionId": 108,
+              "name": "헤드램프 운전석",
+              "state": "NORMAL"
+            },
+            {
+              "optionId": 111,
+              "name": "헤드램프 동승석",
+              "state": "NORMAL"
+            },
+            {
+              "optionId": 168,
+              "name": "테일램프 운전석",
+              "state": "NORMAL"
+            },
+            {
+              "optionId": 171,
+              "name": "테일램프 동승석",
+              "state": "NORMAL"
+            },
+            {
+              "optionId": 174,
+              "name": "번호판등",
+              "state": "NORMAL"
+            }
+          ],
+          "interior": [],
+          "state": [
+            {
+              "optionId": 81,
+              "name": "제조사",
+              "value": "한국타이어"
+            },
+            {
+              "optionId": 82,
+              "name": "생산일",
+              "value": "1223"
+            },
+            {
+              "optionId": 327,
+              "name": "트레드 잔량(mm)",
+              "value": "5.5"
+            },
+            {
+              "optionId": 88,
+              "name": "제조사",
+              "value": "한국타이어"
+            },
+            {
+              "optionId": 89,
+              "name": "생산일",
+              "value": "1223"
+            },
+            {
+              "optionId": 328,
+              "name": "트레드 잔량(mm)",
+              "value": "5.0"
+            },
+            {
+              "optionId": 102,
+              "name": "제조사",
+              "value": "한국타이어"
+            },
+            {
+              "optionId": 103,
+              "name": "생산일",
+              "value": "1223"
+            },
+            {
+              "optionId": 330,
+              "name": "트레드 잔량(mm)",
+              "value": "5.5"
+            },
+            {
+              "optionId": 95,
+              "name": "제조사",
+              "value": "한국타이어"
+            },
+            {
+              "optionId": 96,
+              "name": "생산일",
+              "value": "1223"
+            },
+            {
+              "optionId": 329,
+              "name": "트레드 잔량(mm)",
+              "value": "1.5"
+            }
+          ],
+          "etc": [],
+          "diagnosis": [
+            {
+              "name": "선루프",
+              "subCategory": "01",
+              "hasOption": true,
+              "optionCd": "010"
+            },
+            {
+              "name": "후방 카메라",
+              "subCategory": "02",
+              "hasOption": true,
+              "optionCd": "058"
+            },
+            {
+              "name": "내비게이션",
+              "subCategory": "03",
+              "hasOption": true,
+              "optionCd": "005"
+            },
+            {
+              "name": "열선시트(앞좌석)",
+              "subCategory": "04",
+              "hasOption": true,
+              "optionCd": "022"
+            }
+          ],
+          "checkPoints": [
+            {
+              "optionId": 126,
+              "title": "앞범퍼",
+              "value": "CHECK",
+              "faultOptionValue": "SCRATCH",
+              "faultStatusValue": "NEEDS_CHECK",
+              "category": "EXTERIOR",
+              "photoKeys": [
+                "/mock/verification/cp-1.jpg"
+              ]
+            },
+            {
+              "optionId": 329,
+              "title": "동승석(뒤) 타이어 트레드",
+              "value": "1.5",
+              "category": "STATE",
+              "photoKeys": []
+            }
+          ],
+          "checkPointCount": 2
+        }
+      }
+    },
+    "GET /home-service/cars/*/existence": {
+      "body": {
+        "existence": true
+      }
+    },
+    "GET /escrow/v2/cars/*/applications/conditions": {
+      "body": {
+        "apply": true
+      }
+    },
+    "GET /reservation/vehicle/*/sales-agent/purchase-proceed": {
+      "body": {
+        "salesCompleteStatus": false
+      }
+    },
+    "GET /home-service/cars/*/applications/conditions": {
+      "body": {
+        "carApply": true,
+        "homeServiceCarActive": true,
+        "onSale": true
+      }
+    }
+  },
+  "route": "/car-verification/report/photo/[carId]",
+  "entry": "/car-verification/report/paid/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationReport/CarVerificationPhotoPage.js",
+  "title": "차량리포트 · 현장 사진 크게 보기",
+  "cases": [
+    {
+      "id": "default",
+      "title": "현장 촬영 사진",
+      "when": "유료 차량리포트의 '현장 촬영 리포트'에서 사진을 눌렀을 때. 검은 배경에 사진을 크게 보여 주고 좌우로 넘길 수 있다. 헤더 제목은 사진 항목 이름",
+      "note": "이 화면은 리포트 위에 겹쳐 열리고 주소만 /car-verification/report/photo/:carId?...&category=major&id=<사진 키>로 바뀐다(components/carVerification/ReportPhotoSection/ReportPhotoSection.js 54~60행, hook/common/usePage.js handlePageOpenAuto, views/PaidView/PaidView.js). 그래서 유료 리포트로 들어가 사진을 눌러 진입한다. 사진 목록은 리포트의 verificationReport.itemPictures에서 category별 optionId를 골라 만든다(hook/carVerification/useCarVerificationReport.js reportPhotoData, constants/carVerificationType.js REPORT_PHOTO_GROUP). 이 주소로 새로고침하면 GET /verification/*/report/unverified로 다시 받아 그린다(containers/carVerification/CarVerificationPhotoContainer.js) — 그 경로는 찍지 않았다.",
+      "steps": [
+        {
+          "scroll": "button[data-enlog-dt-eventnamegroup=\"외관사진\"]"
+        },
+        {
+          "click": "button[data-enlog-dt-eventnamegroup=\"외관사진\"]"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "title": "체크포인트 사진",
+      "when": "유료 차량리포트의 체크포인트(확인 필요 항목) 사진을 눌렀을 때",
+      "note": "category=reCheck이면 checkPoints 중 사진이 있는 항목만 보여 준다(useCarVerificationReport.js reportPhotoData, components/carVerification/ReportCheckpointSection/ReportCheckpointSection.js 84~89행).",
+      "steps": [
+        {
+          "scroll": "button[data-enlog-dt-eventnamegroup=\"확인필요항목\"]"
+        },
+        {
+          "click": "button[data-enlog-dt-eventnamegroup=\"확인필요항목\"]"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

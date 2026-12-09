@@ -1,0 +1,193 @@
+{
+  "service": "fem",
+  "route": "/my/info/type-change",
+  "entry": "/my/info/update",
+  "source": "services/fem/src/pages/my/info/MyInfoTypeChangePage.js",
+  "title": "회원정보수정 · 반복/매매회원 전환 안내",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "session": {
+    "my_info_access": {
+      "id": "bW9ja3VzZXI=",
+      "expired": "2099-01-01T00:00:00.000Z",
+      "platform": "ENCAR"
+    }
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동",
+        "email": "hong@example.com",
+        "birth": "1990-01-01",
+        "gender": "MALE",
+        "phone": "01000000000",
+        "contact": "",
+        "address": {},
+        "openSellerInformation": true,
+        "hasPassword": true,
+        "socials": [],
+        "hasMarketingV2": true,
+        "agreements": [
+          {
+            "agreementType": "MARKETING_COLLECTION_INFORMATION",
+            "agreed": true
+          }
+        ],
+        "terms": [
+          {
+            "termsType": "SMS",
+            "agreed": true
+          },
+          {
+            "termsType": "EMAIL",
+            "agreed": false
+          },
+          {
+            "termsType": "APP-PUSH",
+            "agreed": false
+          }
+        ],
+        "lastModifiedAt": "2026-12-01T10:00:00"
+      }
+    },
+    "POST /user/sign/identity/encoding": {
+      "body": {
+        "encodedData": "mock-encoded-data"
+      }
+    },
+    "GET /estimate/read/third-party/inspect/encar-check/is-registration": {
+      "body": false
+    },
+    "GET /estimate/read/third-party/inspect/encar-check/ongoing/is-payment-done": {
+      "body": false
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "매매회원 전환 안내",
+      "when": "개인회원이 회원정보수정 화면 아래의 '매매회원으로 전환'을 눌러 들어온 직후",
+      "note": "로그인 상태는 쿠키 X-Auth-Token-Encar(hook/common/useAuth.js)와 GET /site, GET /user/v2/me/details 응답으로 만든다. 회원확인을 통과한 상태는 sessionStorage my_info_access(hook/my/useMyInfoAccess.js handleSuccess가 남기는 값)로 만든다. 주소를 직접 열면 로그인 응답 순서에 따라 회원확인 화면으로 튕길 수 있어(MyInfoTypeChangePage.js useEffect가 isLoggedIn만 보고 checkAccessMyInfo 호출) 실제 진입처럼 회원정보수정 화면의 링크(components/my/info/MyUpdateUserType)를 눌러 들어간다. 엔카체크 등록/결제 여부 응답은 boolean(packages/api api-estimate-read.ts 728, 734행).",
+      "steps": [
+        {
+          "click": "a[href=\"/my/info/type-change?type=dealer\"]"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "title": "반복회원 전환 안내",
+      "when": "개인회원이 회원정보수정 화면에서 '반복회원으로 전환'을 눌러 들어온 경우. 제목과 첫 문장만 다르다",
+      "steps": [
+        {
+          "click": "a[href=\"/my/info/type-change?type=repeat\"]"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "id": "identify-drawer",
+      "title": "바텀시트 · 본인인증 방법 선택",
+      "when": "본인인증을 한 번도 하지 않은 개인회원이 '확인'을 누른 경우. 휴대폰 인증과 아이핀 인증 중에서 고른다",
+      "note": "회원 정보의 identified가 false이고 grade가 INDIVIDUAL일 때(MyInfoTypeChangeContainer.js handleIdentify). 인증 버튼은 외부 인증 사이트로 넘어가므로 누르지 않는다.",
+      "mocks": {
+        "GET /user/v2/me/details": {
+          "body": {
+            "id": "mockuser",
+            "grade": "INDIVIDUAL",
+            "identified": false,
+            "name": "홍길동",
+            "email": "hong@example.com",
+            "birth": "1990-01-01",
+            "gender": "MALE",
+            "phone": "01000000000",
+            "contact": "",
+            "address": {},
+            "openSellerInformation": true,
+            "hasPassword": true,
+            "socials": [],
+            "hasMarketingV2": true,
+            "agreements": [
+              {
+                "agreementType": "MARKETING_COLLECTION_INFORMATION",
+                "agreed": true
+              }
+            ],
+            "terms": [
+              {
+                "termsType": "SMS",
+                "agreed": true
+              },
+              {
+                "termsType": "EMAIL",
+                "agreed": false
+              },
+              {
+                "termsType": "APP-PUSH",
+                "agreed": false
+              }
+            ],
+            "lastModifiedAt": "2026-12-01T10:00:00"
+          }
+        }
+      },
+      "steps": [
+        {
+          "click": "a[href=\"/my/info/type-change?type=dealer\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    },
+    {
+      "id": "encar-check-modal",
+      "title": "모달 · 판매 중인 엔카체크 상품 종료 안내",
+      "when": "엔카체크 상품을 판매 중인 개인회원이 '확인'을 누른 경우. 전환하면 상품이 자동 종료된다고 알린다",
+      "note": "is-registration 응답이 true일 때(MyInfoTypeChangeContainer.js goToTypeChangeForm). 결제 이력만 있을 때(is-payment-done true)는 제목과 문구가 다른 같은 모달이 뜬다.",
+      "mocks": {
+        "GET /estimate/read/third-party/inspect/encar-check/is-registration": {
+          "body": true
+        }
+      },
+      "steps": [
+        {
+          "click": "a[href=\"/my/info/type-change?type=dealer\"]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button:has-text(\"확인\")"
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

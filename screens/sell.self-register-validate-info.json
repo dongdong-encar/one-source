@@ -1,0 +1,195 @@
+{
+  "service": "sell",
+  "route": "/self-register/validate-info",
+  "source": "services/sell/src/pages/self-register/validate-info/index.tsx",
+  "title": "셀프등록 · 회원·저장차량 검증(경유)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000",
+        "grade": "INDIVIDUAL"
+      }
+    },
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "tester01"
+        }
+      }
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    },
+    "GET /legacy/usedcar/sale/car/simple": {
+      "body": []
+    },
+    "GET /usedcar/v1/users/possibility": {
+      "body": {
+        "possibility": true
+      }
+    },
+    "GET /usedcar/v1/vehicles/latest": {
+      "body": {
+        "vehicleId": "40000001",
+        "vehicleNo": "12가3456",
+        "modelGroupNm": "그랜저"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "continue-modal",
+      "title": "모달 · 저장된 차량정보 이어서 하기",
+      "when": "이전에 셀프등록을 입력하다 저장된 차량이 있을 때 (\"이어서 하기\"는 한 페이지 입력 화면으로, \"처음부터 입력\"은 차량정보 입력 첫 단계로 이동)",
+      "note": "이 화면은 로딩만 보여 주고 다음 단계로 넘기는 경유 화면입니다. 저장된 차량이 없으면 바로 차량정보 입력 화면으로 넘어갑니다. 화면에 머무는 상태는 아래 모달·레이어·얼럿뿐입니다."
+    },
+    {
+      "id": "already-on-sale",
+      "title": "레이어 · 이미 광고 중인 차량 있음",
+      "when": "이미 광고 중인 차량이 있어 추가 등록을 할 수 없는 회원일 때 (코드 91017)",
+      "mocks": {
+        "GET /usedcar/v1/users/possibility": {
+          "body": {
+            "possibility": false,
+            "reason": "",
+            "code": "91017",
+            "description": ""
+          }
+        },
+        "GET /legacy/usedcar/sale/car/simple": {
+          "body": [
+            {
+              "carId": 40000002,
+              "saleStatus": "SALE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "already-waiting",
+      "title": "레이어 · 등록대기 중인 차량 있음",
+      "when": "등록대기 중인 차량이 있어 추가 등록을 할 수 없는 회원일 때 (코드 91017)",
+      "mocks": {
+        "GET /usedcar/v1/users/possibility": {
+          "body": {
+            "possibility": false,
+            "reason": "",
+            "code": "91017",
+            "description": ""
+          }
+        },
+        "GET /legacy/usedcar/sale/car/simple": {
+          "body": [
+            {
+              "carId": 40000002,
+              "saleStatus": "WAIT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "count-exceeded",
+      "title": "레이어 · 차량등록 횟수 초과",
+      "when": "셀프등록 가능 횟수를 넘긴 회원일 때 (코드 91002)",
+      "mocks": {
+        "GET /usedcar/v1/users/possibility": {
+          "body": {
+            "possibility": false,
+            "reason": "",
+            "code": "91002",
+            "description": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "meetgo-in-progress",
+      "title": "레이어 · 직거래 믿고 진행 중",
+      "when": "직거래 믿고를 이미 진행 중인 회원일 때 (코드 91019)",
+      "mocks": {
+        "GET /usedcar/v1/users/possibility": {
+          "body": {
+            "possibility": false,
+            "reason": "",
+            "code": "91019",
+            "description": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "need-certification",
+      "title": "레이어 · 본인인증 필요",
+      "when": "본인인증이 필요한 회원일 때 (코드 90003)",
+      "mocks": {
+        "GET /usedcar/v1/users/possibility": {
+          "body": {
+            "possibility": false,
+            "reason": "",
+            "code": "90003",
+            "description": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "restricted-user",
+      "title": "얼럿 · 이용제한 회원",
+      "when": "엔카등록 이용이 제한된 회원일 때 (코드 90001·90002, 확인을 누르면 내차팔기로 이동)",
+      "mocks": {
+        "GET /usedcar/v1/users/possibility": {
+          "body": {
+            "possibility": false,
+            "reason": "",
+            "code": "90001",
+            "description": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "latest-fail",
+      "title": "얼럿 · 차량정보 조회 실패",
+      "when": "저장된 차량 조회 API가 404가 아닌 오류로 실패했을 때 (확인을 누르면 이전 화면으로)",
+      "mocks": {
+        "GET /usedcar/v1/vehicles/latest": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    },
+    {
+      "id": "temporary-fail",
+      "title": "얼럿 · 임시저장 데이터 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때 (확인을 누르면 이전 화면으로)",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    },
+    {
+      "id": "no-temporary-id",
+      "title": "오류 화면 · 잘못된 접근",
+      "when": "주소에 temporaryId 없이 들어왔을 때",
+      "query": {
+        "temporaryId": ""
+      }
+    }
+  ]
+}

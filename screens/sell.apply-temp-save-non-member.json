@@ -1,0 +1,39 @@
+{
+  "service": "sell",
+  "route": "/apply/temp-save/non-member",
+  "source": "services/sell/src/pages/apply/temp-save/non-member/index.tsx",
+  "title": "믿고 신청 · 비회원 신청 연결(경유)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "PUT /estimate/by-seller/init/inquiry/auction/NORMAL/*/*": {
+      "status": 500,
+      "body": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "save-fail",
+      "title": "얼럿 · 신청 연결 실패",
+      "when": "비회원으로 진행한 신청 건의 판매 방식을 저장하는 API가 실패했을 때 (확인을 누르면 주소 입력 화면으로 이동)",
+      "note": "이 화면은 로딩만 보여 주고 PUT /estimate/by-seller/init/inquiry/auction/NORMAL/{seqnum}/{temporaryId}(packages/api/src/common/api-gateway/api-estimate.ts:248)가 성공하면 바로 외관 색상 화면(/apply/color)으로 넘기는 경유 화면입니다(temp-save/non-member/index.tsx:14-34). 화면에 머무는 상태는 실패 얼럿뿐입니다.",
+      "steps": [
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+[
+	{
+		"name": "진입",
+		"groups": [
+			{
+				"name": "진입",
+				"match": [
+					"car:/",
+					"car:/cloned",
+					"car:/sell-my-car",
+					"car:/sell/tip",
+					"car:/history",
+					"fem:/estimate",
+					"fem:/estimate/hana-bank",
+					"fem:/estimate/callback",
+					"fem:/estimate/auction-allow",
+					"fem:/landing/app-download",
+					"sell:/apply",
+					"sell:/gateway/redirect-handler",
+					"sell:/request-estimate"
+				]
+			}
+		]
+	},
+	{
+		"name": "신청",
+		"groups": [
+			{
+				"name": "차량 조회",
+				"match": [
+					"sell:/apply/owner",
+					"sell:/apply/ts",
+					"sell:/apply/auto-begins",
+					"sell:/apply/car-info",
+					"sell:/apply/car-info/*",
+					"sell:/apply/save-garage",
+					"sell:/apply/promotion",
+					"sell:/apply/temp-save",
+					"sell:/apply/temp-save/*",
+					"sell:/apply/market-price"
+				]
+			},
+			{
+				"name": "차종 수기 입력",
+				"match": [
+					"sell:/apply/manual",
+					"sell:/apply/manufacturer",
+					"sell:/apply/model-group",
+					"sell:/apply/model",
+					"sell:/apply/badge",
+					"sell:/apply/badge-detail",
+					"sell:/apply/form-year",
+					"sell:/apply/register-year",
+					"sell:/apply/truck/*"
+				]
+			},
+			{
+				"name": "차량 상태·사진 입력",
+				"match": [
+					"sell:/apply/*"
+				]
+			},
+			{
+				"name": "신청자 확인·완료",
+				"match": [
+					"sell:/apply/phone-verification",
+					"sell:/apply/complete",
+					"sell:/apply/complete-wait/*",
+					"sell:/apply/input-complete",
+					"sell:/apply/inquiry",
+					"sell:/da-routing",
+					"sell:/apply/summary"
+				]
+			},
+			{
+				"name": "소유주 인증",
+				"match": [
+					"sell:/apply/owner-verification",
+					"sell:/apply/owner-verification/*",
+					"sell:/apply/agreement",
+					"sell:/apply/identity-verification"
+				]
+			},
+			{
+				"name": "믿고+",
+				"match": [
+					"sell:/apply/plus",
+					"sell:/apply/plus/*",
+					"sell:/apply/seat-color"
+				]
+			},
+			{
+				"name": "재견적",
+				"match": [
+					"sell:/apply/re-estimate/*",
+					"sell:/apply/plus/re-estimate/*",
+					"sell:/apply/plus/wish-price"
+				]
+			},
+			{
+				"name": "인스턴트오퍼",
+				"match": [
+					"sell:/apply/plus/instant/*"
+				]
+			},
+			{
+				"name": "판매 준비하기",
+				"match": [
+					"sell:/apply/ready-sell",
+					"sell:/apply/ready-sell/*"
+				]
+			},
+			{
+				"name": "셀프등록 (직거래)",
+				"match": [
+					"sell:/self-register",
+					"sell:/self-register/*",
+					"fem:/self-register/*",
+					"sell:/ad-package/*",
+					"sell:/encar-check/*",
+					"sell:/apply/owner-verification/self-register",
+					"sell:/apply/owner-verification/self-register/*"
+				]
+			}
+		]
+	},
+	{
+		"name": "신청 이후",
+		"groups": [
+			{
+				"name": "믿고 진행",
+				"match": [
+					"fem:/estimate/pro/*",
+					"sell:/estimate-pro/*",
+					"fem:/estimate/seal-certificate-*",
+					"sell:/re-scheduling",
+					"sell:/apply/progress/*",
+					"sell:/apply/meetgo/*"
+				]
+			},
+			{
+				"name": "견적 결과·내 신청 내역",
+				"match": [
+					"fem:/estimate/auction-*",
+					"fem:/estimate/sheet",
+					"fem:/estimate/dealer-profile",
+					"fem:/estimate/picture-*",
+					"fem:/estimate/picture-upload/*",
+					"fem:/estimate/transaction-confirm-center",
+					"fem:/estimate/confirm-*",
+					"sell:/apply/mortgage-list",
+					"sell:/apply/seizure-list"
+				]
+			},
+			{
+				"name": "거래 후기·불편 신고",
+				"match": [
+					"fem:/estimate/review-*",
+					"fem:/estimate/price-write",
+					"fem:/estimate/cancel-write",
+					"fem:/estimate/report/*"
+				]
+			}
+		]
+	},
+	{
+		"name": "그 외",
+		"groups": [
+			{
+				"name": "안내·감가 기준·약관",
+				"match": [
+					"fem:/estimate/guide",
+					"fem:/estimate/guide/*",
+					"fem:/estimate/depreci*",
+					"fem:/estimate/policy/*",
+					"sell:/faq"
+				]
+			},
+			{
+				"name": "제휴딜러·상사 간 거래",
+				"match": [
+					"fem:/estimate/clean-dealer",
+					"fem:/estimate/clean-dealer/*",
+					"fem:/estimate/billing-system/*",
+					"fem:/estimate/dealer-only/*",
+					"sell:/dealer/b2b/*",
+					"fem:/my/info/type-change",
+					"fem:/my/info/type-change/*"
+				]
+			},
+			{
+				"name": "그 밖",
+				"match": [
+					"*"
+				]
+			}
+		]
+	}
+]

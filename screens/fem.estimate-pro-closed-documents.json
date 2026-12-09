@@ -1,0 +1,213 @@
+{
+  "service": "fem",
+  "route": "/estimate/pro/closed-documents",
+  "entry": "/estimate/pro/progress",
+  "source": "services/fem/src/pages/estimate/ProClosedDocumentsPage/index.js",
+  "title": "비교견적 믿고 · 거래 종료 서류",
+  "now": "2026-12-04T10:00:00+09:00",
+  "query": {
+    "id": "U1",
+    "temporaryId": "T1"
+  },
+  "mocks": {
+    "GET /estimate/read/front/seller/progress/*/*": {
+      "body": {
+        "isDisplayed": true,
+        "isInstantOffer": false,
+        "isReInquiry": false,
+        "isReInquirySource": false,
+        "isReservationModifiable": false,
+        "salesMethod": null,
+        "instantPurchaseType": null,
+        "instantOfferEligibilityResponse": null,
+        "promotionResponse": null,
+        "buyNowMetadata": null,
+        "auctionExtend": {
+          "periodExtendCount": 0
+        },
+        "meta": {
+          "category": "DONE",
+          "status": {
+            "name": "PRO_DEAL_COMPLETE",
+            "estimateProresultType": {
+              "value": "SUCCESS"
+            }
+          }
+        },
+        "estimateProDetail": {
+          "now": "2026-12-04T10:00:00",
+          "sellerId": null,
+          "sellerName": "홍길동",
+          "plusInquiry": false,
+          "inspectCompleteAt": "2026-12-02T15:00:00",
+          "car": {
+            "estimateId": 1001,
+            "carNumber": "12가3456",
+            "carFrontPicture": "",
+            "inspectId": null,
+            "manufacturer": "현대",
+            "model": "그랜저 IG",
+            "badge": "2.4",
+            "badgeDetail": "프리미엄"
+          },
+          "inspector": {
+            "inspectorName": "김평가",
+            "profileImageURL": null
+          },
+          "meeting": {
+            "date": "2026-12-07",
+            "time": "14:00",
+            "detailLocation": "서울 강남구 테헤란로 000 지하주차장",
+            "centerId": null,
+            "sidoCode": null,
+            "sigunguCode": null
+          },
+          "bidding": {
+            "auctionId": 501,
+            "biddingStartDateTime": "2026-12-03T10:00:00",
+            "biddingEndDateTime": "2026-12-05T10:00:00",
+            "biddingClosedDateTime": null,
+            "biddingList": [
+              {
+                "dealerId": "dealer01",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2150,
+                "bidDateTime": "2026-12-04T09:30:00"
+              },
+              {
+                "dealerId": "dealer02",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2100,
+                "bidDateTime": "2026-12-04T09:10:00"
+              },
+              {
+                "dealerId": "dealer03",
+                "dealerProfileImageURL": null,
+                "biddingPrice": 2050,
+                "bidDateTime": "2026-12-03T18:20:00"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "GET /estimate/owner-auth/*/status": {
+      "body": {
+        "status": "AUTHENTICATED",
+        "remainingSeconds": 0
+      }
+    },
+    "GET /estimate/auction/*/extend-end-time": {
+      "body": {}
+    },
+    "GET /m.encar.com/biddingDetail@x86": {
+      "body": {}
+    },
+    "GET /estimate-pro/by-seller/settlement/statement": {
+      "body": {
+        "status": "COMPLETE",
+        "details": [
+          {
+            "accountHolderType": "SELLER"
+          }
+        ]
+      }
+    },
+    "GET /estimate-pro/banks": {
+      "body": [
+        {
+          "bankCode": "001",
+          "bankFullName": "엔카은행"
+        },
+        {
+          "bankCode": "002",
+          "bankFullName": "가나은행"
+        }
+      ]
+    },
+    "GET /estimate/by-seller/vehicle/owner-names/*": {
+      "body": {
+        "ownerNames": [
+          "홍길동"
+        ]
+      }
+    },
+    "GET /estimate/by-seller/vehicle/is-corporate/*": {
+      "body": "FALSE"
+    },
+    "GET /estimate-pro/ownership/*/business-status/": {
+      "body": {
+        "ownershipBusinessType": {
+          "hometaxBusinessTypeList": []
+        }
+      }
+    },
+    "GET /estimate/picture/*/AFTER_DEAL_VEHICLE_REGISTRATION": {
+      "body": {
+        "imagePath": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='600' height='400' fill='%23e5e5e5'/%3E%3Ctext x='300' y='210' font-size='28' text-anchor='middle' fill='%23888'%3E자동차 등록증%3C/text%3E%3C/svg%3E"
+      }
+    },
+    "GET /estimate/picture/*/VEHICLE_DASHBOARD": {
+      "body": {
+        "imagePath": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='600' height='400' fill='%23e5e5e5'/%3E%3Ctext x='300' y='210' font-size='28' text-anchor='middle' fill='%23888'%3E계기판 사진%3C/text%3E%3C/svg%3E"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "등록증·계기판 사진 모두 있음",
+      "when": "판매 완료된 진행상황 화면에서 '거래 종료 서류'를 눌렀을 때",
+      "note": "진행상황에서 받은 견적 정보(estimateId)가 메모리에 있어야 열리므로 /estimate/pro/progress(판매 완료 상태)에서 버튼을 눌러 진입한다(ProProgressConfirmation.js:24-26). 직접 열면 '올바르지 않은 접속입니다.' 얼럿 후 뒤로(ProClosedDocumentsPage.js:22-27). 사진: GET /estimate/picture/{estimateId}/{종류} 의 imagePath (ProClosedDocumentsContainer.js:20-41, ProClosedDocuments.js). 사진은 자리 그림.",
+      "steps": [
+        {
+          "click": "button:has-text(\"거래 종료 서류\")"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "id": "dashboard-missing",
+      "title": "계기판 사진 없음",
+      "when": "이전된 등록증은 올라왔지만 계기판 사진은 조회되지 않을 때",
+      "note": "한쪽 조회가 실패하면 그 칸만 기본 그림과 '서류를 불러올 수 없습니다.' 문구. 둘 다 실패하면 '거래 종료 서류를 확인할 수 없습니다.' 얼럿 후 뒤로(브라우저 얼럿이라 찍지 않음).",
+      "mocks": {
+        "GET /estimate/picture/*/VEHICLE_DASHBOARD": {
+          "status": 404,
+          "body": {}
+        }
+      },
+      "steps": [
+        {
+          "click": "button:has-text(\"거래 종료 서류\")"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "title": "등록증 확대 보기",
+      "when": "자동차 등록증 사진을 눌러 크게 볼 때",
+      "group": "레이어·안내",
+      "note": "주소 뒤에 #imgVehicleRegistration 이 붙으며 같은 화면 안에서 확대 레이어로 바뀐다(ProClosedDocumentsContainer.js:63-70).",
+      "steps": [
+        {
+          "click": "button:has-text(\"거래 종료 서류\")"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "img[alt=\"이전된 자동차 등록증\"]"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

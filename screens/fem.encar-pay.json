@@ -1,0 +1,27 @@
+{
+  "service": "fem",
+  "route": "/encar-pay",
+  "source": "services/fem/src/pages/encarpay/EncarpayIntroPage.js",
+  "title": "엔카페이 소개",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "믿고 결제 수단 선택 화면의 '엔카페이란?' 등을 눌러 엔카페이 소개를 새 창으로 연 직후. 맨 위 소개 그림이 보인다"
+    },
+    {
+      "id": "process",
+      "title": "아래로 내렸을 때 · 진행 절차와 닫기 버튼",
+      "when": "화면을 아래로 내려 엔카페이 진행 절차와 '엔카믿고 신청 계속하기' 버튼이 보이는 상태",
+      "steps": [
+        {
+          "scroll": "text=엔카믿고 신청 계속하기"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

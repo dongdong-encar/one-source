@@ -1,0 +1,77 @@
+{
+  "service": "sell",
+  "route": "/apply/mortgage-list",
+  "source": "services/sell/src/pages/apply/mortgage-list/index.tsx",
+  "title": "비교견적 · 저당 내역",
+  "query": {
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/vehicle/mortgage": {
+      "body": {
+        "carNumber": "12가3456",
+        "mortgageCount": 1,
+        "mortgageLastRetrievedDtm": 1764900000000,
+        "mortgageDetailList": [
+          {
+            "mortgageNo": "M1",
+            "mortgageHolderName": "엔카캐피탈",
+            "bondValue": "15,000,000원",
+            "mortgageSettingDate": "2024-03-15",
+            "mortgageJointList": [
+              {
+                "mortgageType": "설정",
+                "vehicleNo": "12가3456",
+                "settingDate": "2024-03-15",
+                "cancellationDate": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "저당 1건",
+      "when": "차량에 설정된 저당이 있을 때 저당 내역을 열어 본 화면",
+      "note": "주소의 seqnum(신청번호)으로 GET /estimate/vehicle/mortgage?estimateId=를 부릅니다(packages/api/src/common/api-gateway/api-estimate.ts:1240). 응답 모양은 페이지 파일의 MortgageInfoProps(mortgage-list/index.tsx:143-163). bondValue는 문자열로 그대로 찍히므로 서버 표기(단위·쉼표)는 확인하지 못했습니다. 이 화면으로 이어지는 링크는 모노레포 안에서 찾지 못했습니다(외부 알림톡 등 진입 추정)."
+    },
+    {
+      "id": "empty",
+      "title": "저당 없음",
+      "when": "차량에 설정된 저당이 없을 때 (표에 '저당 내역이 없습니다.' 노출)",
+      "mocks": {
+        "GET /estimate/vehicle/mortgage": {
+          "body": {
+            "carNumber": "12가3456",
+            "mortgageCount": 0,
+            "mortgageLastRetrievedDtm": 1764900000000,
+            "mortgageDetailList": []
+          }
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 저당내역 조회 실패",
+      "when": "저당 내역 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/vehicle/mortgage": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

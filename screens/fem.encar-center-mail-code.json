@@ -1,0 +1,81 @@
+{
+	"service": "fem",
+	"route": "/encar-center/mail/[code]",
+	"entry": "/encar-center/mail/1001",
+	"source": "services/fem/src/pages/encarcenter/SendMailPage.js",
+	"title": "엔카지점 정보 메일 보내기",
+	"note": "지점 상세(/encar-center/location/[code])의 '메일 보내기'(InfoDetails.js:121)로 들어오는 화면. GET /legacy/user/branches/{code}(legacy-user.js:57, store/modules/encarcenter.js:67-70)로 지점 정보를 받는데, 응답은 fem.encar-center-location-code.json 것을 그대로 씀. 주의: 이 화면은 name·simpleAddress·mainImagePath를 읽지만(SendMailContainer.js:14, InfoMail.js), 같은 API를 쓰는 지점 상세는 centerName·address·branchImages를 읽음(CenterDetailContainer.js:38, InfoDetails.js:11). 상세 쪽 모양으로 응답하면 지점 이름·주소·사진이 비고 전화번호만 나온다 — 실제 응답 필드를 확인하지 못함. 입력 검증 문구는 SendMailContainer.js:41-64, 광고 스크립트는 빈 응답. 발송 성공/실패 얼럿은 finally의 window.location.reload(SendMailContainer.js:92-96) 때문에 얼럿 그림이 지워져 케이스로 만들지 못함.",
+	"mocks": {
+		"GET /adstream_sx.ads/m.encar.com/*": {
+			"body": {}
+		},
+		"GET /legacy/user/branches/*": {
+			"body": {
+				"code": "1001",
+				"centerName": "가짜강남진단센터",
+				"address": "서울 강남구 가짜로 1",
+				"branchImages": [
+					{
+						"imagePath": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22480%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dfe5ec%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2240%22%20fill%3D%22%23556%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%EC%A7%80%EC%A0%90%20%EC%82%AC%EC%A7%84%3C%2Ftext%3E%3C%2Fsvg%3E"
+					}
+				],
+				"officeHours": "평일 09:00 ~ 18:00",
+				"tel": "02-0000-0001",
+				"centerPhone": "010-0000-0000",
+				"serviceType": "엔카진단, 차량 광고 등록",
+				"wayPath": {
+					"subway": "가짜역 1번 출구에서 도보 5분",
+					"bus": "0000번 승차 &gt; 가짜사거리 하차<br>도보 3분"
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "메일 보내기 처음 화면",
+			"when": "지점 상세에서 '메일 보내기'를 눌러 들어온 직후. 보내는 사람·받는 사람 이름과 이메일을 입력하는 폼"
+		},
+		{
+			"id": "validation",
+			"title": "이름 미입력 안내",
+			"when": "아무것도 입력하지 않고 '메일보내기'를 누른 경우. 입력칸 아래 빨간 안내 문구가 나온다",
+			"steps": [
+				{
+					"click": "text=메일보내기"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "invalid-email",
+			"title": "이메일 형식 오류 안내",
+			"when": "보내는 사람 정보를 입력하고 '보내는 사람과 동일'을 체크했지만 이메일 형식이 틀린 채 '메일보내기'를 누른 경우",
+			"steps": [
+				{
+					"fill": [
+						"#sendName",
+						"홍길동"
+					]
+				},
+				{
+					"fill": [
+						"#sendEmail",
+						"hong@example"
+					]
+				},
+				{
+					"click": "label[for=setResult]"
+				},
+				{
+					"click": "text=메일보내기"
+				},
+				{
+					"wait": 300
+				}
+			]
+		}
+	]
+}

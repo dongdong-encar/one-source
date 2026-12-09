@@ -1,0 +1,18 @@
+{
+  "service": "sell",
+  "route": "/ad-package/preview/meetgo-direct",
+  "source": "services/sell/src/pages/ad-package/preview/meetgo-direct/index.tsx",
+  "title": "광고 상품 미리보기 (직거래)",
+  "query": {
+    "seqnum": "1"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "광고 패키지 목록",
+      "when": "직거래(프로 신청) 흐름에서 광고 상품 미리보기를 열었을 때",
+      "note": "패키지 이름·가격은 화면 코드에 고정된 값입니다(MeetgoDirect/PackageList.tsx PACKAGES_INFO). API를 부르지 않습니다."
+    }
+  ]
+}

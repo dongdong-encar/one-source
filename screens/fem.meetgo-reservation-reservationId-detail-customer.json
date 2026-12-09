@@ -1,0 +1,367 @@
+{
+	"service": "fem",
+	"route": "/meetgo/reservation/[reservationId]/detail/customer",
+	"entry": "/meetgo/reservation/2001/detail/customer",
+	"source": "services/fem/src/pages/meetgo/reservation/DetailCustomerPage.js",
+	"title": "믿고 구매 진행 현황(구매자)",
+	"now": "2026-12-01T10:00:00+09:00",
+	"cookies": {
+		"X-Auth-Token-Encar": "mock-token",
+		"ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+	},
+	"mocks": {
+		"GET /site": {
+			"body": {
+				"siteUser": {
+					"id": "mockuser"
+				},
+				"encarApiStaticKey": "mock-key"
+			}
+		},
+		"GET /user/v2/me/details": {
+			"body": {
+				"id": "mockuser"
+			}
+		},
+		"GET /reservation/sales-agent/reservation/*": {
+			"body": {
+				"salesAgentReservationId": 2001,
+				"salesAgentStatusType": "PURCHASE_CONSULTATION",
+				"vehicleId": 10000001,
+				"serviceAdvertisementId": 10000002,
+				"vehiclePhotoPath": "/mock/car-1.jpg",
+				"manufacturerName": "현대",
+				"modelName": "그랜저 IG",
+				"gradeDetailName": "프리미엄",
+				"modelYear": "2019",
+				"modelYearMonth": "2018-10",
+				"mileage": 68000,
+				"finalPrice": 1850,
+				"advertisementPrice": 1850,
+				"vehicleNo": "12가3456",
+				"customerName": "홍길동",
+				"customerMobilePhoneNumber": "01000000000",
+				"customerUserId": "mockuser",
+				"useDate": "2026-11-30",
+				"useStartTime": "14:00",
+				"useEndTime": "15:00",
+				"centerCode": "7001",
+				"centerName": "가짜수원믿고센터",
+				"centerAddress": "경기 수원시 권선구 가짜로 11",
+				"centerPhoneNumber": "031-000-0011",
+				"reservationRequestDatetime": "2026-12-01T09:30:00"
+			}
+		},
+		"GET /escrow/v2/applications/reservations/*": {
+			"body": {
+				"uuid": "mock-application-uuid",
+				"reservationId": 2001,
+				"applicant": {
+					"userId": "mockuser",
+					"name": "홍길동",
+					"phone": "01000000000",
+					"nominees": [
+						{
+							"name": "홍길동",
+							"certifiedAddress": {
+								"buildingCd": "B0001",
+								"detail": "101동 101호"
+							},
+							"postalAddress": {
+								"buildingCd": "B0001",
+								"detail": "101동 101호"
+							}
+						}
+					]
+				},
+				"car": {
+					"carId": 10000001,
+					"modelName": "그랜저 IG",
+					"plate": "12가3456",
+					"carAdvertisingPrice": 18500000
+				},
+				"contract": {
+					"contractKey": "mock-contract-key"
+				},
+				"estimate": {
+					"carPrice": 18500000,
+					"userFee": 330000,
+					"transferCost": 1200000,
+					"sellingCost": 330000,
+					"inspectionInsuranceFee": 30000,
+					"extendedWarrantyCost": 550000
+				},
+				"extendedWarranty": {
+					"month": 12,
+					"cost": 550000,
+					"type": "A"
+				},
+				"payment": {
+					"activePaymentMethods": "CASH"
+				}
+			}
+		},
+		"GET /biz/contracts": {
+			"body": {
+				"contractType": "ELECTRONIC",
+				"lastProgress": "CREATE_CONTRACT",
+				"lastDocument": {
+					"key": "mock-document-key"
+				}
+			}
+		},
+		"GET /location/*": {
+			"body": {
+				"address": "경기 수원시 권선구 가짜로 22"
+			}
+		},
+		"GET /reservation/vehicle/*": {
+			"body": {
+				"manager": null,
+				"center": {
+					"centerName": "가짜수원믿고센터",
+					"centerAddress": "경기 수원시 권선구 가짜로 11",
+					"centerPhoneNumber": "031-000-0011"
+				}
+			}
+		},
+		"GET /reservation/sales-agent/reservation/*/add-reservation": {
+			"body": {
+				"availableAddReservation": false,
+				"excludeAddReservation": true
+			}
+		},
+		"GET /home-service/cars/*/existence": {
+			"body": {
+				"existence": false
+			}
+		},
+		"GET /legacy/usedcar/sale/car/*/simple": {
+			"body": {
+				"location": "경기"
+			}
+		},
+		"IMAGE /mock/car-1.jpg": {
+			"label": "차량 사진"
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "계약중 · 결제를 진행해주세요",
+			"when": "센터 방문 후 구매 신청(결제 수단 선택)을 마쳐 예약 상태가 '계약중'일 때. 신청 차량, 진행 정보, 입력 정보(접힘), 구매취소, '전자계약서 작성' 버튼이 보인다",
+			"note": "예약신청·확정·취소·방문완료 상태는 각자 전용 화면으로 보내므로 이 주소에는 계약중 이후 상태만 머묾(hook/meetgo/useReservationStatusCheck.js:23-45). 로그인 아이디가 예약의 customerUserId와 같아야 열림(hook/meetgo/useMeetgoAuth.js:53-58). 계약중 이후 상태에서는 신청 정보(GET /escrow/v2/applications/reservations/*)도 부름(context/meetgo/MeetgoProvider.js:47-61). 상태별 문구는 constants/meetgo.js:94-290(RESERVATION_TIT), 진행 정보는 같은 파일 PROGRESS_STATUS, 버튼 이름은 BTN_NAME. 신청 정보에서 읽는 필드는 components/meetgo/reservation/Detail/InputInfo/InputInfo.js와 containers/meetgo/reservation/Detail/DetailCustomerContainer.js:219-229, 계약 정보(GET /biz/contracts)는 contractType·lastProgress·lastDocument.key만 읽음(components/meetgo/reservation/Detail/Customer/CustomerDetail.js:246-250, 296-303, 410-415). 계약의 lastProgress 값 'CREATE_CONTRACT'는 임의 값(코드는 COMPLETE_CONTRACT·WITHDRAWAL·CANCEL 여부만 봄). 차량 지역(GET /legacy/usedcar/sale/car/*/simple)의 location은 '믿고 차량 더 보러가기' 검색 조건에만 쓰임."
+		},
+		{
+			"id": "input-info-open",
+			"title": "입력 정보를 펼쳤을 때",
+			"when": "계약중 상태에서 '명의자 정보'와 '결제 정보'를 눌러 펼친 경우. 명의자 이름·연락처·주소와 결제 방식, 차량가격, 이용료, 보증비, 부대비용, 합계가 보인다",
+			"note": "금액은 신청 정보의 estimate·extendedWarranty·car.carAdvertisingPrice에서 계산(InputInfo.js:27-35, libs/escrow-v2.js MeetgoEstimate). 주소는 GET /location/{buildingCd}의 address + 상세주소(DetailCustomerContainer.js:219-229).",
+			"steps": [
+				{
+					"click": "button:has-text(\"명의자 정보\")"
+				},
+				{
+					"click": "button:has-text(\"결제 정보\")"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"scroll": "button:has-text(\"결제 정보\")"
+				},
+				{
+					"wait": 300
+				}
+			]
+		},
+		{
+			"id": "cancel-layer",
+			"title": "레이어 · 차량 구매를 취소하시겠습니까?",
+			"when": "계약중 상태에서 '구매취소'를 눌렀을 때",
+			"note": "CustomerDetail.js:543-548(구매취소 버튼), 572-590(CancelLayer).",
+			"steps": [
+				{
+					"click": "text=구매취소"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"id": "confirm-purchase",
+			"title": "구매확정 · 차량 구매가 확정되었어요",
+			"when": "결제와 전자계약을 마치고 구매가 확정된 뒤 들어왔을 때. 전자계약서와 성능 기록부·엔카 차량리포트 링크, 입력 정보가 보이고 하단 버튼은 '믿고 차량 더 보러가기'",
+			"note": "예약 상태 CONFIRM_PURCHASE. 구매확정 후 6개월이 지나지 않았으면(GET /escrow/v2/applications/confirm-purchase/non-expired/existence의 existence) 차량 기본 정보로 성능 기록부·차량리포트 링크 노출 여부를 정함(CustomerDetail.js:79-99). 전자계약서 버튼은 계약 종류가 ELECTRONIC이고 철회·취소가 아닐 때(CustomerDetail.js:410-415).",
+			"mocks": {
+				"GET /reservation/sales-agent/reservation/*": {
+					"body": {
+						"salesAgentReservationId": 2001,
+						"salesAgentStatusType": "CONFIRM_PURCHASE",
+						"vehicleId": 10000001,
+						"serviceAdvertisementId": 10000002,
+						"vehiclePhotoPath": "/mock/car-1.jpg",
+						"manufacturerName": "현대",
+						"modelName": "그랜저 IG",
+						"gradeDetailName": "프리미엄",
+						"modelYear": "2019",
+						"modelYearMonth": "2018-10",
+						"mileage": 68000,
+						"finalPrice": 1850,
+						"advertisementPrice": 1850,
+						"vehicleNo": "12가3456",
+						"customerName": "홍길동",
+						"customerMobilePhoneNumber": "01000000000",
+						"customerUserId": "mockuser",
+						"useDate": "2026-11-20",
+						"useStartTime": "14:00",
+						"useEndTime": "15:00",
+						"centerCode": "7001",
+						"centerName": "가짜수원믿고센터",
+						"centerAddress": "경기 수원시 권선구 가짜로 11",
+						"centerPhoneNumber": "031-000-0011",
+						"reservationRequestDatetime": "2026-12-01T09:30:00"
+					}
+				},
+				"GET /biz/contracts": {
+					"body": {
+						"contractType": "ELECTRONIC",
+						"lastProgress": "COMPLETE_CONTRACT",
+						"lastDocument": {
+							"key": "mock-document-key"
+						}
+					}
+				},
+				"GET /escrow/v2/applications/confirm-purchase/non-expired/existence": {
+					"body": {
+						"existence": true
+					}
+				},
+				"GET /v1/readside/vehicle/*": {
+					"body": {
+						"vehicleId": 10000001,
+						"vehicleType": "CAR",
+						"vehicleNo": "12가3456",
+						"category": {
+							"domestic": true,
+							"importType": null,
+							"originPrice": 3112,
+							"warranty": null,
+							"manufacturerCd": "001",
+							"manufacturerName": "현대",
+							"manufacturerEnglishName": "Hyundai",
+							"modelGroupCd": "004",
+							"modelGroupName": "그랜저",
+							"modelGroupEnglishName": "Grandeur",
+							"modelCd": "106",
+							"modelName": "그랜저 IG",
+							"gradeCd": "001",
+							"gradeName": "가솔린 2.4",
+							"gradeDetailCd": "001",
+							"gradeDetailName": "프리미엄",
+							"formYear": "2019",
+							"yearMonth": "201810"
+						},
+						"spec": {
+							"mileage": 68000,
+							"fuelCd": "001",
+							"fuelName": "가솔린",
+							"transmissionName": "오토",
+							"colorName": "흰색",
+							"bodyName": "대형차",
+							"tradeType": null,
+							"tradeOwnerType": null,
+							"tradeCompanyName": null
+						},
+						"advertisement": {
+							"status": "ADVERTISE",
+							"salesStatus": null,
+							"advertisementType": "NORMAL",
+							"price": 1850,
+							"oneLineText": null,
+							"trust": [
+								"Meetgo"
+							],
+							"hotMark": [],
+							"encarCheck": false,
+							"directInspected": false,
+							"deemedExtendWarranty": false,
+							"verification": {
+								"reportExists": true,
+								"reportVersion": null
+							},
+							"innerPanorama": {
+								"available": false,
+								"thumbnail": null,
+								"photos": []
+							},
+							"underBodyPhotos": []
+						},
+						"contact": {
+							"userId": "dealer01",
+							"userType": "DEALER",
+							"contactType": null,
+							"no": "050-0000-0000",
+							"address": "경기 수원시 권선구 000",
+							"isVerifyOwner": false
+						},
+						"manage": {
+							"dummy": false,
+							"dummyVehicleId": null,
+							"firstAdvertisedDateTime": "2026-11-20T10:00:00"
+						},
+						"condition": {
+							"accident": {
+								"recordView": true,
+								"resumeView": false
+							},
+							"inspection": {
+								"formats": [
+									"TABLE"
+								]
+							}
+						},
+						"options": {
+							"standard": [
+								"010",
+								"032",
+								"058",
+								"022",
+								"034",
+								"085"
+							],
+							"choice": [],
+							"tuning": []
+						},
+						"photos": [],
+						"partnership": {
+							"brand": false,
+							"certifiedBrand": null,
+							"rent": null,
+							"lease": null,
+							"testdrive": null,
+							"dealer": {
+								"visitReservation": false,
+								"firm": {
+									"diag2Partnered": false,
+									"meetgoCenters": [
+										{
+											"code": "7001",
+											"name": "가짜수원믿고센터",
+											"major": true
+										}
+									]
+								}
+							}
+						},
+						"view": {
+							"encarDiagnosis": null,
+							"encarMeetGo": null
+						}
+					}
+				}
+			}
+		}
+	]
+}

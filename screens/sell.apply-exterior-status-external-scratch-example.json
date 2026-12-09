@@ -1,0 +1,16 @@
+{
+  "service": "sell",
+  "route": "/apply/exterior-status/external-scratch/example",
+  "source": "services/sell/src/pages/apply/exterior-status/external-scratch/example/index.tsx",
+  "title": "믿고 신청 · 외판 스크래치 예시 안내",
+  "query": {},
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "안내 화면",
+      "when": "외판 스크래치 선택 화면에서 '예시보기'를 눌렀을 때 (확인을 누르면 이전 화면으로 돌아감)",
+      "note": "API 호출 없는 정적 안내 화면입니다. 쿼리도 받지 않습니다."
+    }
+  ]
+}

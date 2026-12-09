@@ -1,0 +1,215 @@
+{
+  "service": "car",
+  "route": "/static/event-ev",
+  "source": "services/car/src/pages/static/event-ev/index.tsx",
+  "title": "배터리PASS 전기차 전용관",
+  "note": "배터리 PASS를 받은 전기차만 모아 보여 주는 이벤트 화면(containers/static/eventMallEvContainer). 차량 목록은 GET /search/car/list/mobile(api/searchList getCarNormal, ServiceMark.EncarBatteryPass 조건) 한 번 조회이고, 접속 허용 확인(POST /pass/user/verify)이 통과해야 조회합니다(hooks/useUserPass). 응답 모양은 api/types/searchList.ts RyvussCarRawDto, 화면은 utils/home.ts transferRyvussToReadside로 바꿔 씀. 탭(제조사)은 주소의 passTab 값으로 정해집니다. 차량·가격은 가짜 값입니다.",
+  "query": {},
+  "mocks": {
+    "POST /pass/user/verify": {
+      "body": {
+        "status": "VERIFIED"
+      }
+    },
+    "GET /global-web/validate-request-ip": {
+      "body": {
+        "isKoreanIp": true
+      }
+    },
+    "IMAGE /carpicture/mock/*": {
+      "label": "차량 사진"
+    },
+    "GET /search/car/list/mobile": {
+      "body": {
+        "Count": 4,
+        "SearchResults": [
+          {
+            "Id": "90000101",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-101_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "테슬라",
+            "ModelGroup": "모델 3",
+            "Model": "모델 3",
+            "Badge": "롱레인지",
+            "BadgeDetail": "",
+            "FuelType": "전기",
+            "Transmission": "오토",
+            "Year": 202205,
+            "FormYear": "2022",
+            "Mileage": 41200,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 3890,
+            "OfficeCityState": "경기",
+            "ServiceMark": [
+              "EncarBatteryPass"
+            ],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000102",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-102_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "현대",
+            "ModelGroup": "아이오닉5",
+            "Model": "아이오닉5",
+            "Badge": "롱레인지",
+            "BadgeDetail": "익스클루시브",
+            "FuelType": "전기",
+            "Transmission": "오토",
+            "Year": 202303,
+            "FormYear": "2023",
+            "Mileage": 28700,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 3650,
+            "OfficeCityState": "서울",
+            "ServiceMark": [
+              "EncarBatteryPass",
+              "EncarDiagnosisP0"
+            ],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000103",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-103_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "기아",
+            "ModelGroup": "EV6",
+            "Model": "EV6",
+            "Badge": "롱레인지",
+            "BadgeDetail": "어스",
+            "FuelType": "전기",
+            "Transmission": "오토",
+            "Year": 202208,
+            "FormYear": "2022",
+            "Mileage": 35100,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 3480,
+            "OfficeCityState": "인천",
+            "ServiceMark": [
+              "EncarBatteryPass"
+            ],
+            "ServiceCopyCar": "ORIGINAL"
+          },
+          {
+            "Id": "90000104",
+            "Separation": [
+              "B"
+            ],
+            "Trust": [],
+            "Condition": [],
+            "Photo": "",
+            "Photos": [
+              {
+                "type": "001",
+                "location": "/mock/car-104_001.jpg",
+                "updatedDate": "2026-11-30T01:00:00Z",
+                "ordering": 1
+              }
+            ],
+            "Manufacturer": "BMW",
+            "ModelGroup": "i4",
+            "Model": "i4",
+            "Badge": "eDrive40",
+            "BadgeDetail": "M 스포츠",
+            "FuelType": "전기",
+            "Transmission": "오토",
+            "Year": 202304,
+            "FormYear": "2023",
+            "Mileage": 19800,
+            "AdType": [],
+            "MobileAdWords": "",
+            "Hotmark": "",
+            "Price": 5290,
+            "OfficeCityState": "서울",
+            "ServiceMark": [
+              "EncarBatteryPass"
+            ],
+            "ServiceCopyCar": "ORIGINAL"
+          }
+        ],
+        "iNav": {
+          "BreadCrumbs": [],
+          "Nodes": []
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "전체 탭 차량 목록",
+      "when": "배너·링크로 배터리PASS 전용관에 처음 들어왔을 때. 위에 안내 그림과 '배터리 PASS 조건 알아보기', 아래에 제조사 탭과 구매 가능한 전기차 목록이 나옴"
+    },
+    {
+      "id": "empty",
+      "title": "선택한 제조사 차량 없음",
+      "when": "제조사 탭(예: 폴스타)을 골랐는데 해당 차량이 한 대도 없을 때",
+      "query": {
+        "page": "1",
+        "passTab": "6"
+      },
+      "mocks": {
+        "GET /search/car/list/mobile": {
+          "body": {
+            "Count": 0,
+            "SearchResults": [],
+            "iNav": {
+              "BreadCrumbs": [],
+              "Nodes": []
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "scroll": "text=검색 조건에 맞는 차량이 없습니다."
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ]
+}

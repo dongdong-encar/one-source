@@ -1,0 +1,147 @@
+{
+  "service": "sell",
+  "route": "/apply/model-group",
+  "source": "services/sell/src/pages/apply/model-group/index.tsx",
+  "title": "믿고 신청 · 모델 선택 (수기 입력)",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/*/registration-possibility": {
+      "body": true
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "estimateCarInfo": {
+          "plateNumber": "12가3456",
+          "manufacturer": {
+            "code": "001",
+            "value": "현대"
+          }
+        }
+      }
+    },
+    "GET /estimate/common/code/car/model-group": {
+      "body": [
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "101",
+          "modelGroupNm": "그랜저",
+          "ordering": 1,
+          "popularOrdering": 1
+        },
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "102",
+          "modelGroupNm": "쏘나타",
+          "ordering": 2,
+          "popularOrdering": 3
+        },
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "103",
+          "modelGroupNm": "아반떼",
+          "ordering": 3,
+          "popularOrdering": 2
+        },
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "104",
+          "modelGroupNm": "싼타페",
+          "ordering": 4,
+          "popularOrdering": 4
+        },
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "105",
+          "modelGroupNm": "투싼",
+          "ordering": 5,
+          "popularOrdering": 5
+        },
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "106",
+          "modelGroupNm": "팰리세이드",
+          "ordering": 6,
+          "popularOrdering": 6
+        },
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "107",
+          "modelGroupNm": "캐스퍼",
+          "ordering": 7,
+          "popularOrdering": 7
+        },
+        {
+          "manufacturerCd": "001",
+          "manufacturerNm": "현대",
+          "modelGroupCd": "108",
+          "modelGroupNm": "코나",
+          "ordering": 8,
+          "popularOrdering": 8
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "모델 목록",
+      "when": "차량 정보를 직접 고르는 흐름에서 제조사(현대)를 고른 직후 (인기모델 5개 + 이름순 전체)",
+      "note": "인기모델은 응답의 popularOrdering 오름차순 앞 5개, 이름순은 응답 순서 그대로입니다(model-group/index.tsx getServerData). 응답 모양: packages/api api-estimate.ts ModelGroupResponse."
+    },
+    {
+      "id": "empty",
+      "title": "모델 없음",
+      "when": "고른 제조사의 모델 목록 조회 결과가 비어 있을 때 ('모델 없음' 한 줄만 노출)",
+      "mocks": {
+        "GET /estimate/common/code/car/model-group": {
+          "body": []
+        }
+      }
+    },
+    {
+      "id": "list-fail",
+      "title": "얼럿 · 모델 목록 조회 실패",
+      "when": "모델 목록 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/common/code/car/model-group": {
+          "status": 500,
+          "body": {
+            "message": "Internal Server Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "오류 화면 · 신청정보 조회 실패",
+      "when": "임시저장 신청정보 조회 API가 실패했을 때",
+      "mocks": {
+        "GET /estimate/inquiry/temporary/*": {
+          "status": 500
+        }
+      }
+    }
+  ]
+}

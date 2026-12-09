@@ -1,0 +1,15 @@
+{
+	"service": "fem",
+	"route": "/inspection-center",
+	"source": "services/fem/src/pages/inspectionCenter/InspectionCenterListPage.js",
+	"title": "엔카 직영 성능점검장 안내",
+	"mocks": {},
+	"cases": [
+		{
+			"id": "default",
+			"title": "점검장 목록을 볼 때",
+			"when": "엔카 직영 성능점검장 안내 화면에 들어왔을 때",
+			"note": "API 호출 없음. 점검장 목록은 statics/inspectionCenter/InspectionCenterStatic 에 고정."
+		}
+	]
+}

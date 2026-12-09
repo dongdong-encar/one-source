@@ -1,0 +1,15 @@
+{
+  "service": "fem",
+  "route": "/estimate/picture-guide",
+  "source": "services/fem/src/pages/estimate/EstimatePictureUploadGuidePage/index.js",
+  "title": "비교견적 사진 예시 보기",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "사진 예시",
+      "when": "비교견적 사진 올리기 중 사진 예시 보기를 열었을 때",
+      "note": "정적 안내(statics/estimate/EstimatePictureUploadGuide). 카카오톡 인앱 브라우저에서는 닫기 버튼이 숨겨짐(EstimatePictureUploadGuidePage.js isKakao). API 호출 없음."
+    }
+  ]
+}

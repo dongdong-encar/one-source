@@ -1,0 +1,21 @@
+{
+  "service": "fem",
+  "route": "/escrow/application",
+  "source": "services/fem/src/pages/escrow/application/EscrowApplicationLandingPage.js",
+  "title": "홈서비스 방문 픽업 신청 안내",
+  "query": {
+    "applicationType": "ESCROW",
+    "carId": "10000001",
+    "login": "Y",
+    "ew": "N"
+  },
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "처음 들어왔을 때",
+      "when": "차량 상세에서 홈서비스 방문 픽업을 골라 들어온 직후. 방문 픽업 진행 순서 4단계와 '다음' 버튼이 보인다",
+      "note": "applicationType이 ESCROW일 때만 이 안내를 그린다. HOME_SERVICE면 즉시 buy 서비스의 /home-service/apply-intro로 이동하고, 그 외 값은 404(EscrowApplicationLandingPage.js). carId가 없으면 '다음' 버튼이 없다. API 호출 없음. fem 안에서 이 주소로 보내는 링크는 찾지 못했다(다른 서비스에서 진입하는 것으로 추정)."
+    }
+  ]
+}

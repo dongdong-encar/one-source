@@ -1,0 +1,19 @@
+{
+	"service": "fem",
+	"route": "/landing/design-v2-renew",
+	"source": "services/fem/src/pages/landing/DesignRenewGuidePage/index.js",
+	"title": "디자인 가이드 V2 리뉴얼 (개발·QA 환경 전용)",
+	"mocks": {
+		"GET /adstream_sx.ads/m.encar.com/*": {
+			"body": {}
+		}
+	},
+	"cases": [
+		{
+			"id": "default",
+			"title": "디자인 가이드 리뉴얼 첫 화면",
+			"when": "개발·QA 환경에서 리뉴얼 디자인 컴포넌트(버튼, 텍스트 링크, 입력창 등) 모음 페이지를 연 상태. 운영 환경에는 없는 경로",
+			"note": "REACT_APP_DEPLOY_ENV !== 'prod'일 때만 라우트 등록(pages/landing/LandingPage.js:41-46). 광고 호출(RealMedia all@Top3)은 빈 응답으로 막음."
+		}
+	]
+}

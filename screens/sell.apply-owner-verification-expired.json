@@ -1,0 +1,40 @@
+{
+  "service": "sell",
+  "route": "/apply/owner-verification/expired",
+  "source": "services/sell/src/pages/apply/owner-verification/expired/index.tsx",
+  "title": "소유주 인증 · 인증 기간 만료",
+  "query": {
+    "temporaryId": "T1",
+    "seqnum": "1"
+  },
+  "mocks": {
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "tester01",
+        "name": "홍길동",
+        "phone": "01000000000"
+      }
+    },
+    "GET /site": {
+      "body": {}
+    },
+    "GET /estimate/inquiry/temporary/*": {
+      "body": {
+        "temporaryId": "T1",
+        "estimateId": 1,
+        "sellerInputOwnerName": "홍길동",
+        "estimateCarInfo": {
+          "plateNumber": "12가3456"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "소유주 인증 기간 만료 안내",
+      "when": "소유주 인증 기간이 지난 신청건으로 들어왔을 때 (비교견적을 다시 신청하라는 안내와 확인 버튼)",
+      "note": "이름은 임시저장 신청정보의 sellerInputOwnerName, 차량번호는 estimateCarInfo.plateNumber입니다(store/modules/apply/converter.tsx). 신청 완료 여부 검사는 건너뜁니다(useApply 3번째 인자 true). 이 화면으로 오는 링크는 모노레포 안에서 찾지 못했습니다(알림톡 등 외부 진입 추정)."
+    }
+  ]
+}

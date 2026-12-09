@@ -1,0 +1,71 @@
+{
+  "service": "fem",
+  "route": "/car-verification/report/renewal/[carId]",
+  "entry": "/car-verification/report/renewal/10000001",
+  "source": "services/fem/src/pages/carVerification/CarVerificationReport/CarVerificationReportRenewalPage.js",
+  "title": "차량리포트 리뉴얼 안내",
+  "cookies": {
+    "X-Auth-Token-Encar": "mock-token",
+    "ENID_ACCESS_TOKEN": "mock.eyJleHAiOjQxMDI0NDQ4MDAsInVzZXIiOnsiaWQiOiJtb2NrdXNlciJ9fQ==.mock"
+  },
+  "query": {
+    "fromAdType": "NORMAL"
+  },
+  "mocks": {
+    "GET /site": {
+      "body": {
+        "siteUser": {
+          "id": "mockuser"
+        },
+        "encarApiStaticKey": "mock-key"
+      }
+    },
+    "GET /user/v2/me/details": {
+      "body": {
+        "id": "mockuser",
+        "grade": "INDIVIDUAL",
+        "identified": true,
+        "name": "홍길동"
+      }
+    },
+    "GET /verification/*/report/available": {
+      "body": {
+        "isAvailable": true
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default",
+      "title": "리뉴얼 안내",
+      "when": "차량리포트 열람권이 있는 로그인 회원이 리포트를 열 때, 새로워진 리포트를 소개하는 안내 화면",
+      "note": "로그인 필요(Layout checkAuth). 열람권 확인: GET /verification/{carId}/report/available 의 isAvailable (CarVerificationReportRenewalPage.js 30~47행)."
+    },
+    {
+      "id": "unavailable",
+      "title": "모달 · 열람 권한 없음",
+      "when": "이 차량의 리포트 열람권이 없는 회원이 들어왔을 때",
+      "group": "오류·얼럿",
+      "mocks": {
+        "GET /verification/*/report/available": {
+          "body": {
+            "isAvailable": false
+          }
+        }
+      }
+    },
+    {
+      "id": "load-fail",
+      "title": "열람권 조회 실패 얼럿",
+      "when": "열람권 확인이 실패했을 때. 얼럿을 닫으면 화면을 닫는다",
+      "group": "오류·얼럿",
+      "alert": "show",
+      "mocks": {
+        "GET /verification/*/report/available": {
+          "status": 500,
+          "body": {}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "service": "fem",
+  "route": "/escrow/cash-pay/complete",
+  "source": "services/fem/src/pages/escrow/cashpay/EscrowCashPayCompletePage.js",
+  "title": "홈서비스 방문픽업 결제 · 결제할 수 없는 접수건 안내",
+  "now": "2026-12-07T10:00:00+09:00",
+  "mocks": {},
+  "cases": [
+    {
+      "id": "default",
+      "title": "이미 결제가 완료된 접수건",
+      "when": "결제 링크를 열었는데 이미 결제된 건일 때(서버 코드 ALREADY_EXIST_ESCROW_PAYMENT_ORDER → status=PAID)"
+    },
+    {
+      "id": "not-found",
+      "title": "지금은 결제할 수 없는 차량",
+      "when": "신청 건을 찾을 수 없을 때(NOT_FOUND_ESCROW_APPLICATION → status=NOT_FOUND)",
+      "query": {
+        "status": "NOT_FOUND"
+      }
+    },
+    {
+      "id": "cancel",
+      "title": "취소 또는 환불된 접수건",
+      "when": "신청이 취소·환불된 뒤 결제 링크를 열었을 때(status=CANCEL)",
+      "query": {
+        "status": "CANCEL"
+      }
+    },
+    {
+      "id": "finished",
+      "title": "구매 확정된 접수건",
+      "when": "이미 구매확정까지 끝난 건의 결제 링크를 열었을 때(status=FINISHED)",
+      "query": {
+        "status": "FINISHED"
+      }
+    }
+  ],
+  "query": {
+    "status": "PAID"
+  },
+  "note": "components/escrow/cashpay/CashPayComplete/CashPayComplete.js가 쿼리 status로 문구를 고름. status는 context/escrow/EscrowCashPayProvider.js가 결제 가능 여부 조회 실패 코드에 따라 붙여 이동. status=COMPLETE(ALREADY_EXIST_USER_SELECTION)는 제목 없이 안내문만 나와 넣지 않음. API 호출 없음."
+}
