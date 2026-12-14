@@ -1,0 +1,8 @@
+[
+	{"file": "packages/design/src/components/layout/PcHeader/PcHeader.tsx", "blob": "f798c5568892af6b9a388e5b7f90ed93e105c09a", "why": "PC 헤더의 내차팔기·비교견적 링크 주소만 바뀜. 화면 모양과 지표 속성은 같음 (2026-12-09 확인)"},
+	{"file": "packages/design/src/components/layout/PcHeader/PcHeaderApps.tsx", "blob": "ca69c743b7a6957f37d307c0d352340868c4187b", "why": "위와 같음: 링크 주소만 바뀜 (2026-12-09 확인)"},
+	{"file": "services/fem/public/assets/js/common/browser.js", "blob": "78ad8cacff86697cb628a5cf688441dfc92fafa9", "why": "iOS 14·Android 7 이하만 안내 페이지로 보냄. 캡처는 iPhone 13(iOS 15)이라 해당 없음 (2026-12-09 확인)"},
+	{"file": "services/fem/public/index.html", "blob": "cd8690b850c805bf25a2353a2a544abc98b8116b", "why": "browser.js 캐시 번호(?v=)만 바뀜 (2026-12-09 확인)"},
+	{"file": "services/fem/public/update.html", "blob": "5b9f29261a0b95162fabbe899da063bbd6f82f26", "why": "구형 OS 안내 페이지 문구. 캡처하는 화면이 아님 (2026-12-09 확인)"},
+	{"file": "services/sell/.env-cmdrc", "blob": "0046a6213d76756ace95d78a5d19ceb1983a86c3", "why": "PL-17485 env 수정(하이드레이션 불일치). 화면에 영향 없음 (2026-12-09 사용자 확인)"}
+]

@@ -42,6 +42,7 @@ function next() {
 	child.stdout.on('data', (buf) => {
 		for (const line of String(buf).split('\n')) {
 			if (line.startsWith('STEP ')) job.step = line.slice(5);
+			if (line.startsWith('TOTAL ')) job.total = +line.slice(6);
 			if (/^(ok|FAIL)\s/.test(line)) job.done++;
 		}
 	});

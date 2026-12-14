@@ -1,6 +1,7 @@
 // Joins screen files, capture results and the MPM/UFM snapshots into dist/index.html.
 import { copyFile, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { extractScreennames } from './extract.mjs';
 import { search } from './search.mjs';
@@ -12,13 +13,15 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const config = await json('config.json');
 // a branch run (src/branch.mjs) builds into its own folder, reads that branch's source and compares against the master run
 const OUT = process.env.ONE_SOURCE_OUT || 'dist';
-const BASE = process.env.ONE_SOURCE_BASELINE || 'data/baseline';
+// a branch run compares against the master run; a run never compares against its own folder (that is what history/ is for)
+const BASE = process.env.ONE_SOURCE_BASELINE && resolve(process.env.ONE_SOURCE_BASELINE) !== resolve(OUT) ? process.env.ONE_SOURCE_BASELINE : null;
 const MONOREPO = process.env.ONE_SOURCE_MONOREPO || config.monorepo;
 const LABEL = process.env.ONE_SOURCE_LABEL || '';
 const capture = await json(`${OUT}/capture.json`);
 const mpm = await json('data/mpm.json');
 const mpmBody = await json('data/mpm-body.json');
-const history = await json('data/history.json');
+// a branch run writes its own history (src/branch.mjs); older runs fall back to the shared copy
+const history = await json(`${OUT}/history.json`).catch(() => json('data/history.json'));
 const ufm = await json('data/ufm.json');
 const glossary = (await json('data/glossary.json')).terms;
 
@@ -51,9 +54,10 @@ const eventViews = (event) =>
 			name: (type === 'VIEW' ? body.screenname || body.eventname : body.eventname || body.screenname) || custom.name || '', group: body.eventnamegroup || '' };
 	});
 
-// Change detection against the copy saved by `npm run baseline`: per case, what differs in the words on screen,
-// the metrics, and the image file. No baseline -> no marks.
-const baseline = await json(`${BASE}/capture.json`).catch(() => null);
+// Change detection: per case, what differs in the words on screen, the metrics, and the image file.
+// Against the master run for a branch (BASE), and against the copies in history/ that src/branch.mjs keeps before it
+// captures a screen again, for any run.
+const baseline = BASE ? await json(`${BASE}/capture.json`).catch(() => null) : null;
 const baselineAt = baseline ? (await stat(`${BASE}/capture.json`)).mtime.toISOString().slice(0, 10) : '';
 // ponytail: multiset difference, so it says what appeared and disappeared but not where; fine for alert copy and event lists
 const minus = (a, b) => { const left = [...b]; return a.filter((x) => { const i = left.indexOf(x); return i < 0 || !left.splice(i, 1); }); };
@@ -96,23 +100,53 @@ const looksDifferent = (pa, pb) => {
 	for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 40 && ++n >= 20) return true;
 	return false;
 };
-const changes = {};
-for (const now of baseline ? capture : []) {
-	const was = baseline.find((r) => r.file === now.file && r.caseId === now.caseId);
-	if (!was) { changes[now.shot] = { isNew: true }; continue; }
+async function diffOf(was, wasDir, now, nowDir) {
 	const [a, b] = [was.text.split(' '), now.text.split(' ')];
 	// "unstable" on a case names what differs between runs of the same code and is therefore not compared:
 	// "image" (a spinner or other animation is on screen) or "metric" (an app-side race decides what is sent)
 	const unstable = screens.find((x) => `${x.id}.json` === now.file)?.cases.find((c) => c.id === now.caseId)?.unstable;
 	const [sa, sb] = unstable === 'metric' ? [[], []] : [signals(was), signals(now)];
 	// ponytail: byte comparison of the PNG; a pixel-tolerant diff is the upgrade if captures ever turn out not to be repeatable
-	const [pa, pb] = await Promise.all([readFile(`${BASE}/${was.shot}`).catch(() => null), readFile(`${OUT}/${now.shot}`).catch(() => null)]);
+	const [pa, pb] = await Promise.all([readFile(`${wasDir}/${was.shot}`).catch(() => null), readFile(`${nowDir}/${now.shot}`).catch(() => null)]);
 	const d = { textGone: minus(a, b).join(' '), textNew: minus(b, a).join(' '), metricGone: minus(sa, sb), metricNew: minus(sb, sa), pixels: unstable !== 'image' && !!pa && !!pb && looksDifferent(pa, pb) };
-	if (!d.textGone && !d.textNew && !d.metricGone.length && !d.metricNew.length && !d.pixels) continue;
+	return !d.textGone && !d.textNew && !d.metricGone.length && !d.metricNew.length && !d.pixels ? null : { ...d, hasBefore: !!pa };
+}
+const changes = {};
+for (const now of baseline ? capture : []) {
+	const was = baseline.find((r) => r.file === now.file && r.caseId === now.caseId);
+	if (!was) { changes[now.shot] = { isNew: true }; continue; }
+	const d = await diffOf(was, BASE, now, OUT);
+	if (!d) continue;
+	d.label = `master 기준본(${baselineAt})과 달라졌습니다.`;
 	d.before = now.shot.replace(/\.png$/, '.before.png');
-	if (pa) await copyFile(`${BASE}/${was.shot}`, `${OUT}/${d.before}`);
+	if (d.hasBefore) await copyFile(`${BASE}/${was.shot}`, `${OUT}/${d.before}`);
 	changes[now.shot] = d;
 }
+
+// Update history, newest first. Each update's copy is compared with what replaced it: the next newer copy of that case,
+// or the current capture.
+const updates = [];
+for (const id of await readdir(`${OUT}/history`).catch(() => [])) {
+	const entry = await json(`${OUT}/history/${id}/entry.json`).catch(() => null);
+	if (entry?.done) updates.push({ ...entry, id, rows: await json(`${OUT}/history/${id}/capture.json`) });
+}
+updates.sort((x, y) => y.at.localeCompare(x.at));
+const md = (iso) => iso.slice(5, 10).replace('-', '/');
+const past = {}; // shot -> changes, newest first
+for (const now of capture) {
+	let after = now, afterDir = OUT;
+	for (const u of updates) {
+		if (!u.screens[now.file]) continue;
+		const was = u.rows.find((r) => r.file === now.file && r.caseId === now.caseId);
+		if (!was) break; // the case did not exist before this update
+		const dir = `${OUT}/history/${u.id}`;
+		const d = await diffOf(was, dir, after, afterDir);
+		if (d) (past[now.shot] ||= []).push({ ...d, latest: u === updates[0], label: `${md(u.at)} 업데이트(${u.from.slice(0, 7)} → ${u.to.slice(0, 7)})에서 달라졌습니다.`, why: u.screens[now.file].why, commits: u.screens[now.file].commits, before: d.hasBefore ? `history/${u.id}/${was.shot}` : null });
+		[after, afterDir] = [was, dir];
+	}
+}
+const latest = updates[0];
+const summary = BASE ? `master(${baselineAt}) 대비` : latest ? `최근 업데이트 ${md(latest.at)} (${latest.from.slice(0, 7)} → ${latest.to.slice(0, 7)}): 다시 찍은 화면 ${Object.keys(latest.screens).length}개` : '';
 
 // ponytail: groups come from the wording of the case title; set "group" on a case in screens/*.json to override
 const GROUPS = ['기본 상태', 'AI 심사 결과', '레이어·안내', '오류·얼럿'];
@@ -222,7 +256,7 @@ const view = screens.map((s) => {
 		// a definition may name its own group ("사이드 메뉴", "입력"); those sit between the usual ones and the errors, which stay last
 		groups: [...GROUPS.slice(0, 3), ...new Set(s.cases.map(groupOf).filter((g) => !GROUPS.includes(g))), GROUPS[3]].map((g) => ({
 			name: g,
-			cases: s.cases.filter((c) => groupOf(c) === g).map((c) => ({ id: c.id, title: c.title, when: c.when, note: c.note, shot: c.result?.shot, error: c.result?.error, change: changes[c.result?.shot], events: (c.result?.enlog.events || []).flatMap(eventViews), clicks: c.result?.enlog.clickTargets || [] })),
+			cases: s.cases.filter((c) => groupOf(c) === g).map((c) => ({ id: c.id, title: c.title, when: c.when, note: c.note, shot: c.result?.shot, error: c.result?.error, change: changes[c.result?.shot] || (past[c.result?.shot]?.[0]?.latest ? past[c.result?.shot][0] : null), older: (past[c.result?.shot] || []).filter((x) => !x.latest), events: (c.result?.enlog.events || []).flatMap(eventViews), clicks: c.result?.enlog.clickTargets || [] })),
 		})).filter((g) => g.cases.length),
 	};
 });
@@ -304,7 +338,7 @@ const mapView = map && (() => {
 			const cases = v ? v.groups.flatMap((g) => g.cases) : [];
 			const names = [...new Set([...m.screennames, ...(v ? v.screennames.map((n) => n.name) : [])])];
 			shown[m.id] = cases.some((c) => c.shot);
-			return { ...m, tests: testcases[m.id] || null, skip: shown[m.id] ? null : excluded[m.id] || null, title: v?.title || '', cases: cases.length, shot: cases.find((c) => c.shot)?.shot || null, thumb: [cases.find((c) => c.shot)?.shot].filter(Boolean).map((p) => [p.replace(/\.png$/, '.thumb.png'), p].find((x) => existsSync(`${OUT}/${x}`)))[0] || null, changed: cases.filter((c) => c.change).length, api: v?.api || [], names: names.map((name) => ({ name, mpm: mpmState(name), ufm: ufmState(name) })) };
+			return { ...m, tests: testcases[m.id] || null, skip: shown[m.id] ? null : excluded[m.id] || null, title: v?.title || '', cases: cases.length, shot: cases.find((c) => c.shot)?.shot || null, thumb: [cases.find((c) => c.shot)?.shot].filter(Boolean).map((p) => [p.replace(/\.png$/, '.thumb.png'), p].find((x) => existsSync(`${OUT}/${x}`)))[0] || null, changed: cases.filter((c) => c.change && !c.change.isNew).length, api: v?.api || [], names: names.map((name) => ({ name, mpm: mpmState(name), ufm: ufmState(name) })) };
 		}),
 		paths,
 		gapNote,
@@ -341,7 +375,7 @@ const docs = [
 ];
 
 // Runs in the page. Kept as a real function (inlined with toString) so it needs no template escaping.
-function app(SCREENS, FUNNELS, DOCS, GLOSSARY, search, BASELINE_AT, LABEL, MAP) {
+function app(SCREENS, FUNNELS, DOCS, GLOSSARY, search, SUMMARY, LABEL, MAP) {
 	const h = (tag, props, ...kids) => {
 		const el = document.createElement(tag);
 		// link and image addresses come from fetched documents (Confluence, Figma), so one that would run script is dropped
@@ -457,18 +491,22 @@ function app(SCREENS, FUNNELS, DOCS, GLOSSARY, search, BASELINE_AT, LABEL, MAP) 
 				s.unmocked.length ? [h('dt', null, '응답 미정의로 차단된 호출'), h('dd', { class: 'empty' }, s.unmocked.join(', '))] : null)
 		);
 	};
-	// what differs from the baseline run, for a branch capture
-	const changeOf = (s, c) => (
-		c.change && !c.change.isNew ? h('div', { class: 'change' },
-				h('strong', null, `기준본(${BASELINE_AT})과 달라졌습니다.`),
-				h('ul', null,
-					c.change.textGone ? h('li', null, '사라진 글자: ', h('del', null, c.change.textGone)) : null,
-					c.change.textNew ? h('li', null, '새로 생긴 글자: ', h('ins', null, c.change.textNew)) : null,
-					c.change.metricGone.map((m) => h('li', null, '사라진 지표: ', h('del', null, m))),
-					c.change.metricNew.map((m) => h('li', null, '새로 생긴 지표: ', h('ins', null, m))),
-					c.change.pixels && !c.change.textGone && !c.change.textNew ? h('li', null, '글자는 같고 화면 모양만 다릅니다.') : null),
-				c.change.before ? h('details', null, h('summary', null, '이전 화면 보기'), h('img', { class: 'shot', src: c.change.before, alt: `${s.name}, ${c.title}, 이전 화면` })) : null) : null
-	);
+	// what differs from the master run (a branch) or from the capture before the latest update; older updates fold below
+	const changeBox = (s, c, x) => h('div', { class: 'change' },
+		h('strong', null, x.label),
+		x.why ? h('p', { class: 'why' }, '다시 찍은 이유: ', x.why) : null,
+		x.commits?.length ? h('ul', { class: 'plain commits' }, x.commits.map((k) => h('li', null, `${k.date} ${k.subject}`))) : null,
+		h('ul', null,
+			x.textGone ? h('li', null, '사라진 글자: ', h('del', null, x.textGone)) : null,
+			x.textNew ? h('li', null, '새로 생긴 글자: ', h('ins', null, x.textNew)) : null,
+			x.metricGone.map((m) => h('li', null, '사라진 지표: ', h('del', null, m))),
+			x.metricNew.map((m) => h('li', null, '새로 생긴 지표: ', h('ins', null, m))),
+			x.pixels && !x.textGone && !x.textNew ? h('li', null, '글자는 같고 화면 모양만 다릅니다.') : null),
+		x.before ? h('details', null, h('summary', null, '이전 화면 보기'), h('img', { class: 'shot', src: x.before, alt: `${s.name}, ${c.title}, 이전 화면` })) : null);
+	const changeOf = (s, c) => [
+		c.change && !c.change.isNew ? changeBox(s, c, c.change) : null,
+		c.older?.length ? h('details', { class: 'older' }, h('summary', null, `지난 변경 ${c.older.length}건`), c.older.map((x) => changeBox(s, c, x))) : null,
+	];
 
 	const mhref = (path) => '#map=' + path.map(encodeURIComponent).join('|');
 	let renderMap = null, renderBoard = null, bhref = (id) => mhref([id]);
@@ -574,7 +612,7 @@ function app(SCREENS, FUNNELS, DOCS, GLOSSARY, search, BASELINE_AT, LABEL, MAP) 
 			const strip = (v, v0) => {
 				const el = h('div', { class: 'strip' }, allCases(v).map((c) => {
 					const b = h('button', { type: 'button', class: 'state', 'aria-pressed': c === v0 ? 'true' : 'false' },
-						c.error ? h('span', { class: 'failed' }, '찍지 못함') : h('img', { src: c.shot, alt: `${v.name}, ${c.title}`, loading: 'lazy', draggable: 'false' }), h('span', { class: 'cap' }, c.title, c.change && !c.change.isNew && LABEL !== 'master' ? h('span', { class: 'changed' }, '변경') : null));
+						c.error ? h('span', { class: 'failed' }, '찍지 못함') : h('img', { src: c.shot, alt: `${v.name}, ${c.title}`, loading: 'lazy', draggable: 'false' }), h('span', { class: 'cap' }, c.title, c.change && !c.change.isNew ? h('span', { class: 'changed' }, '변경') : null));
 					b.onclick = () => { for (const x of el.querySelectorAll('.state')) x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); fill(el.closest('.msum').querySelector('.caseinfo'), caseInfo(c)); fill(el.closest('.msum').querySelector('.casemetrics'), caseMetrics(c)); };
 					return h('div', { class: 'item' }, b, c.error ? null : zoomable(h('button', { type: 'button', class: 'zoom', 'aria-label': `${c.title} 크게 보기`, title: '크게 보기' }, '⤢'), c.shot, `${v.name} · ${c.title}`));
 				}));
@@ -600,7 +638,8 @@ function app(SCREENS, FUNNELS, DOCS, GLOSSARY, search, BASELINE_AT, LABEL, MAP) 
 				sec('지표 및 정책', v
 					? [h('div', { class: 'casemetrics' }, caseMetrics(v0)), h('div', { class: 'same policy' }, policyOf(v))]
 					: h('p', { class: 'dim' }, '아직 찍지 않은 화면이라 지표와 정책을 보여 줄 수 없습니다.')),
-				s.tests ? sec(`테스트 케이스 ${s.tests.length}개`, testsOf(s, v), false) : null,
+				// ponytail: QA test cases hidden for now (user, 2026-12-14); drop `false &&` to show again
+				false && s.tests ? sec(`테스트 케이스 ${s.tests.length}개`, testsOf(s, v), false) : null,
 				sec(`이 화면으로 들어오는 화면 ${from.length}개`,
 					from.length ? h('ul', { class: 'moves' }, from.map((e) => h('li', null, h('a', { href: link([e.from, s.id]), title: `${byId[e.from].service} ${byId[e.from].route}` }, name(e.from))))) : h('p', { class: 'dim' }, '이 화면으로 오는 길을 찾지 못했습니다. 알림톡·광고 같은 바깥 링크나 앱에서 바로 열리는 화면일 수 있습니다.'), false),
 				sec(`이 화면에서 갈 수 있는 곳 ${goes.length}개`,
@@ -680,7 +719,7 @@ function app(SCREENS, FUNNELS, DOCS, GLOSSARY, search, BASELINE_AT, LABEL, MAP) 
 							return el;
 						}),
 						B.nodes.map((n) => { const s = byId[n.id]; return h('a', { class: n.rest ? 'node rest' : 'node main', href: bhref(n.id), 'data-id': n.id, draggable: 'false', style: `left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px` },
-							h('span', { class: 'name', title: `${s.service} ${s.route}` }, h('span', null, s.title || s.route)),
+							h('span', { class: 'name', title: `${s.service} ${s.route}` }, h('span', null, s.title || s.route), s.changed ? h('span', { class: 'changed', title: `달라진 케이스 ${s.changed}개` }, `변경 ${s.changed}`) : null),
 							s.shot ? h('img', { src: s.thumb || s.shot, alt: '', loading: 'lazy', decoding: 'async', draggable: 'false' }) : s.skip ? h('span', { class: 'empty skip', title: s.skip }, `보여 줄 화면 없음 · ${s.skip}`) : h('span', { class: 'empty' }, s.kind === 'redirect' ? '곧바로 다른 화면으로 넘어가는 주소' : s.kind === 'other' ? '오류 안내·사이트맵 주소' : '○ 스크린샷 없음')); }));
 					// numbers only, so writing the markup directly is safe
 					$('wires').innerHTML = B.nodes.filter((n) => n.parent).map((n) => wire(pos[n.parent], n, n.rest ? 'rest' : 'main')).join('');
@@ -787,7 +826,7 @@ function app(SCREENS, FUNNELS, DOCS, GLOSSARY, search, BASELINE_AT, LABEL, MAP) 
 	};
 	addEventListener('hashchange', route);
 	const changed = SCREENS.flatMap(allCases).filter((c) => c.change).length;
-	$('label').textContent = [LABEL && `브랜치 ${LABEL}`, BASELINE_AT && LABEL !== 'master' && `master(${BASELINE_AT}) 대비 달라진 케이스 ${changed}개`].filter(Boolean).join(' · ');
+	$('label').textContent = [LABEL && `브랜치 ${LABEL}`, SUMMARY && `${SUMMARY}, 달라진 케이스 ${changed}개`].filter(Boolean).join(' · ');
 	$('b-matrix').onclick = () => $('matrix').showModal();
 	// Branch controls only work when the page comes from src/server.mjs; a file opened from disk has no server to ask.
 	if (location.protocol.startsWith('http')) {
@@ -897,6 +936,8 @@ h1 { font-size:16px; font-weight:800; white-space:nowrap; }
 .changed { display:inline-block; margin-left:6px; padding:1px 6px; border-radius:4px; background:var(--warn); color:#fff; font-size:11px; font-weight:700; }
 .change { margin:10px 0; padding:10px 12px; border:1px solid var(--warn); border-radius:8px; background:var(--surface); overflow-wrap:anywhere; }
 .change ul { margin:6px 0 0; padding-left:18px; }
+.change .why, .change .commits { margin:4px 0 0; font-size:12px; color:var(--dim); }
+.older > summary { cursor:pointer; font-size:12px; color:var(--dim); margin-top:6px; }
 .change del { color:var(--miss); } .change ins { color:var(--hit); text-decoration:none; }
 
 .panel { display:grid; gap:16px; }
@@ -1161,7 +1202,8 @@ h1 a { color:inherit; text-decoration:none; }
 .depth { position:absolute; top:-64px; width:180px; font-size:18px; font-weight:800; color:var(--dim); white-space:nowrap; }
 .node { position:absolute; display:flex; flex-direction:column; color:var(--ink); text-decoration:none; }
 .node .name { flex:0 0 48px; display:flex; align-items:flex-end; padding-bottom:8px; min-width:0; font-size:14px; font-weight:600; }
-.node .name span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.node .name > span:first-child { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.node .name .changed { flex:none; }
 .node img { width:100%; height:400px; object-fit:cover; object-position:top; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
 .node .empty { height:24px; padding:0 8px; border:1px dashed #9AA6B2; border-radius:6px; background:var(--surface); color:var(--dim); font-size:12px; line-height:22px; }
 .node .skip { height:auto; border-style:solid; line-height:1.4; padding:6px 8px; white-space:normal; }
@@ -1203,7 +1245,7 @@ h1 a { color:inherit; text-decoration:none; }
 	<div class="btools">
 		<button id="b-out" type="button" aria-label="축소">−</button><button id="b-in" type="button" aria-label="확대">+</button>
 		<button id="b-fit" type="button">전체 보기</button>
-		<span class="bexport">표로 받기 <button id="csv-cases" type="button">케이스 (CSV)</button><button id="csv-metrics" type="button">지표 (CSV)</button><button id="b-matrix" type="button">자료 대조</button></span>
+		<span class="bexport"><button id="csv-cases" type="button" hidden>케이스 (CSV)</button><button id="csv-metrics" type="button" hidden>지표 (CSV)</button><button id="b-matrix" type="button">자료 대조</button></span>
 	</div>
 	<div id="board" aria-label="화면 판">
 		<div id="plane"><svg id="wires" aria-hidden="true"></svg><div id="nodes"></div></div>
@@ -1236,7 +1278,7 @@ h1 a { color:inherit; text-decoration:none; }
 </dialog>
 <script>
 ${search.toString()}
-(${app.toString()})(${JSON.stringify(view).replace(/</g, '\\u003c')}, ${JSON.stringify(funnels).replace(/</g, '\\u003c')}, ${JSON.stringify(docs).replace(/</g, '\\u003c')}, ${JSON.stringify(glossary).replace(/</g, '\\u003c')}, search, ${JSON.stringify(baselineAt)}, ${JSON.stringify(LABEL)}, ${JSON.stringify(mapView).replace(/</g, '\\u003c')});
+(${app.toString()})(${JSON.stringify(view).replace(/</g, '\\u003c')}, ${JSON.stringify(funnels).replace(/</g, '\\u003c')}, ${JSON.stringify(docs).replace(/</g, '\\u003c')}, ${JSON.stringify(glossary).replace(/</g, '\\u003c')}, search, ${JSON.stringify(summary)}, ${JSON.stringify(LABEL)}, ${JSON.stringify(mapView).replace(/</g, '\\u003c')});
 </script>
 </html>`;
 

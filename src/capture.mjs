@@ -8,7 +8,9 @@ const config = JSON.parse(await readFile('config.json', 'utf8'));
 // a branch run (src/branch.mjs) points these at its own output folder and dev server
 const OUT = process.env.ONE_SOURCE_OUT || 'dist';
 const filter = process.argv[2] || '';
-const files = (await readdir('screens')).filter((f) => f.endsWith('.json') && f.includes(filter)).sort();
+// a branch run that re-captures only the changed screens names them here (a JSON list of file names)
+const only = process.env.ONE_SOURCE_ONLY ? JSON.parse(process.env.ONE_SOURCE_ONLY) : null;
+const files = (await readdir('screens')).filter((f) => f.endsWith('.json') && (only ? only.includes(f) : f.includes(filter))).sort();
 
 const STEP = {
 	fill: (page, [selector, value]) => page.fill(selector, value),
@@ -25,14 +27,14 @@ const STEP = {
 const browser = await launch();
 const serverMock = await startServerMock(SSR_PORT);
 // a filtered run keeps the other screens' previous results
-const previous = await readFile(`${OUT}/capture.json`, 'utf8').then(JSON.parse, () => []);
-const result = previous.filter((r) => !files.includes(r.file));
+let all = await readFile(`${OUT}/capture.json`, 'utf8').then(JSON.parse, () => []);
 for (const file of files) {
 	const screen = JSON.parse(await readFile(`screens/${file}`, 'utf8'));
 	// a branch run sets ONE_SOURCE_BASE_URL_SELL etc. to the servers it started
 	const baseUrl = process.env[`ONE_SOURCE_BASE_URL_${screen.service.toUpperCase()}`] || config.services[screen.service].baseUrl;
 	const dir = `${OUT}/shots/${file.replace('.json', '')}`;
 	await mkdir(dir, { recursive: true });
+	const result = [];
 
 	for (const c of screen.cases) {
 		const { page, context, log, remock } = await openPage(browser, baseUrl, { ...screen.mocks, ...c.mocks }, serverMock, { ...screen.cookies, ...c.cookies }, { session: { ...screen.session, ...c.session }, local: { ...screen.local, ...c.local } });
@@ -131,7 +133,9 @@ for (const file of files) {
 		console.log(error ? 'FAIL' : 'ok  ', file, c.id, log.unmocked.length ? `unmocked: ${[...new Set(log.unmocked)].join(', ')}` : '', fonts.length ? `글꼴 누락: ${fonts.join(', ')}` : '');
 		await context.close();
 	}
+	// written screen by screen: a run that is stopped halfway leaves every finished screen's shots and data in step
+	all = [...all.filter((r) => r.file !== file), ...result];
+	await writeFile(`${OUT}/capture.json`, JSON.stringify(all, null, 2));
 }
 await browser.close();
 serverMock.close();
-await writeFile(`${OUT}/capture.json`, JSON.stringify(result, null, 2));

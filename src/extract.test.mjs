@@ -218,3 +218,25 @@ export const LazyPage = lazyload(() => import('./LazyPage'));
 	assert.equal(barrelOf(`export { default } from './X';\nexport const a = 1;`), null);
 	assert.equal(barrelOf(`import A from './A';\nexport default function B() { return <A />; }`), null);
 });
+
+test('barrelOf: import-then-export lists, namespace exports and one-line types are still an index', () => {
+	const code = `/// <reference path="../x.d.ts" />
+import '../assets/reset.scss';
+import Button, { useButton } from '../Button';
+import { Icon as I } from '../Icon';
+import { AxiosResponse } from 'axios';
+export * as apiUser from './api-user';
+export type Unwrap<T> = T extends AxiosResponse<infer U> ? U : never;
+export { Button, useButton, I as Icon };
+`;
+	assert.deepEqual(barrelOf(code), { names: { apiUser: ['./api-user', 'default'], Button: ['../Button', 'default'], useButton: ['../Button', 'useButton'], Icon: ['../Icon', 'Icon'] }, stars: [], always: ['axios', '../assets/reset.scss'] });
+	assert.equal(barrelOf(`const a = 1;\nexport { a };`), null);
+});
+
+import { infoOf } from './history.mjs';
+test('infoOf: a namespace import used only as api.name asks for those names', () => {
+	const names = (code) => infoOf(code).always[0].names;
+	assert.deepEqual(names("import * as api from 'app/api';\nexport const a = () => api.getA('/api/x');\nconst b = api.getB;"), ['getA', 'getB']);
+	assert.equal(names("import * as api from 'app/api';\nexport const a = () => run(api);"), null);
+	assert.equal(names("import * as api from 'app/api';\nconst { getA } = api;\nexport const a = api.getB;"), null);
+});
